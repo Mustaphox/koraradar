@@ -1,0 +1,84 @@
+name: Update Football Probabilities Data
+
+on:
+  schedule:
+    # Run every hour on the hour (UTC). Quiet-hours guard inside update.py protects quota.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Update mode (auto, heavy, light, mock)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - heavy
+          - light
+          - mock
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-football-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      data_changed: ${{ steps.commit.outputs.data_changed }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run zero-dependency updater script
+        env:
+          FOOTBALL_PROVIDER: ${{ vars.FOOTBALL_PROVIDER || 'api-football' }}
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          MAX_HEAVY_MATCHES: ${{ vars.MAX_HEAVY_MATCHES || '12' }}
+          DAILY_REQUEST_BUDGET: ${{ vars.DAILY_REQUEST_BUDGET || '95' }}
+          QUIET_HOURS_SKIP: ${{ vars.QUIET_HOURS_SKIP || 'true' }}
+          UPDATE_MODE: ${{ github.event.inputs.mode || 'auto' }}
+        run: python scripts/update.py
+
+      - name: Commit updated data/today_matches.json if changed
+        id: commit
+        run: |
+          if git diff --quiet data/today_matches.json; then
+            echo "No changes to data/today_matches.json — skipping commit."
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/today_matches.json
+          git commit -m "chore(data): update today_matches.json [skip ci]"
+          git push
+          echo "data_changed=true" >> "$GITHUB_OUTPUT"
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: update-data
+    # Deploy immediately after hourly updates (since [skip ci] skips push triggers)
+    if: needs.update-data.result == 'success' && (needs.update-data.outputs.data_changed == 'true' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      ref: ${{ needs.update-data.outputs.commit_sha || github.sha }}
+    uses: ./.github/workflows/pages.yml

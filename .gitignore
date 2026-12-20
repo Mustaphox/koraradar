@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Pages staging output
+_site/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

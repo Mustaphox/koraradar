@@ -1,0 +1,71 @@
+name: Deploy Static Site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/**"
+      - "data/today_matches.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Git ref or SHA to deploy"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Stage static site artifact (_site)
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r public/. _site/
+          cp data/today_matches.json _site/data/today_matches.json
+          touch _site/.nojekyll
+
+      - name: Verify staged artifact has valid JSON and no secrets
+        run: |
+          python3 -c "import json; d=json.load(open('_site/data/today_matches.json', encoding='utf-8')); assert isinstance(d.get('matches'), list); print('Artifact JSON OK:', len(d['matches']), 'matches')"
+          if grep -rnE "(FOOTBALL_API_KEY|GEMINI_API_KEY|x-apisports-key|AIza[0-9A-Za-z_-]{20,})" _site/index.html _site/styles.css _site/app.js; then
+            echo "::error::Potential secret found in public frontend bundle!"
+            exit 1
+          fi
+          echo "Security check passed: zero secrets in _site frontend files."
+          ls -la _site _site/data
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

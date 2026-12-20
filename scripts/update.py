@@ -1,0 +1,2252 @@
+#!/usr/bin/env python3
+"""
+Smart Football Match Probabilities Updater (Zero External Dependencies)
+======================================================================
+Reads FOOTBALL_API_KEY and GEMINI_API_KEY from environment variables (or .env),
+fetches match data using a strict free-tier quota budget (100 req/day), computes
+weighted statistical probabilities locally using a Poisson + recency engine,
+optionally validates confidence and generates concise Arabic reasoning via ONE
+batched Gemini Structured JSON call, and atomically overwrites:
+
+    data/today_matches.json
+
+Modes:
+  - auto (default): Heavy fetch once per day (when missing/stale), Light score
+                    update hourly during active hours, Quiet-hours skip overnight.
+  - heavy         : Force full fetch (fixtures + last 10 form + H2H + Gemini).
+  - light         : Fetch ONLY today's fixtures/scores (1 API call) & merge.
+  - mock          : Generate realistic Arabic sample data for immediate UI preview.
+
+Supported football providers (FOOTBALL_PROVIDER):
+  - api-football  : API-Football v3 (api-sports.io) [default]
+  - football-data : Football-Data.org v4 (drop-in adapter)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+# ---------------------------------------------------------------------------
+# Paths & Constants
+# ---------------------------------------------------------------------------
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+OUTPUT_FILE = DATA_DIR / "today_matches.json"
+ENV_FILE = ROOT_DIR / ".env"
+
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"  # Current active free-tier model supporting responseSchema
+RECENCY_WEIGHTS = [1.5, 1.3, 1.1, 0.9, 0.7]  # Most recent -> oldest
+MAX_GOALS_MATRIX = 7  # 0..6 goals inclusive for Poisson score grid
+QUIET_HOURS_UTC = set(range(2, 8))  # 02:00..07:59 UTC
+H2H_STALE_DAYS = 730  # 2 years
+CONGESTION_DAYS = 3  # < 3 days since last match triggers alert
+MAX_RECENT_EVALUATIONS = 20
+MAX_EVALUATED_IDS = 150
+
+# Major league priority (lower number = higher priority when capping daily calls)
+LEAGUE_PRIORITY: Dict[str, Tuple[int, str]] = {
+    "UEFA Champions League": (1, "دوري أبطال أوروبا"),
+    "UEFA Europa League": (2, "الدوري الأوروبي"),
+    "UEFA Europa Conference League": (3, "دوري المؤتمر الأوروبي"),
+    "Premier League": (4, "الدوري الإنجليزي الممتاز"),
+    "La Liga": (5, "الدوري الإسباني"),
+    "Primera Division": (5, "الدوري الإسباني"),
+    "Serie A": (6, "الدوري الإيطالي"),
+    "Bundesliga": (7, "الدوري الألماني"),
+    "Ligue 1": (8, "الدوري الفرنسي"),
+    "Pro League": (9, "دوري روشن السعودي"),
+    "Saudi Pro League": (9, "دوري روشن السعودي"),
+    "Egyptian Premier League": (10, "الدوري المصري الممتاز"),
+    "Premier League Egypt": (10, "الدوري المصري الممتاز"),
+    "Botola Pro": (11, "البطولة المغربية"),
+    "Eredivisie": (12, "الدوري الهولندي"),
+    "Primeira Liga": (13, "الدوري البرتغالي"),
+    "FA Cup": (14, "كأس الاتحاد الإنجليزي"),
+    "Copa del Rey": (15, "كأس ملك إسبانيا"),
+    "Coppa Italia": (16, "كأس إيطاليا"),
+    "Super Lig": (17, "الدوري التركي"),
+    "Champions League": (1, "دوري أبطال أوروبا"),
+}
+
+# Friendly Arabic display names for popular clubs (fallback: original API name)
+TEAM_NAME_AR: Dict[str, str] = {
+    "Arsenal": "أرسنال",
+    "Liverpool": "ليفربول",
+    "Manchester City": "مانشستر سيتي",
+    "Manchester United": "مانشستر يونايتد",
+    "Chelsea": "تشيلسي",
+    "Tottenham": "توتنهام",
+    "Tottenham Hotspur": "توتنهام",
+    "Newcastle": "نيوكاسل",
+    "Newcastle United": "نيوكاسل",
+    "Aston Villa": "أستون فيلا",
+    "Brighton": "برايتون",
+    "West Ham": "وست هام",
+    "Real Madrid": "ريال مدريد",
+    "Barcelona": "برشلونة",
+    "Atletico Madrid": "أتلتيكو مدريد",
+    "Sevilla": "إشبيلية",
+    "Real Sociedad": "ريال سوسيداد",
+    "Athletic Club": "أتلتيك بلباو",
+    "Villarreal": "فياريال",
+    "Real Betis": "ريال بيتيس",
+    "Inter": "إنتر ميلان",
+    "Inter Milan": "إنتر ميلان",
+    "AC Milan": "ميلان",
+    "Milan": "ميلان",
+    "Juventus": "يوفنتوس",
+    "Napoli": "نابولي",
+    "Roma": "روما",
+    "AS Roma": "روما",
+    "Lazio": "لاتسيو",
+    "Atalanta": "أتالانتا",
+    "Fiorentina": "فيورنتينا",
+    "Bayern Munich": "بايرن ميونخ",
+    "Borussia Dortmund": "بوروسيا دورتموند",
+    "Bayer Leverkusen": "باير ليفركوزن",
+    "RB Leipzig": "لايبزيغ",
+    "Eintracht Frankfurt": "آينتراخت فرانكفورت",
+    "VfB Stuttgart": "شتوتغارت",
+    "Paris Saint Germain": "باريس سان جيرمان",
+    "PSG": "باريس سان جيرمان",
+    "Marseille": "مارسيليا",
+    "Lyon": "ليون",
+    "Monaco": "موناكو",
+    "Lille": "ليل",
+    "Al-Hilal": "الهلال",
+    "Al Hilal": "الهلال",
+    "Al-Nassr": "النصر",
+    "Al Nassr": "النصر",
+    "Al-Ittihad": "الاتحاد",
+    "Al Ittihad": "الاتحاد",
+    "Al-Ahli": "الأهلي",
+    "Al Ahli": "الأهلي",
+    "Al-Shabab": "الشباب",
+    "Al-Qadisiyah": "القادسية",
+    "Al Ahly": "الأهلي المصري",
+    "Zamalek": "الزمالك",
+    "Pyramids": "بيراميدز",
+    "Pyramids FC": "بيراميدز",
+    "Ajax": "أياكس",
+    "PSV": "آيندهوفن",
+    "Feyenoord": "فينورد",
+    "Benfica": "بنفيكا",
+    "Porto": "بورتو",
+    "Sporting CP": "سبورتينغ لشبونة",
+}
+
+MARKET_META: Dict[str, Dict[str, str]] = {
+    "double_chance_1x": {
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+    },
+    "double_chance_x2": {
+        "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+        "short_ar": "X2 فرصة مزدوجة",
+        "category": "double_chance",
+    },
+    "over_15": {
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+    },
+    "over_25": {
+        "label_ar": "أكثر من 2.5 هدف (+2.5)",
+        "short_ar": "أكثر من 2.5 هدف",
+        "category": "goals",
+    },
+    "under_35": {
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+    },
+    "btts_yes": {
+        "label_ar": "كلا الفريقين يسجل: نعم",
+        "short_ar": "كلاهما يسجل (نعم)",
+        "category": "btts",
+    },
+    "btts_no": {
+        "label_ar": "كلا الفريقين يسجل: لا",
+        "short_ar": "كلاهما يسجل (لا)",
+        "category": "btts",
+    },
+    "home_win": {
+        "label_ar": "فوز صاحب الأرض (1)",
+        "short_ar": "فوز المضيف (1)",
+        "category": "result",
+    },
+    "draw": {
+        "label_ar": "التعادل (X)",
+        "short_ar": "التعادل (X)",
+        "category": "result",
+    },
+    "away_win": {
+        "label_ar": "فوز الضيف (2)",
+        "short_ar": "فوز الضيف (2)",
+        "category": "result",
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# Environment & Utility Helpers
+# ---------------------------------------------------------------------------
+def load_dotenv_file(path: Path) -> None:
+    """Tiny .env loader that preserves already-set environment variables."""
+    if not path.exists():
+        return
+    try:
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except OSError as exc:
+        print(f"[warn] Could not read .env file: {exc}", file=sys.stderr)
+
+
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso_utc(ts: Optional[dt.datetime] = None) -> str:
+    return (ts or utc_now()).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(date_str: Optional[str]) -> Optional[dt.datetime]:
+    if not date_str:
+        return None
+    s = date_str.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        parsed = dt.datetime.fromisoformat(s)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
+    except ValueError:
+        try:
+            return dt.datetime.strptime(s[:10], "%Y-%m-%d").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            return None
+
+
+def normalize_utc_iso(date_str: Optional[str]) -> Optional[str]:
+    """Normalize any ISO 8601 timestamp (offset, naive, or Z) strictly to UTC ISO 8601 (YYYY-MM-DDTHH:MM:SSZ)."""
+    parsed = parse_iso(date_str)
+    if not parsed:
+        return None
+    return iso_utc(parsed)
+
+
+def translate_team(name: str) -> str:
+    return TEAM_NAME_AR.get(name, name)
+
+
+def translate_league(name: str) -> Tuple[int, str]:
+    if name in LEAGUE_PRIORITY:
+        return LEAGUE_PRIORITY[name]
+    lower = name.lower()
+    for key, val in LEAGUE_PRIORITY.items():
+        if key.lower() in lower:
+            return val
+    return (50, name)
+
+
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(high, value))
+
+
+def poisson_pmf(lam: float, k: int) -> float:
+    if lam <= 0:
+        return 1.0 if k == 0 else 0.0
+    return math.exp(-lam) * (lam ** k) / math.factorial(k)
+
+
+def http_get_json(url: str, headers: Dict[str, str], timeout: int = 20) -> Tuple[Dict[str, Any], Dict[str, str]]:
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8")
+        resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+        return json.loads(raw), resp_headers
+
+
+def http_post_json(url: str, payload: Dict[str, Any], headers: Dict[str, str], timeout: int = 45) -> Dict[str, Any]:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw)
+
+
+def atomic_write_json(path: Path, data: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def load_existing_data(path: Path) -> Optional[Dict[str, Any]]:
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[warn] Could not parse existing {path}: {exc}", file=sys.stderr)
+        return None
+
+
+def is_placeholder_key(val: Optional[str]) -> bool:
+    if not val:
+        return True
+    cleaned = val.strip().lower()
+    return cleaned == "" or cleaned.startswith("your_") or "placeholder" in cleaned
+
+
+# ---------------------------------------------------------------------------
+# Quota Tracker (Persisted across hourly runs inside today_matches.json)
+# ---------------------------------------------------------------------------
+class QuotaTracker:
+    def __init__(self, date_str: str, daily_budget: int, prev_quota: Optional[Dict[str, Any]] = None) -> None:
+        self.date_str = date_str
+        self.daily_budget = daily_budget
+        if prev_quota and prev_quota.get("date") == date_str:
+            self.used_today = int(prev_quota.get("requests_used_today", 0))
+            self.api_remaining = prev_quota.get("api_remaining")
+        else:
+            self.used_today = 0
+            self.api_remaining = None
+        self.used_this_run = 0
+
+    def can_spend(self, count: int = 1) -> bool:
+        return (self.used_today + count) <= self.daily_budget
+
+    def record(self, count: int = 1, api_remaining: Optional[int] = None) -> None:
+        self.used_today += count
+        self.used_this_run += count
+        if api_remaining is not None:
+            self.api_remaining = api_remaining
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "date": self.date_str,
+            "daily_budget": self.daily_budget,
+            "requests_used_today": self.used_today,
+            "requests_used_last_run": self.used_this_run,
+            "api_remaining": self.api_remaining,
+        }
+
+
+# ---------------------------------------------------------------------------
+# Football Provider Adapters
+# ---------------------------------------------------------------------------
+class BaseFootballProvider:
+    name: str = "base"
+
+    def __init__(self, api_key: str, quota: QuotaTracker) -> None:
+        self.api_key = api_key
+        self.quota = quota
+
+    def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
+        raise NotImplementedError
+
+    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
+        raise NotImplementedError
+
+    def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+        raise NotImplementedError
+
+
+class ApiFootballProvider(BaseFootballProvider):
+    """Primary adapter for API-Football v3 (api-sports.io) - 100 req/day free tier."""
+
+    name = "api-football"
+    BASE_URL = "https://v3.football.api-sports.io"
+
+    def _get(self, endpoint: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not self.quota.can_spend(1):
+            raise RuntimeError(f"Daily quota budget reached ({self.quota.used_today}/{self.quota.daily_budget}).")
+        qs = urllib.parse.urlencode(params)
+        url = f"{self.BASE_URL}/{endpoint}?{qs}"
+        headers = {
+            "x-apisports-key": self.api_key,
+            "Accept": "application/json",
+        }
+        body, resp_headers = http_get_json(url, headers)
+        rem_raw = resp_headers.get("x-ratelimit-requests-remaining")
+        rem = int(rem_raw) if rem_raw and rem_raw.isdigit() else None
+        self.quota.record(1, api_remaining=rem)
+        if body.get("errors"):
+            errs = body["errors"]
+            if isinstance(errs, dict) and errs:
+                raise RuntimeError(f"API-Football error: {errs}")
+            if isinstance(errs, list) and errs:
+                raise RuntimeError(f"API-Football error: {errs}")
+        return body
+
+    @staticmethod
+    def _normalize_status(short: str) -> str:
+        s = (short or "NS").upper()
+        if s in {"1H", "2H", "HT", "ET", "BT", "P", "LIVE"}:
+            return "live"
+        if s in {"FT", "AET", "PEN"}:
+            return "finished"
+        if s in {"PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT"}:
+            return "postponed"
+        return "upcoming"
+
+    def _normalize_fixture(self, item: Dict[str, Any]) -> Dict[str, Any]:
+        fixture = item.get("fixture", {})
+        league = item.get("league", {})
+        teams = item.get("teams", {})
+        goals = item.get("goals", {})
+        status = fixture.get("status", {})
+        short = status.get("short", "NS")
+        league_name = league.get("name", "Football League")
+        priority, league_ar = translate_league(league_name)
+        home_raw = teams.get("home", {}).get("name", "Home")
+        away_raw = teams.get("away", {}).get("name", "Away")
+
+        return {
+            "id": str(fixture.get("id")),
+            "fixture_id_num": int(fixture.get("id") or 0),
+            "kickoff": normalize_utc_iso(fixture.get("date")),
+            "status": self._normalize_status(short),
+            "status_short": short,
+            "minute": status.get("elapsed"),
+            "league": {
+                "id": league.get("id"),
+                "name": league_name,
+                "name_ar": league_ar,
+                "country": league.get("country", ""),
+                "logo": league.get("logo") or "",
+                "priority": priority,
+            },
+            "home": {
+                "id": int(teams.get("home", {}).get("id") or 0),
+                "name": home_raw,
+                "name_ar": translate_team(home_raw),
+                "logo": teams.get("home", {}).get("logo") or "",
+            },
+            "away": {
+                "id": int(teams.get("away", {}).get("id") or 0),
+                "name": away_raw,
+                "name_ar": translate_team(away_raw),
+                "logo": teams.get("away", {}).get("logo") or "",
+            },
+            "score": {
+                "home": goals.get("home"),
+                "away": goals.get("away"),
+            },
+        }
+
+    def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
+        body = self._get("fixtures", {"date": date_str, "timezone": "UTC"})
+        raw = body.get("response", [])
+        return [self._normalize_fixture(x) for x in raw if x.get("fixture", {}).get("id")]
+
+    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
+        body = self._get("fixtures", {"team": team_id, "last": limit, "status": "FT", "timezone": "UTC"})
+        matches = []
+        for item in body.get("response", []):
+            norm = self._normalize_fixture(item)
+            if norm["score"]["home"] is not None and norm["score"]["away"] is not None:
+                matches.append(norm)
+        # Most recent first
+        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return matches
+
+    def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+        body = self._get("fixtures/headtohead", {"h2h": f"{home_id}-{away_id}", "last": limit, "timezone": "UTC"})
+        matches = []
+        for item in body.get("response", []):
+            norm = self._normalize_fixture(item)
+            if norm["score"]["home"] is not None and norm["score"]["away"] is not None:
+                matches.append(norm)
+        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return matches[:limit]
+
+
+class FootballDataOrgProvider(BaseFootballProvider):
+    """Drop-in alternative adapter for football-data.org v4."""
+
+    name = "football-data"
+    BASE_URL = "https://api.football-data.org/v4"
+
+    def _get(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        if not self.quota.can_spend(1):
+            raise RuntimeError(f"Daily quota budget reached ({self.quota.used_today}/{self.quota.daily_budget}).")
+        qs = f"?{urllib.parse.urlencode(params)}" if params else ""
+        url = f"{self.BASE_URL}/{endpoint}{qs}"
+        headers = {
+            "X-Auth-Token": self.api_key,
+            "Accept": "application/json",
+        }
+        body, resp_headers = http_get_json(url, headers)
+        rem_raw = resp_headers.get("x-requests-available-minute")
+        rem = int(rem_raw) if rem_raw and rem_raw.isdigit() else None
+        self.quota.record(1, api_remaining=rem)
+        return body
+
+    @staticmethod
+    def _normalize_status(status: str) -> str:
+        s = (status or "TIMED").upper()
+        if s in {"IN_PLAY", "PAUSED", "LIVE"}:
+            return "live"
+        if s == "FINISHED":
+            return "finished"
+        if s in {"POSTPONED", "SUSPENDED", "CANCELLED"}:
+            return "postponed"
+        return "upcoming"
+
+    def _normalize_match(self, m: Dict[str, Any]) -> Dict[str, Any]:
+        comp = m.get("competition", {})
+        home = m.get("homeTeam", {})
+        away = m.get("awayTeam", {})
+        score_ft = (m.get("score") or {}).get("fullTime") or {}
+        comp_name = comp.get("name", "Football League")
+        priority, league_ar = translate_league(comp_name)
+        home_raw = home.get("shortName") or home.get("name", "Home")
+        away_raw = away.get("shortName") or away.get("name", "Away")
+        st = m.get("status", "TIMED")
+
+        return {
+            "id": str(m.get("id")),
+            "fixture_id_num": int(m.get("id") or 0),
+            "kickoff": normalize_utc_iso(m.get("utcDate")),
+            "status": self._normalize_status(st),
+            "status_short": "FT" if st == "FINISHED" else ("LIVE" if st in {"IN_PLAY", "PAUSED"} else "NS"),
+            "minute": m.get("minute"),
+            "league": {
+                "id": comp.get("id"),
+                "name": comp_name,
+                "name_ar": league_ar,
+                "country": (m.get("area") or {}).get("name", ""),
+                "logo": comp.get("emblem") or "",
+                "priority": priority,
+            },
+            "home": {
+                "id": int(home.get("id") or 0),
+                "name": home_raw,
+                "name_ar": translate_team(home_raw),
+                "logo": home.get("crest") or "",
+            },
+            "away": {
+                "id": int(away.get("id") or 0),
+                "name": away_raw,
+                "name_ar": translate_team(away_raw),
+                "logo": away.get("crest") or "",
+            },
+            "score": {
+                "home": score_ft.get("home"),
+                "away": score_ft.get("away"),
+            },
+        }
+
+    def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
+        body = self._get("matches", {"dateFrom": date_str, "dateTo": date_str})
+        return [self._normalize_match(m) for m in body.get("matches", []) if m.get("id")]
+
+    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
+        body = self._get(f"teams/{team_id}/matches", {"status": "FINISHED", "limit": limit})
+        matches = [self._normalize_match(m) for m in body.get("matches", [])]
+        matches = [m for m in matches if m["score"]["home"] is not None and m["score"]["away"] is not None]
+        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return matches
+
+    def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+        body = self._get(f"matches/{fixture_id}/head2head", {"limit": limit})
+        matches = [self._normalize_match(m) for m in body.get("matches", [])]
+        matches = [m for m in matches if m["score"]["home"] is not None and m["score"]["away"] is not None]
+        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return matches[:limit]
+
+
+def build_provider(provider_name: str, api_key: str, quota: QuotaTracker) -> BaseFootballProvider:
+    norm = (provider_name or "api-football").strip().lower()
+    if norm in {"football-data", "football-data.org", "fd"}:
+        return FootballDataOrgProvider(api_key, quota)
+    return ApiFootballProvider(api_key, quota)
+
+
+# ---------------------------------------------------------------------------
+# Statistical Probability & Weighting Engine
+# ---------------------------------------------------------------------------
+def extract_team_form(
+    team_id: int,
+    matches: List[Dict[str, Any]],
+    venue_filter: Optional[str] = None,  # "home", "away", or None
+    limit: int = 5,
+) -> Dict[str, Any]:
+    """Build weighted form pills and goal averages for a team."""
+    filtered: List[Dict[str, Any]] = []
+    for m in matches:
+        is_home = m["home"]["id"] == team_id
+        is_away = m["away"]["id"] == team_id
+        if not is_home and not is_away:
+            continue
+        if venue_filter == "home" and not is_home:
+            continue
+        if venue_filter == "away" and not is_away:
+            continue
+        hg = int(m["score"]["home"])
+        ag = int(m["score"]["away"])
+        gf = hg if is_home else ag
+        ga = ag if is_home else hg
+        opp_name = m["away"]["name_ar"] if is_home else m["home"]["name_ar"]
+        result = "W" if gf > ga else ("D" if gf == ga else "L")
+        filtered.append(
+            {
+                "date": (m.get("kickoff") or "")[:10],
+                "opponent": opp_name,
+                "venue": "H" if is_home else "A",
+                "gf": gf,
+                "ga": ga,
+                "result": result,
+            }
+        )
+        if len(filtered) >= limit:
+            break
+
+    if not filtered:
+        return {
+            "sample_size": 0,
+            "pills": [],
+            "weighted_gf": 1.25,
+            "weighted_ga": 1.25,
+            "avg_gf": 0.0,
+            "avg_ga": 0.0,
+            "over_15_rate": 0.5,
+            "btts_rate": 0.5,
+            "points": 0,
+            "recent_matches": [],
+        }
+
+    weights = RECENCY_WEIGHTS[: len(filtered)]
+    w_sum = sum(weights)
+    w_gf = sum(x["gf"] * w for x, w in zip(filtered, weights)) / w_sum
+    w_ga = sum(x["ga"] * w for x, w in zip(filtered, weights)) / w_sum
+    avg_gf = sum(x["gf"] for x in filtered) / len(filtered)
+    avg_ga = sum(x["ga"] for x in filtered) / len(filtered)
+    over_15_rate = sum(1 for x in filtered if (x["gf"] + x["ga"]) >= 2) / len(filtered)
+    btts_rate = sum(1 for x in filtered if x["gf"] > 0 and x["ga"] > 0) / len(filtered)
+    points = sum(3 if x["result"] == "W" else (1 if x["result"] == "D" else 0) for x in filtered)
+
+    return {
+        "sample_size": len(filtered),
+        "pills": [x["result"] for x in filtered],
+        "weighted_gf": round(w_gf, 2),
+        "weighted_ga": round(w_ga, 2),
+        "avg_gf": round(avg_gf, 2),
+        "avg_ga": round(avg_ga, 2),
+        "over_15_rate": round(over_15_rate, 3),
+        "btts_rate": round(btts_rate, 3),
+        "points": points,
+        "recent_matches": filtered,
+    }
+
+
+def compute_congestion_alert(matches: List[Dict[str, Any]], kickoff_iso: Optional[str]) -> Dict[str, Any]:
+    """Flag if team played fewer than CONGESTION_DAYS days before kickoff."""
+    kickoff_dt = parse_iso(kickoff_iso) or utc_now()
+    if not matches:
+        return {"alert": False, "days_rest": None}
+    last_dt = parse_iso(matches[0].get("kickoff"))
+    if not last_dt:
+        return {"alert": False, "days_rest": None}
+    delta_days = (kickoff_dt - last_dt).total_seconds() / 86400.0
+    if delta_days < 0:
+        return {"alert": False, "days_rest": None}
+    days_rest = round(delta_days, 1)
+    return {
+        "alert": delta_days < CONGESTION_DAYS,
+        "days_rest": int(math.floor(delta_days)),
+    }
+
+
+def analyze_h2h(
+    home_id: int,
+    h2h_matches: List[Dict[str, Any]],
+    ref_date: dt.datetime,
+) -> Dict[str, Any]:
+    items = []
+    stale_count = 0
+    home_wins = away_wins = draws = 0
+    total_goals = 0
+    btts_hits = 0
+    over_15_hits = 0
+    oldest_year: Optional[int] = None
+
+    for m in h2h_matches[:5]:
+        hg = int(m["score"]["home"])
+        ag = int(m["score"]["away"])
+        d_str = (m.get("kickoff") or "")[:10]
+        m_dt = parse_iso(m.get("kickoff"))
+        if m_dt:
+            age_days = (ref_date - m_dt).days
+            if age_days > H2H_STALE_DAYS:
+                stale_count += 1
+            if oldest_year is None or m_dt.year < oldest_year:
+                oldest_year = m_dt.year
+
+        # Orient score relative to today's home team
+        if m["home"]["id"] == home_id:
+            t_home_g, t_away_g = hg, ag
+        else:
+            t_home_g, t_away_g = ag, hg
+
+        if t_home_g > t_away_g:
+            home_wins += 1
+        elif t_home_g < t_away_g:
+            away_wins += 1
+        else:
+            draws += 1
+
+        tot = hg + ag
+        total_goals += tot
+        if hg > 0 and ag > 0:
+            btts_hits += 1
+        if tot >= 2:
+            over_15_hits += 1
+
+        items.append(
+            {
+                "date": d_str,
+                "home_name": m["home"]["name_ar"],
+                "away_name": m["away"]["name_ar"],
+                "home_goals": hg,
+                "away_goals": ag,
+                "is_old": bool(m_dt and (ref_date - m_dt).days > H2H_STALE_DAYS),
+            }
+        )
+
+    n = len(items)
+    avg_goals = round(total_goals / n, 2) if n else 0.0
+    btts_rate = round((btts_hits / n) * 100) if n else 0
+    over_15_rate = round((over_15_hits / n) * 100) if n else 0
+    age_warning = (n == 0) or (stale_count >= max(1, math.ceil(n / 2)))
+    if n == 0:
+        age_note_ar = "لا توجد مواجهات مباشرة مسجلة حديثاً بين الفريقين."
+    elif age_warning:
+        yr_txt = f" (بعضها يعود إلى {oldest_year})" if oldest_year else ""
+        age_note_ar = f"تنبيه: {stale_count} من أصل {n} مواجهات مباشرة أقدم من سنتين{yr_txt}."
+    else:
+        age_note_ar = "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً."
+
+    return {
+        "count": n,
+        "home_wins": home_wins,
+        "draws": draws,
+        "away_wins": away_wins,
+        "avg_goals": avg_goals,
+        "btts_rate": btts_rate,
+        "over_15_rate": over_15_rate,
+        "age_warning": age_warning,
+        "stale_count": stale_count,
+        "oldest_year": oldest_year,
+        "age_note_ar": age_note_ar,
+        "matches": items,
+    }
+
+
+def fallback_reason_ar(
+    market_key: str,
+    prob: int,
+    home_name: str,
+    away_name: str,
+    home_split: Dict[str, Any],
+    away_split: Dict[str, Any],
+    h2h: Dict[str, Any],
+    xg_total: float,
+) -> str:
+    """Concise, data-grounded 1-sentence Arabic reasoning when Gemini is unavailable."""
+    hgf = home_split["weighted_gf"]
+    hga = home_split["weighted_ga"]
+    agf = away_split["weighted_gf"]
+    aga = away_split["weighted_ga"]
+    h2h_txt = (
+        f"بمعدل {h2h['avg_goals']} هدف في آخر {h2h['count']} مواجهات مباشرة"
+        if h2h["count"] > 0
+        else "وفق متوسطات الفريقين الحالية"
+    )
+    if market_key == "over_15":
+        return f"المتوسط التهديفي المتوقع ({xg_total:.1f} هدف) مدعوم بإحصاءات الفريقين {h2h_txt}."
+    if market_key == "over_25":
+        return f"القوة الهجومية لـ{home_name} ({hgf:.1f}) و{away_name} ({agf:.1f}) ترفع احتمالية تجاوز هدفين."
+    if market_key == "under_35":
+        return f"التوازن الدفاعي المتوقع (استقبال {hga:.1f} للمضيف و{aga:.1f} للضيف) يحد من غزارة الأهداف."
+    if market_key == "double_chance_1x":
+        return f"أفضلية الأرض لـ{home_name} ({hgf:.1f} هدف/مباراة) تقلل فرص خسارته أمام {away_name}."
+    if market_key == "double_chance_x2":
+        return f"ثبات أداء {away_name} خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام {home_name}."
+    if market_key == "btts_yes":
+        return f"معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين ({h2h['btts_rate']}% بالمواجهات المباشرة)."
+    if market_key == "btts_no":
+        return f"تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
+    if market_key == "home_win":
+        return f"{home_name} يتفوق هجومياً على ملعبه ({hgf:.1f}) مقابل استقبال {away_name} ({aga:.1f}) خارج أرضه."
+    if market_key == "away_win":
+        return f"{away_name} يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـ{home_name}."
+    return f"تقارب مستوى الفريقين هجومياً ودفاعياً ({xg_total:.1f} هدف متوقع) يبقي التعادل خياراً وارداً."
+
+
+def determine_confidence(
+    prob: int,
+    sample_ok: bool,
+    h2h_warning: bool,
+    has_congestion: bool,
+    empirical_gap: float,
+) -> str:
+    """Return 'high', 'medium', or 'low' based on probability strength + data quality."""
+    score = 0.0
+    if prob >= 80:
+        score += 2.2
+    elif prob >= 68:
+        score += 1.3
+    elif prob >= 55:
+        score += 0.6
+    else:
+        score += 0.1
+
+    if sample_ok:
+        score += 1.0
+    if not h2h_warning:
+        score += 0.5
+    if not has_congestion:
+        score += 0.3
+    if empirical_gap <= 0.16:
+        score += 0.4
+    elif empirical_gap >= 0.30:
+        score -= 0.4
+
+    if score >= 3.4:
+        return "high"
+    if score >= 2.1:
+        return "medium"
+    return "low"
+
+
+def confidence_label_ar(level: str) -> str:
+    return {
+        "high": "ثقة عالية",
+        "medium": "ثقة متوسطة",
+        "low": "ثقة منخفضة",
+    }.get(level, "ثقة متوسطة")
+
+
+def calculate_match_model(
+    fixture: Dict[str, Any],
+    home_recent: List[Dict[str, Any]],
+    away_recent: List[Dict[str, Any]],
+    h2h_raw: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Compute weighted form, home/away splits, H2H, congestion alerts, and ranked probabilities."""
+    ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
+    home_id = fixture["home"]["id"]
+    away_id = fixture["away"]["id"]
+
+    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=5)
+    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=5)
+    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=5)
+    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=5)
+
+    h2h = analyze_h2h(home_id, h2h_raw, ref_date)
+    home_congestion = compute_congestion_alert(home_recent, fixture.get("kickoff"))
+    away_congestion = compute_congestion_alert(away_recent, fixture.get("kickoff"))
+
+    # Blend venue-specific split (60%) with overall recency-weighted form (40%)
+    if home_split["sample_size"] >= 2:
+        h_att = 0.60 * home_split["weighted_gf"] + 0.40 * home_overall["weighted_gf"]
+        h_def = 0.60 * home_split["weighted_ga"] + 0.40 * home_overall["weighted_ga"]
+    else:
+        h_att = home_overall["weighted_gf"]
+        h_def = home_overall["weighted_ga"]
+
+    if away_split["sample_size"] >= 2:
+        a_att = 0.60 * away_split["weighted_gf"] + 0.40 * away_overall["weighted_gf"]
+        a_def = 0.60 * away_split["weighted_ga"] + 0.40 * away_overall["weighted_ga"]
+    else:
+        a_att = away_overall["weighted_gf"]
+        a_def = away_overall["weighted_ga"]
+
+    # Expected goals (Poisson lambdas) with mild home advantage & gentle congestion fatigue
+    h_fatigue = 0.96 if home_congestion["alert"] else 1.0
+    a_fatigue = 0.96 if away_congestion["alert"] else 1.0
+
+    lam_home = ((h_att + a_def) / 2.0) * 1.08 * h_fatigue
+    lam_away = ((a_att + h_def) / 2.0) * 0.94 * a_fatigue
+
+    # Gentle H2H total-goals anchor (15% if fresh, 5% if old)
+    if h2h["count"] >= 2:
+        h2h_weight = 0.05 if h2h["age_warning"] else 0.15
+        model_tot = max(0.5, lam_home + lam_away)
+        target_tot = (1.0 - h2h_weight) * model_tot + h2h_weight * h2h["avg_goals"]
+        scale = target_tot / model_tot
+        lam_home *= scale
+        lam_away *= scale
+
+    lam_home = clamp(lam_home, 0.25, 3.80)
+    lam_away = clamp(lam_away, 0.25, 3.60)
+
+    # Exact Poisson 7x7 scoreline matrix (renormalized)
+    matrix = [[poisson_pmf(lam_home, i) * poisson_pmf(lam_away, j) for j in range(MAX_GOALS_MATRIX)] for i in range(MAX_GOALS_MATRIX)]
+    total_mass = sum(sum(row) for row in matrix) or 1.0
+
+    p_home = p_draw = p_away = 0.0
+    p_over15 = p_over25 = p_under35 = 0.0
+    p_btts_yes = 0.0
+
+    for i in range(MAX_GOALS_MATRIX):
+        for j in range(MAX_GOALS_MATRIX):
+            p = matrix[i][j] / total_mass
+            if i > j:
+                p_home += p
+            elif i == j:
+                p_draw += p
+            else:
+                p_away += p
+            tot = i + j
+            if tot >= 2:
+                p_over15 += p
+            if tot >= 3:
+                p_over25 += p
+            if tot <= 3:
+                p_under35 += p
+            if i > 0 and j > 0:
+                p_btts_yes += p
+
+    # Empirical blend (80% Poisson + 20% empirical weighted form) for realism
+    emp_over15 = (home_overall["over_15_rate"] + away_overall["over_15_rate"]) / 2.0
+    emp_btts = (home_overall["btts_rate"] + away_overall["btts_rate"]) / 2.0
+    if h2h["count"] >= 2 and not h2h["age_warning"]:
+        emp_over15 = 0.7 * emp_over15 + 0.3 * (h2h["over_15_rate"] / 100.0)
+        emp_btts = 0.7 * emp_btts + 0.3 * (h2h["btts_rate"] / 100.0)
+
+    raw_probs: Dict[str, Tuple[float, float]] = {
+        "double_chance_1x": (p_home + p_draw, p_home + p_draw),
+        "double_chance_x2": (p_draw + p_away, p_draw + p_away),
+        "over_15": (0.80 * p_over15 + 0.20 * emp_over15, emp_over15),
+        "over_25": (p_over25, p_over25),
+        "under_35": (p_under35, p_under35),
+        "btts_yes": (0.80 * p_btts_yes + 0.20 * emp_btts, emp_btts),
+        "btts_no": (1.0 - (0.80 * p_btts_yes + 0.20 * emp_btts), 1.0 - emp_btts),
+        "home_win": (p_home, p_home),
+        "draw": (p_draw, p_draw),
+        "away_win": (p_away, p_away),
+    }
+
+    sample_ok = home_overall["sample_size"] >= 4 and away_overall["sample_size"] >= 4
+    has_congestion = home_congestion["alert"] or away_congestion["alert"]
+    xg_total = round(lam_home + lam_away, 2)
+
+    probabilities: List[Dict[str, Any]] = []
+    for key, (val, emp_ref) in raw_probs.items():
+        pct = int(round(clamp(val * 100.0, 8.0, 94.0)))
+        gap = abs(val - emp_ref)
+        conf = determine_confidence(pct, sample_ok, h2h["age_warning"], has_congestion, gap)
+        meta = MARKET_META[key]
+        reason = fallback_reason_ar(
+            key,
+            pct,
+            fixture["home"]["name_ar"],
+            fixture["away"]["name_ar"],
+            home_split if home_split["sample_size"] >= 2 else home_overall,
+            away_split if away_split["sample_size"] >= 2 else away_overall,
+            h2h,
+            xg_total,
+        )
+        probabilities.append(
+            {
+                "market_key": key,
+                "label_ar": meta["label_ar"],
+                "short_ar": meta["short_ar"],
+                "category": meta["category"],
+                "probability": pct,
+                "confidence": conf,
+                "confidence_ar": confidence_label_ar(conf),
+                "reason_ar": reason,
+            }
+        )
+
+    probabilities.sort(key=lambda p: p["probability"], reverse=True)
+
+    return {
+        **{k: v for k, v in fixture.items() if k != "fixture_id_num"},
+        "stats": {
+            "xg_home": round(lam_home, 2),
+            "xg_away": round(lam_away, 2),
+            "xg_total": xg_total,
+            "home_form": home_overall,
+            "home_split": home_split,
+            "away_form": away_overall,
+            "away_split": away_split,
+            "h2h": h2h,
+            "congestion": {
+                "home": home_congestion,
+                "away": away_congestion,
+                "any": has_congestion,
+            },
+        },
+        "probabilities": probabilities,
+        "top_pick": probabilities[0],
+        "ai_summary_ar": (
+            f"توقعات الأهداف الإجمالية تبلغ {xg_total:.1f} هدفاً؛ "
+            f"وأعلى احتمال تاريخي هو {probabilities[0]['short_ar']} بنسبة {probabilities[0]['probability']}%."
+        ),
+        "ai_validated": False,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Gemini API Batched Structured JSON Enhancement
+# ---------------------------------------------------------------------------
+def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str) -> Tuple[bool, str]:
+    """
+    Send ALL matches in ONE batched request to Gemini with Structured JSON Output.
+    Gemini validates confidence levels, applies small bounded context adjustments (-4..+4),
+    and writes concise 1-sentence Arabic explanations. Never leaves raw math to the LLM.
+
+    Returns (gemini_used, status_code_or_label).
+    """
+    if not matches:
+        return False, "no_matches"
+    if is_placeholder_key(api_key):
+        return False, "missing_key"
+
+    model = (model or DEFAULT_GEMINI_MODEL).strip()
+
+    compact_payload = []
+    for m in matches:
+        compact_payload.append(
+            {
+                "match_id": m["id"],
+                "league": m["league"]["name_ar"],
+                "home": m["home"]["name_ar"],
+                "away": m["away"]["name_ar"],
+                "xg_home": m["stats"]["xg_home"],
+                "xg_away": m["stats"]["xg_away"],
+                "home_form": m["stats"]["home_form"]["pills"],
+                "away_form": m["stats"]["away_form"]["pills"],
+                "home_split_gf_ga": [
+                    m["stats"]["home_split"]["weighted_gf"],
+                    m["stats"]["home_split"]["weighted_ga"],
+                ],
+                "away_split_gf_ga": [
+                    m["stats"]["away_split"]["weighted_gf"],
+                    m["stats"]["away_split"]["weighted_ga"],
+                ],
+                "h2h_count": m["stats"]["h2h"]["count"],
+                "h2h_avg_goals": m["stats"]["h2h"]["avg_goals"],
+                "h2h_btts_rate": m["stats"]["h2h"]["btts_rate"],
+                "h2h_age_warning": m["stats"]["h2h"]["age_warning"],
+                "congestion_home": m["stats"]["congestion"]["home"]["alert"],
+                "congestion_away": m["stats"]["congestion"]["away"]["alert"],
+                "base_probabilities": [
+                    {
+                        "market_key": p["market_key"],
+                        "probability": p["probability"],
+                        "confidence": p["confidence"],
+                    }
+                    for p in m["probabilities"]
+                ],
+            }
+        )
+
+    prompt = (
+        "أنت محلل إحصائي محترف لكرة القدم. لديك بيانات وإحصاءات جاهزة ونسب احتمالات محسوبة برمجياً "
+        "لكل مباراة. لا تقم بإعادة حساب الرياضيات من الصفر ولا تدّع أبداً ضمان الفوز.\n"
+        "المطلوب لكل مباراة:\n"
+        "1) كتابة ملخص عربي موجز من جملة واحدة (summary_ar).\n"
+        "2) لكل سوق في base_probabilities، التحقق من مستوى الثقة (high / medium / low)، "
+        "واقتراح تعديل طفيف جداً عند الضرورة فقط (adjustment بين -4 و +4 بسبب قدم بيانات H2H أو ضغط المباريات)، "
+        "وكتابة سبب عربي مختصر واحترافي من جملة واحدة (reason_ar).\n\n"
+        "البيانات:\n"
+        + json.dumps(compact_payload, ensure_ascii=False)
+    )
+
+    schema = {
+        "type": "OBJECT",
+        "properties": {
+            "matches": {
+                "type": "ARRAY",
+                "items": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "match_id": {"type": "STRING"},
+                        "summary_ar": {"type": "STRING"},
+                        "picks": {
+                            "type": "ARRAY",
+                            "items": {
+                                "type": "OBJECT",
+                                "properties": {
+                                    "market_key": {"type": "STRING"},
+                                    "confidence": {
+                                        "type": "STRING",
+                                        "enum": ["high", "medium", "low"],
+                                    },
+                                    "adjustment": {"type": "INTEGER"},
+                                    "reason_ar": {"type": "STRING"},
+                                },
+                                "required": ["market_key", "confidence", "adjustment", "reason_ar"],
+                            },
+                        },
+                    },
+                    "required": ["match_id", "summary_ar", "picks"],
+                },
+            }
+        },
+        "required": ["matches"],
+    }
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.25,
+            "responseMimeType": "application/json",
+            "responseSchema": schema,
+        },
+    }
+
+    try:
+        resp = http_post_json(url, payload, headers={"Content-Type": "application/json"}, timeout=60)
+        text = (
+            resp.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [{}])[0]
+            .get("text", "")
+        )
+        if not text:
+            raise ValueError("Empty text response from Gemini API.")
+        parsed = json.loads(text)
+    except urllib.error.HTTPError as exc:
+        err_detail = ""
+        try:
+            raw_err = exc.read().decode("utf-8", errors="replace")
+            err_json = json.loads(raw_err)
+            err_detail = err_json.get("error", {}).get("message", raw_err[:240])
+        except Exception:
+            err_detail = str(exc.reason)
+
+        if exc.code == 404:
+            print(
+                f"[warn] Gemini model '{model}' not found (HTTP 404): {err_detail}. "
+                f"Update GEMINI_MODEL (default: {DEFAULT_GEMINI_MODEL}). Saving local Poisson probabilities instead.",
+                file=sys.stderr,
+            )
+            return False, "model_not_found_404"
+        if exc.code == 429:
+            print(
+                f"[warn] Gemini rate limit / quota exceeded (HTTP 429) for model '{model}': {err_detail}. "
+                f"Saving local Poisson probabilities instead.",
+                file=sys.stderr,
+            )
+            return False, "rate_limited_429"
+        print(
+            f"[warn] Gemini API HTTP {exc.code} for model '{model}': {err_detail}. "
+            f"Saving local Poisson probabilities instead.",
+            file=sys.stderr,
+        )
+        return False, f"http_{exc.code}"
+    except Exception as exc:
+        print(
+            f"[warn] Gemini batch enhancement skipped ({exc}). Using local Arabic reasoning.",
+            file=sys.stderr,
+        )
+        return False, "error"
+
+    by_id = {str(item.get("match_id")): item for item in parsed.get("matches", [])}
+    applied = 0
+    for m in matches:
+        ai_item = by_id.get(m["id"])
+        if not ai_item:
+            continue
+        if ai_item.get("summary_ar"):
+            m["ai_summary_ar"] = str(ai_item["summary_ar"]).strip()
+        pick_map = {p.get("market_key"): p for p in ai_item.get("picks", [])}
+        for prob in m["probabilities"]:
+            ai_p = pick_map.get(prob["market_key"])
+            if not ai_p:
+                continue
+            adj = int(clamp(float(ai_p.get("adjustment", 0)), -4.0, 4.0))
+            prob["probability"] = int(clamp(prob["probability"] + adj, 8, 94))
+            conf = ai_p.get("confidence", prob["confidence"])
+            if conf in {"high", "medium", "low"}:
+                prob["confidence"] = conf
+                prob["confidence_ar"] = confidence_label_ar(conf)
+            if ai_p.get("reason_ar"):
+                prob["reason_ar"] = str(ai_p["reason_ar"]).strip()
+        m["probabilities"].sort(key=lambda p: p["probability"], reverse=True)
+        m["top_pick"] = m["probabilities"][0]
+        m["ai_validated"] = True
+        applied += 1
+
+    print(f"[info] Gemini ({model}) validated and enriched {applied}/{len(matches)} matches in 1 batched request.")
+    return (applied > 0), ("ok" if applied > 0 else "empty_match_set")
+
+
+# ---------------------------------------------------------------------------
+# Track Record Evaluation
+# ---------------------------------------------------------------------------
+def evaluate_market_outcome(market_key: str, home_goals: int, away_goals: int) -> bool:
+    tot = home_goals + away_goals
+    if market_key == "home_win":
+        return home_goals > away_goals
+    if market_key == "draw":
+        return home_goals == away_goals
+    if market_key == "away_win":
+        return away_goals > home_goals
+    if market_key == "double_chance_1x":
+        return home_goals >= away_goals
+    if market_key == "double_chance_x2":
+        return away_goals >= home_goals
+    if market_key == "over_15":
+        return tot >= 2
+    if market_key == "over_25":
+        return tot >= 3
+    if market_key == "under_35":
+        return tot <= 3
+    if market_key == "btts_yes":
+        return home_goals > 0 and away_goals > 0
+    if market_key == "btts_no":
+        return home_goals == 0 or away_goals == 0
+    return False
+
+
+def update_track_record(
+    prev_data: Optional[Dict[str, Any]],
+    newly_merged_matches: List[Dict[str, Any]],
+    now_iso: str,
+) -> Dict[str, Any]:
+    """Update cumulative hit rate for finished picks >=80% without growing JSON unbounded."""
+    default_tr = {
+        "high_80_total": 0,
+        "high_80_hits": 0,
+        "hit_rate_80": 0.0,
+        "medium_65_total": 0,
+        "medium_65_hits": 0,
+        "hit_rate_65": 0.0,
+        "last_evaluated": now_iso,
+        "recent_results": [],
+        "evaluated_ids": [],
+    }
+    tr = dict(default_tr)
+    if prev_data and isinstance(prev_data.get("track_record"), dict):
+        old_tr = prev_data["track_record"]
+        tr.update(old_tr)
+        tr["recent_results"] = list(old_tr.get("recent_results", []))
+        tr["evaluated_ids"] = list(old_tr.get("evaluated_ids", []))
+
+    seen = set(tr["evaluated_ids"])
+
+    # Evaluate finished matches from both previous snapshot & current merged snapshot
+    candidate_matches: Dict[str, Dict[str, Any]] = {}
+    if prev_data:
+        for m in prev_data.get("matches", []):
+            candidate_matches[m["id"]] = m
+    for m in newly_merged_matches:
+        candidate_matches[m["id"]] = m
+
+    for m in candidate_matches.values():
+        if m.get("status") != "finished":
+            continue
+        score = m.get("score") or {}
+        if score.get("home") is None or score.get("away") is None:
+            continue
+        hg, ag = int(score["home"]), int(score["away"])
+        top = m.get("top_pick")
+        if not top:
+            continue
+        eval_id = f"{m['id']}:{top['market_key']}"
+        if eval_id in seen:
+            continue
+
+        hit = evaluate_market_outcome(top["market_key"], hg, ag)
+        prob = int(top.get("probability", 0))
+        if prob >= 80:
+            tr["high_80_total"] += 1
+            if hit:
+                tr["high_80_hits"] += 1
+        if prob >= 65:
+            tr["medium_65_total"] += 1
+            if hit:
+                tr["medium_65_hits"] += 1
+
+        if prob >= 65:
+            tr["recent_results"].insert(
+                0,
+                {
+                    "match_id": m["id"],
+                    "match_label": f"{m['home']['name_ar']} {hg}-{ag} {m['away']['name_ar']}",
+                    "pick_ar": top["short_ar"],
+                    "probability": prob,
+                    "hit": hit,
+                    "date": (m.get("kickoff") or now_iso)[:10],
+                },
+            )
+            seen.add(eval_id)
+            tr["evaluated_ids"].insert(0, eval_id)
+
+    tr["recent_results"] = tr["recent_results"][:MAX_RECENT_EVALUATIONS]
+    tr["evaluated_ids"] = tr["evaluated_ids"][:MAX_EVALUATED_IDS]
+    tr["hit_rate_80"] = (
+        round((tr["high_80_hits"] / tr["high_80_total"]) * 100, 1) if tr["high_80_total"] > 0 else 0.0
+    )
+    tr["hit_rate_65"] = (
+        round((tr["medium_65_hits"] / tr["medium_65_total"]) * 100, 1) if tr["medium_65_total"] > 0 else 0.0
+    )
+    tr["last_evaluated"] = now_iso
+    return tr
+
+
+# ---------------------------------------------------------------------------
+# Realistic Mock Sample Data (Immediate UI Preview without API Keys)
+# ---------------------------------------------------------------------------
+def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
+    """Generate a rich, realistic sample dataset for today's date."""
+
+    def make_form(pills: List[str], gf: float, ga: float, matches_spec: List[Tuple[str, str, int, int, str]]) -> Dict[str, Any]:
+        pts = sum(3 if r == "W" else (1 if r == "D" else 0) for r in pills)
+        o15 = sum(1 for _, _, x, y, _ in matches_spec if (x + y) >= 2) / max(1, len(matches_spec))
+        btts = sum(1 for _, _, x, y, _ in matches_spec if x > 0 and y > 0) / max(1, len(matches_spec))
+        return {
+            "sample_size": len(matches_spec),
+            "pills": pills,
+            "weighted_gf": gf,
+            "weighted_ga": ga,
+            "avg_gf": gf,
+            "avg_ga": ga,
+            "over_15_rate": round(o15, 2),
+            "btts_rate": round(btts, 2),
+            "points": pts,
+            "recent_matches": [
+                {
+                    "date": d,
+                    "opponent": opp,
+                    "venue": venue,
+                    "gf": x,
+                    "ga": y,
+                    "result": "W" if x > y else ("D" if x == y else "L"),
+                }
+                for d, opp, x, y, venue in matches_spec
+            ],
+        }
+
+    def mk_probs(specs: List[Tuple[str, int, str, str]]) -> List[Dict[str, Any]]:
+        out = []
+        for key, pct, conf, reason in specs:
+            meta = MARKET_META[key]
+            out.append(
+                {
+                    "market_key": key,
+                    "label_ar": meta["label_ar"],
+                    "short_ar": meta["short_ar"],
+                    "category": meta["category"],
+                    "probability": pct,
+                    "confidence": conf,
+                    "confidence_ar": confidence_label_ar(conf),
+                    "reason_ar": reason,
+                }
+            )
+        out.sort(key=lambda x: x["probability"], reverse=True)
+        return out
+
+    base_date = dt.datetime.strptime(date_str, "%Y-%m-%d")
+
+    def kick(hour: int, minute: int) -> str:
+        return (base_date + dt.timedelta(hours=hour, minutes=minute)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def d_ago(days: int) -> str:
+        return (base_date - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+
+    matches: List[Dict[str, Any]] = [
+        {
+            "id": "mock-1001",
+            "kickoff": kick(16, 30),
+            "status": "upcoming",
+            "status_short": "NS",
+            "minute": None,
+            "league": {
+                "id": 39,
+                "name": "Premier League",
+                "name_ar": "الدوري الإنجليزي الممتاز",
+                "country": "England",
+                "logo": "",
+                "priority": 4,
+            },
+            "home": {"id": 40, "name": "Liverpool", "name_ar": "ليفربول", "logo": ""},
+            "away": {"id": 42, "name": "Arsenal", "name_ar": "أرسنال", "logo": ""},
+            "score": {"home": None, "away": None},
+            "stats": {
+                "xg_home": 1.85,
+                "xg_away": 1.32,
+                "xg_total": 3.17,
+                "home_form": make_form(
+                    ["W", "W", "D", "W", "W"], 2.3, 0.8,
+                    [(d_ago(4), "برايتون", 2, 1, "H"), (d_ago(9), "تشيلسي", 2, 1, "A"), (d_ago(15), "توتنهام", 1, 1, "H"), (d_ago(22), "وست هام", 3, 0, "A"), (d_ago(29), "أستون فيلا", 3, 1, "H")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "D", "W"], 2.6, 0.7,
+                    [(d_ago(4), "برايتون", 2, 1, "H"), (d_ago(15), "توتنهام", 1, 1, "H"), (d_ago(29), "أستون فيلا", 3, 1, "H"), (d_ago(42), "نيوكاسل", 4, 0, "H"), (d_ago(55), "إيفرتون", 2, 0, "H")]
+                ),
+                "away_form": make_form(
+                    ["W", "D", "W", "W", "L"], 1.9, 0.9,
+                    [(d_ago(5), "نيوكاسل", 2, 0, "H"), (d_ago(11), "مانشستر يونايتد", 1, 1, "A"), (d_ago(18), "فولهام", 3, 1, "H"), (d_ago(25), "إيفرتون", 2, 0, "A"), (d_ago(33), "مانشستر سيتي", 1, 2, "A")]
+                ),
+                "away_split": make_form(
+                    ["D", "W", "L", "W", "D"], 1.4, 1.0,
+                    [(d_ago(11), "مانشستر يونايتد", 1, 1, "A"), (d_ago(25), "إيفرتون", 2, 0, "A"), (d_ago(33), "مانشستر سيتي", 1, 2, "A"), (d_ago(46), "وولفرهامبتون", 2, 1, "A"), (d_ago(60), "برينتفورد", 1, 1, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 2,
+                    "draws": 2,
+                    "away_wins": 1,
+                    "avg_goals": 3.2,
+                    "btts_rate": 80,
+                    "over_15_rate": 100,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2025,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-04-12", "home_name": "أرسنال", "away_name": "ليفربول", "home_goals": 2, "away_goals": 2, "is_old": False},
+                        {"date": "2025-11-08", "home_name": "ليفربول", "away_name": "أرسنال", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-05-11", "home_name": "ليفربول", "away_name": "أرسنال", "home_goals": 2, "away_goals": 2, "is_old": False},
+                        {"date": "2025-02-02", "home_name": "أرسنال", "away_name": "ليفربول", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-01-07", "home_name": "أرسنال", "away_name": "ليفربول", "home_goals": 0, "away_goals": 2, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("over_15", 86, "high", "جميع المواجهات المباشرة الخمس الأخيرة شهدت هدفين على الأقل بمعدل 3.2 هدف."),
+                ("double_chance_1x", 76, "high", "ليفربول لم يخسر على ملعبه في آخر 5 مباريات مع فاعلية هجومية مرتفعة (2.6 هدف/مباراة)."),
+                ("btts_yes", 73, "medium", "الفريقان سجلا معاً في 4 من أصل 5 مواجهات مباشرة أخيرة."),
+                ("over_25", 64, "medium", "معدل الأهداف المتوقعة يبلغ 3.17 ما يبقي خيار أكثر من 2.5 قوياً نسبياً."),
+                ("under_35", 57, "medium", "توازن المواجهات الكبرى قد يحد من تجاوز 3 أهداف رغم القوة الهجومية."),
+                ("home_win", 51, "low", "أفضلية الأرض تمنح ليفربول تقدماً طفيفاً لكن الفارق الفني محدود."),
+                ("btts_no", 27, "low", "احتمال خروج أحد الفريقين بشباك نظيفة منخفض وفق الأرقام الهجومية."),
+                ("draw", 25, "low", "التعادل وارد إحصائياً بالنظر لانتهاء مواجهتين أخيرتين بالتعادل."),
+                ("away_win", 24, "low", "أرسنال يملك جودة هجومية لكنه يواجه ملعباً صعباً أمام متصدر قوي هجومياً."),
+                ("double_chance_x2", 49, "low", "خيار متوازن نسبياً لكن أفضلية المضيف ترجح كفة 1X."),
+            ]),
+            "ai_summary_ar": "قمة هجومية واعدة بمعدل 3.2 هدف متوقع، حيث تبرز احتمالية +1.5 هدف كأقوى قراءة إحصائية.",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1002",
+            "kickoff": kick(20, 0),
+            "status": "upcoming",
+            "status_short": "NS",
+            "minute": None,
+            "league": {
+                "id": 140,
+                "name": "La Liga",
+                "name_ar": "الدوري الإسباني",
+                "country": "Spain",
+                "logo": "",
+                "priority": 5,
+            },
+            "home": {"id": 541, "name": "Real Madrid", "name_ar": "ريال مدريد", "logo": ""},
+            "away": {"id": 530, "name": "Atletico Madrid", "name_ar": "أتلتيكو مدريد", "logo": ""},
+            "score": {"home": None, "away": None},
+            "stats": {
+                "xg_home": 1.68,
+                "xg_away": 0.92,
+                "xg_total": 2.60,
+                "home_form": make_form(
+                    ["W", "W", "W", "D", "W"], 2.4, 0.7,
+                    [(d_ago(2), "إشبيلية", 2, 0, "A"), (d_ago(8), "فياريال", 3, 1, "H"), (d_ago(14), "ريال بيتيس", 2, 0, "H"), (d_ago(21), "ريال سوسيداد", 1, 1, "A"), (d_ago(28), "أتلتيك بلباو", 4, 1, "H")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "W", "D"], 2.7, 0.6,
+                    [(d_ago(8), "فياريال", 3, 1, "H"), (d_ago(14), "ريال بيتيس", 2, 0, "H"), (d_ago(28), "أتلتيك بلباو", 4, 1, "H"), (d_ago(41), "فالنسيا", 3, 0, "H"), (d_ago(53), "سيلتا فيغو", 1, 1, "H")]
+                ),
+                "away_form": make_form(
+                    ["D", "W", "D", "L", "W"], 1.2, 0.9,
+                    [(d_ago(4), "خيتافي", 1, 1, "H"), (d_ago(10), "فالنسيا", 2, 0, "H"), (d_ago(16), "إشبيلية", 0, 0, "A"), (d_ago(23), "برشلونة", 0, 2, "A"), (d_ago(30), "أوساسونا", 2, 1, "H")]
+                ),
+                "away_split": make_form(
+                    ["D", "L", "D", "W", "L"], 0.8, 1.2,
+                    [(d_ago(16), "إشبيلية", 0, 0, "A"), (d_ago(23), "برشلونة", 0, 2, "A"), (d_ago(36), "فياريال", 1, 1, "A"), (d_ago(49), "ألافيس", 2, 1, "A"), (d_ago(61), "سوسيداد", 0, 2, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 2,
+                    "draws": 2,
+                    "away_wins": 1,
+                    "avg_goals": 2.4,
+                    "btts_rate": 60,
+                    "over_15_rate": 80,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2025,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-05-03", "home_name": "أتلتيكو مدريد", "away_name": "ريال مدريد", "home_goals": 1, "away_goals": 1, "is_old": False},
+                        {"date": "2026-01-19", "home_name": "ريال مدريد", "away_name": "أتلتيكو مدريد", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-09-21", "home_name": "أتلتيكو مدريد", "away_name": "ريال مدريد", "home_goals": 1, "away_goals": 2, "is_old": False},
+                        {"date": "2025-03-14", "home_name": "ريال مدريد", "away_name": "أتلتيكو مدريد", "home_goals": 1, "away_goals": 1, "is_old": False},
+                        {"date": "2025-02-08", "home_name": "أتلتيكو مدريد", "away_name": "ريال مدريد", "home_goals": 1, "away_goals": 0, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": True, "days_rest": 2}, "away": {"alert": False, "days_rest": 4}, "any": True},
+            },
+            "probabilities": mk_probs([
+                ("double_chance_1x", 82, "high", "قوة ريال مدريد في ملعبه (2.7 هدف) مقابل تراجع أتلتيكو خارج أرضه تدعم 1X."),
+                ("under_35", 74, "medium", "ديربيات مدريد تميل للتحفظ التكتيكي بمعدل 2.4 هدف في آخر 5 مواجهات."),
+                ("over_15", 72, "medium", "4 من أصل 5 مواجهات مباشرة انتهت بهدفين على الأقل رغم الحذر الدفاعي."),
+                ("home_win", 56, "medium", "أفضلية واضحة لريال مدريد لكن ضغط المباريات (يومين راحة فقط) يفرض حذراً."),
+                ("btts_yes", 49, "low", "ضعف مردود أتلتيكو الهجومي خارج الديار (0.8 هدف) يوازن احتمالية التسجيل."),
+                ("btts_no", 51, "low", "الانضباط الدفاعي في الديربي قد يمنع أحد الطرفين من التسجيل."),
+                ("over_25", 46, "low", "مواجهات الفريقين غالباً ما تنتهي بنتائج متقاربة مثل 1-1 أو 2-1."),
+                ("draw", 26, "low", "التعادل نتيجة متكررة في الديربي وحدثت مرتين في آخر 5 لقاءات."),
+                ("double_chance_x2", 44, "low", "يبقى صعباً إحصائياً مقارنة بثبات ريال مدريد في البرنابيو."),
+                ("away_win", 18, "low", "فوز أتلتيكو خارج ملعبه يظل الأقل ترجيحاً وفق المعطيات الحالية."),
+            ]),
+            "ai_summary_ar": "ديربي تكتيكي يميل لصاحب الأرض مع تنبيه إجهاد لريال مدريد (يومين راحة فقط).",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1003",
+            "kickoff": kick(14, 0),
+            "status": "live",
+            "status_short": "2H",
+            "minute": 64,
+            "league": {
+                "id": 307,
+                "name": "Saudi Pro League",
+                "name_ar": "دوري روشن السعودي",
+                "country": "Saudi-Arabia",
+                "logo": "",
+                "priority": 9,
+            },
+            "home": {"id": 2932, "name": "Al-Hilal", "name_ar": "الهلال", "logo": ""},
+            "away": {"id": 2938, "name": "Al-Shabab", "name_ar": "الشباب", "logo": ""},
+            "score": {"home": 2, "away": 0},
+            "stats": {
+                "xg_home": 2.45,
+                "xg_away": 0.78,
+                "xg_total": 3.23,
+                "home_form": make_form(
+                    ["W", "W", "W", "W", "W"], 3.0, 0.6,
+                    [(d_ago(4), "القادسية", 3, 1, "H"), (d_ago(9), "الاتحاد", 2, 0, "A"), (d_ago(16), "الأهلي", 3, 1, "H"), (d_ago(23), "الفيحاء", 4, 0, "H"), (d_ago(30), "التعاون", 3, 1, "A")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "W", "W"], 3.2, 0.5,
+                    [(d_ago(4), "القادسية", 3, 1, "H"), (d_ago(16), "الأهلي", 3, 1, "H"), (d_ago(23), "الفيحاء", 4, 0, "H"), (d_ago(38), "الفتح", 3, 0, "H"), (d_ago(50), "الرائد", 3, 1, "H")]
+                ),
+                "away_form": make_form(
+                    ["L", "D", "W", "L", "D"], 1.0, 1.8,
+                    [(d_ago(5), "النصر", 1, 3, "A"), (d_ago(11), "الاتفاق", 1, 1, "H"), (d_ago(18), "الخلود", 2, 0, "H"), (d_ago(25), "الأهلي", 0, 3, "A"), (d_ago(32), "ضمك", 1, 1, "A")]
+                ),
+                "away_split": make_form(
+                    ["L", "L", "D", "L", "W"], 0.8, 2.2,
+                    [(d_ago(5), "النصر", 1, 3, "A"), (d_ago(25), "الأهلي", 0, 3, "A"), (d_ago(32), "ضمك", 1, 1, "A"), (d_ago(45), "التعاون", 0, 2, "A"), (d_ago(59), "العروبة", 2, 1, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 4,
+                    "draws": 1,
+                    "away_wins": 0,
+                    "avg_goals": 3.4,
+                    "btts_rate": 60,
+                    "over_15_rate": 100,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2024,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-04-20", "home_name": "الهلال", "away_name": "الشباب", "home_goals": 3, "away_goals": 1, "is_old": False},
+                        {"date": "2025-11-30", "home_name": "الشباب", "away_name": "الهلال", "home_goals": 1, "away_goals": 2, "is_old": False},
+                        {"date": "2025-05-05", "home_name": "الهلال", "away_name": "الشباب", "home_goals": 4, "away_goals": 0, "is_old": False},
+                        {"date": "2025-01-12", "home_name": "الشباب", "away_name": "الهلال", "home_goals": 1, "away_goals": 1, "is_old": False},
+                        {"date": "2024-12-03", "home_name": "الهلال", "away_name": "الشباب", "home_goals": 3, "away_goals": 1, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("double_chance_1x", 91, "high", "تفوق كاسح للهلال بسلسلة انتصارات كاملة ومعدل 3.2 هدف على أرضه."),
+                ("over_15", 89, "high", "جميع اللقاءات المباشرة الخمسة الأخيرة تجاوزت 1.5 هدف بمعدل 3.4 هدف."),
+                ("home_win", 74, "high", "الفارق الفني الكبير ومردود الشباب خارج الديار (استقبال 2.2) يرجحان فوز الهلال."),
+                ("over_25", 68, "medium", "الهجوم القوي للهلال يبقي خيار أكثر من 2.5 هدف مرجحاً بدرجة جيدة."),
+                ("btts_no", 56, "medium", "انخفاض فاعلية الشباب خارج ملعبه يزيد فرص نظافة شباك الهلال."),
+                ("under_35", 52, "low", "غزارة الهلال التهديفية تجعل سقف 3.5 هدف قريباً من التوازن."),
+                ("btts_yes", 44, "low", "الشباب سجل في 3 من آخر 5 مواجهات لكنه يعاني هجومياً هذا الموسم خارجياً."),
+                ("double_chance_x2", 26, "low", "تحقيق الشباب لنتيجة إيجابية يتعارض مع سلسلة الهلال القوية."),
+                ("draw", 17, "low", "احتمالية التعادل ضعيفة أمام الفارق التهديفي الكبير."),
+                ("away_win", 9, "low", "أقل السيناريوهات ترجيحاً إحصائياً."),
+            ]),
+            "ai_summary_ar": "أفضلية هجومية واضحة للهلال على أرضه مع مؤشرات مرتفعة لتجاوز 1.5 هدف (وتقدم حالي 2-0).",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1004",
+            "kickoff": kick(11, 30),
+            "status": "finished",
+            "status_short": "FT",
+            "minute": 90,
+            "league": {
+                "id": 78,
+                "name": "Bundesliga",
+                "name_ar": "الدوري الألماني",
+                "country": "Germany",
+                "logo": "",
+                "priority": 7,
+            },
+            "home": {"id": 157, "name": "Bayern Munich", "name_ar": "بايرن ميونخ", "logo": ""},
+            "away": {"id": 165, "name": "Borussia Dortmund", "name_ar": "بوروسيا دورتموند", "logo": ""},
+            "score": {"home": 3, "away": 1},
+            "stats": {
+                "xg_home": 2.22,
+                "xg_away": 1.38,
+                "xg_total": 3.60,
+                "home_form": make_form(
+                    ["W", "W", "W", "D", "W"], 2.8, 1.0,
+                    [(d_ago(4), "لايبزيغ", 3, 1, "H"), (d_ago(11), "فرانكفورت", 2, 1, "A"), (d_ago(18), "شتوتغارت", 4, 0, "H"), (d_ago(25), "ليفركوزن", 1, 1, "A"), (d_ago(31), "فرايبورغ", 4, 2, "H")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "W", "W"], 3.1, 0.9,
+                    [(d_ago(4), "لايبزيغ", 3, 1, "H"), (d_ago(18), "شتوتغارت", 4, 0, "H"), (d_ago(31), "فرايبورغ", 4, 2, "H"), (d_ago(44), "هوفنهايم", 3, 1, "H"), (d_ago(56), "ماينز", 2, 1, "H")]
+                ),
+                "away_form": make_form(
+                    ["W", "L", "W", "D", "W"], 2.0, 1.6,
+                    [(d_ago(5), "شتوتغارت", 2, 1, "H"), (d_ago(12), "ليفركوزن", 1, 3, "A"), (d_ago(19), "بريمن", 3, 1, "H"), (d_ago(26), "فرانكفورت", 2, 2, "A"), (d_ago(33), "غلادباخ", 2, 1, "H")]
+                ),
+                "away_split": make_form(
+                    ["L", "D", "W", "L", "D"], 1.4, 2.0,
+                    [(d_ago(12), "ليفركوزن", 1, 3, "A"), (d_ago(26), "فرانكفورت", 2, 2, "A"), (d_ago(40), "فرايبورغ", 2, 1, "A"), (d_ago(51), "لايبزيغ", 0, 2, "A"), (d_ago(63), "أوغسبورغ", 1, 1, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 3,
+                    "draws": 1,
+                    "away_wins": 1,
+                    "avg_goals": 3.8,
+                    "btts_rate": 80,
+                    "over_15_rate": 100,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2024,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-04-04", "home_name": "دورتموند", "away_name": "بايرن ميونخ", "home_goals": 2, "away_goals": 2, "is_old": False},
+                        {"date": "2025-11-22", "home_name": "بايرن ميونخ", "away_name": "دورتموند", "home_goals": 4, "away_goals": 2, "is_old": False},
+                        {"date": "2025-03-30", "home_name": "بايرن ميونخ", "away_name": "دورتموند", "home_goals": 3, "away_goals": 1, "is_old": False},
+                        {"date": "2024-11-30", "home_name": "دورتموند", "away_name": "بايرن ميونخ", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2024-03-30", "home_name": "بايرن ميونخ", "away_name": "دورتموند", "home_goals": 4, "away_goals": 0, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("over_15", 90, "high", "كلاسيكو ألمانيا يشهد تاريخياً غزارة تهديفية بمعدل 3.8 هدف في آخر 5 مواجهات."),
+                ("double_chance_1x", 83, "high", "بايرن ميونخ حقق العلامة الكاملة على أرضه في آخر 5 مباريات مع تفوق هجومي."),
+                ("btts_yes", 79, "high", "كلا الفريقين سجل في 4 من أصل 5 مواجهات مباشرة مع متوسط دفاعي مرتفع للضيف."),
+                ("over_25", 76, "high", "الأهداف المتوقعة تبلغ 3.6 ما يدعم بقوة تجاوز حاجز 2.5 هدف."),
+                ("home_win", 62, "medium", "أفضلية واضحة لبايرن ميونخ لكن قدرات دورتموند الهجومية تبقي الحذر قائماً."),
+                ("under_35", 46, "low", "ارتفاع معدل الأهداف في الكلاسيكو يضعف خيار أقل من 3.5 هدف."),
+                ("double_chance_x2", 38, "low", "استقبال دورتموند هدفين في المتوسط خارج أرضه يصعب مهمته."),
+                ("btts_no", 21, "low", "نادراً ما يغيب التسجيل عن الطرفين في مواجهات الكلاسيكو."),
+                ("draw", 21, "low", "التعادل أقل احتمالية مع الإيقاع الهجومي المفتوح."),
+                ("away_win", 17, "low", "انتصار دورتموند في أليانز أرينا يظل مستبعداً نسبياً."),
+            ]),
+            "ai_summary_ar": "مواجهة مفتوحة هجومياً انتهت فعلياً بنتيجة 3-1 مؤكدةً صحة قراءات +1.5 و+2.5 و1X.",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1005",
+            "kickoff": kick(18, 45),
+            "status": "upcoming",
+            "status_short": "NS",
+            "minute": None,
+            "league": {
+                "id": 135,
+                "name": "Serie A",
+                "name_ar": "الدوري الإيطالي",
+                "country": "Italy",
+                "logo": "",
+                "priority": 6,
+            },
+            "home": {"id": 505, "name": "Inter", "name_ar": "إنتر ميلان", "logo": ""},
+            "away": {"id": 496, "name": "Juventus", "name_ar": "يوفنتوس", "logo": ""},
+            "score": {"home": None, "away": None},
+            "stats": {
+                "xg_home": 1.38,
+                "xg_away": 0.89,
+                "xg_total": 2.27,
+                "home_form": make_form(
+                    ["W", "W", "D", "W", "D"], 1.8, 0.7,
+                    [(d_ago(4), "روما", 1, 0, "A"), (d_ago(10), "لاتسيو", 2, 1, "H"), (d_ago(17), "ميلان", 1, 1, "H"), (d_ago(24), "فيورنتينا", 3, 1, "H"), (d_ago(31), "أتالانتا", 1, 1, "A")]
+                ),
+                "home_split": make_form(
+                    ["W", "D", "W", "W", "W"], 2.0, 0.6,
+                    [(d_ago(10), "لاتسيو", 2, 1, "H"), (d_ago(17), "ميلان", 1, 1, "H"), (d_ago(24), "فيورنتينا", 3, 1, "H"), (d_ago(37), "بولونيا", 2, 0, "H"), (d_ago(49), "جنوى", 2, 0, "H")]
+                ),
+                "away_form": make_form(
+                    ["D", "W", "D", "D", "W"], 1.2, 0.6,
+                    [(d_ago(5), "نابولي", 0, 0, "H"), (d_ago(11), "بولونيا", 2, 0, "H"), (d_ago(18), "روما", 1, 1, "A"), (d_ago(25), "لاتسيو", 1, 1, "H"), (d_ago(33), "تورينو", 2, 1, "A")]
+                ),
+                "away_split": make_form(
+                    ["D", "W", "D", "W", "D"], 1.1, 0.7,
+                    [(d_ago(18), "روما", 1, 1, "A"), (d_ago(33), "تورينو", 2, 1, "A"), (d_ago(46), "أودينيزي", 1, 1, "A"), (d_ago(58), "فيورنتينا", 1, 0, "A"), (d_ago(70), "ميلان", 0, 0, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 2,
+                    "draws": 2,
+                    "away_wins": 1,
+                    "avg_goals": 1.8,
+                    "btts_rate": 40,
+                    "over_15_rate": 60,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2025,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-03-16", "home_name": "يوفنتوس", "away_name": "إنتر ميلان", "home_goals": 0, "away_goals": 0, "is_old": False},
+                        {"date": "2025-10-27", "home_name": "إنتر ميلان", "away_name": "يوفنتوس", "home_goals": 1, "away_goals": 0, "is_old": False},
+                        {"date": "2025-04-06", "home_name": "يوفنتوس", "away_name": "إنتر ميلان", "home_goals": 1, "away_goals": 1, "is_old": False},
+                        {"date": "2025-02-14", "home_name": "إنتر ميلان", "away_name": "يوفنتوس", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-01-05", "home_name": "يوفنتوس", "away_name": "إنتر ميلان", "home_goals": 1, "away_goals": 0, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("under_35", 83, "high", "الصلابة الدفاعية للطرفين (معدل استقبال 0.6) ومواجهات 1.8 هدف ترجح -3.5 بقوة."),
+                ("double_chance_1x", 78, "high", "إنتر لم يخسر على ملعبه في آخر 5 مباريات مع تنظيم دفاعي متماسك."),
+                ("over_15", 66, "medium", "مواجهة متوازنة لكن معدل الأهداف المنخفض يخفض الثقة نسبياً."),
+                ("btts_no", 58, "medium", "3 من أصل 5 مواجهات مباشرة شهدت عدم تسجيل أحد الفريقين أو التعادل السلبي."),
+                ("home_win", 46, "medium", "أفضلية طفيفة للإنتر على ملعبه في مباراة قليلة الفرص."),
+                ("btts_yes", 42, "low", "تحفظ يوفنتوس الدفاعي خارج الأرض يقلل فرص تسجيل الطرفين."),
+                ("over_25", 37, "low", "متوسط 1.8 هدف في المواجهات الأخيرة يجعل تجاوز 2.5 غير مرجح."),
+                ("draw", 32, "low", "التعادل احتمال معتبر في ديربي إيطاليا نظراً لكثرة التعادلات الأخيرة."),
+                ("double_chance_x2", 54, "medium", "يوفنتوس صعب المراس خارج أرضه ولم يخسر في آخر 5 رحلات."),
+                ("away_win", 22, "low", "خيار أقل ترجيحاً مع قوة إنتر في جوزيبي مياتزا."),
+            ]),
+            "ai_summary_ar": "ديربي إيطالي دفاعي بامتياز؛ أقل من 3.5 هدف هو الخيار الأكثر اتساقاً مع السجل الحديث.",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1006",
+            "kickoff": kick(19, 30),
+            "status": "upcoming",
+            "status_short": "NS",
+            "minute": None,
+            "league": {
+                "id": 61,
+                "name": "Ligue 1",
+                "name_ar": "الدوري الفرنسي",
+                "country": "France",
+                "logo": "",
+                "priority": 8,
+            },
+            "home": {"id": 85, "name": "Paris Saint Germain", "name_ar": "باريس سان جيرمان", "logo": ""},
+            "away": {"id": 81, "name": "Marseille", "name_ar": "مارسيليا", "logo": ""},
+            "score": {"home": None, "away": None},
+            "stats": {
+                "xg_home": 2.15,
+                "xg_away": 1.05,
+                "xg_total": 3.20,
+                "home_form": make_form(
+                    ["W", "W", "D", "W", "W"], 2.5, 0.9,
+                    [(d_ago(3), "ليل", 2, 1, "H"), (d_ago(9), "موناكو", 2, 2, "A"), (d_ago(16), "نيس", 3, 0, "H"), (d_ago(22), "رين", 3, 1, "H"), (d_ago(29), "ليون", 2, 0, "A")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "W", "D"], 2.7, 0.7,
+                    [(d_ago(3), "ليل", 2, 1, "H"), (d_ago(16), "نيس", 3, 0, "H"), (d_ago(22), "رين", 3, 1, "H"), (d_ago(35), "تولوز", 4, 1, "H"), (d_ago(48), "لانس", 1, 1, "H")]
+                ),
+                "away_form": make_form(
+                    ["W", "L", "W", "D", "L"], 1.5, 1.5,
+                    [(d_ago(5), "ليون", 2, 1, "H"), (d_ago(12), "موناكو", 1, 3, "A"), (d_ago(19), "نانت", 2, 0, "H"), (d_ago(26), "ليل", 1, 1, "A"), (d_ago(33), "نيس", 1, 2, "A")]
+                ),
+                "away_split": make_form(
+                    ["L", "D", "L", "W", "L"], 1.0, 1.8,
+                    [(d_ago(12), "موناكو", 1, 3, "A"), (d_ago(26), "ليل", 1, 1, "A"), (d_ago(33), "نيس", 1, 2, "A"), (d_ago(47), "مونبلييه", 2, 1, "A"), (d_ago(60), "ستراسبورغ", 0, 2, "A")]
+                ),
+                "h2h": {
+                    "count": 4,
+                    "home_wins": 3,
+                    "draws": 0,
+                    "away_wins": 1,
+                    "avg_goals": 2.75,
+                    "btts_rate": 50,
+                    "over_15_rate": 75,
+                    "age_warning": True,
+                    "stale_count": 2,
+                    "oldest_year": 2023,
+                    "age_note_ar": "تنبيه: 2 من أصل 4 مواجهات مباشرة أقدم من سنتين (بعضها يعود إلى 2023).",
+                    "matches": [
+                        {"date": "2026-02-22", "home_name": "باريس سان جيرمان", "away_name": "مارسيليا", "home_goals": 3, "away_goals": 1, "is_old": False},
+                        {"date": "2025-10-18", "home_name": "مارسيليا", "away_name": "باريس سان جيرمان", "home_goals": 0, "away_goals": 2, "is_old": False},
+                        {"date": "2024-03-31", "home_name": "مارسيليا", "away_name": "باريس سان جيرمان", "home_goals": 0, "away_goals": 2, "is_old": True},
+                        {"date": "2023-09-24", "home_name": "باريس سان جيرمان", "away_name": "مارسيليا", "home_goals": 3, "away_goals": 0, "is_old": True},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 3}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("double_chance_1x", 84, "high", "باريس سان جيرمان قوي جداً على ملعبه (2.7 هدف) أمام معاناة مارسيليا خارجياً."),
+                ("over_15", 82, "medium", "المعدل التهديفي المتوقع 3.2 هدف رغم تنبيه قدم جزء من مواجهات H2H."),
+                ("over_25", 63, "medium", "القوة الهجومية لأصحاب الأرض تدعم تجاوز هدفين بدرجة متوسطة."),
+                ("home_win", 65, "medium", "أفضلية باريس واضحة لكن الكلاسيكو الفرنسي يشهد أحياناً تقلبات."),
+                ("under_35", 58, "medium", "إحصائيات الكلاسيكو الحديثة تشير لسقف 3 أهداف في اغلب اللقاءات."),
+                ("btts_yes", 51, "low", "تذبذب مارسيليا هجومياً خارج أرضه يبقي الاحتمال متقارباً."),
+                ("btts_no", 49, "low", "قدرة باريس على نظافة الشباك تقترب من 50%."),
+                ("double_chance_x2", 35, "low", "خيار منخفض الترجيح قياساً بنتائج مارسيليا خارج الديار."),
+                ("draw", 19, "low", "نادراً ما تنتهي مواجهات الفريقين بالتعادل مؤخراً."),
+                ("away_win", 16, "low", "احتمالية ضعيفة نسبياً خارج حديقة الأمراء."),
+            ]),
+            "ai_summary_ar": "كلاسيكو فرنسا يرجح كفة باريس (1X)، مع تنبيه بأن نصف بيانات المواجهات المباشرة أقدم من سنتين.",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1007",
+            "kickoff": kick(17, 0),
+            "status": "upcoming",
+            "status_short": "NS",
+            "minute": None,
+            "league": {
+                "id": 233,
+                "name": "Egyptian Premier League",
+                "name_ar": "الدوري المصري الممتاز",
+                "country": "Egypt",
+                "logo": "",
+                "priority": 10,
+            },
+            "home": {"id": 1029, "name": "Al Ahly", "name_ar": "الأهلي المصري", "logo": ""},
+            "away": {"id": 1030, "name": "Pyramids", "name_ar": "بيراميدز", "logo": ""},
+            "score": {"home": None, "away": None},
+            "stats": {
+                "xg_home": 1.48,
+                "xg_away": 1.02,
+                "xg_total": 2.50,
+                "home_form": make_form(
+                    ["W", "W", "D", "W", "W"], 1.9, 0.7,
+                    [(d_ago(4), "المصري", 2, 0, "H"), (d_ago(11), "فيوتشر", 2, 1, "A"), (d_ago(18), "الزمالك", 1, 1, "H"), (d_ago(25), "سموحة", 2, 0, "H"), (d_ago(32), "إنبي", 2, 1, "A")]
+                ),
+                "home_split": make_form(
+                    ["W", "D", "W", "W", "W"], 2.0, 0.6,
+                    [(d_ago(4), "المصري", 2, 0, "H"), (d_ago(18), "الزمالك", 1, 1, "H"), (d_ago(25), "سموحة", 2, 0, "H"), (d_ago(39), "الإسماعيلي", 3, 1, "H"), (d_ago(52), "البنك الأهلي", 2, 1, "H")]
+                ),
+                "away_form": make_form(
+                    ["W", "D", "W", "L", "W"], 1.5, 1.0,
+                    [(d_ago(2), "سيراميكا", 2, 1, "H"), (d_ago(9), "طلائع الجيش", 1, 1, "A"), (d_ago(16), "الاتحاد", 2, 0, "H"), (d_ago(23), "الزمالك", 0, 2, "A"), (d_ago(30), "المقاولون", 2, 1, "H")]
+                ),
+                "away_split": make_form(
+                    ["D", "L", "W", "D", "W"], 1.1, 1.1,
+                    [(d_ago(9), "طلائع الجيش", 1, 1, "A"), (d_ago(23), "الزمالك", 0, 2, "A"), (d_ago(37), "فاركو", 2, 1, "A"), (d_ago(49), "المصري", 1, 1, "A"), (d_ago(61), "الجونة", 2, 1, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 2,
+                    "draws": 2,
+                    "away_wins": 1,
+                    "avg_goals": 2.4,
+                    "btts_rate": 60,
+                    "over_15_rate": 80,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2025,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-05-14", "home_name": "بيراميدز", "away_name": "الأهلي المصري", "home_goals": 1, "away_goals": 1, "is_old": False},
+                        {"date": "2026-01-26", "home_name": "الأهلي المصري", "away_name": "بيراميدز", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-07-22", "home_name": "بيراميدز", "away_name": "الأهلي المصري", "home_goals": 1, "away_goals": 0, "is_old": False},
+                        {"date": "2025-07-12", "home_name": "الأهلي المصري", "away_name": "بيراميدز", "home_goals": 3, "away_goals": 2, "is_old": False},
+                        {"date": "2025-03-04", "home_name": "الأهلي المصري", "away_name": "بيراميدز", "home_goals": 0, "away_goals": 0, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": True, "days_rest": 2}, "any": True},
+            },
+            "probabilities": mk_probs([
+                ("double_chance_1x", 80, "high", "استقرار الأهلي دفاعياً وتعب بيراميدز البدني (يومين راحة) يدعمان 1X."),
+                ("under_35", 76, "high", "طبيعة مواجهات القمة في الدوري المصري تميل للانضباط والتوازن التكتيكي."),
+                ("over_15", 70, "medium", "4 من آخر 5 مواجهات مباشرة شهدت هدفين أو أكثر."),
+                ("btts_yes", 53, "medium", "التكافؤ النسبي يدعم تسجيل الطرفين لكن الإجهاد قد يحد من بيراميدز."),
+                ("home_win", 49, "medium", "أفضلية الأرض للأهلي مع تفوق طفيف في الاستقرار الدفاعي."),
+                ("btts_no", 47, "low", "قيمة متقاربة جداً تعتمد على إيقاع الشوط الأول."),
+                ("over_25", 44, "low", "التحفظ التكتيكي يقلص احتمالية تجاوز هدفين."),
+                ("double_chance_x2", 51, "low", "بيراميدز خصم عنيد لكنه يخوض اللقاء بفترة راحة قصيرة."),
+                ("draw", 28, "low", "التعادل حاضر في مواجهتين من آخر 5 لقاءات بين الفريقين."),
+                ("away_win", 23, "low", "فوز بيراميدز خارجياً أقل ترجيحاً مع ضغط الجدول."),
+            ]),
+            "ai_summary_ar": "قمة مصرية متوازنة يرجح فيها استقرار الأهلي (1X) مع تنبيه إجهاد لبيراميدز.",
+            "ai_validated": True,
+        },
+        {
+            "id": "mock-1008",
+            "kickoff": kick(12, 0),
+            "status": "finished",
+            "status_short": "FT",
+            "minute": 90,
+            "league": {
+                "id": 39,
+                "name": "Premier League",
+                "name_ar": "الدوري الإنجليزي الممتاز",
+                "country": "England",
+                "logo": "",
+                "priority": 4,
+            },
+            "home": {"id": 50, "name": "Manchester City", "name_ar": "مانشستر سيتي", "logo": ""},
+            "away": {"id": 49, "name": "Chelsea", "name_ar": "تشيلسي", "logo": ""},
+            "score": {"home": 2, "away": 1},
+            "stats": {
+                "xg_home": 2.04,
+                "xg_away": 1.18,
+                "xg_total": 3.22,
+                "home_form": make_form(
+                    ["W", "W", "W", "D", "W"], 2.5, 0.9,
+                    [(d_ago(4), "توتنهام", 3, 1, "H"), (d_ago(10), "برايتون", 2, 1, "A"), (d_ago(17), "أستون فيلا", 3, 0, "H"), (d_ago(24), "نيوكاسل", 1, 1, "A"), (d_ago(30), "إيفرتون", 3, 1, "H")]
+                ),
+                "home_split": make_form(
+                    ["W", "W", "W", "W", "W"], 2.8, 0.7,
+                    [(d_ago(4), "توتنهام", 3, 1, "H"), (d_ago(17), "أستون فيلا", 3, 0, "H"), (d_ago(30), "إيفرتون", 3, 1, "H"), (d_ago(44), "فولهام", 3, 1, "H"), (d_ago(56), "وست هام", 2, 0, "H")]
+                ),
+                "away_form": make_form(
+                    ["D", "W", "L", "W", "D"], 1.6, 1.3,
+                    [(d_ago(5), "برينتفورد", 1, 1, "H"), (d_ago(12), "وست هام", 2, 0, "A"), (d_ago(19), "ليفربول", 1, 2, "A"), (d_ago(26), "وولفرهامبتون", 3, 1, "H"), (d_ago(34), "أرسنال", 1, 1, "H")]
+                ),
+                "away_split": make_form(
+                    ["W", "L", "D", "L", "W"], 1.3, 1.5,
+                    [(d_ago(12), "وست هام", 2, 0, "A"), (d_ago(19), "ليفربول", 1, 2, "A"), (d_ago(38), "نيوكاسل", 1, 1, "A"), (d_ago(50), "برايتون", 0, 2, "A"), (d_ago(62), "بورنموث", 2, 1, "A")]
+                ),
+                "h2h": {
+                    "count": 5,
+                    "home_wins": 3,
+                    "draws": 2,
+                    "away_wins": 0,
+                    "avg_goals": 3.0,
+                    "btts_rate": 80,
+                    "over_15_rate": 100,
+                    "age_warning": False,
+                    "stale_count": 0,
+                    "oldest_year": 2024,
+                    "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+                    "matches": [
+                        {"date": "2026-04-18", "home_name": "تشيلسي", "away_name": "مانشستر سيتي", "home_goals": 1, "away_goals": 2, "is_old": False},
+                        {"date": "2025-11-12", "home_name": "مانشستر سيتي", "away_name": "تشيلسي", "home_goals": 2, "away_goals": 1, "is_old": False},
+                        {"date": "2025-02-25", "home_name": "مانشستر سيتي", "away_name": "تشيلسي", "home_goals": 3, "away_goals": 1, "is_old": False},
+                        {"date": "2024-08-18", "home_name": "تشيلسي", "away_name": "مانشستر سيتي", "home_goals": 0, "away_goals": 2, "is_old": False},
+                        {"date": "2024-02-17", "home_name": "مانشستر سيتي", "away_name": "تشيلسي", "home_goals": 1, "away_goals": 1, "is_old": False},
+                    ],
+                },
+                "congestion": {"home": {"alert": False, "days_rest": 4}, "away": {"alert": False, "days_rest": 5}, "any": False},
+            },
+            "probabilities": mk_probs([
+                ("over_15", 87, "high", "المواجهات المباشرة الخمس الأخيرة كلها انتهت بهدفين على الأقل بمعدل 3 أهداف."),
+                ("double_chance_1x", 84, "high", "سيتي لم يخسر أمام تشيلسي في آخر 5 مواجهات وفاز بآخر 5 مباريات على ملعبه."),
+                ("btts_yes", 71, "medium", "معدل تسجيل تشيلسي يبقي احتمال هز شباك الطرفين مرتفعاً نسبياً."),
+                ("over_25", 66, "medium", "القوة الهجومية لأصحاب الأرض (2.8 هدف) تدعم خيار +2.5."),
+                ("home_win", 60, "medium", "تفوق واضح للسيتي على ملعب الاتحاد لكن تشيلسي يمتلك تحولات سريعة."),
+                ("under_35", 55, "medium", "انضباط المباريات الكبرى يبقي النتيجة غالباً دون 4 أهداف."),
+                ("double_chance_x2", 36, "low", "تشيلسي لم ينتصر على سيتي في آخر 5 مواجهات."),
+                ("btts_no", 29, "low", "صعوبة الحفاظ على نظافة الشباك أمام خط هجوم الطرفين."),
+                ("draw", 22, "low", "احتمال التعادل محدود مقارنة بأفضلية المضيف."),
+                ("away_win", 18, "low", "سيناريو أقل ترجيحاً وفق السجل الحديث."),
+            ]),
+            "ai_summary_ar": "مباراة انتهت بنتيجة 2-1 لصالح مانشستر سيتي لتتحقق احتمالات +1.5 و1X وكلا الفريقين يسجل.",
+            "ai_validated": True,
+        },
+    ]
+
+    # Sample historical track record reflecting realistic performance (no false 100% guarantee!)
+    track_record = {
+        "high_80_total": 26,
+        "high_80_hits": 21,
+        "hit_rate_80": 80.8,
+        "medium_65_total": 48,
+        "medium_65_hits": 35,
+        "hit_rate_65": 72.9,
+        "last_evaluated": now_iso,
+        "recent_results": [
+            {"match_id": "mock-1004", "match_label": "بايرن ميونخ 3-1 بوروسيا دورتموند", "pick_ar": "أكثر من 1.5 هدف", "probability": 90, "hit": True, "date": date_str},
+            {"match_id": "mock-1008", "match_label": "مانشستر سيتي 2-1 تشيلسي", "pick_ar": "أكثر من 1.5 هدف", "probability": 87, "hit": True, "date": date_str},
+            {"match_id": "hist-901", "match_label": "برشلونة 2-0 ريال سوسيداد", "pick_ar": "1X فرصة مزدوجة", "probability": 86, "hit": True, "date": d_ago(1)},
+            {"match_id": "hist-902", "match_label": "نابولي 0-1 لاتسيو", "pick_ar": "أكثر من 1.5 هدف", "probability": 81, "hit": False, "date": d_ago(1)},
+            {"match_id": "hist-903", "match_label": "باير ليفركوزن 3-1 فرانكفورت", "pick_ar": "أكثر من 1.5 هدف", "probability": 88, "hit": True, "date": d_ago(2)},
+            {"match_id": "hist-904", "match_label": "الهلال 3-0 الاتفاق", "pick_ar": "1X فرصة مزدوجة", "probability": 91, "hit": True, "date": d_ago(2)},
+        ],
+        "evaluated_ids": ["mock-1004:over_15", "mock-1008:over_15"],
+    }
+
+    for m in matches:
+        m["top_pick"] = m["probabilities"][0]
+
+    return {
+        "meta": {
+            "date": date_str,
+            "last_updated": now_iso,
+            "timezone": "UTC",
+            "mode": "mock",
+            "is_sample_data": True,
+            "provider": "mock-preview",
+            "gemini_used": False,
+            "gemini_model": DEFAULT_GEMINI_MODEL,
+            "gemini_status": "mock_preview",
+            "note_ar": "بيانات تجريبية واقعية للمعاينة الفورية. أضف FOOTBALL_API_KEY و GEMINI_API_KEY لتفعيل التحديث المباشر.",
+            "quota": {
+                "date": date_str,
+                "daily_budget": 95,
+                "requests_used_today": 0,
+                "requests_used_last_run": 0,
+                "api_remaining": None,
+            },
+        },
+        "track_record": track_record,
+        "matches": matches,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Execution Modes: Heavy Fetch & Light Score Merge
+# ---------------------------------------------------------------------------
+def run_heavy_mode(
+    provider: BaseFootballProvider,
+    date_str: str,
+    max_matches: int,
+    gemini_key: str,
+    gemini_model: str,
+    prev_data: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    now_iso = iso_utc()
+    print(f"[info] Running HEAVY FETCH mode via {provider.name} for {date_str} (max {max_matches} matches)...")
+    fixtures = provider.fetch_fixtures_by_date(date_str)
+    if not fixtures:
+        print("[warn] No fixtures returned from provider for today.")
+        return {
+            "meta": {
+                "date": date_str,
+                "last_updated": now_iso,
+                "timezone": "UTC",
+                "mode": "heavy",
+                "is_sample_data": False,
+                "provider": provider.name,
+                "gemini_used": False,
+                "gemini_model": gemini_model,
+                "gemini_status": "no_matches",
+                "note_ar": "لا توجد مباريات مجدولة لليوم وفق استجابة مزود البيانات.",
+                "quota": provider.quota.to_dict(),
+            },
+            "track_record": update_track_record(prev_data, [], now_iso),
+            "matches": [],
+        }
+
+    # Prioritize major leagues, then upcoming/live over finished, then kickoff time
+    status_rank = {"live": 0, "upcoming": 1, "finished": 2, "postponed": 3}
+    fixtures.sort(
+        key=lambda f: (
+            f["league"]["priority"],
+            status_rank.get(f["status"], 4),
+            f.get("kickoff") or "",
+        )
+    )
+    # Exclude postponed when selecting top matches
+    eligible = [f for f in fixtures if f["status"] != "postponed"]
+    selected = eligible[:max_matches]
+
+    processed_matches: List[Dict[str, Any]] = []
+    for fx in selected:
+        # Each match needs 3 API calls (home last 10, away last 10, H2H)
+        if not provider.quota.can_spend(3):
+            print(
+                f"[warn] Stopping heavy loop early at {len(processed_matches)} matches to protect daily quota "
+                f"({provider.quota.used_today}/{provider.quota.daily_budget})."
+            )
+            break
+        try:
+            home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10)
+            away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10)
+            h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
+            model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw)
+            processed_matches.append(model_match)
+        except Exception as exc:
+            print(f"[warn] Failed to enrich match {fx['id']} ({fx['home']['name']} vs {fx['away']['name']}): {exc}", file=sys.stderr)
+
+    # Sort matches by kickoff time for display
+    processed_matches.sort(key=lambda m: m.get("kickoff") or "")
+
+    # Single batched Gemini call for ALL matches
+    gemini_used, gemini_status = enhance_with_gemini(processed_matches, gemini_key, gemini_model)
+
+    if gemini_used:
+        note_ar = "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة."
+    elif gemini_status == "model_not_found_404":
+        note_ar = f"تم حفظ الاحتمالات الإحصائية محلياً (نموذج Gemini '{gemini_model}' غير متاح - HTTP 404)."
+    elif gemini_status == "rate_limited_429":
+        note_ar = "تم حفظ الاحتمالات الإحصائية محلياً (تم تجاوز حد طلبات Gemini مؤقتاً - HTTP 429)."
+    else:
+        note_ar = "تم تحديث الإحصاءات والاحتمالات محلياً (تحليل Gemini غير مفعّل أو تعذر الوصول إليه)."
+
+    track_record = update_track_record(prev_data, processed_matches, now_iso)
+    return {
+        "meta": {
+            "date": date_str,
+            "last_updated": now_iso,
+            "timezone": "UTC",
+            "mode": "heavy",
+            "is_sample_data": False,
+            "provider": provider.name,
+            "gemini_used": gemini_used,
+            "gemini_model": gemini_model,
+            "gemini_status": gemini_status,
+            "note_ar": note_ar,
+            "quota": provider.quota.to_dict(),
+        },
+        "track_record": track_record,
+        "matches": processed_matches,
+    }
+
+
+def run_light_mode(
+    provider: BaseFootballProvider,
+    date_str: str,
+    prev_data: Dict[str, Any],
+) -> Dict[str, Any]:
+    now_iso = iso_utc()
+    print(f"[info] Running LIGHT UPDATE mode via {provider.name} (1 API request)...")
+    fixtures = provider.fetch_fixtures_by_date(date_str)
+    by_id = {f["id"]: f for f in fixtures}
+
+    merged: List[Dict[str, Any]] = []
+    updated_count = 0
+    for old_m in prev_data.get("matches", []):
+        m = dict(old_m)
+        latest = by_id.get(m["id"])
+        if latest:
+            if latest.get("kickoff"):
+                m["kickoff"] = latest["kickoff"]
+            m["status"] = latest["status"]
+            m["status_short"] = latest["status_short"]
+            m["minute"] = latest["minute"]
+            m["score"] = latest["score"]
+            updated_count += 1
+        merged.append(m)
+
+    track_record = update_track_record(prev_data, merged, now_iso)
+    meta = dict(prev_data.get("meta", {}))
+    meta.update(
+        {
+            "date": date_str,
+            "last_updated": now_iso,
+            "timezone": "UTC",
+            "mode": "light",
+            "is_sample_data": False,
+            "provider": provider.name,
+            "note_ar": f"تحديث خفيف للنتائج والحالة ({updated_count} مباراة محدّثة بطلب API واحد).",
+            "quota": provider.quota.to_dict(),
+        }
+    )
+    return {
+        "meta": meta,
+        "track_record": track_record,
+        "matches": merged,
+    }
+
+
+def decide_mode(requested: str, prev_data: Optional[Dict[str, Any]], date_str: str, quiet_skip: bool) -> str:
+    req = (requested or "auto").strip().lower()
+    if req in {"heavy", "light", "mock"}:
+        return req
+
+    # Auto mode decision logic
+    has_today_real = bool(
+        prev_data
+        and prev_data.get("meta", {}).get("date") == date_str
+        and not prev_data.get("meta", {}).get("is_sample_data", False)
+        and len(prev_data.get("matches", [])) > 0
+    )
+    if not has_today_real:
+        return "heavy"
+
+    # Quiet hours guard (skip API call overnight if no matches are live)
+    now_hour = utc_now().hour
+    any_live = any(m.get("status") == "live" for m in prev_data.get("matches", []))
+    if quiet_skip and (now_hour in QUIET_HOURS_UTC) and not any_live:
+        return "skip"
+
+    return "light"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Update data/today_matches.json safely within free API quota.")
+    parser.add_argument("--mode", choices=["auto", "heavy", "light", "mock"], default=None, help="Override update mode.")
+    parser.add_argument("--date", default=None, help="Target date YYYY-MM-DD (default: today UTC).")
+    parser.add_argument("--max-matches", type=int, default=None, help="Cap number of prioritized matches in heavy mode.")
+    args = parser.parse_args()
+
+    load_dotenv_file(ENV_FILE)
+
+    date_str = args.date or utc_now().strftime("%Y-%m-%d")
+    provider_name = os.getenv("FOOTBALL_PROVIDER", "api-football")
+    football_key = os.getenv("FOOTBALL_API_KEY", "").strip()
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    gemini_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    max_matches = args.max_matches or int(os.getenv("MAX_HEAVY_MATCHES", "12"))
+    daily_budget = int(os.getenv("DAILY_REQUEST_BUDGET", "95"))
+    quiet_skip = os.getenv("QUIET_HOURS_SKIP", "true").strip().lower() not in {"0", "false", "no"}
+    requested_mode = args.mode or os.getenv("UPDATE_MODE", "auto")
+
+    prev_data = load_existing_data(OUTPUT_FILE)
+
+    # Graceful fallback to realistic mock sample data if API key is missing
+    if requested_mode == "mock" or is_placeholder_key(football_key):
+        if requested_mode != "mock":
+            print("[info] FOOTBALL_API_KEY not configured — generating realistic mock sample data for immediate preview.")
+        data = build_mock_dataset(date_str, iso_utc())
+        atomic_write_json(OUTPUT_FILE, data)
+        print(f"[done] Wrote {len(data['matches'])} sample matches to {OUTPUT_FILE}")
+        return 0
+
+    mode = decide_mode(requested_mode, prev_data, date_str, quiet_skip)
+    if mode == "skip":
+        print(f"[info] Quiet hours ({utc_now().strftime('%H:%M')} UTC) and no live matches — skipping API call to save quota.")
+        return 0
+
+    prev_quota = prev_data.get("meta", {}).get("quota") if prev_data else None
+    quota = QuotaTracker(date_str=date_str, daily_budget=daily_budget, prev_quota=prev_quota)
+    provider = build_provider(provider_name, football_key, quota)
+
+    try:
+        if mode == "light" and prev_data and prev_data.get("meta", {}).get("date") == date_str:
+            new_data = run_light_mode(provider, date_str, prev_data)
+        else:
+            new_data = run_heavy_mode(provider, date_str, max_matches, gemini_key, gemini_model, prev_data)
+    except Exception as exc:
+        print(f"[error] Update failed: {exc}", file=sys.stderr)
+        # Keep existing valid data intact instead of corrupting it
+        if prev_data:
+            print("[info] Preserving existing data/today_matches.json intact.", file=sys.stderr)
+            return 1
+        print("[info] No existing file found — writing mock fallback data.", file=sys.stderr)
+        new_data = build_mock_dataset(date_str, iso_utc())
+        new_data["meta"]["note_ar"] = f"تم استخدام بيانات تجريبية بسبب تعذر الاتصال بالمزود: {exc}"
+
+    atomic_write_json(OUTPUT_FILE, new_data)
+    print(
+        f"[done] Mode={new_data['meta']['mode']} | Matches={len(new_data['matches'])} | "
+        f"Quota used today={quota.used_today}/{quota.daily_budget} -> {OUTPUT_FILE}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,3694 @@
+{
+  "meta": {
+    "date": "2026-12-20",
+    "last_updated": "2026-12-20T09:41:46Z",
+    "timezone": "UTC",
+    "mode": "mock",
+    "is_sample_data": true,
+    "provider": "mock-preview",
+    "gemini_used": false,
+    "gemini_model": "gemini-3.8-flash",
+    "gemini_status": "mock_preview",
+    "note_ar": "بيانات تجريبية واقعية للمعاينة الفورية. أضف FOOTBALL_API_KEY و GEMINI_API_KEY لتفعيل التحديث المباشر.",
+    "quota": {
+      "date": "2026-12-20",
+      "daily_budget": 95,
+      "requests_used_today": 0,
+      "requests_used_last_run": 0,
+      "api_remaining": null
+    }
+  },
+  "track_record": {
+    "high_80_total": 26,
+    "high_80_hits": 21,
+    "hit_rate_80": 80.8,
+    "medium_65_total": 48,
+    "medium_65_hits": 35,
+    "hit_rate_65": 72.9,
+    "last_evaluated": "2026-12-20T09:41:46Z",
+    "recent_results": [
+      {
+        "match_id": "mock-1004",
+        "match_label": "بايرن ميونخ 3-1 بوروسيا دورتموند",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 90,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "mock-1008",
+        "match_label": "مانشستر سيتي 2-1 تشيلسي",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 87,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "hist-901",
+        "match_label": "برشلونة 2-0 ريال سوسيداد",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-19"
+      },
+      {
+        "match_id": "hist-902",
+        "match_label": "نابولي 0-1 لاتسيو",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 81,
+        "hit": false,
+        "date": "2026-12-19"
+      },
+      {
+        "match_id": "hist-903",
+        "match_label": "باير ليفركوزن 3-1 فرانكفورت",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 88,
+        "hit": true,
+        "date": "2026-12-18"
+      },
+      {
+        "match_id": "hist-904",
+        "match_label": "الهلال 3-0 الاتفاق",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 91,
+        "hit": true,
+        "date": "2026-12-18"
+      }
+    ],
+    "evaluated_ids": [
+      "mock-1004:over_15",
+      "mock-1008:over_15"
+    ]
+  },
+  "matches": [
+    {
+      "id": "mock-1001",
+      "kickoff": "2026-12-20T16:30:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "England",
+        "logo": "",
+        "priority": 4
+      },
+      "home": {
+        "id": 40,
+        "name": "Liverpool",
+        "name_ar": "ليفربول",
+        "logo": ""
+      },
+      "away": {
+        "id": 42,
+        "name": "Arsenal",
+        "name_ar": "أرسنال",
+        "logo": ""
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.85,
+        "xg_away": 1.32,
+        "xg_total": 3.17,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "D",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.3,
+          "weighted_ga": 0.8,
+          "avg_gf": 2.3,
+          "avg_ga": 0.8,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "برايتون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "تشيلسي",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "أستون فيلا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.6,
+          "weighted_ga": 0.7,
+          "avg_gf": 2.6,
+          "avg_ga": 0.7,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "برايتون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "أستون فيلا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "نيوكاسل",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-26",
+              "opponent": "إيفرتون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "D",
+            "W",
+            "W",
+            "L"
+          ],
+          "weighted_gf": 1.9,
+          "weighted_ga": 0.9,
+          "avg_gf": 1.9,
+          "avg_ga": 0.9,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 10,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "نيوكاسل",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-09",
+              "opponent": "مانشستر يونايتد",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "إيفرتون",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "مانشستر سيتي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "L",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.4,
+          "weighted_ga": 1.0,
+          "avg_gf": 1.4,
+          "avg_ga": 1.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 8,
+          "recent_matches": [
+            {
+              "date": "2026-12-09",
+              "opponent": "مانشستر يونايتد",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "إيفرتون",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "مانشستر سيتي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-04",
+              "opponent": "وولفرهامبتون",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-21",
+              "opponent": "برينتفورد",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 2,
+          "draws": 2,
+          "away_wins": 1,
+          "avg_goals": 3.2,
+          "btts_rate": 80,
+          "over_15_rate": 100,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2025,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-04-12",
+              "home_name": "أرسنال",
+              "away_name": "ليفربول",
+              "home_goals": 2,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-11-08",
+              "home_name": "ليفربول",
+              "away_name": "أرسنال",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-05-11",
+              "home_name": "ليفربول",
+              "away_name": "أرسنال",
+              "home_goals": 2,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-02-02",
+              "home_name": "أرسنال",
+              "away_name": "ليفربول",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-01-07",
+              "home_name": "أرسنال",
+              "away_name": "ليفربول",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "جميع المواجهات المباشرة الخمس الأخيرة شهدت هدفين على الأقل بمعدل 3.2 هدف."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "ليفربول لم يخسر على ملعبه في آخر 5 مباريات مع فاعلية هجومية مرتفعة (2.6 هدف/مباراة)."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 73,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الفريقان سجلا معاً في 4 من أصل 5 مواجهات مباشرة أخيرة."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 64,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "معدل الأهداف المتوقعة يبلغ 3.17 ما يبقي خيار أكثر من 2.5 قوياً نسبياً."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 57,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "توازن المواجهات الكبرى قد يحد من تجاوز 3 أهداف رغم القوة الهجومية."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 51,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "أفضلية الأرض تمنح ليفربول تقدماً طفيفاً لكن الفارق الفني محدود."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 49,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "خيار متوازن نسبياً لكن أفضلية المضيف ترجح كفة 1X."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 27,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمال خروج أحد الفريقين بشباك نظيفة منخفض وفق الأرقام الهجومية."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 25,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل وارد إحصائياً بالنظر لانتهاء مواجهتين أخيرتين بالتعادل."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 24,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "أرسنال يملك جودة هجومية لكنه يواجه ملعباً صعباً أمام متصدر قوي هجومياً."
+        }
+      ],
+      "ai_summary_ar": "قمة هجومية واعدة بمعدل 3.2 هدف متوقع، حيث تبرز احتمالية +1.5 هدف كأقوى قراءة إحصائية.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 86,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "جميع المواجهات المباشرة الخمس الأخيرة شهدت هدفين على الأقل بمعدل 3.2 هدف."
+      }
+    },
+    {
+      "id": "mock-1002",
+      "kickoff": "2026-12-20T20:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 140,
+        "name": "La Liga",
+        "name_ar": "الدوري الإسباني",
+        "country": "Spain",
+        "logo": "",
+        "priority": 5
+      },
+      "home": {
+        "id": 541,
+        "name": "Real Madrid",
+        "name_ar": "ريال مدريد",
+        "logo": ""
+      },
+      "away": {
+        "id": 530,
+        "name": "Atletico Madrid",
+        "name_ar": "أتلتيكو مدريد",
+        "logo": ""
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.68,
+        "xg_away": 0.92,
+        "xg_total": 2.6,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.4,
+          "weighted_ga": 0.7,
+          "avg_gf": 2.4,
+          "avg_ga": 0.7,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-18",
+              "opponent": "إشبيلية",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "فياريال",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "ريال بيتيس",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "ريال سوسيداد",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "أتلتيك بلباو",
+              "venue": "H",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 2.7,
+          "weighted_ga": 0.6,
+          "avg_gf": 2.7,
+          "avg_ga": 0.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "فياريال",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "ريال بيتيس",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "أتلتيك بلباو",
+              "venue": "H",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-09",
+              "opponent": "فالنسيا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-28",
+              "opponent": "سيلتا فيغو",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "D",
+            "L",
+            "W"
+          ],
+          "weighted_gf": 1.2,
+          "weighted_ga": 0.9,
+          "avg_gf": 1.2,
+          "avg_ga": 0.9,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.4,
+          "points": 8,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "خيتافي",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "فالنسيا",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "إشبيلية",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "برشلونة",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "أوساسونا",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "L",
+            "D",
+            "W",
+            "L"
+          ],
+          "weighted_gf": 0.8,
+          "weighted_ga": 1.2,
+          "avg_gf": 0.8,
+          "avg_ga": 1.2,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.4,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-04",
+              "opponent": "إشبيلية",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "برشلونة",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-14",
+              "opponent": "فياريال",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "ألافيس",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "سوسيداد",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 2,
+          "draws": 2,
+          "away_wins": 1,
+          "avg_goals": 2.4,
+          "btts_rate": 60,
+          "over_15_rate": 80,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2025,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-05-03",
+              "home_name": "أتلتيكو مدريد",
+              "away_name": "ريال مدريد",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2026-01-19",
+              "home_name": "ريال مدريد",
+              "away_name": "أتلتيكو مدريد",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-09-21",
+              "home_name": "أتلتيكو مدريد",
+              "away_name": "ريال مدريد",
+              "home_goals": 1,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-03-14",
+              "home_name": "ريال مدريد",
+              "away_name": "أتلتيكو مدريد",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-02-08",
+              "home_name": "أتلتيكو مدريد",
+              "away_name": "ريال مدريد",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": true,
+            "days_rest": 2
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "any": true
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 82,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "قوة ريال مدريد في ملعبه (2.7 هدف) مقابل تراجع أتلتيكو خارج أرضه تدعم 1X."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 74,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "ديربيات مدريد تميل للتحفظ التكتيكي بمعدل 2.4 هدف في آخر 5 مواجهات."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 72,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "4 من أصل 5 مواجهات مباشرة انتهت بهدفين على الأقل رغم الحذر الدفاعي."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 56,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية واضحة لريال مدريد لكن ضغط المباريات (يومين راحة فقط) يفرض حذراً."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 51,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الانضباط الدفاعي في الديربي قد يمنع أحد الطرفين من التسجيل."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 49,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ضعف مردود أتلتيكو الهجومي خارج الديار (0.8 هدف) يوازن احتمالية التسجيل."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 46,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "مواجهات الفريقين غالباً ما تنتهي بنتائج متقاربة مثل 1-1 أو 2-1."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 44,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "يبقى صعباً إحصائياً مقارنة بثبات ريال مدريد في البرنابيو."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 26,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل نتيجة متكررة في الديربي وحدثت مرتين في آخر 5 لقاءات."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 18,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "فوز أتلتيكو خارج ملعبه يظل الأقل ترجيحاً وفق المعطيات الحالية."
+        }
+      ],
+      "ai_summary_ar": "ديربي تكتيكي يميل لصاحب الأرض مع تنبيه إجهاد لريال مدريد (يومين راحة فقط).",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "double_chance_1x",
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 82,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "قوة ريال مدريد في ملعبه (2.7 هدف) مقابل تراجع أتلتيكو خارج أرضه تدعم 1X."
+      }
+    },
+    {
+      "id": "mock-1003",
+      "kickoff": "2026-12-20T14:00:00Z",
+      "status": "live",
+      "status_short": "2H",
+      "minute": 64,
+      "league": {
+        "id": 307,
+        "name": "Saudi Pro League",
+        "name_ar": "دوري روشن السعودي",
+        "country": "Saudi-Arabia",
+        "logo": "",
+        "priority": 9
+      },
+      "home": {
+        "id": 2932,
+        "name": "Al-Hilal",
+        "name_ar": "الهلال",
+        "logo": ""
+      },
+      "away": {
+        "id": 2938,
+        "name": "Al-Shabab",
+        "name_ar": "الشباب",
+        "logo": ""
+      },
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "stats": {
+        "xg_home": 2.45,
+        "xg_away": 0.78,
+        "xg_total": 3.23,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 3.0,
+          "weighted_ga": 0.6,
+          "avg_gf": 3.0,
+          "avg_ga": 0.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 15,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "القادسية",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "الاتحاد",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "الأهلي",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "الفيحاء",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "التعاون",
+              "venue": "A",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 3.2,
+          "weighted_ga": 0.5,
+          "avg_gf": 3.2,
+          "avg_ga": 0.5,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 15,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "القادسية",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "الأهلي",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "الفيحاء",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-12",
+              "opponent": "الفتح",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "الرائد",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "D",
+            "W",
+            "L",
+            "D"
+          ],
+          "weighted_gf": 1.0,
+          "weighted_ga": 1.8,
+          "avg_gf": 1.0,
+          "avg_ga": 1.8,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "النصر",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-12-09",
+              "opponent": "الاتفاق",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "الخلود",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "الأهلي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-18",
+              "opponent": "ضمك",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "L",
+            "D",
+            "L",
+            "W"
+          ],
+          "weighted_gf": 0.8,
+          "weighted_ga": 2.2,
+          "avg_gf": 0.8,
+          "avg_ga": 2.2,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 4,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "النصر",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "الأهلي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-18",
+              "opponent": "ضمك",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-05",
+              "opponent": "التعاون",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-22",
+              "opponent": "العروبة",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 4,
+          "draws": 1,
+          "away_wins": 0,
+          "avg_goals": 3.4,
+          "btts_rate": 60,
+          "over_15_rate": 100,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2024,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-04-20",
+              "home_name": "الهلال",
+              "away_name": "الشباب",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-11-30",
+              "home_name": "الشباب",
+              "away_name": "الهلال",
+              "home_goals": 1,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-05-05",
+              "home_name": "الهلال",
+              "away_name": "الشباب",
+              "home_goals": 4,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2025-01-12",
+              "home_name": "الشباب",
+              "away_name": "الهلال",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2024-12-03",
+              "home_name": "الهلال",
+              "away_name": "الشباب",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 91,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "تفوق كاسح للهلال بسلسلة انتصارات كاملة ومعدل 3.2 هدف على أرضه."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 89,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "جميع اللقاءات المباشرة الخمسة الأخيرة تجاوزت 1.5 هدف بمعدل 3.4 هدف."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 74,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "الفارق الفني الكبير ومردود الشباب خارج الديار (استقبال 2.2) يرجحان فوز الهلال."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 68,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الهجوم القوي للهلال يبقي خيار أكثر من 2.5 هدف مرجحاً بدرجة جيدة."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 56,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "انخفاض فاعلية الشباب خارج ملعبه يزيد فرص نظافة شباك الهلال."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 52,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "غزارة الهلال التهديفية تجعل سقف 3.5 هدف قريباً من التوازن."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 44,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الشباب سجل في 3 من آخر 5 مواجهات لكنه يعاني هجومياً هذا الموسم خارجياً."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 26,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تحقيق الشباب لنتيجة إيجابية يتعارض مع سلسلة الهلال القوية."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 17,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمالية التعادل ضعيفة أمام الفارق التهديفي الكبير."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 9,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "أقل السيناريوهات ترجيحاً إحصائياً."
+        }
+      ],
+      "ai_summary_ar": "أفضلية هجومية واضحة للهلال على أرضه مع مؤشرات مرتفعة لتجاوز 1.5 هدف (وتقدم حالي 2-0).",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "double_chance_1x",
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 91,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "تفوق كاسح للهلال بسلسلة انتصارات كاملة ومعدل 3.2 هدف على أرضه."
+      }
+    },
+    {
+      "id": "mock-1004",
+      "kickoff": "2026-12-20T11:30:00Z",
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
+      "league": {
+        "id": 78,
+        "name": "Bundesliga",
+        "name_ar": "الدوري الألماني",
+        "country": "Germany",
+        "logo": "",
+        "priority": 7
+      },
+      "home": {
+        "id": 157,
+        "name": "Bayern Munich",
+        "name_ar": "بايرن ميونخ",
+        "logo": ""
+      },
+      "away": {
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "name_ar": "بوروسيا دورتموند",
+        "logo": ""
+      },
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "stats": {
+        "xg_home": 2.22,
+        "xg_away": 1.38,
+        "xg_total": 3.6,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.8,
+          "weighted_ga": 1.0,
+          "avg_gf": 2.8,
+          "avg_ga": 1.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "لايبزيغ",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-09",
+              "opponent": "فرانكفورت",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "شتوتغارت",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "ليفركوزن",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-19",
+              "opponent": "فرايبورغ",
+              "venue": "H",
+              "gf": 4,
+              "ga": 2,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 3.1,
+          "weighted_ga": 0.9,
+          "avg_gf": 3.1,
+          "avg_ga": 0.9,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 15,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "لايبزيغ",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "شتوتغارت",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-19",
+              "opponent": "فرايبورغ",
+              "venue": "H",
+              "gf": 4,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-06",
+              "opponent": "هوفنهايم",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "ماينز",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "L",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.0,
+          "weighted_ga": 1.6,
+          "avg_gf": 2.0,
+          "avg_ga": 1.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 1.0,
+          "points": 10,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "شتوتغارت",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "ليفركوزن",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "بريمن",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "فرانكفورت",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "غلادباخ",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "D",
+            "W",
+            "L",
+            "D"
+          ],
+          "weighted_gf": 1.4,
+          "weighted_ga": 2.0,
+          "avg_gf": 1.4,
+          "avg_ga": 2.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-08",
+              "opponent": "ليفركوزن",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "فرانكفورت",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-10",
+              "opponent": "فرايبورغ",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-30",
+              "opponent": "لايبزيغ",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-18",
+              "opponent": "أوغسبورغ",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 3,
+          "draws": 1,
+          "away_wins": 1,
+          "avg_goals": 3.8,
+          "btts_rate": 80,
+          "over_15_rate": 100,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2024,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-04-04",
+              "home_name": "دورتموند",
+              "away_name": "بايرن ميونخ",
+              "home_goals": 2,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-11-22",
+              "home_name": "بايرن ميونخ",
+              "away_name": "دورتموند",
+              "home_goals": 4,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-03-30",
+              "home_name": "بايرن ميونخ",
+              "away_name": "دورتموند",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2024-11-30",
+              "home_name": "دورتموند",
+              "away_name": "بايرن ميونخ",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2024-03-30",
+              "home_name": "بايرن ميونخ",
+              "away_name": "دورتموند",
+              "home_goals": 4,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 90,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "كلاسيكو ألمانيا يشهد تاريخياً غزارة تهديفية بمعدل 3.8 هدف في آخر 5 مواجهات."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 83,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "بايرن ميونخ حقق العلامة الكاملة على أرضه في آخر 5 مباريات مع تفوق هجومي."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 79,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "كلا الفريقين سجل في 4 من أصل 5 مواجهات مباشرة مع متوسط دفاعي مرتفع للضيف."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "الأهداف المتوقعة تبلغ 3.6 ما يدعم بقوة تجاوز حاجز 2.5 هدف."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 62,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية واضحة لبايرن ميونخ لكن قدرات دورتموند الهجومية تبقي الحذر قائماً."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 46,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ارتفاع معدل الأهداف في الكلاسيكو يضعف خيار أقل من 3.5 هدف."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 38,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "استقبال دورتموند هدفين في المتوسط خارج أرضه يصعب مهمته."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 21,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "نادراً ما يغيب التسجيل عن الطرفين في مواجهات الكلاسيكو."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 21,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل أقل احتمالية مع الإيقاع الهجومي المفتوح."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 17,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "انتصار دورتموند في أليانز أرينا يظل مستبعداً نسبياً."
+        }
+      ],
+      "ai_summary_ar": "مواجهة مفتوحة هجومياً انتهت فعلياً بنتيجة 3-1 مؤكدةً صحة قراءات +1.5 و+2.5 و1X.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 90,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "كلاسيكو ألمانيا يشهد تاريخياً غزارة تهديفية بمعدل 3.8 هدف في آخر 5 مواجهات."
+      }
+    },
+    {
+      "id": "mock-1005",
+      "kickoff": "2026-12-20T18:45:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 135,
+        "name": "Serie A",
+        "name_ar": "الدوري الإيطالي",
+        "country": "Italy",
+        "logo": "",
+        "priority": 6
+      },
+      "home": {
+        "id": 505,
+        "name": "Inter",
+        "name_ar": "إنتر ميلان",
+        "logo": ""
+      },
+      "away": {
+        "id": 496,
+        "name": "Juventus",
+        "name_ar": "يوفنتوس",
+        "logo": ""
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.38,
+        "xg_away": 0.89,
+        "xg_total": 2.27,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "D",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.8,
+          "weighted_ga": 0.7,
+          "avg_gf": 1.8,
+          "avg_ga": 0.7,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.8,
+          "points": 11,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "روما",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "لاتسيو",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "ميلان",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-26",
+              "opponent": "فيورنتينا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-19",
+              "opponent": "أتالانتا",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "D",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.0,
+          "weighted_ga": 0.6,
+          "avg_gf": 2.0,
+          "avg_ga": 0.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-10",
+              "opponent": "لاتسيو",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "ميلان",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-26",
+              "opponent": "فيورنتينا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-13",
+              "opponent": "بولونيا",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "جنوى",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "D",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 1.2,
+          "weighted_ga": 0.6,
+          "avg_gf": 1.2,
+          "avg_ga": 0.6,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.6,
+          "points": 9,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "نابولي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-09",
+              "opponent": "بولونيا",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "روما",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "لاتسيو",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "تورينو",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "D",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.1,
+          "weighted_ga": 0.7,
+          "avg_gf": 1.1,
+          "avg_ga": 0.7,
+          "over_15_rate": 0.6,
+          "btts_rate": 0.6,
+          "points": 9,
+          "recent_matches": [
+            {
+              "date": "2026-12-02",
+              "opponent": "روما",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "تورينو",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-04",
+              "opponent": "أودينيزي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "فيورنتينا",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "ميلان",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 2,
+          "draws": 2,
+          "away_wins": 1,
+          "avg_goals": 1.8,
+          "btts_rate": 40,
+          "over_15_rate": 60,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2025,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-03-16",
+              "home_name": "يوفنتوس",
+              "away_name": "إنتر ميلان",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2025-10-27",
+              "home_name": "إنتر ميلان",
+              "away_name": "يوفنتوس",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2025-04-06",
+              "home_name": "يوفنتوس",
+              "away_name": "إنتر ميلان",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-02-14",
+              "home_name": "إنتر ميلان",
+              "away_name": "يوفنتوس",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-01-05",
+              "home_name": "يوفنتوس",
+              "away_name": "إنتر ميلان",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 83,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "الصلابة الدفاعية للطرفين (معدل استقبال 0.6) ومواجهات 1.8 هدف ترجح -3.5 بقوة."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 78,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "إنتر لم يخسر على ملعبه في آخر 5 مباريات مع تنظيم دفاعي متماسك."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 66,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "مواجهة متوازنة لكن معدل الأهداف المنخفض يخفض الثقة نسبياً."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 58,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "3 من أصل 5 مواجهات مباشرة شهدت عدم تسجيل أحد الفريقين أو التعادل السلبي."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 54,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "يوفنتوس صعب المراس خارج أرضه ولم يخسر في آخر 5 رحلات."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 46,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية طفيفة للإنتر على ملعبه في مباراة قليلة الفرص."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 42,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تحفظ يوفنتوس الدفاعي خارج الأرض يقلل فرص تسجيل الطرفين."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 37,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "متوسط 1.8 هدف في المواجهات الأخيرة يجعل تجاوز 2.5 غير مرجح."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 32,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل احتمال معتبر في ديربي إيطاليا نظراً لكثرة التعادلات الأخيرة."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 22,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "خيار أقل ترجيحاً مع قوة إنتر في جوزيبي مياتزا."
+        }
+      ],
+      "ai_summary_ar": "ديربي إيطالي دفاعي بامتياز؛ أقل من 3.5 هدف هو الخيار الأكثر اتساقاً مع السجل الحديث.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 83,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "الصلابة الدفاعية للطرفين (معدل استقبال 0.6) ومواجهات 1.8 هدف ترجح -3.5 بقوة."
+      }
+    },
+    {
+      "id": "mock-1006",
+      "kickoff": "2026-12-20T19:30:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 61,
+        "name": "Ligue 1",
+        "name_ar": "الدوري الفرنسي",
+        "country": "France",
+        "logo": "",
+        "priority": 8
+      },
+      "home": {
+        "id": 85,
+        "name": "Paris Saint Germain",
+        "name_ar": "باريس سان جيرمان",
+        "logo": ""
+      },
+      "away": {
+        "id": 81,
+        "name": "Marseille",
+        "name_ar": "مارسيليا",
+        "logo": ""
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 2.15,
+        "xg_away": 1.05,
+        "xg_total": 3.2,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "D",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.5,
+          "weighted_ga": 0.9,
+          "avg_gf": 2.5,
+          "avg_ga": 0.9,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "ليل",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "موناكو",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "نيس",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "رين",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "ليون",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 2.7,
+          "weighted_ga": 0.7,
+          "avg_gf": 2.7,
+          "avg_ga": 0.7,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "ليل",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "نيس",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "رين",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-15",
+              "opponent": "تولوز",
+              "venue": "H",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-02",
+              "opponent": "لانس",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "L",
+            "W",
+            "D",
+            "L"
+          ],
+          "weighted_gf": 1.5,
+          "weighted_ga": 1.5,
+          "avg_gf": 1.5,
+          "avg_ga": 1.5,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 7,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "ليون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "موناكو",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "نانت",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "ليل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "نيس",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "D",
+            "L",
+            "W",
+            "L"
+          ],
+          "weighted_gf": 1.0,
+          "weighted_ga": 1.8,
+          "avg_gf": 1.0,
+          "avg_ga": 1.8,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 4,
+          "recent_matches": [
+            {
+              "date": "2026-12-08",
+              "opponent": "موناكو",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "ليل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "نيس",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-03",
+              "opponent": "مونبلييه",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-21",
+              "opponent": "ستراسبورغ",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 4,
+          "home_wins": 3,
+          "draws": 0,
+          "away_wins": 1,
+          "avg_goals": 2.75,
+          "btts_rate": 50,
+          "over_15_rate": 75,
+          "age_warning": true,
+          "stale_count": 2,
+          "oldest_year": 2023,
+          "age_note_ar": "تنبيه: 2 من أصل 4 مواجهات مباشرة أقدم من سنتين (بعضها يعود إلى 2023).",
+          "matches": [
+            {
+              "date": "2026-02-22",
+              "home_name": "باريس سان جيرمان",
+              "away_name": "مارسيليا",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-10-18",
+              "home_name": "مارسيليا",
+              "away_name": "باريس سان جيرمان",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2024-03-31",
+              "home_name": "مارسيليا",
+              "away_name": "باريس سان جيرمان",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": true
+            },
+            {
+              "date": "2023-09-24",
+              "home_name": "باريس سان جيرمان",
+              "away_name": "مارسيليا",
+              "home_goals": 3,
+              "away_goals": 0,
+              "is_old": true
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 3
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 84,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "باريس سان جيرمان قوي جداً على ملعبه (2.7 هدف) أمام معاناة مارسيليا خارجياً."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 82,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل التهديفي المتوقع 3.2 هدف رغم تنبيه قدم جزء من مواجهات H2H."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 65,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية باريس واضحة لكن الكلاسيكو الفرنسي يشهد أحياناً تقلبات."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 63,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القوة الهجومية لأصحاب الأرض تدعم تجاوز هدفين بدرجة متوسطة."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 58,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "إحصائيات الكلاسيكو الحديثة تشير لسقف 3 أهداف في اغلب اللقاءات."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 51,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تذبذب مارسيليا هجومياً خارج أرضه يبقي الاحتمال متقارباً."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 49,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "قدرة باريس على نظافة الشباك تقترب من 50%."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 35,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "خيار منخفض الترجيح قياساً بنتائج مارسيليا خارج الديار."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 19,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "نادراً ما تنتهي مواجهات الفريقين بالتعادل مؤخراً."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 16,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمالية ضعيفة نسبياً خارج حديقة الأمراء."
+        }
+      ],
+      "ai_summary_ar": "كلاسيكو فرنسا يرجح كفة باريس (1X)، مع تنبيه بأن نصف بيانات المواجهات المباشرة أقدم من سنتين.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "double_chance_1x",
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 84,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "باريس سان جيرمان قوي جداً على ملعبه (2.7 هدف) أمام معاناة مارسيليا خارجياً."
+      }
+    },
+    {
+      "id": "mock-1007",
+      "kickoff": "2026-12-20T17:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 233,
+        "name": "Egyptian Premier League",
+        "name_ar": "الدوري المصري الممتاز",
+        "country": "Egypt",
+        "logo": "",
+        "priority": 10
+      },
+      "home": {
+        "id": 1029,
+        "name": "Al Ahly",
+        "name_ar": "الأهلي المصري",
+        "logo": ""
+      },
+      "away": {
+        "id": 1030,
+        "name": "Pyramids",
+        "name_ar": "بيراميدز",
+        "logo": ""
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.48,
+        "xg_away": 1.02,
+        "xg_total": 2.5,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "D",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 1.9,
+          "weighted_ga": 0.7,
+          "avg_gf": 1.9,
+          "avg_ga": 0.7,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "المصري",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-09",
+              "opponent": "فيوتشر",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "الزمالك",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "سموحة",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-18",
+              "opponent": "إنبي",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "D",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.0,
+          "weighted_ga": 0.6,
+          "avg_gf": 2.0,
+          "avg_ga": 0.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "المصري",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "الزمالك",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "سموحة",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-11",
+              "opponent": "الإسماعيلي",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-29",
+              "opponent": "البنك الأهلي",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "D",
+            "W",
+            "L",
+            "W"
+          ],
+          "weighted_gf": 1.5,
+          "weighted_ga": 1.0,
+          "avg_gf": 1.5,
+          "avg_ga": 1.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 10,
+          "recent_matches": [
+            {
+              "date": "2026-12-18",
+              "opponent": "سيراميكا",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "طلائع الجيش",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "الاتحاد",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "الزمالك",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "المقاولون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "L",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 1.1,
+          "weighted_ga": 1.1,
+          "avg_gf": 1.1,
+          "avg_ga": 1.1,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 8,
+          "recent_matches": [
+            {
+              "date": "2026-12-11",
+              "opponent": "طلائع الجيش",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "الزمالك",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-13",
+              "opponent": "فاركو",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "المصري",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "الجونة",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 2,
+          "draws": 2,
+          "away_wins": 1,
+          "avg_goals": 2.4,
+          "btts_rate": 60,
+          "over_15_rate": 80,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2025,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-05-14",
+              "home_name": "بيراميدز",
+              "away_name": "الأهلي المصري",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2026-01-26",
+              "home_name": "الأهلي المصري",
+              "away_name": "بيراميدز",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-07-22",
+              "home_name": "بيراميدز",
+              "away_name": "الأهلي المصري",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2025-07-12",
+              "home_name": "الأهلي المصري",
+              "away_name": "بيراميدز",
+              "home_goals": 3,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-03-04",
+              "home_name": "الأهلي المصري",
+              "away_name": "بيراميدز",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": true,
+            "days_rest": 2
+          },
+          "any": true
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 80,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "استقرار الأهلي دفاعياً وتعب بيراميدز البدني (يومين راحة) يدعمان 1X."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "طبيعة مواجهات القمة في الدوري المصري تميل للانضباط والتوازن التكتيكي."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 70,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "4 من آخر 5 مواجهات مباشرة شهدت هدفين أو أكثر."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 53,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "التكافؤ النسبي يدعم تسجيل الطرفين لكن الإجهاد قد يحد من بيراميدز."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 51,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "بيراميدز خصم عنيد لكنه يخوض اللقاء بفترة راحة قصيرة."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 49,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية الأرض للأهلي مع تفوق طفيف في الاستقرار الدفاعي."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 47,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "قيمة متقاربة جداً تعتمد على إيقاع الشوط الأول."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 44,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التحفظ التكتيكي يقلص احتمالية تجاوز هدفين."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 28,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل حاضر في مواجهتين من آخر 5 لقاءات بين الفريقين."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 23,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "فوز بيراميدز خارجياً أقل ترجيحاً مع ضغط الجدول."
+        }
+      ],
+      "ai_summary_ar": "قمة مصرية متوازنة يرجح فيها استقرار الأهلي (1X) مع تنبيه إجهاد لبيراميدز.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "double_chance_1x",
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 80,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "استقرار الأهلي دفاعياً وتعب بيراميدز البدني (يومين راحة) يدعمان 1X."
+      }
+    },
+    {
+      "id": "mock-1008",
+      "kickoff": "2026-12-20T12:00:00Z",
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "England",
+        "logo": "",
+        "priority": 4
+      },
+      "home": {
+        "id": 50,
+        "name": "Manchester City",
+        "name_ar": "مانشستر سيتي",
+        "logo": ""
+      },
+      "away": {
+        "id": 49,
+        "name": "Chelsea",
+        "name_ar": "تشيلسي",
+        "logo": ""
+      },
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "stats": {
+        "xg_home": 2.04,
+        "xg_away": 1.18,
+        "xg_total": 3.22,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.5,
+          "weighted_ga": 0.9,
+          "avg_gf": 2.5,
+          "avg_ga": 0.9,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "برايتون",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "أستون فيلا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-26",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "إيفرتون",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.8,
+          "weighted_ga": 0.7,
+          "avg_gf": 2.8,
+          "avg_ga": 0.7,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 15,
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "أستون فيلا",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "إيفرتون",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-06",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "وست هام",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "L",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.6,
+          "weighted_ga": 1.3,
+          "avg_gf": 1.6,
+          "avg_ga": 1.3,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 8,
+          "recent_matches": [
+            {
+              "date": "2026-12-15",
+              "opponent": "برينتفورد",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "ليفربول",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "وولفرهامبتون",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-16",
+              "opponent": "أرسنال",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "L",
+            "D",
+            "L",
+            "W"
+          ],
+          "weighted_gf": 1.3,
+          "weighted_ga": 1.5,
+          "avg_gf": 1.3,
+          "avg_ga": 1.5,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 7,
+          "recent_matches": [
+            {
+              "date": "2026-12-08",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "ليفربول",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-12",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "برايتون",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-19",
+              "opponent": "بورنموث",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 3,
+          "draws": 2,
+          "away_wins": 0,
+          "avg_goals": 3.0,
+          "btts_rate": 80,
+          "over_15_rate": 100,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2024,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-04-18",
+              "home_name": "تشيلسي",
+              "away_name": "مانشستر سيتي",
+              "home_goals": 1,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-11-12",
+              "home_name": "مانشستر سيتي",
+              "away_name": "تشيلسي",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-02-25",
+              "home_name": "مانشستر سيتي",
+              "away_name": "تشيلسي",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2024-08-18",
+              "home_name": "تشيلسي",
+              "away_name": "مانشستر سيتي",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2024-02-17",
+              "home_name": "مانشستر سيتي",
+              "away_name": "تشيلسي",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 4
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 5
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 87,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المواجهات المباشرة الخمس الأخيرة كلها انتهت بهدفين على الأقل بمعدل 3 أهداف."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 84,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "سيتي لم يخسر أمام تشيلسي في آخر 5 مواجهات وفاز بآخر 5 مباريات على ملعبه."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 71,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "معدل تسجيل تشيلسي يبقي احتمال هز شباك الطرفين مرتفعاً نسبياً."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 66,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القوة الهجومية لأصحاب الأرض (2.8 هدف) تدعم خيار +2.5."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 60,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تفوق واضح للسيتي على ملعب الاتحاد لكن تشيلسي يمتلك تحولات سريعة."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 55,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "انضباط المباريات الكبرى يبقي النتيجة غالباً دون 4 أهداف."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 36,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تشيلسي لم ينتصر على سيتي في آخر 5 مواجهات."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 29,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "صعوبة الحفاظ على نظافة الشباك أمام خط هجوم الطرفين."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 22,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمال التعادل محدود مقارنة بأفضلية المضيف."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 18,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "سيناريو أقل ترجيحاً وفق السجل الحديث."
+        }
+      ],
+      "ai_summary_ar": "مباراة انتهت بنتيجة 2-1 لصالح مانشستر سيتي لتتحقق احتمالات +1.5 و1X وكلا الفريقين يسجل.",
+      "ai_validated": true,
+      "top_pick": {
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 87,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "المواجهات المباشرة الخمس الأخيرة كلها انتهت بهدفين على الأقل بمعدل 3 أهداف."
+      }
+    }
+  ]
+}
