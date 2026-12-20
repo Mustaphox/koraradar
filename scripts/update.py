@@ -813,6 +813,7 @@ class ApiFootballProvider(BaseFootballProvider):
             pass
         return event_id, parsed
 
+
     def compute_discipline_stats(
         self,
         match_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]],
@@ -1137,6 +1138,7 @@ class FootballDataOrgProvider(BaseFootballProvider):
         except Exception:
             pass
         return event_id, parsed
+
 
 
     def compute_discipline_stats(
@@ -1595,6 +1597,111 @@ class EspnSoccerProvider(BaseFootballProvider):
         except Exception:
             pass
         return event_id, parsed
+
+    def _fetch_live_actual_stats(self, match_id: str, slug: str, home_id: int, away_id: int, is_final: bool) -> Tuple[str, Optional[Dict[str, Any]]]:
+        """Fetch live or final actual match stats (corners, yellow/red cards, shots on target, possession)."""
+        event_id = str(match_id).replace("espn-", "").strip()
+        if not event_id.isdigit():
+            return match_id, None
+        url = f"{self.BASE_URL}/{slug}/summary?event={event_id}"
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=14)
+            teams = (body.get("boxscore") or {}).get("teams") or []
+            if not teams:
+                return match_id, None
+            by_tid: Dict[int, Dict[str, Any]] = {}
+            for t_entry in teams:
+                tid = int((t_entry.get("team") or {}).get("id") or 0)
+                if not tid:
+                    continue
+                stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
+                by_tid[tid] = stat_map
+
+            h_s = by_tid.get(int(home_id)) or {}
+            a_s = by_tid.get(int(away_id)) or {}
+            if not h_s and not a_s:
+                return match_id, None
+
+            def num(m: Dict[str, Any], k: str) -> Optional[int]:
+                v = parse_stat_num(m.get(k))
+                return int(round(v)) if v is not None else None
+
+            def flt(m: Dict[str, Any], k: str) -> Optional[float]:
+                v = parse_stat_num(m.get(k))
+                return round(v, 1) if v is not None else None
+
+            ch, ca = num(h_s, "wonCorners"), num(a_s, "wonCorners")
+            yh, ya = num(h_s, "yellowCards"), num(a_s, "yellowCards")
+            rh, ra = num(h_s, "redCards"), num(a_s, "redCards")
+            soth, sota = num(h_s, "shotsOnTarget"), num(a_s, "shotsOnTarget")
+            posh, posa = flt(h_s, "possessionPct"), flt(a_s, "possessionPct")
+
+            if all(v is None for v in (ch, ca, yh, ya, soth, sota, posh, posa)):
+                return match_id, None
+
+            return match_id, {
+                "is_final": is_final,
+                "corners_home": ch,
+                "corners_away": ca,
+                "corners_total": (ch + ca) if (ch is not None and ca is not None) else None,
+                "yellow_home": yh,
+                "yellow_away": ya,
+                "yellow_total": (yh + ya) if (yh is not None and ya is not None) else None,
+                "red_home": rh,
+                "red_away": ra,
+                "shots_on_target_home": soth,
+                "shots_on_target_away": sota,
+                "possession_home": posh,
+                "possession_away": posa,
+            }
+        except Exception:
+            return match_id, None
+
+    def enrich_actual_match_stats(self, matches: List[Dict[str, Any]]) -> int:
+        """Concurrently fetch real live/final corners, cards, shots & possession for live/finished matches."""
+        jobs = []
+        for m in matches:
+            st = m.get("status")
+            if st not in {"live", "finished"}:
+                continue
+            existing = m.get("actual_stats") or {}
+            # Skip already-locked final boxscores to keep hourly updates ultra-fast
+            if st == "finished" and existing.get("is_final") and existing.get("corners_total") is not None:
+                continue
+            slug = (m.get("league") or {}).get("id") or "eng.1"
+            if not isinstance(slug, str) or "." not in slug:
+                slug = "eng.1"
+            jobs.append((m, slug, st == "finished"))
+
+        if not jobs:
+            return 0
+
+        print(f"[info] Fetching live/final corners, cards & goals stats for {len(jobs)} matches...")
+        by_mid = {m["id"]: m for m, _, _ in jobs}
+        fetched = 0
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            futs = [
+                pool.submit(
+                    self._fetch_live_actual_stats,
+                    m["id"],
+                    slug,
+                    (m.get("home") or {}).get("id", 0),
+                    (m.get("away") or {}).get("id", 0),
+                    is_final,
+                )
+                for m, slug, is_final in jobs
+            ]
+            for fut in as_completed(futs):
+                mid, stats_obj = fut.result()
+                if stats_obj and mid in by_mid:
+                    by_mid[mid]["actual_stats"] = stats_obj
+                    self.quota.record(1)
+                    fetched += 1
+
+        # Grade special markets (corners/cards) cleanly on finished matches
+        for m in matches:
+            grade_special_markets_on_match(m)
+        return fetched
 
     def compute_discipline_stats(
         self,
@@ -3995,6 +4102,8 @@ def run_heavy_mode(
     # Enrich all ESPN matches concurrently with REAL corners & yellow cards averages + probabilities
     if isinstance(provider, EspnSoccerProvider) and espn_discipline_items:
         provider.compute_discipline_stats(espn_discipline_items, sample_per_team=4)
+        # Also pull actual live/final match boxscores for any match already live or finished today
+        provider.enrich_actual_match_stats(processed_matches)
 
     if selected and not processed_matches:
         raise RuntimeError(
@@ -4060,13 +4169,36 @@ def run_heavy_mode(
     }
 
 
+def grade_special_markets_on_match(m: Dict[str, Any]) -> None:
+    """Populate `hit: True/False` on corner & yellow card markets when final actual_stats exist."""
+    if m.get("status") != "finished":
+        return
+    act = m.get("actual_stats") or {}
+    c_tot = act.get("corners_total")
+    y_tot = act.get("yellow_total")
+    for p in m.get("special_markets") or []:
+        mk = p.get("market_key", "")
+        if mk == "corners_over_75" and c_tot is not None:
+            p["hit"] = c_tot >= 8
+        elif mk == "corners_over_85" and c_tot is not None:
+            p["hit"] = c_tot >= 9
+        elif mk == "corners_over_95" and c_tot is not None:
+            p["hit"] = c_tot >= 10
+        elif mk == "cards_over_25" and y_tot is not None:
+            p["hit"] = y_tot >= 3
+        elif mk == "cards_over_35" and y_tot is not None:
+            p["hit"] = y_tot >= 4
+        elif mk == "cards_over_45" and y_tot is not None:
+            p["hit"] = y_tot >= 5
+
+
 def run_light_mode(
     provider: BaseFootballProvider,
     date_str: str,
     prev_data: Dict[str, Any],
 ) -> Dict[str, Any]:
     now_iso = iso_utc()
-    print(f"[info] Running LIGHT UPDATE mode via {provider.name} (1 API request)...")
+    print(f"[info] Running HOURLY FULL-STATS UPDATE mode via {provider.name} (scores + goals + corners + cards)...")
     fixtures = provider.fetch_fixtures_by_date(date_str)
     by_id = {f["id"]: f for f in fixtures}
 
@@ -4084,6 +4216,11 @@ def run_light_mode(
             m["score"] = latest["score"]
             updated_count += 1
         merged.append(m)
+
+    # Fetch ALL live/final boxscore stats (corners, yellow/red cards, shots on target, possession)
+    stats_updated = 0
+    if isinstance(provider, EspnSoccerProvider):
+        stats_updated = provider.enrich_actual_match_stats(merged)
 
     coupons = refresh_coupon_statuses(prev_data.get("coupons") or [], merged)
     if not coupons and len(merged) >= 3:
@@ -4106,7 +4243,10 @@ def run_light_mode(
             "mode": "light",
             "is_sample_data": False,
             "provider": provider.name,
-            "note_ar": f"تحديث خفيف للنتائج والحالة ({updated_count} مباراة محدّثة بطلب API واحد).",
+            "note_ar": (
+                f"تحديث ساعي شامل: النتائج والأهداف ({updated_count} مباراة)"
+                + (f" وإحصاءات الركنيات والبطاقات ({stats_updated} مباراة)." if stats_updated else ".")
+            ),
             "quota": provider.quota.to_dict(),
             "learning_summary": learning_summary,
         }

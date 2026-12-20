@@ -278,8 +278,8 @@
 
   const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || [])];
 
-  // Exact market evaluator matching backend Python rules for auto-grading personal picks
-  function evalMarketOutcome(marketKey, hg, ag) {
+  // Exact market evaluator matching backend Python rules (goals, results, corners & yellow cards)
+  function evalMarketOutcome(marketKey, hg, ag, actualStats = null) {
     const tot = hg + ag;
     switch (marketKey) {
       case "home_win": return hg > ag;
@@ -292,7 +292,13 @@
       case "under_35": return tot <= 3;
       case "btts_yes": return hg > 0 && ag > 0;
       case "btts_no": return hg === 0 || ag === 0;
-      default: return null; // Corners/cards require boxscore stats -> manual toggle if rotated out
+      case "corners_over_75": return actualStats?.corners_total != null ? actualStats.corners_total >= 8 : null;
+      case "corners_over_85": return actualStats?.corners_total != null ? actualStats.corners_total >= 9 : null;
+      case "corners_over_95": return actualStats?.corners_total != null ? actualStats.corners_total >= 10 : null;
+      case "cards_over_25": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 3 : null;
+      case "cards_over_35": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 4 : null;
+      case "cards_over_45": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 5 : null;
+      default: return null;
     }
   }
 
@@ -317,7 +323,7 @@
       const p = m ? allMarkets(m).find((x) => x.market_key === marketKey) : null;
       if (!m || !p) { toast("تعذر إضافة الاختيار"); return; }
       const hit = (m.status === "finished" && m.score?.home != null && m.score?.away != null)
-        ? evalMarketOutcome(marketKey, +m.score.home, +m.score.away)
+        ? evalMarketOutcome(marketKey, +m.score.home, +m.score.away, m.actual_stats || null)
         : null;
       state.myPicks.unshift({
         id,
@@ -355,7 +361,7 @@
       if (!m || m.status !== "finished") continue;
       if (m.score?.home == null || m.score?.away == null) continue;
       const hg = +m.score.home, ag = +m.score.away;
-      const hit = evalMarketOutcome(pick.market_key, hg, ag);
+      const hit = evalMarketOutcome(pick.market_key, hg, ag, m.actual_stats || null);
       if (hit === null) continue;
       pick.status = hit ? "won" : "lost";
       pick.final_score = `${hg}-${ag}`;
@@ -529,8 +535,13 @@
       const t = top ? tier(top.probability) : "low";
       const hasScore = m.score && m.score.home != null && m.score.away != null;
       const xg = m.stats?.xg_total;
-      const cTot = m.stats?.corners?.available ? m.stats.corners.expected_total : null;
-      const yTot = m.stats?.cards?.available ? m.stats.cards.expected_total : null;
+      const act = m.actual_stats || null;
+      const cTot = act?.corners_total != null ? act.corners_total : (m.stats?.corners?.available ? m.stats.corners.expected_total : null);
+      const yTot = act?.yellow_total != null ? act.yellow_total : (m.stats?.cards?.available ? m.stats.cards.expected_total : null);
+      const cDisp = act?.corners_home != null && act?.corners_away != null ? `${act.corners_home}-${act.corners_away}` : (cTot != null ? Number(cTot).toFixed(1) : "—");
+      const yDisp = act?.yellow_home != null && act?.yellow_away != null ? `${act.yellow_home}-${act.yellow_away}` : (yTot != null ? Number(yTot).toFixed(1) : "—");
+      const cLbl = act?.corners_total != null ? "ركنيات فعلي" : "ركنيات";
+      const yLbl = act?.yellow_total != null ? "صفراء فعلي" : "بطاقات";
       const flags = [];
       if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
       if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
@@ -553,8 +564,8 @@
 
           <div class="mc-metrics-row">
             <span class="mc-metric">${ICO.target} xG <strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></span>
-            <span class="mc-metric c-sky">${ICO.flag} ركنيات <strong>${cTot != null ? Number(cTot).toFixed(1) : "—"}</strong></span>
-            <span class="mc-metric c-amber">${ICO.card} بطاقات <strong>${yTot != null ? Number(yTot).toFixed(1) : "—"}</strong></span>
+            <span class="mc-metric c-sky">${ICO.flag} ${cLbl} <strong>${cDisp}</strong></span>
+            <span class="mc-metric c-amber">${ICO.card} ${yLbl} <strong>${yDisp}</strong></span>
           </div>
 
           ${flags.length ? `<div class="mc-flags">${flags.join("")}</div>` : ""}
@@ -850,9 +861,10 @@
     });
 
     $("statsCardsGrid").innerHTML = sorted.map((m) => {
-      const st = stLabel(m), c = m.stats?.corners || {}, y = m.stats?.cards || {};
+      const st = stLabel(m), c = m.stats?.corners || {}, y = m.stats?.cards || {}, act = m.actual_stats || null;
       const cL = (m.special_markets || []).filter((x) => x.category === "corners").sort((a, b) => a.market_key.localeCompare(b.market_key));
       const yL = (m.special_markets || []).filter((x) => x.category === "cards").sort((a, b) => a.market_key.localeCompare(b.market_key));
+      const hitMark = (x) => x.hit === true ? " ✓" : x.hit === false ? " ✗" : "";
       return `
         <article class="stat-card">
           <div class="pair-head">
@@ -867,14 +879,14 @@
           </div>
           <div class="dual-stat-boxes">
             <div class="disc-box">
-              <div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.available ? c.expected_total : "—"}</strong></div>
+              <div class="disc-top"><span>${act?.corners_total != null ? "الركنيات (فعلي)" : "الركنيات المتوقعة"}</span><strong class="c-sky">${act?.corners_total != null ? `${act.corners_total} (${act.corners_home}-${act.corners_away})` : (c.available ? c.expected_total : "—")}</strong></div>
               ${c.available ? `<div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div>
-              <div class="disc-lines">${cL.map((l) => `<span class="line-tag prob-${tier(l.probability)}">${esc(l.short_ar)} · ${l.probability}%</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
+              <div class="disc-lines">${cL.map((l) => `<span class="line-tag ${l.hit === true ? "prob-high" : l.hit === false ? "prob-danger" : `prob-${tier(l.probability)}`}">${esc(l.short_ar)} · ${l.probability}%${hitMark(l)}</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
             </div>
             <div class="disc-box">
-              <div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.available ? y.expected_total : "—"}</strong></div>
+              <div class="disc-top"><span>${act?.yellow_total != null ? "الصفراء (فعلي)" : "البطاقات الصفراء"}</span><strong class="c-amber">${act?.yellow_total != null ? `${act.yellow_total} (${act.yellow_home}-${act.yellow_away})` : (y.available ? y.expected_total : "—")}</strong></div>
               ${y.available ? `<div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div>
-              <div class="disc-lines">${yL.map((l) => `<span class="line-tag prob-${tier(l.probability)}">${esc(l.short_ar)} · ${l.probability}%</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
+              <div class="disc-lines">${yL.map((l) => `<span class="line-tag ${l.hit === true ? "prob-high" : l.hit === false ? "prob-danger" : `prob-${tier(l.probability)}`}">${esc(l.short_ar)} · ${l.probability}%${hitMark(l)}</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
             </div>
           </div>
         </article>`;
@@ -1028,6 +1040,25 @@
       </div>
 
       ${alerts.length ? `<div class="modal-sec">${alerts.map((t) => `<div class="h2h-alert" style="background:var(--rose-soft);color:var(--rose);border-color:var(--rose-line)">${esc(t)}</div>`).join("")}</div>` : ""}
+
+      ${m.actual_stats ? (() => {
+        const a = m.actual_stats;
+        const bar = (lbl, hv, av, cls) => {
+          if (hv == null && av == null) return "";
+          const h = hv ?? 0, w = av ?? 0, tot = Math.max(1, h + w);
+          return `<div><div class="gbar-labels"><span>${h}</span><span>${lbl}</span><span>${w}</span></div><div class="dual-bar"><div class="b-track rtl-end"><div class="${cls}" style="width:${(h / tot) * 100}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${(w / tot) * 100}%"></div></div></div></div>`;
+        };
+        return `<div class="modal-sec">
+          <div class="modal-sec-head"><h3>إحصاءات المباراة الفعلية</h3><span class="chip-muted">${a.is_final ? "نهائي" : "مباشر"}</span></div>
+          <div class="goals-card">
+            ${bar("الركنيات", a.corners_home, a.corners_away, "b-fill-em")}
+            ${bar("البطاقات الصفراء", a.yellow_home, a.yellow_away, "b-fill-am")}
+            ${(a.red_home || a.red_away) ? bar("البطاقات الحمراء", a.red_home, a.red_away, "b-fill-am") : ""}
+            ${bar("التسديدات على المرمى", a.shots_on_target_home, a.shots_on_target_away, "b-fill-em")}
+            ${a.possession_home != null ? bar("الاستحواذ %", a.possession_home, a.possession_away, "b-fill-em") : ""}
+          </div>
+        </div>`;
+      })() : ""}
 
       ${(c.available || y.available) ? `
         <div class="modal-sec">
