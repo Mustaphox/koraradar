@@ -1,0 +1,22 @@
+{
+  "name": "رادار الكرة — احتمالات المباريات",
+  "short_name": "رادار الكرة",
+  "description": "منصة إحصائية حديثة لعرض احتمالات مباريات كرة القدم، الركنيات، البطاقات الصفراء، والكوبونات الذكية بتحديث يومي آلي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b111c",
+  "theme_color": "#0b111c",
+  "orientation": "portrait-primary",
+  "categories": ["sports", "utilities"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -881,7 +881,33 @@
     document.body.style.overflow = "";
   }
 
-  function switchView(v) {
+  function injectSportsEventsSchema(matches) {
+    try {
+      const old = document.getElementById("dynamicEventsLd");
+      if (old) old.remove();
+      const events = (matches || []).slice(0, 12).map((m) => ({
+        "@type": "SportsEvent",
+        name: `${m.home?.name_ar || ""} ضد ${m.away?.name_ar || ""}`,
+        sport: "Soccer",
+        startDate: m.kickoff || undefined,
+        eventStatus: m.status === "finished"
+          ? "https://schema.org/EventCompleted"
+          : m.status === "postponed"
+            ? "https://schema.org/EventPostponed"
+            : "https://schema.org/EventScheduled",
+        homeTeam: { "@type": "SportsTeam", name: m.home?.name_ar || m.home?.name || "" },
+        awayTeam: { "@type": "SportsTeam", name: m.away?.name_ar || m.away?.name || "" },
+      }));
+      if (!events.length) return;
+      const sc = document.createElement("script");
+      sc.type = "application/ld+json";
+      sc.id = "dynamicEventsLd";
+      sc.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": events });
+      document.head.appendChild(sc);
+    } catch { /* ignore schema errors */ }
+  }
+
+  function switchView(v, updateHash = true) {
     state.view = v;
     const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
     Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
@@ -889,6 +915,15 @@
     const info = PAGES[v] || PAGES.matches;
     $("activePageTitle").textContent = info.title;
     $("activePageSubtitle").textContent = info.sub;
+    document.title = v === "matches"
+      ? "رادار الكرة | احتمالات مباريات اليوم والركنيات والكوبونات"
+      : `${info.title} | رادار الكرة`;
+    if (updateHash) {
+      const targetHash = `#${v}`;
+      if (window.location.hash !== targetHash) {
+        try { history.replaceState(null, "", targetHash); } catch { /* ignore */ }
+      }
+    }
     document.querySelectorAll(".nav-link[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
     if (!isDesktop()) closeMobileSidebar();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1043,6 +1078,9 @@
     try {
       state.data = await loadData();
       renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderStats(); renderTrack(); renderFavorites();
+      injectSportsEventsSchema(state.data.matches);
+      const initialHash = (window.location.hash || "").replace("#", "");
+      if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
     } catch (e) {
       console.error(e);
       $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;

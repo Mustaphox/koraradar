@@ -46,9 +46,11 @@ jobs:
           mkdir -p _site/data
           cp -r public/. _site/
           cp data/today_matches.json _site/data/today_matches.json
-          # Auto cache-bust CSS & JS using commit SHA so browsers never mix old CSS with new HTML
+          # Auto cache-bust CSS, JS & favicon using commit SHA so browsers never mix stale assets
           SHORT_SHA="${GITHUB_SHA::8}"
+          TODAY_UTC="$(date -u +%Y-%m-%d)"
           sed -i "s|styles\.css[^\"']*|styles.css?v=${SHORT_SHA}|g; s|app\.js[^\"']*|app.js?v=${SHORT_SHA}|g; s|favicon\.svg[^\"']*|favicon.svg?v=${SHORT_SHA}|g" _site/index.html
+          sed -i "s|<lastmod>[^<]*</lastmod>|<lastmod>${TODAY_UTC}</lastmod>|g" _site/sitemap.xml
           touch _site/.nojekyll
 
       - name: Verify staged artifact has valid JSON and no secrets
