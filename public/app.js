@@ -11,6 +11,7 @@
     collapsed: "kora_radar_sidebar_collapsed",
     favMatches: "kora_radar_fav_matches",
     favPicks: "kora_radar_fav_picks",
+    favCoupons: "kora_radar_fav_coupons",
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
@@ -18,9 +19,10 @@
   const PAGES = {
     matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
     "top-picks": { title: "أقوى الاحتمالات", sub: "تصفية تفاعلية عبر جميع الأسواق والمباريات" },
+    coupons: { title: "الكوبونات الذكية", sub: "3 كوبونات يومية محسوبة بدقة رياضية ومُراجَعة بالذكاء الاصطناعي" },
     stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
     track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
-    favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك المحفوظة تلقائياً في متصفحك" },
+    favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك وكوبوناتك المحفوظة تلقائياً في متصفحك" },
   };
 
   const COLORS = ["#249e79", "#3b74c9", "#6f5ec0", "#bd5165", "#c78b32", "#288f9e", "#ad5481", "#5262b8"];
@@ -48,6 +50,7 @@
     bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
     clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.8l3.2 1.8"/></svg>`,
     spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
   };
 
   const state = {
@@ -65,6 +68,7 @@
     favTab: "matches",
     favMatches: readJson(STORE.favMatches, []),
     favPicks: readJson(STORE.favPicks, []),
+    favCoupons: readJson(STORE.favCoupons, []),
   };
 
   const $ = (id) => document.getElementById(id);
@@ -189,11 +193,67 @@
   const pickKey = (mid, mk) => `${mid}::${mk}`;
   const isFavMatch = (mid) => state.favMatches.includes(mid);
   const isFavPick = (mid, mk) => state.favPicks.includes(pickKey(mid, mk));
+  const couponSaveKey = (c) => `${state.data?.meta?.date || "today"}::${c.id}`;
+  const isFavCoupon = (c) => state.favCoupons.some((x) => x.key === couponSaveKey(c));
   function updateFavCount() {
-    const n = state.favMatches.length + state.favPicks.length;
+    const n = state.favMatches.length + state.favPicks.length + state.favCoupons.length;
     $("favCountBadge").textContent = String(n);
     $("favCountBadge").hidden = n === 0;
     $("sideCountFavs").textContent = String(n);
+  }
+  function toggleFavCoupon(cid) {
+    const c = (state.data?.coupons || []).find((x) => x.id === cid);
+    if (!c) return;
+    const k = couponSaveKey(c);
+    const idx = state.favCoupons.findIndex((x) => x.key === k);
+    if (idx >= 0) {
+      state.favCoupons.splice(idx, 1);
+      toast("أُزيل الكوبون من المفضلة");
+    } else {
+      state.favCoupons.unshift({
+        key: k,
+        id: c.id,
+        title_ar: c.title_ar,
+        date: state.data?.meta?.date || "",
+        match_count: c.match_count,
+        average_probability: c.average_probability,
+        combined_probability: c.combined_probability,
+        picks_text: (c.picks || []).map((p) => `${p.home_name_ar} × ${p.away_name_ar} (${p.market_short_ar})`).join(" | "),
+      });
+      toast("حُفظ الكوبون في المفضلة");
+    }
+    writeJson(STORE.favCoupons, state.favCoupons);
+    updateFavCount();
+    renderCoupons();
+    renderFavorites();
+  }
+  function copyCouponText(cid) {
+    const c = (state.data?.coupons || []).find((x) => x.id === cid);
+    if (!c) return;
+    const lines = [
+      `🎯 ${c.title_ar} (${c.badge_ar}) — رادار الكرة`,
+      `📅 ${fmtDate(state.data?.meta?.date || state.data?.meta?.last_updated)}`,
+      ...((c.picks || []).map((p, i) => `${i + 1}. ${p.home_name_ar} × ${p.away_name_ar} | ${p.market_short_ar} (${p.probability}%) | ${fmtTime(p.kickoff)}`)),
+      `📊 متوسط النسبة: ${c.average_probability}% | النسبة المجمّعة الحقيقية: ${c.combined_probability}%`,
+      `ℹ️ ${c.summary_ar}`,
+      "ملاحظة: احتمالات إحصائية تاريخية وليست ضماناً للنتائج.",
+    ];
+    const txt = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast("تم نسخ الكوبون بنجاح")).catch(() => fallbackCopy(txt));
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt) {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("تم نسخ الكوبون بنجاح"); } catch { toast("تعذر النسخ التلقائي"); }
+    document.body.removeChild(ta);
   }
   function toggleFavMatch(mid) {
     const i = state.favMatches.indexOf(mid);
@@ -304,6 +364,7 @@
     $("kpiAvgCards").textContent = avgY;
 
     $("sideCountMatches").textContent = String(matches.length);
+    $("sideCountCoupons").textContent = String((state.data.coupons || []).length);
     $("sideCountStats").textContent = String(cArr.length);
     $("sideTrackRate").textContent = r80;
     $("sideStatLeagues").textContent = String(leagues);
@@ -471,6 +532,103 @@
     }).join("");
   }
 
+  function renderCoupons() {
+    const coupons = state.data.coupons || [];
+    $("sideCountCoupons").textContent = String(coupons.length);
+    const tr = state.data.track_record || {};
+    const cTot = Number(tr.coupons_total || 0);
+    const cHits = Number(tr.coupons_hits || 0);
+    const cPill = $("couponsTrackPill");
+    if (cTot > 0) {
+      cPill.hidden = false;
+      cPill.textContent = `سجل الكوبونات: ${cHits}/${cTot} (${Number(tr.coupons_hit_rate || 0).toFixed(0)}%)`;
+    } else {
+      cPill.hidden = true;
+    }
+
+    if (!coupons.length) {
+      $("couponsGrid").innerHTML = "";
+      $("couponsEmpty").hidden = false;
+      return;
+    }
+    $("couponsEmpty").hidden = true;
+
+    $("couponsGrid").innerHTML = coupons.map((c) => {
+      const saved = isFavCoupon(c);
+      const countLbl = c.match_count === 3 ? "3 مباريات" : `${c.match_count} مباريات`;
+      const stTxt = c.status === "won" ? "ناجح" : c.status === "lost" ? "لم يتحقق" : c.status === "live" ? "جارٍ الآن" : "قيد الانتظار";
+      const stCls = c.status === "won" ? "prob-high" : c.status === "lost" ? "prob-danger" : c.status === "live" ? "prob-med" : "prob-low";
+
+      return `
+        <article class="coupon-card type-${esc(c.id)}">
+          <div class="coupon-head">
+            <div class="coupon-title-wrap">
+              <div class="coupon-title-row">
+                <h3>${esc(c.title_ar)}</h3>
+                <span class="coupon-type-badge ${esc(c.id)}">${esc(c.badge_ar)}</span>
+              </div>
+              <div class="coupon-meta-badges">
+                <span>${esc(countLbl)}</span>
+                <span>·</span>
+                <span class="conf-tag conf-${esc(c.confidence)}">${esc(c.confidence_ar)}</span>
+                ${c.ai_validated ? `<span>· مُراجَع بـ Gemini</span>` : ""}
+              </div>
+            </div>
+            <span class="conf-tag ${stCls}">${stTxt}</span>
+          </div>
+
+          <p class="coupon-reason">${esc(c.summary_ar)}</p>
+
+          <div class="coupon-kpis">
+            <div class="coupon-kpi">
+              <span>متوسط النسبة</span>
+              <strong class="c-sky">${Number(c.average_probability).toFixed(1)}%</strong>
+            </div>
+            <div class="coupon-kpi">
+              <span>النسبة المجمّعة الحقيقية</span>
+              <strong class="${c.combined_probability >= 58 ? "c-emerald" : "c-amber"}">${Number(c.combined_probability).toFixed(1)}%</strong>
+            </div>
+          </div>
+
+          <div class="coupon-picks-list">
+            ${(c.picks || []).map((p) => {
+              const t = tier(p.probability);
+              const hitHtml = p.hit === true
+                ? `<span class="coupon-hit-mark hit" title="تحقق">✓</span>`
+                : p.hit === false
+                  ? `<span class="coupon-hit-mark miss" title="لم يتحقق">✗</span>`
+                  : "";
+              const pStatus = p.status === "live" ? "مباشر" : p.status === "finished" ? "انتهت" : fmtTime(p.kickoff);
+              return `
+                <div class="coupon-pick-row" data-open-match="${esc(p.match_id)}" role="button" tabindex="0">
+                  <div class="mini-pair">
+                    ${miniCrest({ name: p.home_name_ar, name_ar: p.home_name_ar, logo: p.home_logo })}
+                    ${miniCrest({ name: p.away_name_ar, name_ar: p.away_name_ar, logo: p.away_logo })}
+                  </div>
+                  <div class="coupon-pick-main">
+                    <div class="coupon-pick-teams">${esc(p.home_name_ar)} × ${esc(p.away_name_ar)}</div>
+                    <div class="coupon-pick-sub">
+                      <span>${esc(p.market_short_ar)}</span>
+                      <span>·</span>
+                      <span>${esc(pStatus)}</span>
+                    </div>
+                  </div>
+                  <div class="coupon-pick-right">
+                    <span class="prob-chip prob-${t}" style="padding:3px 8px;font-size:.8rem">${p.probability}%</span>
+                    ${hitHtml}
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+
+          <div class="coupon-actions">
+            <button class="coupon-action-btn primary" data-copy-coupon="${esc(c.id)}" type="button">${ICO.copy} نسخ الكوبون</button>
+            <button class="coupon-action-btn ${saved ? "saved" : ""}" data-fav-coupon="${esc(c.id)}" type="button">${ICO.star} ${saved ? "محفوظ" : "حفظ الكوبون"}</button>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
   function renderStats() {
     const items = (state.data.matches || []).filter((m) => m.stats?.corners?.available || m.stats?.cards?.available);
     $("statsCoverageText").textContent = `${items.length} من أصل ${(state.data.matches || []).length} مباراة`;
@@ -545,7 +703,7 @@
           ? `<div class="fav-item"><div class="fav-item-main" data-open-match="${esc(m.id)}"><div class="fav-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div><div class="fav-item-sub">${esc(m.league?.name_ar || "")} · ${esc(m.top_pick?.short_ar || "")} (${m.top_pick?.probability || 0}%)</div></div><button class="icon-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button></div>`
           : `<div class="fav-item"><div><div class="fav-item-title">مباراة سابقة</div><div class="fav-item-sub">${esc(id)}</div></div><button class="icon-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button></div>`;
       }).join("");
-    } else {
+    } else if (state.favTab === "picks") {
       if (!state.favPicks.length) {
         el.innerHTML = `<div class="empty-card glass-surface" style="grid-column:1/-1"><h3>لا توجد احتمالات محفوظة</h3><p>احفظ أي احتمال من صفحة أقوى الاحتمالات أو تفاصيل المباراة.</p></div>`;
         return;
@@ -558,6 +716,20 @@
           ? `<div class="fav-item"><div class="fav-item-main" data-open-match="${esc(m.id)}"><div class="fav-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div><div class="fav-item-sub">${esc(p.label_ar)} · ${p.probability}%</div></div><button class="icon-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button></div>`
           : `<div class="fav-item"><div><div class="fav-item-title">احتمال سابق</div><div class="fav-item-sub">${esc(mk)}</div></div><button class="icon-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button></div>`;
       }).join("");
+    } else {
+      if (!state.favCoupons.length) {
+        el.innerHTML = `<div class="empty-card glass-surface" style="grid-column:1/-1"><h3>لا توجد كوبونات محفوظة</h3><p>اضغط على زر "حفظ الكوبون" في صفحة الكوبونات الذكية.</p></div>`;
+        return;
+      }
+      el.innerHTML = state.favCoupons.map((fc) => `
+        <div class="fav-item">
+          <div class="fav-item-main" data-goto-coupons="1">
+            <div class="fav-item-title">${esc(fc.title_ar)} (${esc(fc.date)})</div>
+            <div class="fav-item-sub">متوسط ${fc.average_probability}% · مجمّعة ${fc.combined_probability}% · ${fc.match_count} مباريات</div>
+            <div class="fav-item-sub" style="margin-top:3px">${esc(fc.picks_text)}</div>
+          </div>
+          <button class="icon-btn" data-rm-fav-coupon="${esc(fc.key)}" type="button">✕</button>
+        </div>`).join("");
     }
   }
 
@@ -654,7 +826,7 @@
 
   function switchView(v) {
     state.view = v;
-    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
+    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
     Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
     $("heroBento").hidden = v !== "matches";
     const info = PAGES[v] || PAGES.matches;
@@ -750,8 +922,15 @@
     }));
     $("clearFavsBtn").addEventListener("click", () => {
       if (state.favTab === "matches") { state.favMatches = []; writeJson(STORE.favMatches, []); }
-      else { state.favPicks = []; writeJson(STORE.favPicks, []); }
-      updateFavCount(); renderFavorites(); renderMatches(); renderTopPicks(); toast("تم مسح القائمة");
+      else if (state.favTab === "picks") { state.favPicks = []; writeJson(STORE.favPicks, []); }
+      else { state.favCoupons = []; writeJson(STORE.favCoupons, []); }
+      updateFavCount(); renderFavorites(); renderMatches(); renderTopPicks(); renderCoupons(); toast("تم مسح القائمة");
+    });
+
+    $("couponsGrid").addEventListener("click", (e) => {
+      const cp = e.target.closest("[data-copy-coupon]"); if (cp) { copyCouponText(cp.dataset.copyCoupon); return; }
+      const fv = e.target.closest("[data-fav-coupon]"); if (fv) { toggleFavCoupon(fv.dataset.favCoupon); return; }
+      const o = e.target.closest("[data-open-match]"); if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
 
     $("matchesGrid").addEventListener("click", (e) => {
@@ -773,6 +952,8 @@
     $("favoritesPageBody").addEventListener("click", (e) => {
       const rmM = e.target.closest("[data-rm-fav-match]"); if (rmM) { toggleFavMatch(rmM.dataset.rmFavMatch); return; }
       const rmP = e.target.closest("[data-rm-fav-pick]"); if (rmP) { const [mid, mk] = rmP.dataset.rmFavPick.split("::"); toggleFavPick(mid, mk); return; }
+      const rmC = e.target.closest("[data-rm-fav-coupon]"); if (rmC) { state.favCoupons = state.favCoupons.filter((x) => x.key !== rmC.dataset.rmFavCoupon); writeJson(STORE.favCoupons, state.favCoupons); updateFavCount(); renderFavorites(); renderCoupons(); toast("أُزيل الكوبون من المفضلة"); return; }
+      const gc = e.target.closest("[data-goto-coupons]"); if (gc) { switchView("coupons"); return; }
       const o = e.target.closest("[data-open-match]"); if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
 
@@ -803,7 +984,7 @@
     updateFavCount(); bindEvents();
     try {
       state.data = await loadData();
-      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderStats(); renderTrack(); renderFavorites();
+      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderStats(); renderTrack(); renderFavorites();
     } catch (e) {
       console.error(e);
       $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;

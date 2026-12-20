@@ -81,6 +81,17 @@
             <span class="nav-pill emerald hide-collapsed" id="sideCountPicks">0</span>
           </button>
 
+          <button class="nav-link" data-view="coupons" type="button" title="الكوبونات الذكية">
+            <span class="nav-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 000-4V7z" />
+                <path d="M10 9l4 6M14 9h.01M10 15h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="nav-text hide-collapsed">الكوبونات</span>
+            <span class="nav-pill emerald hide-collapsed" id="sideCountCoupons">0</span>
+          </button>
+
           <button class="nav-link" data-view="stats" type="button" title="الركنيات والبطاقات">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -412,7 +423,29 @@
           </div>
         </section>
 
-        <!-- PAGE 3: Corners & Yellow Cards -->
+        <!-- PAGE 3: AI Smart Coupons (الكوبونات الذكية) -->
+        <section class="view-section" id="viewCoupons" hidden>
+          <div class="meta-strip">
+            <span class="meta-strip-dot"></span>
+            <span class="meta-strip-tag">الكوبونات الذكية</span>
+            <span class="meta-strip-text">النسبة المجمّعة هي حاصل الضرب الإحصائي الحقيقي للاحتمالات (وليست متوسطاً) — قراءات تاريخية وليست ضمانات.</span>
+            <span class="meta-strip-pill" id="couponsTrackPill" hidden>—</span>
+          </div>
+
+          <div class="coupons-grid" id="couponsGrid"></div>
+
+          <div class="empty-card glass-surface" id="couponsEmpty" hidden>
+            <div class="empty-svg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 000-4V7z" />
+              </svg>
+            </div>
+            <h3>لا تتوفر مباريات كافية لتكوين كوبونات اليوم</h3>
+            <p>يتطلب إنشاء الكوبونات الذكية وجود 3 مباريات مختلفة على الأقل في جدول اليوم.</p>
+          </div>
+        </section>
+
+        <!-- PAGE 4: Corners & Yellow Cards -->
         <section class="view-section" id="viewStats" hidden>
           <div class="filter-bar glass-surface">
             <div class="filter-top-row">
@@ -495,8 +528,9 @@
           <div class="filter-bar glass-surface">
             <div class="filter-top-row">
               <div class="segmented-control">
-                <button class="seg-btn active" data-fav-tab="matches" type="button">المباريات المحفوظة</button>
-                <button class="seg-btn" data-fav-tab="picks" type="button">الاحتمالات المحفوظة</button>
+                <button class="seg-btn active" data-fav-tab="matches" type="button">المباريات</button>
+                <button class="seg-btn" data-fav-tab="picks" type="button">الاحتمالات</button>
+                <button class="seg-btn" data-fav-tab="coupons" type="button">الكوبونات</button>
               </div>
               <button class="btn-soft" id="clearFavsBtn" type="button">مسح القائمة</button>
             </div>

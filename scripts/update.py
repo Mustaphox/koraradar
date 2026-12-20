@@ -783,6 +783,191 @@ class ApiFootballProvider(BaseFootballProvider):
         return matches[:limit]
 
 
+    def _fetch_single_boxscore(self, slug: str, event_id: str) -> Tuple[str, Dict[int, Dict[str, float]]]:
+        """Extract wonCorners & yellowCards per team_id from an ESPN completed match summary."""
+        url = f"{self.BASE_URL}/{slug}/summary?event={event_id}"
+        parsed: Dict[int, Dict[str, float]] = {}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=14)
+            teams = (body.get("boxscore") or {}).get("teams") or []
+            for t_entry in teams:
+                t_obj = t_entry.get("team") or {}
+                tid = int(t_obj.get("id") or 0)
+                if not tid:
+                    continue
+                stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
+                corners = parse_stat_num(stat_map.get("wonCorners"))
+                yellows = parse_stat_num(stat_map.get("yellowCards"))
+                if corners is not None or yellows is not None:
+                    parsed[tid] = {
+                        "corners": corners if corners is not None else -1.0,
+                        "yellows": yellows if yellows is not None else -1.0,
+                    }
+        except Exception:
+            pass
+        return event_id, parsed
+
+    def compute_discipline_stats(
+        self,
+        match_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]],
+        sample_per_team: int = 4,
+    ) -> None:
+        """
+        Concurrently fetch recent ESPN boxscores (corners & yellow cards) for all
+        enriched matches in parallel, caching by event ID to avoid duplicate requests.
+        Attaches `stats.corners`, `stats.cards`, and `special_markets` to each match.
+        """
+        jobs: Dict[str, str] = {}
+        for fx, h_rec, a_rec in match_items:
+            slug = fx.get("espn_slug") or "eng.1"
+            for rec in (h_rec[:sample_per_team], a_rec[:sample_per_team]):
+                for m in rec:
+                    eid = str(m.get("espn_event_id") or "")
+                    if eid and eid.isdigit() and eid not in self._boxscore_cache:
+                        jobs.setdefault(eid, m.get("espn_slug") or slug)
+
+        if jobs:
+            print(f"[info] Fetching {len(jobs)} recent match boxscores for corners & yellow cards...")
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                futures = [pool.submit(self._fetch_single_boxscore, sl, eid) for eid, sl in jobs.items()]
+                for fut in as_completed(futures):
+                    eid, parsed = fut.result()
+                    self._boxscore_cache[eid] = parsed
+                    self.quota.record(1)
+
+        def summarize_team(team_id: int, recent_list: List[Dict[str, Any]]) -> Dict[str, Any]:
+            cf: List[float] = []
+            ca: List[float] = []
+            yf: List[float] = []
+            ya: List[float] = []
+            for m in recent_list[:sample_per_team]:
+                eid = str(m.get("espn_event_id") or "")
+                bx = self._boxscore_cache.get(eid) or {}
+                if not bx:
+                    continue
+                own = bx.get(team_id)
+                opp = next((v for k, v in bx.items() if k != team_id), None)
+                if own:
+                    if own["corners"] >= 0:
+                        cf.append(own["corners"])
+                    if own["yellows"] >= 0:
+                        yf.append(own["yellows"])
+                if opp:
+                    if opp["corners"] >= 0:
+                        ca.append(opp["corners"])
+                    if opp["yellows"] >= 0:
+                        ya.append(opp["yellows"])
+            return {
+                "corners_sample": len(cf),
+                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
+                "yellows_sample": len(yf),
+                "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
+                "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+            }
+
+        for fx, h_rec, a_rec in match_items:
+            model_m = fx.get("_model_ref")
+            if not model_m:
+                continue
+            ht_id = fx["home"]["id"]
+            at_id = fx["away"]["id"]
+            hs = summarize_team(ht_id, h_rec)
+            as_ = summarize_team(at_id, a_rec)
+
+            special_markets: List[Dict[str, Any]] = []
+
+            # Corners expected totals & Poisson probabilities
+            corners_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["corners_for"] is not None and as_["corners_for"] is not None:
+                h_exp = ((hs["corners_for"] + (as_["corners_against"] if as_["corners_against"] is not None else hs["corners_for"])) / 2.0) * 1.04
+                a_exp = ((as_["corners_for"] + (hs["corners_against"] if hs["corners_against"] is not None else as_["corners_for"])) / 2.0) * 0.96
+                tot_c = clamp(h_exp + a_exp, 4.5, 16.0)
+                c_sample_ok = hs["corners_sample"] >= 3 and as_["corners_sample"] >= 3
+                corners_block = {
+                    "available": True,
+                    "expected_home": round(h_exp, 1),
+                    "expected_away": round(a_exp, 1),
+                    "expected_total": round(tot_c, 1),
+                    "home": {
+                        "sample": hs["corners_sample"],
+                        "avg_for": hs["corners_for"],
+                        "avg_against": hs["corners_against"],
+                    },
+                    "away": {
+                        "sample": as_["corners_sample"],
+                        "avg_for": as_["corners_for"],
+                        "avg_against": as_["corners_against"],
+                    },
+                }
+                for key, line in [("corners_over_75", 7.5), ("corners_over_85", 8.5), ("corners_over_95", 9.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_c, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and c_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المتوسط المتوقع {tot_c:.1f} ركنية ({fx['home']['name_ar']} {hs['corners_for']} • "
+                                f"{fx['away']['name_ar']} {as_['corners_for']} في آخر المباريات)."
+                            ),
+                        }
+                    )
+
+            # Yellow cards expected totals & Poisson probabilities
+            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
+                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
+                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
+                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
+                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
+                cards_block = {
+                    "available": True,
+                    "expected_home": round(hy_exp, 1),
+                    "expected_away": round(ay_exp, 1),
+                    "expected_total": round(tot_y, 1),
+                    "home": {
+                        "sample": hs["yellows_sample"],
+                        "avg_for": hs["yellows_for"],
+                        "avg_against": hs["yellows_against"],
+                    },
+                    "away": {
+                        "sample": as_["yellows_sample"],
+                        "avg_for": as_["yellows_for"],
+                        "avg_against": as_["yellows_against"],
+                    },
+                }
+                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
+                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
+                            ),
+                        }
+                    )
+
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
+            model_m["stats"]["corners"] = corners_block
+            model_m["stats"]["cards"] = cards_block
+            model_m["special_markets"] = special_markets
+
     def fetch_team_recent_matches(
         self,
         team_id: int,
@@ -923,6 +1108,191 @@ class FootballDataOrgProvider(BaseFootballProvider):
         matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
         return matches[:limit]
 
+    def _fetch_single_boxscore(self, slug: str, event_id: str) -> Tuple[str, Dict[int, Dict[str, float]]]:
+        """Extract wonCorners & yellowCards per team_id from an ESPN completed match summary."""
+        url = f"{self.BASE_URL}/{slug}/summary?event={event_id}"
+        parsed: Dict[int, Dict[str, float]] = {}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=14)
+            teams = (body.get("boxscore") or {}).get("teams") or []
+            for t_entry in teams:
+                t_obj = t_entry.get("team") or {}
+                tid = int(t_obj.get("id") or 0)
+                if not tid:
+                    continue
+                stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
+                corners = parse_stat_num(stat_map.get("wonCorners"))
+                yellows = parse_stat_num(stat_map.get("yellowCards"))
+                if corners is not None or yellows is not None:
+                    parsed[tid] = {
+                        "corners": corners if corners is not None else -1.0,
+                        "yellows": yellows if yellows is not None else -1.0,
+                    }
+        except Exception:
+            pass
+        return event_id, parsed
+
+
+    def compute_discipline_stats(
+        self,
+        match_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]],
+        sample_per_team: int = 4,
+    ) -> None:
+        """
+        Concurrently fetch recent ESPN boxscores (corners & yellow cards) for all
+        enriched matches in parallel, caching by event ID to avoid duplicate requests.
+        Attaches `stats.corners`, `stats.cards`, and `special_markets` to each match.
+        """
+        jobs: Dict[str, str] = {}
+        for fx, h_rec, a_rec in match_items:
+            slug = fx.get("espn_slug") or "eng.1"
+            for rec in (h_rec[:sample_per_team], a_rec[:sample_per_team]):
+                for m in rec:
+                    eid = str(m.get("espn_event_id") or "")
+                    if eid and eid.isdigit() and eid not in self._boxscore_cache:
+                        jobs.setdefault(eid, m.get("espn_slug") or slug)
+
+        if jobs:
+            print(f"[info] Fetching {len(jobs)} recent match boxscores for corners & yellow cards...")
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                futures = [pool.submit(self._fetch_single_boxscore, sl, eid) for eid, sl in jobs.items()]
+                for fut in as_completed(futures):
+                    eid, parsed = fut.result()
+                    self._boxscore_cache[eid] = parsed
+                    self.quota.record(1)
+
+        def summarize_team(team_id: int, recent_list: List[Dict[str, Any]]) -> Dict[str, Any]:
+            cf: List[float] = []
+            ca: List[float] = []
+            yf: List[float] = []
+            ya: List[float] = []
+            for m in recent_list[:sample_per_team]:
+                eid = str(m.get("espn_event_id") or "")
+                bx = self._boxscore_cache.get(eid) or {}
+                if not bx:
+                    continue
+                own = bx.get(team_id)
+                opp = next((v for k, v in bx.items() if k != team_id), None)
+                if own:
+                    if own["corners"] >= 0:
+                        cf.append(own["corners"])
+                    if own["yellows"] >= 0:
+                        yf.append(own["yellows"])
+                if opp:
+                    if opp["corners"] >= 0:
+                        ca.append(opp["corners"])
+                    if opp["yellows"] >= 0:
+                        ya.append(opp["yellows"])
+            return {
+                "corners_sample": len(cf),
+                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
+                "yellows_sample": len(yf),
+                "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
+                "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+            }
+
+        for fx, h_rec, a_rec in match_items:
+            model_m = fx.get("_model_ref")
+            if not model_m:
+                continue
+            ht_id = fx["home"]["id"]
+            at_id = fx["away"]["id"]
+            hs = summarize_team(ht_id, h_rec)
+            as_ = summarize_team(at_id, a_rec)
+
+            special_markets: List[Dict[str, Any]] = []
+
+            # Corners expected totals & Poisson probabilities
+            corners_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["corners_for"] is not None and as_["corners_for"] is not None:
+                h_exp = ((hs["corners_for"] + (as_["corners_against"] if as_["corners_against"] is not None else hs["corners_for"])) / 2.0) * 1.04
+                a_exp = ((as_["corners_for"] + (hs["corners_against"] if hs["corners_against"] is not None else as_["corners_for"])) / 2.0) * 0.96
+                tot_c = clamp(h_exp + a_exp, 4.5, 16.0)
+                c_sample_ok = hs["corners_sample"] >= 3 and as_["corners_sample"] >= 3
+                corners_block = {
+                    "available": True,
+                    "expected_home": round(h_exp, 1),
+                    "expected_away": round(a_exp, 1),
+                    "expected_total": round(tot_c, 1),
+                    "home": {
+                        "sample": hs["corners_sample"],
+                        "avg_for": hs["corners_for"],
+                        "avg_against": hs["corners_against"],
+                    },
+                    "away": {
+                        "sample": as_["corners_sample"],
+                        "avg_for": as_["corners_for"],
+                        "avg_against": as_["corners_against"],
+                    },
+                }
+                for key, line in [("corners_over_75", 7.5), ("corners_over_85", 8.5), ("corners_over_95", 9.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_c, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and c_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المتوسط المتوقع {tot_c:.1f} ركنية ({fx['home']['name_ar']} {hs['corners_for']} • "
+                                f"{fx['away']['name_ar']} {as_['corners_for']} في آخر المباريات)."
+                            ),
+                        }
+                    )
+
+            # Yellow cards expected totals & Poisson probabilities
+            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
+                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
+                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
+                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
+                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
+                cards_block = {
+                    "available": True,
+                    "expected_home": round(hy_exp, 1),
+                    "expected_away": round(ay_exp, 1),
+                    "expected_total": round(tot_y, 1),
+                    "home": {
+                        "sample": hs["yellows_sample"],
+                        "avg_for": hs["yellows_for"],
+                        "avg_against": hs["yellows_against"],
+                    },
+                    "away": {
+                        "sample": as_["yellows_sample"],
+                        "avg_for": as_["yellows_for"],
+                        "avg_against": as_["yellows_against"],
+                    },
+                }
+                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
+                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
+                            ),
+                        }
+                    )
+
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
+            model_m["stats"]["corners"] = corners_block
+            model_m["stats"]["cards"] = cards_block
+            model_m["special_markets"] = special_markets
 
 
 class EspnSoccerProvider(BaseFootballProvider):
@@ -1822,18 +2192,19 @@ def calculate_match_model(
 # ---------------------------------------------------------------------------
 # Gemini API Batched Structured JSON Enhancement
 # ---------------------------------------------------------------------------
-def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str) -> Tuple[bool, str]:
+def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str) -> Tuple[bool, str, Optional[List[Dict[str, Any]]]]:
     """
     Send ALL matches in ONE batched request to Gemini with Structured JSON Output.
     Gemini validates confidence levels, applies small bounded context adjustments (-4..+4),
-    and writes concise 1-sentence Arabic explanations. Never leaves raw math to the LLM.
+    writes concise 1-sentence Arabic explanations, AND suggests the 3 daily smart coupons.
+    Never leaves raw math to the LLM.
 
-    Returns (gemini_used, status_code_or_label).
+    Returns (gemini_used, status_code_or_label, ai_coupons_raw).
     """
     if not matches:
-        return False, "no_matches"
+        return False, "no_matches", None
     if is_placeholder_key(api_key):
-        return False, "missing_key"
+        return False, "missing_key", None
 
     model = (model or DEFAULT_GEMINI_MODEL).strip()
 
@@ -1876,12 +2247,16 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
 
     prompt = (
         "أنت محلل إحصائي محترف لكرة القدم. لديك بيانات وإحصاءات جاهزة ونسب احتمالات محسوبة برمجياً "
-        "لكل مباراة. لا تقم بإعادة حساب الرياضيات من الصفر ولا تدّع أبداً ضمان الفوز.\n"
-        "المطلوب لكل مباراة:\n"
-        "1) كتابة ملخص عربي موجز من جملة واحدة (summary_ar).\n"
-        "2) لكل سوق في base_probabilities، التحقق من مستوى الثقة (high / medium / low)، "
-        "واقتراح تعديل طفيف جداً عند الضرورة فقط (adjustment بين -4 و +4 بسبب قدم بيانات H2H أو ضغط المباريات)، "
-        "وكتابة سبب عربي مختصر واحترافي من جملة واحدة (reason_ar).\n\n"
+        "لكل مباراة. لا تقم بإعادة حساب الرياضيات من الصفر ولا تستخدم أبداً كلمات مثل 'مضمون' أو 'ضمان'.\n"
+        "المطلوب:\n"
+        "1) لكل مباراة: ملخص عربي موجز من جملة واحدة (summary_ar)، ولكل سوق في base_probabilities "
+        "التحقق من مستوى الثقة (high / medium / low)، واقتراح تعديل طفيف جداً عند الضرورة فقط (adjustment بين -4 و +4)، "
+        "وكتابة سبب عربي مختصر واحترافي من جملة واحدة (reason_ar).\n"
+        "2) بناء 3 كوبونات ذكية يومية (coupons) إذا كان عدد المباريات >= 3:\n"
+        "   - safe (الكوبون الآمن): 3 مباريات مختلفة بأعلى احتمالية (>=80% إن توفرت) وثقة عالية.\n"
+        "   - goals (كوبون الأهداف): 3 إلى 4 مباريات مختلفة في أسواق الأهداف فقط (over_15, under_35, over_25, btts_yes, btts_no).\n"
+        "   - balanced (الكوبون المتوازن): 3 إلى 4 مباريات مختلفة ومتنوعة في الأسواق والبطولات مع تقليل التكرار.\n"
+        "   ممنوع تكرار نفس match_id داخل الكوبون الواحد، واكتب summary_ar موجزاً من جملة واحدة لكل كوبون.\n\n"
         "البيانات:\n"
         + json.dumps(compact_payload, ensure_ascii=False)
     )
@@ -1915,9 +2290,34 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
                     },
                     "required": ["match_id", "summary_ar", "picks"],
                 },
-            }
+            },
+            "coupons": {
+                "type": "ARRAY",
+                "items": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "id": {
+                            "type": "STRING",
+                            "enum": ["safe", "goals", "balanced"],
+                        },
+                        "summary_ar": {"type": "STRING"},
+                        "picks": {
+                            "type": "ARRAY",
+                            "items": {
+                                "type": "OBJECT",
+                                "properties": {
+                                    "match_id": {"type": "STRING"},
+                                    "market_key": {"type": "STRING"},
+                                },
+                                "required": ["match_id", "market_key"],
+                            },
+                        },
+                    },
+                    "required": ["id", "summary_ar", "picks"],
+                },
+            },
         },
-        "required": ["matches"],
+        "required": ["matches", "coupons"],
     }
 
     payload = {
@@ -1987,16 +2387,16 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
                 print(f"[info] Retrying Gemini batch with fallback model '{models_to_try[-1]}'...", file=sys.stderr)
                 continue
             print("[warn] Saving local Poisson probabilities instead.", file=sys.stderr)
-            return False, last_status
+            return False, last_status, None
         except Exception as exc:
             print(
                 f"[warn] Gemini batch enhancement skipped ({exc}). Using local Arabic reasoning.",
                 file=sys.stderr,
             )
-            return False, "error"
+            return False, "error", None
 
     if parsed is None:
-        return False, last_status
+        return False, last_status, None
 
     by_id = {str(item.get("match_id")): item for item in parsed.get("matches", [])}
     applied = 0
@@ -2025,7 +2425,311 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
         applied += 1
 
     print(f"[info] Gemini ({used_model}) validated and enriched {applied}/{len(matches)} matches in 1 batched request.")
-    return (applied > 0), ("ok" if applied > 0 else "empty_match_set")
+    ai_coupons_raw = parsed.get("coupons") if isinstance(parsed.get("coupons"), list) else None
+    return (applied > 0), ("ok" if applied > 0 else "empty_match_set"), ai_coupons_raw
+
+
+# ---------------------------------------------------------------------------
+# Smart AI Coupons Engine (Deterministic Math + Gemini Selection/Validation)
+# ---------------------------------------------------------------------------
+GOAL_MARKET_KEYS = {"over_15", "over_25", "under_35", "btts_yes", "btts_no"}
+
+COUPON_META: Dict[str, Dict[str, Any]] = {
+    "safe": {
+        "title_ar": "الكوبون الآمن",
+        "badge_ar": "آمن",
+        "target_count": 3,
+        "default_summary_ar": "ثلاث مباريات مختارة بأعلى احتمالية تاريخية ومستوى ثقة مرتفع لتقليل المخاطر.",
+    },
+    "goals": {
+        "title_ar": "كوبون الأهداف",
+        "badge_ar": "أهداف",
+        "target_count": 4,
+        "default_summary_ar": "تجميعة مركّزة على أسواق الأهداف الأكثر اتساقاً مع معدلات التسجيل المتوقعة (xG) والمواجهات المباشرة.",
+    },
+    "balanced": {
+        "title_ar": "الكوبون المتوازن",
+        "badge_ar": "متوازن",
+        "target_count": 4,
+        "default_summary_ar": "تشكيلة متنوعة بين بطولات وأسواق مختلفة لتحقيق توازن بين جودة الاحتمالات وتقليل التكرار.",
+    },
+}
+
+
+def _evaluate_pick_hit(market_key: str, match: Dict[str, Any]) -> Optional[bool]:
+    if match.get("status") != "finished":
+        return None
+    score = match.get("score") or {}
+    if score.get("home") is None or score.get("away") is None:
+        return None
+    return evaluate_market_outcome(market_key, int(score["home"]), int(score["away"]))
+
+
+def _format_coupon_pick(match: Dict[str, Any], prob_obj: Dict[str, Any]) -> Dict[str, Any]:
+    hit = _evaluate_pick_hit(prob_obj["market_key"], match)
+    return {
+        "match_id": match["id"],
+        "kickoff": match.get("kickoff"),
+        "league_ar": (match.get("league") or {}).get("name_ar", ""),
+        "home_name_ar": (match.get("home") or {}).get("name_ar", ""),
+        "away_name_ar": (match.get("away") or {}).get("name_ar", ""),
+        "home_logo": (match.get("home") or {}).get("logo", ""),
+        "away_logo": (match.get("away") or {}).get("logo", ""),
+        "market_key": prob_obj["market_key"],
+        "market_label_ar": prob_obj["label_ar"],
+        "market_short_ar": prob_obj["short_ar"],
+        "probability": int(prob_obj["probability"]),
+        "confidence": prob_obj.get("confidence", "medium"),
+        "confidence_ar": prob_obj.get("confidence_ar", confidence_label_ar("medium")),
+        "status": match.get("status", "upcoming"),
+        "score": match.get("score") or {"home": None, "away": None},
+        "hit": hit,
+    }
+
+
+def _finalize_coupon(
+    coupon_id: str,
+    picks: List[Dict[str, Any]],
+    summary_ar: str,
+    ai_validated: bool,
+) -> Dict[str, Any]:
+    meta = COUPON_META[coupon_id]
+    n = len(picks)
+    avg_prob = round(sum(p["probability"] for p in picks) / n, 1) if n else 0.0
+    combined = 1.0
+    for p in picks:
+        combined *= max(0.01, min(0.99, p["probability"] / 100.0))
+    combined_pct = round(combined * 100.0, 1)
+
+    high_cnt = sum(1 for p in picks if p["confidence"] == "high")
+    if combined_pct >= 58.0 and high_cnt >= max(2, n - 1):
+        conf = "high"
+    elif combined_pct >= 38.0:
+        conf = "medium"
+    else:
+        conf = "low"
+
+    hits = [p["hit"] for p in picks]
+    if n > 0 and all(h is not None for h in hits):
+        coupon_status = "won" if all(h is True for h in hits) else "lost"
+    elif any(p["status"] == "live" for p in picks):
+        coupon_status = "live"
+    else:
+        coupon_status = "pending"
+
+    return {
+        "id": coupon_id,
+        "title_ar": meta["title_ar"],
+        "badge_ar": meta["badge_ar"],
+        "summary_ar": (summary_ar or meta["default_summary_ar"]).strip(),
+        "ai_validated": ai_validated,
+        "match_count": n,
+        "average_probability": avg_prob,
+        "combined_probability": combined_pct,
+        "confidence": conf,
+        "confidence_ar": confidence_label_ar(conf),
+        "status": coupon_status,
+        "picks": picks,
+    }
+
+
+def build_default_coupons(matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Deterministic fallback coupon builder prioritizing upcoming/live matches and minimizing overlap."""
+    if len(matches) < 3:
+        return []
+
+    active = [m for m in matches if m.get("status") in {"upcoming", "live"}]
+    pool = active if len(active) >= 3 else list(matches)
+    used_ids: set[str] = set()
+    coupons: List[Dict[str, Any]] = []
+
+    # 1) SAFE COUPON (3 distinct matches, highest probability & high confidence)
+    safe_cands = []
+    for m in pool:
+        probs = m.get("probabilities") or []
+        if not probs:
+            continue
+        top = probs[0]
+        score = (1 if top.get("confidence") == "high" else 0, top.get("probability", 0), -(m.get("league", {}).get("priority", 50)))
+        safe_cands.append((score, m, top))
+    safe_cands.sort(key=lambda x: x[0], reverse=True)
+    safe_picks: List[Dict[str, Any]] = []
+    safe_seen: set[str] = set()
+    for _, m, p in safe_cands:
+        if m["id"] in safe_seen:
+            continue
+        safe_picks.append(_format_coupon_pick(m, p))
+        safe_seen.add(m["id"])
+        used_ids.add(m["id"])
+        if len(safe_picks) >= 3:
+            break
+    if len(safe_picks) >= 3:
+        coupons.append(_finalize_coupon("safe", safe_picks, COUPON_META["safe"]["default_summary_ar"], False))
+
+    # 2) GOALS COUPON (3-4 distinct matches, goal markets only, prefer unused matches)
+    goal_cands = []
+    for m in pool:
+        goal_probs = [p for p in (m.get("probabilities") or []) if p.get("market_key") in GOAL_MARKET_KEYS]
+        if not goal_probs:
+            continue
+        best_g = max(goal_probs, key=lambda x: (1 if x.get("confidence") == "high" else 0, x.get("probability", 0)))
+        unused_bonus = 1 if m["id"] not in used_ids else 0
+        goal_cands.append(((unused_bonus, best_g.get("probability", 0), 1 if best_g.get("confidence") == "high" else 0), m, best_g))
+    goal_cands.sort(key=lambda x: x[0], reverse=True)
+    goal_target = 4 if len(goal_cands) >= 4 else 3
+    goal_picks: List[Dict[str, Any]] = []
+    goal_seen: set[str] = set()
+    for _, m, p in goal_cands:
+        if m["id"] in goal_seen:
+            continue
+        goal_picks.append(_format_coupon_pick(m, p))
+        goal_seen.add(m["id"])
+        used_ids.add(m["id"])
+        if len(goal_picks) >= goal_target:
+            break
+    if len(goal_picks) >= 3:
+        coupons.append(_finalize_coupon("goals", goal_picks, COUPON_META["goals"]["default_summary_ar"], False))
+
+    # 3) BALANCED COUPON (3-4 distinct matches diversified across leagues & markets)
+    bal_cands = []
+    for m in pool:
+        probs = [p for p in (m.get("probabilities") or []) if p.get("probability", 0) >= 62]
+        if not probs:
+            probs = m.get("probabilities") or []
+        if not probs:
+            continue
+        bal_cands.append((m, probs))
+    bal_cands.sort(key=lambda item: (0 if item[0]["id"] not in used_ids else 1, -max(p.get("probability", 0) for p in item[1])))
+
+    bal_target = 4 if len(pool) >= 4 else 3
+    bal_picks: List[Dict[str, Any]] = []
+    bal_seen: set[str] = set()
+    used_leagues: set[str] = set()
+    used_markets: set[str] = set()
+
+    # Pass 1: prefer distinct leagues & distinct markets
+    for m, probs in bal_cands:
+        lg = (m.get("league") or {}).get("name_ar", "")
+        if m["id"] in bal_seen or (lg and lg in used_leagues and len(bal_cands) > bal_target):
+            continue
+        chosen = next((p for p in probs if p["market_key"] not in used_markets), probs[0])
+        bal_picks.append(_format_coupon_pick(m, chosen))
+        bal_seen.add(m["id"])
+        if lg:
+            used_leagues.add(lg)
+        used_markets.add(chosen["market_key"])
+        if len(bal_picks) >= bal_target:
+            break
+
+    # Pass 2: fill any remaining slots up to bal_target
+    if len(bal_picks) < bal_target:
+        for m, probs in bal_cands:
+            if m["id"] in bal_seen:
+                continue
+            chosen = next((p for p in probs if p["market_key"] not in used_markets), probs[0])
+            bal_picks.append(_format_coupon_pick(m, chosen))
+            bal_seen.add(m["id"])
+            used_markets.add(chosen["market_key"])
+            if len(bal_picks) >= bal_target:
+                break
+
+    if len(bal_picks) >= 3:
+        coupons.append(_finalize_coupon("balanced", bal_picks, COUPON_META["balanced"]["default_summary_ar"], False))
+
+    return coupons
+
+
+def build_and_validate_coupons(
+    matches: List[Dict[str, Any]],
+    ai_coupons_raw: Optional[List[Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    """Build the 3 daily coupons, adopting valid Gemini selections & Arabic rationales while recalculating all math in Python."""
+    defaults = build_default_coupons(matches)
+    if not defaults:
+        return []
+    if not ai_coupons_raw:
+        return defaults
+
+    by_id = {m["id"]: m for m in matches}
+    ai_map = {str(c.get("id")): c for c in ai_coupons_raw if isinstance(c, dict) and c.get("id") in COUPON_META}
+    result: List[Dict[str, Any]] = []
+
+    for fallback_c in defaults:
+        cid = fallback_c["id"]
+        ai_c = ai_map.get(cid)
+        if not ai_c:
+            result.append(fallback_c)
+            continue
+
+        raw_picks = ai_c.get("picks") or []
+        valid_picks: List[Dict[str, Any]] = []
+        seen_matches: set[str] = set()
+        for rp in raw_picks:
+            mid = str(rp.get("match_id") or "")
+            mkey = str(rp.get("market_key") or "")
+            if mid in seen_matches or mid not in by_id:
+                continue
+            if cid == "goals" and mkey not in GOAL_MARKET_KEYS:
+                continue
+            match_obj = by_id[mid]
+            prob_obj = next((p for p in (match_obj.get("probabilities") or []) if p.get("market_key") == mkey), None)
+            if not prob_obj:
+                continue
+            valid_picks.append(_format_coupon_pick(match_obj, prob_obj))
+            seen_matches.add(mid)
+
+        min_len = 3
+        max_len = 3 if cid == "safe" else 4
+        # Enforce strict quality bar on the safe coupon (no weak picks when >=80% picks exist)
+        safe_ok = True
+        if cid == "safe" and valid_picks:
+            avg_p = sum(p["probability"] for p in valid_picks) / len(valid_picks)
+            if avg_p + 2.0 < fallback_c["average_probability"]:
+                safe_ok = False
+        raw_summary = str(ai_c.get("summary_ar") or fallback_c["summary_ar"]).strip()
+        if any(bad in raw_summary for bad in ("ضمان", "مضمون", "أكيد 100")):
+            raw_summary = fallback_c["summary_ar"]
+
+        if safe_ok and min_len <= len(valid_picks) <= max_len:
+            result.append(_finalize_coupon(cid, valid_picks, raw_summary, True))
+        else:
+            result.append(fallback_c)
+
+    return result
+
+
+def refresh_coupon_statuses(coupons: List[Dict[str, Any]], matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Sync live/finished scores & hit/miss icons inside existing coupons during hourly light runs."""
+    by_id = {m["id"]: m for m in matches}
+    refreshed: List[Dict[str, Any]] = []
+    for c in coupons or []:
+        cid = c.get("id")
+        if cid not in COUPON_META:
+            continue
+        updated_picks: List[Dict[str, Any]] = []
+        for p in c.get("picks", []):
+            m = by_id.get(p.get("match_id"))
+            if not m:
+                updated_picks.append(p)
+                continue
+            prob_obj = {
+                "market_key": p["market_key"],
+                "label_ar": p["market_label_ar"],
+                "short_ar": p["market_short_ar"],
+                "probability": p["probability"],
+                "confidence": p.get("confidence", "medium"),
+                "confidence_ar": p.get("confidence_ar", confidence_label_ar("medium")),
+            }
+            updated_picks.append(_format_coupon_pick(m, prob_obj))
+        refreshed.append(
+            _finalize_coupon(
+                cid,
+                updated_picks,
+                c.get("summary_ar", ""),
+                bool(c.get("ai_validated", False)),
+            )
+        )
+    return refreshed
 
 
 # ---------------------------------------------------------------------------
@@ -2060,8 +2764,10 @@ def update_track_record(
     prev_data: Optional[Dict[str, Any]],
     newly_merged_matches: List[Dict[str, Any]],
     now_iso: str,
+    coupons: Optional[List[Dict[str, Any]]] = None,
+    date_str: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Update cumulative hit rate for finished picks >=80% without growing JSON unbounded."""
+    """Update cumulative hit rate for finished picks >=80% and completed coupons without growing JSON unbounded."""
     default_tr = {
         "high_80_total": 0,
         "high_80_hits": 0,
@@ -2072,6 +2778,10 @@ def update_track_record(
         "last_evaluated": now_iso,
         "recent_results": [],
         "evaluated_ids": [],
+        "coupons_total": 0,
+        "coupons_hits": 0,
+        "coupons_hit_rate": 0.0,
+        "evaluated_coupon_ids": [],
     }
     tr = dict(default_tr)
     if prev_data and isinstance(prev_data.get("track_record"), dict):
@@ -2079,6 +2789,7 @@ def update_track_record(
         tr.update(old_tr)
         tr["recent_results"] = list(old_tr.get("recent_results", []))
         tr["evaluated_ids"] = list(old_tr.get("evaluated_ids", []))
+        tr["evaluated_coupon_ids"] = list(old_tr.get("evaluated_coupon_ids", []))
 
     seen = set(tr["evaluated_ids"])
 
@@ -2129,6 +2840,27 @@ def update_track_record(
             )
             seen.add(eval_id)
             tr["evaluated_ids"].insert(0, eval_id)
+
+    # Track completed daily coupons (won/lost) cleanly without duplication
+    seen_coupons = set(tr["evaluated_coupon_ids"])
+    c_date = date_str or (prev_data.get("meta", {}).get("date") if prev_data else None) or now_iso[:10]
+    for c in (coupons or []):
+        st = c.get("status")
+        if st not in {"won", "lost"}:
+            continue
+        cid_key = f"{c_date}:{c.get('id')}"
+        if cid_key in seen_coupons:
+            continue
+        tr["coupons_total"] = int(tr.get("coupons_total", 0)) + 1
+        if st == "won":
+            tr["coupons_hits"] = int(tr.get("coupons_hits", 0)) + 1
+        seen_coupons.add(cid_key)
+        tr["evaluated_coupon_ids"].insert(0, cid_key)
+
+    tr["evaluated_coupon_ids"] = tr["evaluated_coupon_ids"][:MAX_EVALUATED_IDS]
+    tr["coupons_hit_rate"] = (
+        round((tr["coupons_hits"] / tr["coupons_total"]) * 100, 1) if tr.get("coupons_total", 0) > 0 else 0.0
+    )
 
     tr["recent_results"] = tr["recent_results"][:MAX_RECENT_EVALUATIONS]
     tr["evaluated_ids"] = tr["evaluated_ids"][:MAX_EVALUATED_IDS]
@@ -2819,6 +3551,8 @@ def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
     for m in matches:
         m["top_pick"] = m["probabilities"][0]
 
+    coupons = build_default_coupons(matches)
+
     return {
         "meta": {
             "date": date_str,
@@ -2840,6 +3574,7 @@ def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
             },
         },
         "track_record": track_record,
+        "coupons": coupons,
         "matches": matches,
     }
 
@@ -2947,8 +3682,9 @@ def run_heavy_mode(
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
 
-    # Single batched Gemini call for ALL matches
-    gemini_used, gemini_status = enhance_with_gemini(processed_matches, gemini_key, gemini_model)
+    # Single batched Gemini call for ALL matches + 3 daily smart coupons
+    gemini_used, gemini_status, ai_coupons_raw = enhance_with_gemini(processed_matches, gemini_key, gemini_model)
+    coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw)
 
     free_tier_note = (
         f" (ملاحظة: استخدمت الخطة المجانية موسم {provider.fallback_season_used} لمتوسطات الأداء مع مواجهات H2H محدثة)."
@@ -2966,7 +3702,7 @@ def run_heavy_mode(
     else:
         note_ar = f"تم تحديث الإحصاءات والاحتمالات محلياً (تحليل Gemini غير مفعّل أو تعذر الوصول إليه).{free_tier_note}"
 
-    track_record = update_track_record(prev_data, processed_matches, now_iso)
+    track_record = update_track_record(prev_data, processed_matches, now_iso, coupons=coupons, date_str=date_str)
     return {
         "meta": {
             "date": date_str,
@@ -2982,6 +3718,7 @@ def run_heavy_mode(
             "quota": provider.quota.to_dict(),
         },
         "track_record": track_record,
+        "coupons": coupons,
         "matches": processed_matches,
     }
 
@@ -3011,7 +3748,11 @@ def run_light_mode(
             updated_count += 1
         merged.append(m)
 
-    track_record = update_track_record(prev_data, merged, now_iso)
+    coupons = refresh_coupon_statuses(prev_data.get("coupons") or [], merged)
+    if not coupons and len(merged) >= 3:
+        coupons = build_default_coupons(merged)
+
+    track_record = update_track_record(prev_data, merged, now_iso, coupons=coupons, date_str=date_str)
     meta = dict(prev_data.get("meta", {}))
     meta.update(
         {
@@ -3028,6 +3769,7 @@ def run_light_mode(
     return {
         "meta": meta,
         "track_record": track_record,
+        "coupons": coupons,
         "matches": merged,
     }
 

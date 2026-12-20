@@ -1390,6 +1390,179 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-3);
 }
 
+/* ==========================================================================
+   AI SMART COUPONS (الكوبونات الذكية)
+   ========================================================================== */
+.coupons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+@media (min-width: 900px) {
+  .coupons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.coupon-card {
+  position: relative;
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow), var(--inner-light);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.coupon-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--emerald-line);
+}
+.coupon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+}
+.coupon-card.type-safe::before { background: linear-gradient(90deg, var(--emerald-deep), var(--emerald)); }
+.coupon-card.type-goals::before { background: linear-gradient(90deg, #3b7dd8, var(--sky)); }
+.coupon-card.type-balanced::before { background: linear-gradient(90deg, #c9922c, var(--amber)); }
+
+.coupon-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coupon-title-wrap { display: flex; flex-direction: column; gap: 5px; }
+.coupon-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.coupon-title-row h3 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+
+.coupon-type-badge {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.coupon-type-badge.safe { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-line); }
+.coupon-type-badge.goals { background: var(--sky-soft); color: var(--sky); border: 1px solid var(--sky-line); }
+.coupon-type-badge.balanced { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line); }
+
+.coupon-meta-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.7rem; color: var(--ink-3); }
+.coupon-reason { margin: 0; font-size: 0.79rem; color: var(--ink-2); line-height: 1.5; }
+
+.coupon-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.coupon-kpi {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.coupon-kpi span { display: block; font-size: 0.68rem; color: var(--ink-3); font-weight: 600; }
+.coupon-kpi strong { font-size: 1.24rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+
+.coupon-picks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.coupon-pick-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.coupon-pick-row:hover {
+  background: var(--tint-strong);
+  border-color: var(--emerald-line);
+}
+.coupon-pick-main { min-width: 0; }
+.coupon-pick-teams {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coupon-pick-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.69rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.coupon-pick-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.coupon-hit-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.coupon-hit-mark.hit { background: var(--emerald-soft); color: var(--emerald); }
+.coupon-hit-mark.miss { background: var(--rose-soft); color: var(--rose); }
+
+.coupon-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.coupon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.coupon-action-btn:hover { background: var(--tint-strong); border-color: var(--emerald-line); }
+.coupon-action-btn.primary {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+  color: var(--emerald);
+}
+.coupon-action-btn.saved {
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+.coupon-action-btn svg { width: 15px; height: 15px; }
+.coupon-action-btn.saved svg { fill: currentColor; }
+
 .toast {
   position: fixed;
   bottom: 22px;
