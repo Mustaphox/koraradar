@@ -35,6 +35,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -407,6 +408,36 @@ MARKET_META: Dict[str, Dict[str, str]] = {
         "short_ar": "فوز الضيف (2)",
         "category": "result",
     },
+    "corners_over_75": {
+        "label_ar": "أكثر من 7.5 ركنية",
+        "short_ar": "+7.5 ركنية",
+        "category": "corners",
+    },
+    "corners_over_85": {
+        "label_ar": "أكثر من 8.5 ركنية",
+        "short_ar": "+8.5 ركنية",
+        "category": "corners",
+    },
+    "corners_over_95": {
+        "label_ar": "أكثر من 9.5 ركنية",
+        "short_ar": "+9.5 ركنية",
+        "category": "corners",
+    },
+    "cards_over_25": {
+        "label_ar": "أكثر من 2.5 بطاقة صفراء",
+        "short_ar": "+2.5 بطاقة",
+        "category": "cards",
+    },
+    "cards_over_35": {
+        "label_ar": "أكثر من 3.5 بطاقة صفراء",
+        "short_ar": "+3.5 بطاقة",
+        "category": "cards",
+    },
+    "cards_over_45": {
+        "label_ar": "أكثر من 4.5 بطاقة صفراء",
+        "short_ar": "+4.5 بطاقة",
+        "category": "cards",
+    },
 }
 
 
@@ -489,6 +520,24 @@ def poisson_pmf(lam: float, k: int) -> float:
     if lam <= 0:
         return 1.0 if k == 0 else 0.0
     return math.exp(-lam) * (lam ** k) / math.factorial(k)
+
+
+def poisson_sf_ge(lam: float, threshold: float) -> float:
+    """Probability that a Poisson(lam) count is strictly greater than threshold (e.g., >8.5 means >=9)."""
+    k_min = int(math.floor(threshold)) + 1
+    if lam <= 0:
+        return 0.0
+    cdf = sum(poisson_pmf(lam, k) for k in range(k_min))
+    return clamp(1.0 - cdf, 0.01, 0.99)
+
+
+def parse_stat_num(val: Any) -> Optional[float]:
+    if val is None or val == "":
+        return None
+    try:
+        return float(str(val).strip().replace(",", ""))
+    except ValueError:
+        return None
 
 
 def http_get_json(url: str, headers: Dict[str, str], timeout: int = 20) -> Tuple[Dict[str, Any], Dict[str, str]]:
@@ -733,6 +782,7 @@ class ApiFootballProvider(BaseFootballProvider):
         matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
         return matches[:limit]
 
+
     def fetch_team_recent_matches(
         self,
         team_id: int,
@@ -874,6 +924,7 @@ class FootballDataOrgProvider(BaseFootballProvider):
         return matches[:limit]
 
 
+
 class EspnSoccerProvider(BaseFootballProvider):
     """
     Live current-season (2026-27) soccer provider using ESPN public endpoints.
@@ -892,6 +943,7 @@ class EspnSoccerProvider(BaseFootballProvider):
         super().__init__(api_key, quota)
         self._summary_cache: Dict[str, Dict[str, Any]] = {}
         self._schedule_cache: Dict[Tuple[str, int], List[Dict[str, Any]]] = {}
+        self._boxscore_cache: Dict[str, Dict[int, Dict[str, float]]] = {}
         self._fixture_slug_map: Dict[str, str] = {}
         self._fixture_team_slug: Dict[int, str] = {}
 
@@ -1056,6 +1108,7 @@ class EspnSoccerProvider(BaseFootballProvider):
                 out.append(
                     {
                         "id": f"espn-{g.get('id') or g.get('gameDate')}",
+                        "espn_event_id": str(g.get("id") or ""),
                         "kickoff": normalize_utc_iso(g.get("gameDate")),
                         "status": "finished",
                         "home": {"id": hid, "name": h_name, "name_ar": translate_team(h_name)},
@@ -1142,6 +1195,191 @@ class EspnSoccerProvider(BaseFootballProvider):
                 )
         matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
         return matches[:limit]
+
+    def _fetch_single_boxscore(self, slug: str, event_id: str) -> Tuple[str, Dict[int, Dict[str, float]]]:
+        """Extract wonCorners & yellowCards per team_id from an ESPN completed match summary."""
+        url = f"{self.BASE_URL}/{slug}/summary?event={event_id}"
+        parsed: Dict[int, Dict[str, float]] = {}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=14)
+            teams = (body.get("boxscore") or {}).get("teams") or []
+            for t_entry in teams:
+                t_obj = t_entry.get("team") or {}
+                tid = int(t_obj.get("id") or 0)
+                if not tid:
+                    continue
+                stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
+                corners = parse_stat_num(stat_map.get("wonCorners"))
+                yellows = parse_stat_num(stat_map.get("yellowCards"))
+                if corners is not None or yellows is not None:
+                    parsed[tid] = {
+                        "corners": corners if corners is not None else -1.0,
+                        "yellows": yellows if yellows is not None else -1.0,
+                    }
+        except Exception:
+            pass
+        return event_id, parsed
+
+    def compute_discipline_stats(
+        self,
+        match_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]],
+        sample_per_team: int = 4,
+    ) -> None:
+        """
+        Concurrently fetch recent ESPN boxscores (corners & yellow cards) for all
+        enriched matches in parallel, caching by event ID to avoid duplicate requests.
+        Attaches `stats.corners`, `stats.cards`, and `special_markets` to each match.
+        """
+        jobs: Dict[str, str] = {}
+        for fx, h_rec, a_rec in match_items:
+            slug = fx.get("espn_slug") or "eng.1"
+            for rec in (h_rec[:sample_per_team], a_rec[:sample_per_team]):
+                for m in rec:
+                    eid = str(m.get("espn_event_id") or "")
+                    if eid and eid.isdigit() and eid not in self._boxscore_cache:
+                        jobs.setdefault(eid, m.get("espn_slug") or slug)
+
+        if jobs:
+            print(f"[info] Fetching {len(jobs)} recent match boxscores for corners & yellow cards...")
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                futures = [pool.submit(self._fetch_single_boxscore, sl, eid) for eid, sl in jobs.items()]
+                for fut in as_completed(futures):
+                    eid, parsed = fut.result()
+                    self._boxscore_cache[eid] = parsed
+                    self.quota.record(1)
+
+        def summarize_team(team_id: int, recent_list: List[Dict[str, Any]]) -> Dict[str, Any]:
+            cf: List[float] = []
+            ca: List[float] = []
+            yf: List[float] = []
+            ya: List[float] = []
+            for m in recent_list[:sample_per_team]:
+                eid = str(m.get("espn_event_id") or "")
+                bx = self._boxscore_cache.get(eid) or {}
+                if not bx:
+                    continue
+                own = bx.get(team_id)
+                opp = next((v for k, v in bx.items() if k != team_id), None)
+                if own:
+                    if own["corners"] >= 0:
+                        cf.append(own["corners"])
+                    if own["yellows"] >= 0:
+                        yf.append(own["yellows"])
+                if opp:
+                    if opp["corners"] >= 0:
+                        ca.append(opp["corners"])
+                    if opp["yellows"] >= 0:
+                        ya.append(opp["yellows"])
+            return {
+                "corners_sample": len(cf),
+                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
+                "yellows_sample": len(yf),
+                "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
+                "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+            }
+
+        for fx, h_rec, a_rec in match_items:
+            model_m = fx.get("_model_ref")
+            if not model_m:
+                continue
+            ht_id = fx["home"]["id"]
+            at_id = fx["away"]["id"]
+            hs = summarize_team(ht_id, h_rec)
+            as_ = summarize_team(at_id, a_rec)
+
+            special_markets: List[Dict[str, Any]] = []
+
+            # Corners expected totals & Poisson probabilities
+            corners_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["corners_for"] is not None and as_["corners_for"] is not None:
+                h_exp = ((hs["corners_for"] + (as_["corners_against"] if as_["corners_against"] is not None else hs["corners_for"])) / 2.0) * 1.04
+                a_exp = ((as_["corners_for"] + (hs["corners_against"] if hs["corners_against"] is not None else as_["corners_for"])) / 2.0) * 0.96
+                tot_c = clamp(h_exp + a_exp, 4.5, 16.0)
+                c_sample_ok = hs["corners_sample"] >= 3 and as_["corners_sample"] >= 3
+                corners_block = {
+                    "available": True,
+                    "expected_home": round(h_exp, 1),
+                    "expected_away": round(a_exp, 1),
+                    "expected_total": round(tot_c, 1),
+                    "home": {
+                        "sample": hs["corners_sample"],
+                        "avg_for": hs["corners_for"],
+                        "avg_against": hs["corners_against"],
+                    },
+                    "away": {
+                        "sample": as_["corners_sample"],
+                        "avg_for": as_["corners_for"],
+                        "avg_against": as_["corners_against"],
+                    },
+                }
+                for key, line in [("corners_over_75", 7.5), ("corners_over_85", 8.5), ("corners_over_95", 9.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_c, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and c_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المتوسط المتوقع {tot_c:.1f} ركنية ({fx['home']['name_ar']} {hs['corners_for']} • "
+                                f"{fx['away']['name_ar']} {as_['corners_for']} في آخر المباريات)."
+                            ),
+                        }
+                    )
+
+            # Yellow cards expected totals & Poisson probabilities
+            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
+            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
+                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
+                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
+                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
+                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
+                cards_block = {
+                    "available": True,
+                    "expected_home": round(hy_exp, 1),
+                    "expected_away": round(ay_exp, 1),
+                    "expected_total": round(tot_y, 1),
+                    "home": {
+                        "sample": hs["yellows_sample"],
+                        "avg_for": hs["yellows_for"],
+                        "avg_against": hs["yellows_against"],
+                    },
+                    "away": {
+                        "sample": as_["yellows_sample"],
+                        "avg_for": as_["yellows_for"],
+                        "avg_against": as_["yellows_against"],
+                    },
+                }
+                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
+                    meta = MARKET_META[key]
+                    special_markets.append(
+                        {
+                            "market_key": key,
+                            "label_ar": meta["label_ar"],
+                            "short_ar": meta["short_ar"],
+                            "category": meta["category"],
+                            "probability": pct,
+                            "confidence": conf,
+                            "confidence_ar": confidence_label_ar(conf),
+                            "reason_ar": (
+                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
+                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
+                            ),
+                        }
+                    )
+
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
+            model_m["stats"]["corners"] = corners_block
+            model_m["stats"]["cards"] = cards_block
+            model_m["special_markets"] = special_markets
 
 
 def build_provider(provider_name: str, api_key: str, quota: QuotaTracker) -> BaseFootballProvider:
@@ -2654,6 +2892,7 @@ def run_heavy_mode(
     selected = eligible[:max_matches]
 
     processed_matches: List[Dict[str, Any]] = []
+    espn_discipline_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]] = []
     for fx in selected:
         # Each match uses up to 3 calls (or cached summary/schedule on ESPN)
         if provider.name != "espn" and not provider.quota.can_spend(3):
@@ -2682,9 +2921,17 @@ def run_heavy_mode(
                 away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
             model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw)
+            if isinstance(provider, EspnSoccerProvider):
+                fx_ref = dict(fx)
+                fx_ref["_model_ref"] = model_match
+                espn_discipline_items.append((fx_ref, home_recent, away_recent))
             processed_matches.append(model_match)
         except Exception as exc:
             print(f"[warn] Failed to enrich match {fx['id']} ({fx['home']['name']} vs {fx['away']['name']}): {exc}", file=sys.stderr)
+
+    # Enrich all ESPN matches concurrently with REAL corners & yellow cards averages + probabilities
+    if isinstance(provider, EspnSoccerProvider) and espn_discipline_items:
+        provider.compute_discipline_stats(espn_discipline_items, sample_per_team=4)
 
     if selected and not processed_matches:
         raise RuntimeError(
