@@ -4136,10 +4136,10 @@ def decide_mode(requested: str, prev_data: Optional[Dict[str, Any]], date_str: s
     if not has_today_real:
         return "heavy"
 
-    # Quiet hours guard (skip API call overnight if no matches are live)
+    # Quiet hours guard (only applies when explicitly enabled for capped API providers)
     now_hour = utc_now().hour
     any_live = any(m.get("status") == "live" for m in prev_data.get("matches", []))
-    if quiet_skip and (now_hour in QUIET_HOURS_UTC) and not any_live:
+    if quiet_skip and provider_name != "espn" and (now_hour in QUIET_HOURS_UTC) and not any_live:
         return "skip"
 
     return "light"
@@ -4161,7 +4161,7 @@ def main() -> int:
     gemini_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
     max_matches = args.max_matches or int(os.getenv("MAX_HEAVY_MATCHES", "32"))
     daily_budget = int(os.getenv("DAILY_REQUEST_BUDGET", "95"))
-    quiet_skip = os.getenv("QUIET_HOURS_SKIP", "true").strip().lower() not in {"0", "false", "no"}
+    quiet_skip = os.getenv("QUIET_HOURS_SKIP", "false").strip().lower() not in {"0", "false", "no"}
     requested_mode = args.mode or os.getenv("UPDATE_MODE", "auto")
 
     prev_data = load_existing_data(OUTPUT_FILE)

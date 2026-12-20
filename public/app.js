@@ -1337,6 +1337,23 @@
     });
   }
 
+  async function refreshLiveDataSilently() {
+    if (document.hidden || !state.data) return;
+    try {
+      const fresh = await loadData();
+      const prevTs = state.data.meta?.last_updated;
+      const nextTs = fresh.meta?.last_updated;
+      if (nextTs && nextTs !== prevTs) {
+        state.data = fresh;
+        autoGradeMyPicks();
+        renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderMyPicks(); renderStats(); renderTrack(); renderFavorites();
+        injectSportsEventsSchema(state.data.matches);
+        if (state.selectedId) renderModal(state.selectedId);
+        toast("تم تحديث النتائج تلقائياً");
+      }
+    } catch { /* stay quiet on transient background errors */ }
+  }
+
   async function init() {
     let t = "dark";
     try { t = localStorage.getItem(STORE.theme) || "dark"; } catch { /* ignore */ }
@@ -1350,6 +1367,9 @@
       injectSportsEventsSchema(state.data.matches);
       const initialHash = (window.location.hash || "").replace("#", "");
       if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
+      // Silently check for fresh hourly updates every 10 min & when returning to the tab
+      setInterval(refreshLiveDataSilently, 10 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLiveDataSilently(); });
     } catch (e) {
       console.error(e);
       $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;

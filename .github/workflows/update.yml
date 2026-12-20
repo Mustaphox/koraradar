@@ -2,8 +2,8 @@ name: Update Football Probabilities Data
 
 on:
   schedule:
-    # Run every hour on the hour (UTC). Quiet-hours guard inside update.py protects quota.
-    - cron: "0 * * * *"
+    # Run every hour at minute :17 (UTC) — off-peak minute avoids GitHub Actions top-of-hour drops/delays.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -51,7 +51,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_HEAVY_MATCHES: ${{ vars.MAX_HEAVY_MATCHES || '32' }}
           DAILY_REQUEST_BUDGET: ${{ vars.DAILY_REQUEST_BUDGET || '95' }}
-          QUIET_HOURS_SKIP: ${{ vars.QUIET_HOURS_SKIP || 'true' }}
+          QUIET_HOURS_SKIP: ${{ vars.QUIET_HOURS_SKIP || 'false' }}
           UPDATE_MODE: ${{ github.event.inputs.mode || 'auto' }}
         run: python scripts/update.py
 
