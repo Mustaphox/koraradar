@@ -13,6 +13,8 @@
     favPicks: "kora_radar_fav_picks",
     favCoupons: "kora_radar_fav_coupons",
     myPicks: "kora_radar_my_picks",
+    couponSlip: "kora_radar_coupon_slip",
+    customCoupons: "kora_radar_custom_coupons",
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
@@ -21,6 +23,7 @@
     matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
     "top-picks": { title: "أقوى الاحتمالات", sub: "تصفية تفاعلية عبر جميع الأسواق والمباريات" },
     coupons: { title: "الكوبونات الذكية", sub: "3 كوبونات يومية محسوبة بدقة رياضية ومُراجَعة بالذكاء الاصطناعي" },
+    builder: { title: "صانع الكوبون والمحاكاة", sub: "اختر احتمالاتك من كل مباراة وأنشئ كوبوناً تجريبياً لتقييم دقته وتعلّم النموذج" },
     "my-picks": { title: "سجلّي والتعلم الذاتي", sub: "تتبع توقعاتك الشخصية وتقييمها تلقائياً مع معايرة النظام" },
     stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
     track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
@@ -73,6 +76,10 @@
     favCoupons: readJson(STORE.favCoupons, []),
     myPicks: readJson(STORE.myPicks, []),
     myPicksFilter: "all",
+    couponSlip: readJson(STORE.couponSlip, []),
+    customCoupons: readJson(STORE.customCoupons, []),
+    builderFilter: "all",
+    builderSearch: "",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -278,8 +285,8 @@
 
   const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || [])];
 
-  // Exact market evaluator matching backend Python rules for auto-grading personal picks
-  function evalMarketOutcome(marketKey, hg, ag) {
+  // Exact market evaluator matching backend Python rules for auto-grading personal picks & coupons
+  function evalMarketOutcome(marketKey, hg, ag, disc = null) {
     const tot = hg + ag;
     switch (marketKey) {
       case "home_win": return hg > ag;
@@ -292,8 +299,43 @@
       case "under_35": return tot <= 3;
       case "btts_yes": return hg > 0 && ag > 0;
       case "btts_no": return hg === 0 || ag === 0;
-      default: return null; // Corners/cards require boxscore stats -> manual toggle if rotated out
+      case "corners_over_75": return disc && disc.corners != null ? disc.corners >= 8 : null;
+      case "corners_over_85": return disc && disc.corners != null ? disc.corners >= 9 : null;
+      case "corners_over_95": return disc && disc.corners != null ? disc.corners >= 10 : null;
+      case "cards_over_25": return disc && disc.yellows != null ? disc.yellows >= 3 : null;
+      case "cards_over_35": return disc && disc.yellows != null ? disc.yellows >= 4 : null;
+      case "cards_over_45": return disc && disc.yellows != null ? disc.yellows >= 5 : null;
+      default: return null;
     }
+  }
+
+  // Real-time live evaluation: returns "won" (locked in), "lost" (locked out), "winning", "losing", or "pending"
+  function liveLegState(marketKey, m) {
+    if (!m) return "pending";
+    const st = effStatus(m);
+    const hg = m.score?.home != null ? +m.score.home : null;
+    const ag = m.score?.away != null ? +m.score.away : null;
+    const disc = m.live_discipline || null;
+    if (hg === null || ag === null) return "pending";
+
+    const res = evalMarketOutcome(marketKey, hg, ag, disc);
+    if (st === "finished") {
+      return res === true ? "won" : res === false ? "lost" : "pending";
+    }
+    if (st === "live") {
+      const tot = hg + ag;
+      // Monotonic markets that lock in permanently as soon as threshold is crossed
+      if (marketKey === "over_15" && tot >= 2) return "won";
+      if (marketKey === "over_25" && tot >= 3) return "won";
+      if (marketKey === "btts_yes" && hg > 0 && ag > 0) return "won";
+      if (marketKey === "under_35" && tot >= 4) return "lost";
+      if (marketKey === "btts_no" && hg > 0 && ag > 0) return "lost";
+      if (marketKey.startsWith("corners_over_") && res === true) return "won";
+      if (marketKey.startsWith("cards_over_") && res === true) return "won";
+      if (res === true) return "winning";
+      if (res === false) return "losing";
+    }
+    return "pending";
   }
 
   function myPickId(matchId, marketKey) {
@@ -364,6 +406,230 @@
     if (graded > 0) {
       writeJson(STORE.myPicks, state.myPicks);
       toast(`تم تقييم ${graded} من توقعاتك تلقائياً`);
+    }
+  }
+
+  // Custom Coupon Slip & Paper-Betting Simulator
+  function isInSlip(matchId, marketKey) {
+    return state.couponSlip.some((x) => x.match_id === matchId && x.market_key === marketKey);
+  }
+  function updateBuilderBadge() {
+    const el = $("sideCountBuilder");
+    if (el) el.textContent = String(state.couponSlip.length);
+  }
+  function toggleSlipPick(matchId, marketKey) {
+    const existingIdx = state.couponSlip.findIndex((x) => x.match_id === matchId);
+    if (existingIdx >= 0 && state.couponSlip[existingIdx].market_key === marketKey) {
+      state.couponSlip.splice(existingIdx, 1);
+      toast("أُزيل الاختيار من قسيمة الكوبون");
+    } else {
+      const m = (state.data?.matches || []).find((x) => x.id === matchId);
+      const p = m ? allMarkets(m).find((x) => x.market_key === marketKey) : null;
+      if (!m || !p) { toast("تعذر إضافة الاختيار للكوبون"); return; }
+      const leg = {
+        match_id: m.id,
+        home: m.home?.name_ar || m.home?.name || "",
+        away: m.away?.name_ar || m.away?.name || "",
+        league_ar: m.league?.name_ar || "",
+        kickoff_utc: m.kickoff || "",
+        market_key: p.market_key,
+        market_label: p.short_ar || p.label_ar,
+        probability: Number(p.probability || 0),
+      };
+      if (existingIdx >= 0) {
+        state.couponSlip[existingIdx] = leg;
+        toast("تم استبدال اختيار المباراة في القسيمة");
+      } else {
+        state.couponSlip.push(leg);
+        toast("أُضيف إلى قسيمة الكوبون");
+      }
+    }
+    writeJson(STORE.couponSlip, state.couponSlip);
+    updateBuilderBadge();
+    renderBuilder();
+    renderTopPicks();
+    if (state.selectedId === matchId) renderModal(matchId);
+  }
+
+  function autoFillHighSlip() {
+    const matches = state.data?.matches || [];
+    const pool = matches.filter((m) => effStatus(m) !== "finished");
+    const source = pool.length >= 2 ? pool : matches;
+    const candidates = [];
+    for (const m of source) {
+      const best = [...allMarkets(m)].sort((a, b) => b.probability - a.probability)[0];
+      if (best && best.probability >= 70) candidates.push({ m, best });
+    }
+    candidates.sort((a, b) => b.best.probability - a.best.probability);
+    const chosen = candidates.slice(0, 4);
+    if (chosen.length < 2) {
+      toast("لا توجد مباريات كافية بنسبة +70% للتعبئة التلقائية");
+      return;
+    }
+    state.couponSlip = chosen.map(({ m, best }) => ({
+      match_id: m.id,
+      home: m.home?.name_ar || m.home?.name || "",
+      away: m.away?.name_ar || m.away?.name || "",
+      league_ar: m.league?.name_ar || "",
+      kickoff_utc: m.kickoff || "",
+      market_key: best.market_key,
+      market_label: best.short_ar || best.label_ar,
+      probability: Number(best.probability || 0),
+    }));
+    writeJson(STORE.couponSlip, state.couponSlip);
+    updateBuilderBadge();
+    renderBuilder();
+    toast(`تمت تعبئة ${chosen.length} مباريات بأعلى الاحتمالات`);
+  }
+
+  function recomputeCouponStatus(coupon) {
+    const legs = coupon.legs || [];
+    const allWon = legs.length > 0 && legs.every((l) => l.hit === true);
+    const anyLost = legs.some((l) => l.hit === false);
+    coupon.status = anyLost ? "lost" : allWon ? "won" : "pending";
+    const stake = Number(coupon.stake || 100);
+    const odds = Number(coupon.fair_odds || 1);
+    coupon.net_points = coupon.status === "won"
+      ? Math.round(stake * (odds - 1))
+      : coupon.status === "lost"
+        ? -stake
+        : 0;
+  }
+
+  function autoGradeCustomCoupons() {
+    const matches = state.data?.matches || [];
+    if (!matches.length || !state.customCoupons.length) return;
+    const byId = new Map(matches.map((m) => [m.id, m]));
+    let updated = false;
+    for (const c of state.customCoupons) {
+      for (const leg of c.legs || []) {
+        const m = byId.get(leg.match_id);
+        if (!m) continue;
+        if (m.score?.home != null && m.score?.away != null) {
+          const newScore = `${m.score.home}-${m.score.away}`;
+          if (leg.score !== newScore) { leg.score = newScore; updated = true; }
+        }
+        const liveRes = liveLegState(leg.market_key, m);
+        if (liveRes === "won" && leg.hit !== true) {
+          leg.hit = true;
+          updated = true;
+        } else if (liveRes === "lost" && leg.hit !== false) {
+          leg.hit = false;
+          updated = true;
+        }
+      }
+      const prevStatus = c.status;
+      recomputeCouponStatus(c);
+      if (c.status !== prevStatus) updated = true;
+    }
+    if (updated) writeJson(STORE.customCoupons, state.customCoupons);
+  }
+
+  let liveSyncInFlight = false;
+  async function syncLiveEspnScores(manual = false) {
+    if (liveSyncInFlight || !state.data || state.data.meta?.is_sample_data) return;
+    if (state.data.meta?.provider !== "espn") return;
+    liveSyncInFlight = true;
+    const btn = $("refreshLiveScoresBtn");
+    if (manual && btn) { btn.disabled = true; btn.textContent = "جاري التحديث..."; }
+    try {
+      const matches = state.data.matches || [];
+      const dateStr = (state.data.meta?.date || new Date().toISOString().slice(0, 10)).replace(/-/g, "");
+      const slugs = [...new Set(matches.map((m) => m.league?.id).filter((s) => typeof s === "string" && s.length > 0))];
+      const byEventId = new Map();
+
+      await Promise.allSettled(slugs.map(async (slug) => {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(slug)}/scoreboard?dates=${dateStr}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        for (const ev of (json.events || [])) {
+          const eid = String(ev.id || "");
+          if (eid) byEventId.set(`espn-${eid}`, ev);
+        }
+      }));
+
+      let changed = 0;
+      const disciplineNeeded = [];
+      const trackedIds = new Set([
+        ...state.customCoupons.flatMap((c) => (c.legs || []).filter((l) => l.market_key.startsWith("corners_") || l.market_key.startsWith("cards_")).map((l) => l.match_id)),
+        ...state.myPicks.filter((p) => p.status === "pending" && (p.market_key.startsWith("corners_") || p.market_key.startsWith("cards_"))).map((p) => p.match_id),
+      ]);
+
+      for (const m of matches) {
+        const ev = byEventId.get(m.id);
+        if (!ev) continue;
+        const comp = (ev.competitions || [])[0];
+        if (!comp) continue;
+        const stObj = ev.status || comp.status || {};
+        const stType = stObj.type || {};
+        const rawState = String(stType.state || "pre").toLowerCase();
+        const detail = String(stType.shortDetail || stType.name || "").toUpperCase();
+        let newStatus = "upcoming";
+        let newShort = "NS";
+        if (rawState === "in") { newStatus = "live"; newShort = detail.includes("HT") ? "HT" : "LIVE"; }
+        else if (rawState === "post") {
+          newStatus = /(POST|CANC|ABD|SUSP)/.test(detail) ? "postponed" : "finished";
+          newShort = newStatus === "postponed" ? "PST" : "FT";
+        }
+        const clk = String(stObj.displayClock || "");
+        const minMatch = clk.match(/^(\d+)/);
+        const newMin = newStatus === "finished" ? 90 : (newStatus === "live" && minMatch ? Number(minMatch[1]) : null);
+        const competitors = comp.competitors || [];
+        const homeC = competitors.find((c) => c.homeAway === "home");
+        const awayC = competitors.find((c) => c.homeAway === "away");
+        const hg = (newStatus === "live" || newStatus === "finished") && homeC?.score != null ? Number(homeC.score) : null;
+        const ag = (newStatus === "live" || newStatus === "finished") && awayC?.score != null ? Number(awayC.score) : null;
+
+        if (m.status !== newStatus || m.minute !== newMin || m.score?.home !== hg || m.score?.away !== ag) {
+          m.status = newStatus;
+          m.status_short = newShort;
+          m.minute = newMin;
+          m.score = { home: Number.isFinite(hg) ? hg : null, away: Number.isFinite(ag) ? ag : null };
+          changed++;
+        }
+        if (trackedIds.has(m.id) && (newStatus === "live" || newStatus === "finished")) {
+          disciplineNeeded.push(m);
+        }
+      }
+
+      // Fetch live/final corners & yellow cards from ESPN summary for tracked discipline legs
+      if (disciplineNeeded.length > 0) {
+        await Promise.allSettled(disciplineNeeded.map(async (m) => {
+          const eid = String(m.id).replace(/^espn-/, "");
+          const slug = m.league?.id || "eng.1";
+          const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(slug)}/summary?event=${encodeURIComponent(eid)}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const body = await res.json();
+          const teams = body?.boxscore?.teams || [];
+          let corners = 0, yellows = 0, hasC = false, hasY = false;
+          for (const t of teams) {
+            for (const s of (t.statistics || [])) {
+              const v = parseFloat(String(s.displayValue || "").replace(",", ""));
+              if (Number.isNaN(v)) continue;
+              if (s.name === "wonCorners") { corners += v; hasC = true; }
+              if (s.name === "yellowCards") { yellows += v; hasY = true; }
+            }
+          }
+          if (hasC || hasY) {
+            m.live_discipline = { corners: hasC ? corners : null, yellows: hasY ? yellows : null };
+            changed++;
+          }
+        }));
+      }
+
+      autoGradeMyPicks();
+      autoGradeCustomCoupons();
+      if (changed > 0 || manual) {
+        renderMeta(); renderMatches(); renderTopPicks(); renderCoupons(); renderBuilder(); renderMyPicks(); renderTrack();
+        if (state.selectedId) renderModal(state.selectedId);
+      }
+      if (manual) toast(changed > 0 ? "تم تحديث النتائج المباشرة" : "النتائج محدثة بالفعل");
+    } catch (e) {
+      console.warn("Live sync skipped:", e);
+      if (manual) toast("تعذر الاتصال بالتحديث المباشر");
+    } finally {
+      liveSyncInFlight = false;
+      if (btn) { btn.disabled = false; btn.textContent = "تحديث مباشر الآن"; }
     }
   }
 
@@ -618,7 +884,10 @@
           </div>
           <p class="pick-reason">${esc(p.reason_ar)}</p>
           <div class="pick-foot">
-            <button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button>
+              <button class="track-pick-btn ${isInSlip(m.id, p.market_key) ? "added" : ""}" data-slip-match="${esc(m.id)}" data-slip-key="${esc(p.market_key)}" type="button">${isInSlip(m.id, p.market_key) ? "✓ في الكوبون" : "+ كوبون"}</button>
+            </div>
             <button class="text-link" data-open-match="${esc(m.id)}" type="button">تفاصيل المباراة</button>
           </div>
         </article>`;
@@ -725,6 +994,210 @@
           </div>
         </article>`;
     }).join("");
+  }
+
+  function renderBuilder() {
+    updateBuilderBadge();
+    const matches = state.data?.matches || [];
+    const q = state.builderSearch.trim().toLowerCase();
+
+    const filteredMatches = [];
+    for (const m of matches) {
+      if (q) {
+        const hay = [m.home?.name_ar, m.home?.name, m.away?.name_ar, m.away?.name, m.league?.name_ar].join(" ").toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      let mkts = allMarkets(m);
+      if (state.builderFilter === "high80") {
+        mkts = mkts.filter((p) => p.probability >= 80);
+      } else if (state.builderFilter === "cards_corners") {
+        mkts = mkts.filter((p) => p.category === "cards" || p.category === "corners");
+      } else {
+        // Show top 6 combined markets (core + special) sorted by probability so all high-value picks (e.g. 80% cards) appear
+        mkts = [...mkts].sort((a, b) => b.probability - a.probability).slice(0, 6);
+      }
+      if (mkts.length > 0) filteredMatches.push({ m, mkts });
+    }
+
+    $("builderMatchCount").textContent = `${filteredMatches.length} مباراة`;
+    if (!filteredMatches.length) {
+      $("builderMatchesList").innerHTML = "";
+      $("builderEmpty").hidden = false;
+    } else {
+      $("builderEmpty").hidden = true;
+      $("builderMatchesList").innerHTML = filteredMatches.map(({ m, mkts }) => {
+        const st = stLabel(m);
+        const slipLeg = state.couponSlip.find((x) => x.match_id === m.id);
+        return `
+          <article class="bm-card ${slipLeg ? "in-slip" : ""}">
+            <div class="bm-head">
+              <div class="pair-click" data-open-match="${esc(m.id)}">
+                <div class="mini-pair">${miniCrest(m.home)}${miniCrest(m.away)}</div>
+                <div>
+                  <h3 class="pair-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</h3>
+                  <div class="pair-sub"><span>${esc(m.league?.name_ar || "")}</span><span class="status-tag ${st.cls}">${esc(st.text)}</span></div>
+                </div>
+              </div>
+              <button class="text-link" data-open-match="${esc(m.id)}" type="button">التفاصيل</button>
+            </div>
+            <div class="bm-markets-grid">
+              ${mkts.map((p) => {
+                const selected = slipLeg && slipLeg.market_key === p.market_key;
+                const t = tier(p.probability);
+                return `
+                  <button class="bm-market-btn ${selected ? "selected" : ""}" data-slip-match="${esc(m.id)}" data-slip-key="${esc(p.market_key)}" type="button" aria-pressed="${selected ? "true" : "false"}">
+                    <span class="bm-market-name">${esc(p.short_ar || p.label_ar)}</span>
+                    <span class="prob-chip prob-${t}" style="padding:2px 7px;font-size:.76rem">${p.probability}%</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // Render Slip
+    const slip = state.couponSlip;
+    $("slipCount").textContent = String(slip.length);
+    if (!slip.length) {
+      $("slipLegsList").innerHTML = `<div class="slip-empty-msg">اختر احتمالاً واحداً من كل مباراة لإضافته إلى قسيمة الكوبون.</div>`;
+      $("slipAvgProb").textContent = "—";
+      $("slipCombinedProb").textContent = "—";
+      $("slipFairOdds").textContent = "—";
+    } else {
+      $("slipLegsList").innerHTML = slip.map((l) => `
+        <div class="slip-leg">
+          <div class="slip-leg-info">
+            <div class="slip-leg-teams">${esc(l.home)} × ${esc(l.away)}</div>
+            <div class="slip-leg-market">${esc(l.market_label)}</div>
+          </div>
+          <div class="slip-leg-end">
+            <span class="prob-chip prob-${tier(l.probability)}" style="padding:2px 7px;font-size:.76rem">${l.probability}%</span>
+            <button class="mp-mini-btn danger" data-slip-rm="${esc(l.match_id)}" type="button" aria-label="إزالة من القسيمة">✕</button>
+          </div>
+        </div>`).join("");
+
+      const avg = slip.reduce((a, b) => a + b.probability, 0) / slip.length;
+      const comb = slip.reduce((acc, b) => acc * Math.max(0.01, Math.min(0.99, b.probability / 100)), 1);
+      const combPct = comb * 100;
+      const fairOdds = comb > 0 ? 1 / comb : 1;
+      $("slipAvgProb").textContent = `${avg.toFixed(1)}%`;
+      $("slipCombinedProb").textContent = `${combPct.toFixed(1)}%`;
+      $("slipFairOdds").textContent = `${fairOdds.toFixed(2)}x`;
+    }
+
+    // Render Saved Custom Coupons KPIs
+    const coupons = state.customCoupons || [];
+    const won = coupons.filter((c) => c.status === "won").length;
+    const lost = coupons.filter((c) => c.status === "lost").length;
+    const graded = won + lost;
+    const netPts = coupons.reduce((sum, c) => sum + Number(c.net_points || 0), 0);
+    $("bkTotal").textContent = String(coupons.length);
+    $("bkWon").textContent = String(won);
+    $("bkLost").textContent = String(lost);
+    $("bkRate").textContent = graded > 0 ? `${((won / graded) * 100).toFixed(1)}%` : "—";
+    $("bkPoints").textContent = `${netPts > 0 ? "+" : ""}${netPts}`;
+    $("bkPoints").className = netPts > 0 ? "c-emerald" : netPts < 0 ? "c-rose" : "c-amber";
+
+    // Learning feedback from user's custom coupons
+    const mMap = new Map();
+    for (const c of coupons) {
+      for (const leg of c.legs || []) {
+        if (leg.hit !== true && leg.hit !== false) continue;
+        const cur = mMap.get(leg.market_key) || { label: leg.market_label, count: 0, hits: 0, sumPred: 0 };
+        cur.count++;
+        if (leg.hit) cur.hits++;
+        cur.sumPred += Number(leg.probability || 0);
+        mMap.set(leg.market_key, cur);
+      }
+    }
+    if (mMap.size > 0) {
+      $("builderLearningCard").hidden = false;
+      const arr = [...mMap.values()].sort((a, b) => b.count - a.count);
+      const totLegs = arr.reduce((s, x) => s + x.count, 0);
+      const totHits = arr.reduce((s, x) => s + x.hits, 0);
+      $("builderLearningSummary").textContent = `تم تقييم ${totHits} من أصل ${totLegs} اختياراً داخل كوبوناتك المخصصة (${((totHits / totLegs) * 100).toFixed(1)}% تحقق فعلي).`;
+      $("builderLearningMarkets").innerHTML = arr.map((x) => {
+        const avgP = x.sumPred / x.count;
+        const actR = (x.hits / x.count) * 100;
+        const bias = actR - avgP;
+        const cls = bias >= 2 ? "pos" : bias <= -2 ? "neg" : "";
+        return `
+          <div class="lm-card">
+            <div class="lm-head"><span>${esc(x.label)}</span><span class="lm-offset ${cls}">${bias >= 0 ? "+" : ""}${bias.toFixed(1)}%</span></div>
+            <div class="lm-meta"><span>توقع ${avgP.toFixed(0)}%</span><span>فعلي ${actR.toFixed(0)}%</span><span>${x.hits}/${x.count}</span></div>
+          </div>`;
+      }).join("");
+    } else {
+      $("builderLearningCard").hidden = true;
+    }
+
+    // Render Saved Custom Coupons List (100% auto-graded with real-time live scores)
+    if (!coupons.length) {
+      $("customCouponsList").innerHTML = "";
+      $("customCouponsEmpty").hidden = false;
+    } else {
+      $("customCouponsEmpty").hidden = true;
+      const matchById = new Map((state.data?.matches || []).map((m) => [m.id, m]));
+      $("customCouponsList").innerHTML = coupons.map((c) => {
+        const stTxt = c.status === "won" ? "ناجح ✓" : c.status === "lost" ? "لم يتحقق ✗" : "قيد الانتظار";
+        const stCls = c.status === "won" ? "prob-high" : c.status === "lost" ? "prob-danger" : "prob-med";
+        const hitsCnt = (c.legs || []).filter((l) => l.hit === true).length;
+        return `
+          <div class="chist-card">
+            <div class="chist-head">
+              <div>
+                <div class="chist-title">
+                  <span>${esc(c.name)}</span>
+                  <span class="chip-muted">${c.stake} نقطة · ${c.fair_odds}x</span>
+                </div>
+                <div class="chist-meta">${fmtDate(c.created_at)} · تحقق ${hitsCnt}/${(c.legs || []).length} · مجمّعة ${Number(c.combined_prob).toFixed(1)}%</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px">
+                <span class="conf-tag ${stCls}">${stTxt}</span>
+                <button class="mp-mini-btn danger" data-cc-del="${esc(c.id)}" type="button" title="حذف الكوبون">✕</button>
+              </div>
+            </div>
+            <div class="chist-legs">
+              ${(c.legs || []).map((lg) => {
+                const m = matchById.get(lg.match_id);
+                const mStatus = m ? effStatus(m) : "upcoming";
+                const hasScore = m && m.score?.home != null && m.score?.away != null;
+                const scoreTxt = hasScore ? `${m.score.home}-${m.score.away}` : (lg.score || "");
+                const liveState = lg.hit === true ? "won" : lg.hit === false ? "lost" : (m ? liveLegState(lg.market_key, m) : "pending");
+
+                let timeOrLiveHtml = `<span class="chip-muted">${fmtTime(lg.kickoff_utc)}</span>`;
+                if (mStatus === "live") {
+                  const minTxt = m.minute ? `${m.minute}'` : "مباشر";
+                  timeOrLiveHtml = `<span class="status-tag live" style="padding:1px 7px;font-size:.66rem"><span class="live-beacon sm"></span>${esc(minTxt)}${scoreTxt ? ` · ${esc(scoreTxt)}` : ""}</span>`;
+                } else if (mStatus === "finished") {
+                  timeOrLiveHtml = `<span class="status-tag finished" style="padding:1px 7px;font-size:.66rem">${scoreTxt ? esc(scoreTxt) : "انتهت"}</span>`;
+                }
+
+                let badgeHtml = `<span class="chip-muted" style="font-size:.66rem">انتظار</span>`;
+                if (liveState === "won") {
+                  badgeHtml = `<span class="coupon-hit-mark hit" style="width:19px;height:19px;font-size:.66rem" title="تحقق">✓</span>`;
+                } else if (liveState === "lost") {
+                  badgeHtml = `<span class="coupon-hit-mark miss" style="width:19px;height:19px;font-size:.66rem" title="لم يتحقق">✗</span>`;
+                } else if (liveState === "winning") {
+                  badgeHtml = `<span class="conf-tag prob-high" style="padding:1px 6px;font-size:.65rem">متقدم</span>`;
+                } else if (liveState === "losing") {
+                  badgeHtml = `<span class="conf-tag prob-danger" style="padding:1px 6px;font-size:.65rem">متأخر</span>`;
+                }
+
+                return `
+                  <div class="chist-leg">
+                    <span class="chist-leg-main">${esc(lg.home)} × ${esc(lg.away)} · ${esc(lg.market_label)}</span>
+                    <span class="chist-leg-end">
+                      ${timeOrLiveHtml}
+                      <span>${lg.probability}%</span>
+                      ${badgeHtml}
+                    </span>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
   }
 
   function renderMyPicks() {
@@ -1036,7 +1509,7 @@
             ${c.available ? `<div class="disc-box"><div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, c.home.avg_for * 10)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, c.away.avg_for * 10)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div></div>` : ""}
             ${y.available ? `<div class="disc-box"><div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-am" style="width:${Math.min(100, y.home.avg_for * 20)}%"></div></div><div class="b-track"><div class="b-fill-am" style="width:${Math.min(100, y.away.avg_for * 20)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div></div>` : ""}
           </div>
-          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓" : "+ أضف"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
+          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓" : "+ أضف"}</button><button class="track-pick-btn ${isInSlip(m.id, p.market_key) ? "added" : ""}" data-slip-match="${esc(m.id)}" data-slip-key="${esc(p.market_key)}" type="button">${isInSlip(m.id, p.market_key) ? "✓ كوبون" : "+ كوبون"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
         </div>` : ""}
 
       <div class="modal-sec">
@@ -1072,7 +1545,7 @@
       <div class="modal-sec">
         <div class="modal-sec-head"><h3>احتمالات النتيجة والأهداف المرتّبة</h3><span class="chip-muted">${m.ai_validated ? "مُراجَع بـ Gemini" : "محلي"}</span></div>
         <div class="prob-stack">
-          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
+          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button><button class="track-pick-btn ${isInSlip(m.id, p.market_key) ? "added" : ""}" data-slip-match="${esc(m.id)}" data-slip-key="${esc(p.market_key)}" type="button">${isInSlip(m.id, p.market_key) ? "✓ في الكوبون" : "+ كوبون"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
         </div>
       </div>`;
     $("matchModalBackdrop").hidden = false;
@@ -1113,7 +1586,7 @@
 
   function switchView(v, updateHash = true) {
     state.view = v;
-    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", "my-picks": "viewMyPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
+    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", builder: "viewBuilder", "my-picks": "viewMyPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
     Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
     $("heroBento").hidden = v !== "matches";
     const info = PAGES[v] || PAGES.matches;
@@ -1231,6 +1704,146 @@
       const o = e.target.closest("[data-open-match]"); if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
 
+    // Custom Coupon Builder events
+    $("builderAutoFillBtn").addEventListener("click", autoFillHighSlip);
+    $("clearSlipBtn").addEventListener("click", () => {
+      state.couponSlip = [];
+      writeJson(STORE.couponSlip, []);
+      updateBuilderBadge();
+      renderBuilder();
+      renderTopPicks();
+      toast("تم مسح قسيمة الكوبون");
+    });
+    $("builderFilterGroup").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-builder-filter]"); if (!b) return;
+      state.builderFilter = b.dataset.builderFilter;
+      document.querySelectorAll("#builderFilterGroup .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderBuilder();
+    });
+    $("builderSearchInput").addEventListener("input", (e) => {
+      state.builderSearch = e.target.value;
+      renderBuilder();
+    });
+    $("builderMatchesList").addEventListener("click", (e) => {
+      const sb = e.target.closest("[data-slip-match]");
+      if (sb) { toggleSlipPick(sb.dataset.slipMatch, sb.dataset.slipKey); return; }
+      const o = e.target.closest("[data-open-match]");
+      if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
+    });
+    $("slipLegsList").addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-slip-rm]");
+      if (rm) {
+        state.couponSlip = state.couponSlip.filter((x) => x.match_id !== rm.dataset.slipRm);
+        writeJson(STORE.couponSlip, state.couponSlip);
+        updateBuilderBadge();
+        renderBuilder();
+        renderTopPicks();
+      }
+    });
+
+    const stakeInput = $("couponStakeInput");
+    const slipErr = $("slipErrorMsg");
+    const validateStakeField = () => {
+      const raw = stakeInput.value.trim();
+      const num = Number(raw);
+      if (!/^\d+$/.test(raw) || num < 10 || num > 10000) {
+        stakeInput.setAttribute("aria-invalid", "true");
+        slipErr.textContent = "أدخل عدد نقاط صحيحاً بين 10 و 10000.";
+        slipErr.hidden = false;
+        return null;
+      }
+      stakeInput.removeAttribute("aria-invalid");
+      slipErr.hidden = true;
+      return num;
+    };
+    stakeInput.addEventListener("blur", () => {
+      if (stakeInput.value.trim() !== "") validateStakeField();
+    });
+    stakeInput.addEventListener("input", () => {
+      stakeInput.removeAttribute("aria-invalid");
+      slipErr.hidden = true;
+    });
+    $("couponSlipForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.couponSlip.length < 2) {
+        slipErr.textContent = "اختر مباراتين على الأقل قبل حفظ الكوبون.";
+        slipErr.hidden = false;
+        return;
+      }
+      const stake = validateStakeField();
+      if (stake === null) {
+        stakeInput.focus();
+        return;
+      }
+      const comb = state.couponSlip.reduce((acc, b) => acc * Math.max(0.01, Math.min(0.99, b.probability / 100)), 1);
+      const combPct = Number((comb * 100).toFixed(1));
+      const fairOdds = Number((1 / comb).toFixed(2));
+      const rawName = $("couponNameInput").value.trim();
+      const coupon = {
+        id: `cc-${Date.now()}`,
+        name: rawName || `كوبون محاكاة #${state.customCoupons.length + 1}`,
+        created_at: new Date().toISOString(),
+        stake,
+        combined_prob: combPct,
+        fair_odds: fairOdds,
+        status: "pending",
+        net_points: 0,
+        legs: state.couponSlip.map((l) => ({ ...l, hit: null, score: "" })),
+      };
+      autoGradeCustomCoupons();
+      state.customCoupons.unshift(coupon);
+      autoGradeCustomCoupons();
+      writeJson(STORE.customCoupons, state.customCoupons);
+      state.couponSlip = [];
+      writeJson(STORE.couponSlip, []);
+      $("couponNameInput").value = "";
+      slipErr.hidden = true;
+      updateBuilderBadge();
+      renderBuilder();
+      renderTopPicks();
+      toast("تم حفظ الكوبون في سجل المحاكاة");
+    });
+
+    $("refreshLiveScoresBtn").addEventListener("click", () => syncLiveEspnScores(true));
+    $("customCouponsList").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-cc-del]");
+      if (del) {
+        state.customCoupons = state.customCoupons.filter((x) => x.id !== del.dataset.ccDel);
+        writeJson(STORE.customCoupons, state.customCoupons);
+        renderBuilder();
+        toast("تم حذف الكوبون");
+      }
+    });
+    $("exportCustomCouponsBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ app: "kora-radar-coupons", version: 1, exported_at: new Date().toISOString(), coupons: state.customCoupons }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `kora-radar-custom-coupons-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast("تم تصدير الكوبونات");
+    });
+    $("importCustomCouponsBtn").addEventListener("click", () => $("importCustomCouponsInput").click());
+    $("importCustomCouponsInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.coupons) ? parsed.coupons : null);
+          if (!arr) throw new Error("Invalid format");
+          const byId = new Map(state.customCoupons.map((x) => [x.id, x]));
+          arr.forEach((c) => { if (c && c.id && Array.isArray(c.legs)) byId.set(c.id, c); });
+          state.customCoupons = [...byId.values()].sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+          writeJson(STORE.customCoupons, state.customCoupons);
+          renderBuilder();
+          toast(`تم استيراد ${arr.length} كوبون بنجاح`);
+        } catch { toast("ملف JSON غير صالح"); }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
     // My Picks filter, manual toggle, note, delete & JSON backup
     $("myPicksFilterGroup").addEventListener("click", (e) => {
       const b = e.target.closest("[data-mp-filter]"); if (!b) return;
@@ -1297,6 +1910,8 @@
       if (c) { state.formMode = "overall"; renderModal(c.dataset.matchId); }
     });
     $("topPicksGrid").addEventListener("click", (e) => {
+      const sb = e.target.closest("[data-slip-match]");
+      if (sb) { toggleSlipPick(sb.dataset.slipMatch, sb.dataset.slipKey); return; }
       const tr = e.target.closest("[data-track-match]");
       if (tr) { toggleMyPick(tr.dataset.trackMatch, tr.dataset.trackKey); return; }
       const f = e.target.closest("[data-fav-pick-match]");
@@ -1319,6 +1934,8 @@
     $("closeModalBtn").addEventListener("click", closeModal);
     $("matchModalBackdrop").addEventListener("click", (e) => { if (e.target === $("matchModalBackdrop")) closeModal(); });
     $("matchModalBody").addEventListener("click", (e) => {
+      const sb = e.target.closest("[data-slip-match]");
+      if (sb) { toggleSlipPick(sb.dataset.slipMatch, sb.dataset.slipKey); return; }
       const tr = e.target.closest("[data-track-match]");
       if (tr) { toggleMyPick(tr.dataset.trackMatch, tr.dataset.trackKey); return; }
       const fm = e.target.closest("[data-form-mode]");
@@ -1346,10 +1963,13 @@
     try {
       state.data = await loadData();
       autoGradeMyPicks();
-      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderMyPicks(); renderStats(); renderTrack(); renderFavorites();
+      autoGradeCustomCoupons();
+      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderBuilder(); renderMyPicks(); renderStats(); renderTrack(); renderFavorites();
       injectSportsEventsSchema(state.data.matches);
       const initialHash = (window.location.hash || "").replace("#", "");
       if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
+      syncLiveEspnScores(false);
+      setInterval(() => syncLiveEspnScores(false), 45000);
     } catch (e) {
       console.error(e);
       $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;

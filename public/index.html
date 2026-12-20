@@ -202,6 +202,17 @@
             <span class="nav-pill emerald hide-collapsed" id="sideCountCoupons">0</span>
           </button>
 
+          <button class="nav-link" data-view="builder" type="button" title="صانع الكوبون والمحاكاة">
+            <span class="nav-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+              </svg>
+            </span>
+            <span class="nav-text hide-collapsed">صانع الكوبون</span>
+            <span class="nav-pill amber hide-collapsed" id="sideCountBuilder">0</span>
+          </button>
+
           <button class="nav-link" data-view="my-picks" type="button" title="سجلّي والتعلم الذاتي">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -564,6 +575,125 @@
             </div>
             <h3>لا تتوفر مباريات كافية لتكوين كوبونات اليوم</h3>
             <p>يتطلب إنشاء الكوبونات الذكية وجود 3 مباريات مختلفة على الأقل في جدول اليوم.</p>
+          </div>
+        </section>
+
+        <!-- PAGE 3B: Custom Coupon Builder & Paper-Betting Simulator (صانع الكوبون) -->
+        <section class="view-section" id="viewBuilder" hidden>
+          <div class="meta-strip">
+            <span class="meta-strip-dot"></span>
+            <span class="meta-strip-tag">محاكاة تعليمية</span>
+            <span class="meta-strip-text">اختر احتمالاً من كل مباراة (مثل +80% للبطاقات أو الأهداف) لبناء كوبون تجريبي دون أموال حقيقية ومراقبة دقة اختياراتك.</span>
+            <button class="meta-strip-pill" id="builderAutoFillBtn" type="button">تعبئة تلقائية لأعلى +80%</button>
+          </div>
+
+          <div class="builder-layout">
+            <!-- Match & Market Picker -->
+            <div class="builder-picker">
+              <div class="filter-bar glass-surface">
+                <div class="filter-top-row">
+                  <div class="segmented-control" id="builderFilterGroup" role="group" aria-label="تصفية مباريات صانع الكوبون">
+                    <button class="seg-btn active" data-builder-filter="all" type="button">الكل</button>
+                    <button class="seg-btn" data-builder-filter="high80" type="button">احتمالات +80%</button>
+                    <button class="seg-btn" data-builder-filter="cards_corners" type="button">بطاقات وركنيات</button>
+                  </div>
+                  <span class="filter-meta-count" id="builderMatchCount">—</span>
+                </div>
+                <search>
+                  <div class="builder-search-wrap">
+                    <label for="builderSearchInput" class="visually-hidden">ابحث عن فريق أو بطولة</label>
+                    <input type="search" id="builderSearchInput" placeholder="ابحث عن مباراة أو فريق لإضافته للكوبون..." autocomplete="off" />
+                  </div>
+                </search>
+              </div>
+
+              <div class="builder-matches-list" id="builderMatchesList"></div>
+              <div class="empty-card glass-surface" id="builderEmpty" hidden>
+                <h3>لا توجد مباريات مطابقة</h3>
+                <p>جرّب تغيير الفلتر أو البحث لعرض الأسواق المتاحة.</p>
+              </div>
+            </div>
+
+            <!-- Sticky Coupon Slip Form -->
+            <aside class="builder-slip glass-surface" aria-labelledby="slipHeading">
+              <div class="panel-head">
+                <h3 id="slipHeading">قسيمة الكوبون</h3>
+                <button class="mp-mini-btn danger" id="clearSlipBtn" type="button">مسح</button>
+              </div>
+
+              <div class="slip-legs-list" id="slipLegsList"></div>
+
+              <div class="slip-stats" id="slipStats">
+                <div class="slip-stat-row">
+                  <span>عدد المباريات</span>
+                  <strong id="slipCount">0</strong>
+                </div>
+                <div class="slip-stat-row">
+                  <span>متوسط النسبة</span>
+                  <strong class="c-sky" id="slipAvgProb">—</strong>
+                </div>
+                <div class="slip-stat-row">
+                  <span>النسبة المجمّعة الحقيقية</span>
+                  <strong class="c-emerald" id="slipCombinedProb">—</strong>
+                </div>
+                <div class="slip-stat-row">
+                  <span>الاحتمال العادل التقريبي (Odds)</span>
+                  <strong class="c-amber" id="slipFairOdds">—</strong>
+                </div>
+              </div>
+
+              <form id="couponSlipForm" class="slip-form" aria-labelledby="slipHeading" novalidate>
+                <div class="slip-field">
+                  <label for="couponNameInput">اسم الكوبون (اختياري)</label>
+                  <input type="text" id="couponNameInput" name="couponName" maxlength="60" placeholder="مثال: كوبون البطاقات الآمن" autocomplete="off" />
+                </div>
+
+                <div class="slip-field">
+                  <label for="couponStakeInput">نقاط المحاكاة الافتراضية <span aria-hidden="true">*</span></label>
+                  <input type="text" id="couponStakeInput" name="couponStake" inputmode="numeric" pattern="[0-9]+" value="100" aria-describedby="stakeHelp slipErrorMsg" required />
+                  <span id="stakeHelp" class="slip-hint">نقاط وهمية للتجربة والتعلم فقط (10 – 10000).</span>
+                </div>
+
+                <p id="slipErrorMsg" class="slip-error" role="alert" aria-live="polite" hidden></p>
+
+                <button type="submit" class="coupon-action-btn primary slip-submit-btn">حفظ الكوبون في سجل المحاكاة</button>
+              </form>
+            </aside>
+          </div>
+
+          <!-- Saved Custom Coupons & Learning Analytics -->
+          <div class="mp-kpi-strip" id="builderKpis">
+            <div class="mp-kpi glass-surface"><span>كوبوناتي</span><strong id="bkTotal">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>ناجح</span><strong class="c-emerald" id="bkWon">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>لم ينجح</span><strong class="c-rose" id="bkLost">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>نسبة النجاح</span><strong class="c-sky" id="bkRate">—</strong></div>
+            <div class="mp-kpi glass-surface"><span>صافي النقاط</span><strong class="c-amber" id="bkPoints">0</strong></div>
+          </div>
+
+          <div class="panel-block glass-surface" id="builderLearningCard" hidden>
+            <div class="panel-head">
+              <h3>تعلّم النموذج من كوبوناتك</h3>
+              <span class="chip-muted">مقارنة المتوقع بالفعلي حسب السوق</span>
+            </div>
+            <p class="track-desc" id="builderLearningSummary">—</p>
+            <div class="learning-markets-grid" id="builderLearningMarkets"></div>
+          </div>
+
+          <div class="panel-block glass-surface">
+            <div class="panel-head">
+              <h3>سجل كوبوناتي المخصصة</h3>
+              <div class="mp-backup-actions">
+                <button class="btn-soft" id="refreshLiveScoresBtn" type="button">تحديث مباشر الآن</button>
+                <button class="btn-soft" id="exportCustomCouponsBtn" type="button">تصدير JSON</button>
+                <button class="btn-soft" id="importCustomCouponsBtn" type="button">استيراد JSON</button>
+                <input type="file" id="importCustomCouponsInput" accept="application/json,.json" hidden />
+              </div>
+            </div>
+            <div class="coupon-history-grid" id="customCouponsList"></div>
+            <div class="empty-card glass-surface" id="customCouponsEmpty" hidden>
+              <h3>لم تنشئ أي كوبون مخصص بعد</h3>
+              <p>اختر مباراتين على الأقل من القائمة أعلاه واضغط «حفظ الكوبون في سجل المحاكاة».</p>
+            </div>
           </div>
         </section>
 
