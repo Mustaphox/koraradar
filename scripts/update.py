@@ -45,7 +45,13 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 OUTPUT_FILE = DATA_DIR / "today_matches.json"
+LEARNING_FILE = DATA_DIR / "learning_state.json"
 ENV_FILE = ROOT_DIR / ".env"
+
+MIN_SAMPLES_FOR_CALIBRATION = 20
+MAX_CALIBRATION_ADJ = 6  # Gentle cap: max ±6% offset once a market has >=20 graded matches
+CALIBRATION_DAMPING = 0.6  # Damp raw bias so noise never swings probabilities wildly
+MAX_LEARNING_IDS = 1200
 
 DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutoff, no rate-limit cap
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # Fast (3.8s) active free-tier model supporting responseSchema
@@ -2026,11 +2032,180 @@ def confidence_label_ar(level: str) -> str:
     }.get(level, "ثقة متوسطة")
 
 
+def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
+    ts = now_iso or iso_utc()
+    core_keys = [
+        "over_15", "over_25", "under_35",
+        "btts_yes", "btts_no",
+        "double_chance_1x", "double_chance_x2",
+        "home_win", "draw", "away_win",
+    ]
+    return {
+        "version": 1,
+        "last_updated": ts,
+        "min_samples_for_calibration": MIN_SAMPLES_FOR_CALIBRATION,
+        "max_adjustment": MAX_CALIBRATION_ADJ,
+        "total_graded": 0,
+        "markets": {
+            k: {
+                "label_ar": MARKET_META[k]["short_ar"],
+                "count": 0,
+                "hits": 0,
+                "sum_predicted": 0.0,
+                "avg_predicted": 0.0,
+                "actual_rate": 0.0,
+                "bias": 0.0,
+                "calibration_adjustment": 0,
+                "calibration_active": False,
+            }
+            for k in core_keys
+        },
+        "evaluated_pick_ids": [],
+        "last_reflection_ar": (
+            "النظام في مرحلة جمع البيانات الأولية؛ تبدأ المعايرة التلقائية لكل سوق فور اكتمال 20 مباراة مقيّمة (بحد أقصى ±6%)."
+        ),
+    }
+
+
+def load_learning_state(path: Path = LEARNING_FILE) -> Dict[str, Any]:
+    base = default_learning_state()
+    if not path.exists():
+        return base
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            return base
+        for k, v in (loaded.get("markets") or {}).items():
+            if k in base["markets"] and isinstance(v, dict):
+                base["markets"][k].update(v)
+        base["evaluated_pick_ids"] = list(loaded.get("evaluated_pick_ids") or [])[-MAX_LEARNING_IDS:]
+        base["total_graded"] = int(loaded.get("total_graded", 0))
+        base["last_updated"] = loaded.get("last_updated") or base["last_updated"]
+        if loaded.get("last_reflection_ar"):
+            base["last_reflection_ar"] = str(loaded["last_reflection_ar"]).strip()
+        return base
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[warn] Could not read {path}: {exc}. Initializing clean learning state.", file=sys.stderr)
+        return base
+
+
+def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
+    """Recompute avg_predicted, actual_rate, bias, and damped ±6% calibration offsets."""
+    total_graded = 0
+    for k, m in state.get("markets", {}).items():
+        cnt = int(m.get("count", 0))
+        hits = int(m.get("hits", 0))
+        s_pred = float(m.get("sum_predicted", 0.0))
+        if cnt > 0:
+            avg_p = round(s_pred / cnt, 1)
+            act_r = round((hits / cnt) * 100.0, 1)
+            bias = round(act_r - avg_p, 1)
+        else:
+            avg_p = act_r = bias = 0.0
+        active = cnt >= MIN_SAMPLES_FOR_CALIBRATION
+        adj = int(round(clamp(bias * CALIBRATION_DAMPING, -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))) if active else 0
+        m["avg_predicted"] = avg_p
+        m["actual_rate"] = act_r
+        m["bias"] = bias
+        m["calibration_active"] = active
+        m["calibration_adjustment"] = adj
+        total_graded += cnt
+    state["total_graded"] = total_graded
+    return state
+
+
+def update_learning_state(
+    state: Dict[str, Any],
+    matches_to_grade: List[Dict[str, Any]],
+    now_iso: str,
+) -> Tuple[Dict[str, Any], int]:
+    """Grade newly finished matches per core market without double-counting."""
+    seen = set(state.get("evaluated_pick_ids") or [])
+    graded_now = 0
+    for m in matches_to_grade:
+        if m.get("status") != "finished":
+            continue
+        score = m.get("score") or {}
+        if score.get("home") is None or score.get("away") is None:
+            continue
+        hg, ag = int(score["home"]), int(score["away"])
+        mid = str(m.get("id") or "")
+        for p in m.get("probabilities") or []:
+            mk = p.get("market_key")
+            if mk not in state["markets"]:
+                continue
+            eid = f"{mid}:{mk}"
+            if eid in seen:
+                continue
+            hit = evaluate_market_outcome(mk, hg, ag)
+            bucket = state["markets"][mk]
+            bucket["count"] = int(bucket.get("count", 0)) + 1
+            if hit:
+                bucket["hits"] = int(bucket.get("hits", 0)) + 1
+            bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + float(p.get("probability", 0)), 2)
+            state["evaluated_pick_ids"].append(eid)
+            seen.add(eid)
+            graded_now += 1
+
+    state["evaluated_pick_ids"] = state["evaluated_pick_ids"][-MAX_LEARNING_IDS:]
+    state["last_updated"] = now_iso
+    recompute_learning_metrics(state)
+    return state, graded_now
+
+
+def get_calibration_offsets(state: Optional[Dict[str, Any]]) -> Dict[str, int]:
+    if not state:
+        return {}
+    out: Dict[str, int] = {}
+    for mk, m in (state.get("markets") or {}).items():
+        if m.get("calibration_active") and int(m.get("count", 0)) >= MIN_SAMPLES_FOR_CALIBRATION:
+            out[mk] = int(clamp(int(m.get("calibration_adjustment", 0)), -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))
+    return out
+
+
+def build_learning_summary(state: Dict[str, Any]) -> Dict[str, Any]:
+    """Produce a compact UI-ready & Gemini-ready summary of historical market calibration."""
+    recompute_learning_metrics(state)
+    items = []
+    for mk, m in (state.get("markets") or {}).items():
+        items.append(
+            {
+                "market_key": mk,
+                "label_ar": m.get("label_ar", MARKET_META.get(mk, {}).get("short_ar", mk)),
+                "count": int(m.get("count", 0)),
+                "hits": int(m.get("hits", 0)),
+                "avg_predicted": float(m.get("avg_predicted", 0.0)),
+                "actual_rate": float(m.get("actual_rate", 0.0)),
+                "bias": float(m.get("bias", 0.0)),
+                "calibration_adjustment": int(m.get("calibration_adjustment", 0)),
+                "calibration_active": bool(m.get("calibration_active", False)),
+            }
+        )
+    graded_markets = [x for x in items if x["count"] >= 5]
+    strongest = max(graded_markets, key=lambda x: x["bias"]) if graded_markets else None
+    weakest = min(graded_markets, key=lambda x: x["bias"]) if graded_markets else None
+    active_count = sum(1 for x in items if x["calibration_active"])
+    items.sort(key=lambda x: (x["count"], abs(x["bias"])), reverse=True)
+
+    return {
+        "total_graded": int(state.get("total_graded", 0)),
+        "min_samples": MIN_SAMPLES_FOR_CALIBRATION,
+        "max_adjustment": MAX_CALIBRATION_ADJ,
+        "active_markets": active_count,
+        "strongest_market": strongest,
+        "weakest_market": weakest,
+        "markets": items,
+        "reflection_ar": state.get("last_reflection_ar", ""),
+        "last_updated": state.get("last_updated"),
+    }
+
+
 def calculate_match_model(
     fixture: Dict[str, Any],
     home_recent: List[Dict[str, Any]],
     away_recent: List[Dict[str, Any]],
     h2h_raw: List[Dict[str, Any]],
+    calibration_offsets: Optional[Dict[str, int]] = None,
 ) -> Dict[str, Any]:
     """Compute weighted form, home/away splits, H2H, congestion alerts, and ranked probabilities."""
     ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
@@ -2132,8 +2307,11 @@ def calculate_match_model(
     xg_total = round(lam_home + lam_away, 2)
 
     probabilities: List[Dict[str, Any]] = []
+    offsets = calibration_offsets or {}
     for key, (val, emp_ref) in raw_probs.items():
-        pct = int(round(clamp(val * 100.0, 8.0, 94.0)))
+        base_pct = int(round(clamp(val * 100.0, 8.0, 94.0)))
+        cal_adj = int(clamp(offsets.get(key, 0), -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))
+        pct = int(clamp(base_pct + cal_adj, 8.0, 94.0))
         gap = abs(val - emp_ref)
         conf = determine_confidence(pct, sample_ok, h2h["age_warning"], has_congestion, gap)
         meta = MARKET_META[key]
@@ -2154,6 +2332,8 @@ def calculate_match_model(
                 "short_ar": meta["short_ar"],
                 "category": meta["category"],
                 "probability": pct,
+                "base_probability": base_pct,
+                "calibration_offset": cal_adj,
                 "confidence": conf,
                 "confidence_ar": confidence_label_ar(conf),
                 "reason_ar": reason,
@@ -2192,19 +2372,24 @@ def calculate_match_model(
 # ---------------------------------------------------------------------------
 # Gemini API Batched Structured JSON Enhancement
 # ---------------------------------------------------------------------------
-def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str) -> Tuple[bool, str, Optional[List[Dict[str, Any]]]]:
+def enhance_with_gemini(
+    matches: List[Dict[str, Any]],
+    api_key: str,
+    model: str,
+    learning_summary: Optional[Dict[str, Any]] = None,
+) -> Tuple[bool, str, Optional[List[Dict[str, Any]]], Optional[str]]:
     """
     Send ALL matches in ONE batched request to Gemini with Structured JSON Output.
     Gemini validates confidence levels, applies small bounded context adjustments (-4..+4),
-    writes concise 1-sentence Arabic explanations, AND suggests the 3 daily smart coupons.
-    Never leaves raw math to the LLM.
+    writes concise 1-sentence Arabic explanations, suggests the 3 daily smart coupons,
+    AND reflects briefly on recent market calibration biases.
 
-    Returns (gemini_used, status_code_or_label, ai_coupons_raw).
+    Returns (gemini_used, status_code_or_label, ai_coupons_raw, learning_reflection_ar).
     """
     if not matches:
-        return False, "no_matches", None
+        return False, "no_matches", None, None
     if is_placeholder_key(api_key):
-        return False, "missing_key", None
+        return False, "missing_key", None, None
 
     model = (model or DEFAULT_GEMINI_MODEL).strip()
 
@@ -2245,6 +2430,27 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
             }
         )
 
+    calibration_note = ""
+    if learning_summary and learning_summary.get("total_graded", 0) > 0:
+        bias_list = [
+            {
+                "market": m["market_key"],
+                "count": m["count"],
+                "avg_pred": m["avg_predicted"],
+                "actual": m["actual_rate"],
+                "bias": m["bias"],
+                "offset_applied": m["calibration_adjustment"],
+            }
+            for m in (learning_summary.get("markets") or [])
+            if m.get("count", 0) > 0
+        ]
+        if bias_list:
+            calibration_note = (
+                "\nملخص الانحياز التاريخي للموديل (انتبه للأسواق ذات الانحياز السالب عند تقييم الثقة):\n"
+                + json.dumps(bias_list, ensure_ascii=False)
+                + "\n"
+            )
+
     prompt = (
         "أنت محلل إحصائي محترف لكرة القدم. لديك بيانات وإحصاءات جاهزة ونسب احتمالات محسوبة برمجياً "
         "لكل مباراة. لا تقم بإعادة حساب الرياضيات من الصفر ولا تستخدم أبداً كلمات مثل 'مضمون' أو 'ضمان'.\n"
@@ -2256,14 +2462,17 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
         "   - safe (الكوبون الآمن): 3 مباريات مختلفة بأعلى احتمالية (>=80% إن توفرت) وثقة عالية.\n"
         "   - goals (كوبون الأهداف): 3 إلى 4 مباريات مختلفة في أسواق الأهداف فقط (over_15, under_35, over_25, btts_yes, btts_no).\n"
         "   - balanced (الكوبون المتوازن): 3 إلى 4 مباريات مختلفة ومتنوعة في الأسواق والبطولات مع تقليل التكرار.\n"
-        "   ممنوع تكرار نفس match_id داخل الكوبون الواحد، واكتب summary_ar موجزاً من جملة واحدة لكل كوبون.\n\n"
-        "البيانات:\n"
+        "   ممنوع تكرار نفس match_id داخل الكوبون الواحد، واكتب summary_ar موجزاً من جملة واحدة لكل كوبون.\n"
+        "3) كتابة جملة عربية واحدة (learning_reflection_ar) تلخص ماذا تعلّم النظام من أداء الأسواق السابق أو ماذا سيراقب لاحقاً.\n"
+        + calibration_note
+        + "\nالبيانات:\n"
         + json.dumps(compact_payload, ensure_ascii=False)
     )
 
     schema = {
         "type": "OBJECT",
         "properties": {
+            "learning_reflection_ar": {"type": "STRING"},
             "matches": {
                 "type": "ARRAY",
                 "items": {
@@ -2387,16 +2596,16 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
                 print(f"[info] Retrying Gemini batch with fallback model '{models_to_try[-1]}'...", file=sys.stderr)
                 continue
             print("[warn] Saving local Poisson probabilities instead.", file=sys.stderr)
-            return False, last_status, None
+            return False, last_status, None, None
         except Exception as exc:
             print(
                 f"[warn] Gemini batch enhancement skipped ({exc}). Using local Arabic reasoning.",
                 file=sys.stderr,
             )
-            return False, "error", None
+            return False, "error", None, None
 
     if parsed is None:
-        return False, last_status, None
+        return False, last_status, None, None
 
     by_id = {str(item.get("match_id")): item for item in parsed.get("matches", [])}
     applied = 0
@@ -2426,7 +2635,8 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
 
     print(f"[info] Gemini ({used_model}) validated and enriched {applied}/{len(matches)} matches in 1 batched request.")
     ai_coupons_raw = parsed.get("coupons") if isinstance(parsed.get("coupons"), list) else None
-    return (applied > 0), ("ok" if applied > 0 else "empty_match_set"), ai_coupons_raw
+    learning_reflection = str(parsed.get("learning_reflection_ar") or "").strip() or None
+    return (applied > 0), ("ok" if applied > 0 else "empty_match_set"), ai_coupons_raw, learning_reflection
 
 
 # ---------------------------------------------------------------------------
@@ -3658,6 +3868,12 @@ def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
 
     coupons = build_default_coupons(matches)
 
+    mock_ls = default_learning_state(now_iso)
+    mock_ls["last_reflection_ar"] = (
+        "بيانات تعلّم ذاتي تجريبية للمعاينة: يراقب النظام الفارق بين النسبة المتوقعة ونسبة التحقق الفعلية لكل سوق بعد 20 مباراة."
+    )
+    mock_summary = build_learning_summary(mock_ls)
+
     return {
         "meta": {
             "date": date_str,
@@ -3677,6 +3893,7 @@ def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
                 "requests_used_last_run": 0,
                 "api_remaining": None,
             },
+            "learning_summary": mock_summary,
         },
         "track_record": track_record,
         "coupons": coupons,
@@ -3731,6 +3948,12 @@ def run_heavy_mode(
     eligible = [f for f in fixtures if f["status"] != "postponed"]
     selected = eligible[:max_matches]
 
+    # Grade any finished matches from previous snapshot before calibrating today's matches
+    learning_state = load_learning_state(LEARNING_FILE)
+    if prev_data and prev_data.get("matches"):
+        learning_state, _ = update_learning_state(learning_state, prev_data.get("matches") or [], now_iso)
+    calibration_offsets = get_calibration_offsets(learning_state)
+
     processed_matches: List[Dict[str, Any]] = []
     espn_discipline_items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]] = []
     for fx in selected:
@@ -3760,7 +3983,7 @@ def run_heavy_mode(
                 home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
                 away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
-            model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw)
+            model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw, calibration_offsets=calibration_offsets)
             if isinstance(provider, EspnSoccerProvider):
                 fx_ref = dict(fx)
                 fx_ref["_model_ref"] = model_match
@@ -3787,8 +4010,16 @@ def run_heavy_mode(
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
 
-    # Single batched Gemini call for ALL matches + 3 daily smart coupons
-    gemini_used, gemini_status, ai_coupons_raw = enhance_with_gemini(processed_matches, gemini_key, gemini_model)
+    # Single batched Gemini call for ALL matches + 3 daily smart coupons + learning reflection
+    learning_summary = build_learning_summary(learning_state)
+    gemini_used, gemini_status, ai_coupons_raw, reflection_ar = enhance_with_gemini(
+        processed_matches, gemini_key, gemini_model, learning_summary=learning_summary
+    )
+    if reflection_ar:
+        learning_state["last_reflection_ar"] = reflection_ar
+    learning_state, _ = update_learning_state(learning_state, processed_matches, now_iso)
+    atomic_write_json(LEARNING_FILE, learning_state)
+    learning_summary = build_learning_summary(learning_state)
     coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw)
 
     free_tier_note = (
@@ -3821,6 +4052,7 @@ def run_heavy_mode(
             "gemini_status": gemini_status,
             "note_ar": note_ar,
             "quota": provider.quota.to_dict(),
+            "learning_summary": learning_summary,
         },
         "track_record": track_record,
         "coupons": coupons,
@@ -3857,6 +4089,13 @@ def run_light_mode(
     if not coupons and len(merged) >= 3:
         coupons = build_default_coupons(merged)
 
+    learning_state = load_learning_state(LEARNING_FILE)
+    learning_state, graded_now = update_learning_state(learning_state, merged, now_iso)
+    if graded_now > 0 or not LEARNING_FILE.exists():
+        atomic_write_json(LEARNING_FILE, learning_state)
+        print(f"[info] Learning state updated: graded {graded_now} new market outcomes (total {learning_state['total_graded']}).")
+    learning_summary = build_learning_summary(learning_state)
+
     track_record = update_track_record(prev_data, merged, now_iso, coupons=coupons, date_str=date_str)
     meta = dict(prev_data.get("meta", {}))
     meta.update(
@@ -3869,6 +4108,7 @@ def run_light_mode(
             "provider": provider.name,
             "note_ar": f"تحديث خفيف للنتائج والحالة ({updated_count} مباراة محدّثة بطلب API واحد).",
             "quota": provider.quota.to_dict(),
+            "learning_summary": learning_summary,
         }
     )
     return {

@@ -55,18 +55,18 @@ jobs:
           UPDATE_MODE: ${{ github.event.inputs.mode || 'auto' }}
         run: python scripts/update.py
 
-      - name: Commit updated data/today_matches.json if changed
+      - name: Commit updated data files if changed
         id: commit
         run: |
-          if git diff --quiet data/today_matches.json; then
-            echo "No changes to data/today_matches.json — skipping commit."
+          if git diff --quiet data/today_matches.json data/learning_state.json; then
+            echo "No changes to data files — skipping commit."
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/today_matches.json
-          git commit -m "chore(data): update today_matches.json [skip ci]"
+          git add data/today_matches.json data/learning_state.json
+          git commit -m "chore(data): update matches and learning state [skip ci]"
           git push
           echo "data_changed=true" >> "$GITHUB_OUTPUT"
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

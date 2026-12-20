@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "last_updated": "2026-12-20T12:04:26Z",
+  "min_samples_for_calibration": 20,
+  "max_adjustment": 6,
+  "total_graded": 0,
+  "markets": {
+    "over_15": {
+      "label_ar": "أكثر من 1.5 هدف",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "over_25": {
+      "label_ar": "أكثر من 2.5 هدف",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "under_35": {
+      "label_ar": "أقل من 3.5 هدف",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "btts_yes": {
+      "label_ar": "كلاهما يسجل (نعم)",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "btts_no": {
+      "label_ar": "كلاهما يسجل (لا)",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "double_chance_1x": {
+      "label_ar": "1X فرصة مزدوجة",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "double_chance_x2": {
+      "label_ar": "X2 فرصة مزدوجة",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "home_win": {
+      "label_ar": "فوز المضيف (1)",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "draw": {
+      "label_ar": "التعادل (X)",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    },
+    "away_win": {
+      "label_ar": "فوز الضيف (2)",
+      "count": 0,
+      "hits": 0,
+      "sum_predicted": 0.0,
+      "avg_predicted": 0.0,
+      "actual_rate": 0.0,
+      "bias": 0.0,
+      "calibration_adjustment": 0,
+      "calibration_active": false
+    }
+  },
+  "evaluated_pick_ids": [],
+  "last_reflection_ar": "النظام في مرحلة جمع البيانات الأولية؛ تبدأ المعايرة التلقائية لكل سوق فور اكتمال 20 مباراة مقيّمة (بحد أقصى ±6%)."
+}

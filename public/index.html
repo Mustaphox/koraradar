@@ -202,6 +202,18 @@
             <span class="nav-pill emerald hide-collapsed" id="sideCountCoupons">0</span>
           </button>
 
+          <button class="nav-link" data-view="my-picks" type="button" title="سجلّي والتعلم الذاتي">
+            <span class="nav-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1.2" />
+                <path d="M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="nav-text hide-collapsed">سجلّي</span>
+            <span class="nav-pill hide-collapsed" id="sideCountMyPicks">0</span>
+          </button>
+
           <button class="nav-link" data-view="stats" type="button" title="الركنيات والبطاقات">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -555,7 +567,71 @@
           </div>
         </section>
 
-        <!-- PAGE 4: Corners & Yellow Cards -->
+        <!-- PAGE 4: My Picks Tracker & Self-Calibration (سجلّي) -->
+        <section class="view-section" id="viewMyPicks" hidden>
+          <!-- Personal KPI Summary Bar -->
+          <div class="mp-kpi-strip" id="myPicksKpis">
+            <div class="mp-kpi glass-surface"><span>إجمالي الاختيارات</span><strong id="mpTotal">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>نجح</span><strong class="c-emerald" id="mpWon">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>لم ينجح</span><strong class="c-rose" id="mpLost">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>قيد الانتظار</span><strong class="c-amber" id="mpPending">0</strong></div>
+            <div class="mp-kpi glass-surface"><span>نسبة النجاح</span><strong class="c-sky" id="mpRate">—</strong></div>
+          </div>
+
+          <!-- What the System Learned (Self-Calibration Card) -->
+          <div class="panel-block glass-surface" id="learningCard">
+            <div class="panel-head">
+              <h3>ماذا تعلّم النظام؟</h3>
+              <span class="chip-muted" id="learningStatusChip">قيد جمع البيانات</span>
+            </div>
+            <p class="track-desc" id="learningReflection">—</p>
+            <div class="learning-highlights" id="learningHighlights"></div>
+            <div class="learning-markets-grid" id="learningMarketsGrid"></div>
+          </div>
+
+          <!-- Personal Breakdown by Market -->
+          <div class="panel-block glass-surface" id="myMarketsCard" hidden>
+            <div class="panel-head">
+              <h3>أدائي الشخصي حسب السوق</h3>
+              <span class="chip-muted">من اختياراتك المقيّمة</span>
+            </div>
+            <div class="coupon-types-grid" id="myMarketsBreakdown"></div>
+          </div>
+
+          <!-- Filter + Export/Import Backup Bar -->
+          <div class="filter-bar glass-surface">
+            <div class="filter-top-row">
+              <div class="segmented-control" id="myPicksFilterGroup" role="group" aria-label="تصفية سجلّي">
+                <button class="seg-btn active" data-mp-filter="all" type="button">الكل</button>
+                <button class="seg-btn" data-mp-filter="pending" type="button">قيد الانتظار</button>
+                <button class="seg-btn" data-mp-filter="won" type="button">نجح</button>
+                <button class="seg-btn" data-mp-filter="lost" type="button">لم ينجح</button>
+              </div>
+
+              <div class="mp-backup-actions">
+                <button class="btn-soft" id="exportMyPicksBtn" type="button">تصدير JSON</button>
+                <button class="btn-soft" id="importMyPicksBtn" type="button">استيراد JSON</button>
+                <input type="file" id="importMyPicksInput" accept="application/json,.json" hidden />
+              </div>
+            </div>
+          </div>
+
+          <div class="mp-list" id="myPicksList"></div>
+
+          <div class="empty-card glass-surface" id="myPicksEmpty" hidden>
+            <div class="empty-svg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1.2" />
+                <path d="M9 14l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>سجلّك الشخصي فارغ حالياً</h3>
+            <p>اضغط على زر «أضف لتوقعاتي» داخل تفاصيل أي مباراة أو في أقوى الاحتمالات أو الكوبونات ليتم تقييمها تلقائياً.</p>
+          </div>
+        </section>
+
+        <!-- PAGE 5: Corners & Yellow Cards -->
         <section class="view-section" id="viewStats" hidden>
           <div class="filter-bar glass-surface">
             <div class="filter-top-row">

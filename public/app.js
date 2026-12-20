@@ -12,6 +12,7 @@
     favMatches: "kora_radar_fav_matches",
     favPicks: "kora_radar_fav_picks",
     favCoupons: "kora_radar_fav_coupons",
+    myPicks: "kora_radar_my_picks",
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
@@ -20,6 +21,7 @@
     matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
     "top-picks": { title: "أقوى الاحتمالات", sub: "تصفية تفاعلية عبر جميع الأسواق والمباريات" },
     coupons: { title: "الكوبونات الذكية", sub: "3 كوبونات يومية محسوبة بدقة رياضية ومُراجَعة بالذكاء الاصطناعي" },
+    "my-picks": { title: "سجلّي والتعلم الذاتي", sub: "تتبع توقعاتك الشخصية وتقييمها تلقائياً مع معايرة النظام" },
     stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
     track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
     favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك وكوبوناتك المحفوظة تلقائياً في متصفحك" },
@@ -69,6 +71,8 @@
     favMatches: readJson(STORE.favMatches, []),
     favPicks: readJson(STORE.favPicks, []),
     favCoupons: readJson(STORE.favCoupons, []),
+    myPicks: readJson(STORE.myPicks, []),
+    myPicksFilter: "all",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -273,6 +277,95 @@
   }
 
   const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || [])];
+
+  // Exact market evaluator matching backend Python rules for auto-grading personal picks
+  function evalMarketOutcome(marketKey, hg, ag) {
+    const tot = hg + ag;
+    switch (marketKey) {
+      case "home_win": return hg > ag;
+      case "draw": return hg === ag;
+      case "away_win": return ag > hg;
+      case "double_chance_1x": return hg >= ag;
+      case "double_chance_x2": return ag >= hg;
+      case "over_15": return tot >= 2;
+      case "over_25": return tot >= 3;
+      case "under_35": return tot <= 3;
+      case "btts_yes": return hg > 0 && ag > 0;
+      case "btts_no": return hg === 0 || ag === 0;
+      default: return null; // Corners/cards require boxscore stats -> manual toggle if rotated out
+    }
+  }
+
+  function myPickId(matchId, marketKey) {
+    return `${matchId}::${marketKey}`;
+  }
+  function isInMyPicks(matchId, marketKey) {
+    const id = myPickId(matchId, marketKey);
+    return state.myPicks.some((x) => x.id === id);
+  }
+  function updateMyPicksBadge() {
+    $("sideCountMyPicks").textContent = String(state.myPicks.length);
+  }
+  function toggleMyPick(matchId, marketKey) {
+    const id = myPickId(matchId, marketKey);
+    const idx = state.myPicks.findIndex((x) => x.id === id);
+    if (idx >= 0) {
+      state.myPicks.splice(idx, 1);
+      toast("أُزيل من سجلّ توقعاتك");
+    } else {
+      const m = (state.data?.matches || []).find((x) => x.id === matchId);
+      const p = m ? allMarkets(m).find((x) => x.market_key === marketKey) : null;
+      if (!m || !p) { toast("تعذر إضافة الاختيار"); return; }
+      const hit = (m.status === "finished" && m.score?.home != null && m.score?.away != null)
+        ? evalMarketOutcome(marketKey, +m.score.home, +m.score.away)
+        : null;
+      state.myPicks.unshift({
+        id,
+        match_id: m.id,
+        home: m.home?.name_ar || m.home?.name || "",
+        away: m.away?.name_ar || m.away?.name || "",
+        league_ar: m.league?.name_ar || "",
+        kickoff_utc: m.kickoff || "",
+        market_key: p.market_key,
+        market_label: p.short_ar || p.label_ar,
+        predicted_prob: Number(p.probability || 0),
+        added_at: new Date().toISOString(),
+        status: hit === true ? "won" : hit === false ? "lost" : "pending",
+        final_score: (m.score?.home != null && m.score?.away != null) ? `${m.score.home}-${m.score.away}` : "",
+        note: "",
+      });
+      toast("تمت الإضافة إلى سجلّي");
+    }
+    writeJson(STORE.myPicks, state.myPicks);
+    updateMyPicksBadge();
+    renderMyPicks();
+    renderTopPicks();
+    renderCoupons();
+    if (state.selectedId === matchId) renderModal(matchId);
+  }
+
+  function autoGradeMyPicks() {
+    const matches = state.data?.matches || [];
+    if (!matches.length || !state.myPicks.length) return;
+    const byId = new Map(matches.map((m) => [m.id, m]));
+    let graded = 0;
+    for (const pick of state.myPicks) {
+      if (pick.status !== "pending") continue;
+      const m = byId.get(pick.match_id);
+      if (!m || m.status !== "finished") continue;
+      if (m.score?.home == null || m.score?.away == null) continue;
+      const hg = +m.score.home, ag = +m.score.away;
+      const hit = evalMarketOutcome(pick.market_key, hg, ag);
+      if (hit === null) continue;
+      pick.status = hit ? "won" : "lost";
+      pick.final_score = `${hg}-${ag}`;
+      graded++;
+    }
+    if (graded > 0) {
+      writeJson(STORE.myPicks, state.myPicks);
+      toast(`تم تقييم ${graded} من توقعاتك تلقائياً`);
+    }
+  }
 
   async function loadData() {
     let lastErr = null;
@@ -525,7 +618,7 @@
           </div>
           <p class="pick-reason">${esc(p.reason_ar)}</p>
           <div class="pick-foot">
-            <span>${m.stats?.h2h?.age_warning ? "ملاحظة: H2H قديمة" : "بيانات الموسم الحالي"}</span>
+            <button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button>
             <button class="text-link" data-open-match="${esc(m.id)}" type="button">تفاصيل المباراة</button>
           </div>
         </article>`;
@@ -619,6 +712,7 @@
                   </div>
                   <div class="coupon-pick-right">
                     <span class="prob-chip prob-${t}" style="padding:3px 8px;font-size:.8rem">${p.probability}%</span>
+                    <button class="coupon-pick-track ${isInMyPicks(p.match_id, p.market_key) ? "added" : ""}" data-track-match="${esc(p.match_id)}" data-track-key="${esc(p.market_key)}" type="button" title="${isInMyPicks(p.match_id, p.market_key) ? "في سجلّي" : "أضف لتوقعاتي"}">${isInMyPicks(p.match_id, p.market_key) ? "✓" : "+"}</button>
                     ${hitHtml}
                   </div>
                 </div>`;
@@ -628,6 +722,116 @@
           <div class="coupon-actions">
             <button class="coupon-action-btn primary" data-copy-coupon="${esc(c.id)}" type="button">${ICO.copy} نسخ الكوبون</button>
             <button class="coupon-action-btn ${saved ? "saved" : ""}" data-fav-coupon="${esc(c.id)}" type="button">${ICO.star} ${saved ? "محفوظ" : "حفظ الكوبون"}</button>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  function renderMyPicks() {
+    updateMyPicksBadge();
+    const all = state.myPicks || [];
+    const won = all.filter((x) => x.status === "won").length;
+    const lost = all.filter((x) => x.status === "lost").length;
+    const pend = all.filter((x) => x.status === "pending").length;
+    const graded = won + lost;
+    $("mpTotal").textContent = String(all.length);
+    $("mpWon").textContent = String(won);
+    $("mpLost").textContent = String(lost);
+    $("mpPending").textContent = String(pend);
+    $("mpRate").textContent = graded > 0 ? `${((won / graded) * 100).toFixed(1)}%` : "—";
+
+    // Render "ماذا تعلّم النظام؟" from meta.learning_summary
+    const ls = state.data?.meta?.learning_summary || {};
+    const totalGraded = Number(ls.total_graded || 0);
+    const activeCount = Number(ls.active_markets || 0);
+    const minSamples = Number(ls.min_samples || 20);
+    $("learningStatusChip").textContent = activeCount > 0
+      ? `المعايرة مفعّلة (${activeCount} أسواق)`
+      : `${totalGraded} نتيجة مقيّمة · التفعيل عند ${minSamples}/سوق`;
+    $("learningReflection").textContent = ls.reflection_ar
+      || `يراقب النظام دقة التوقعات يومياً ولا يفعّل التعديل التلقائي (بحد أقصى ±${ls.max_adjustment || 6}%) إلا بعد ${minSamples} مباراة مقيّمة لكل سوق.`;
+
+    const hiParts = [];
+    if (ls.strongest_market) {
+      const s = ls.strongest_market;
+      hiParts.push(`<div class="learn-hi-box"><div><small>أقوى سوق حالياً</small><strong>${esc(s.label_ar)}</strong></div><span class="lm-offset pos">${s.actual_rate}% (${s.bias >= 0 ? "+" : ""}${s.bias})</span></div>`);
+    }
+    if (ls.weakest_market && (!ls.strongest_market || ls.weakest_market.market_key !== ls.strongest_market.market_key)) {
+      const w = ls.weakest_market;
+      hiParts.push(`<div class="learn-hi-box"><div><small>سوق يحتاج حذراً</small><strong>${esc(w.label_ar)}</strong></div><span class="lm-offset ${w.bias < 0 ? "neg" : ""}">${w.actual_rate}% (${w.bias >= 0 ? "+" : ""}${w.bias})</span></div>`);
+    }
+    $("learningHighlights").innerHTML = hiParts.join("");
+
+    const lm = Array.isArray(ls.markets) ? ls.markets : [];
+    $("learningMarketsGrid").innerHTML = lm.map((m) => {
+      const adj = Number(m.calibration_adjustment || 0);
+      const cls = !m.calibration_active ? "" : adj > 0 ? "pos" : adj < 0 ? "neg" : "";
+      const tag = !m.calibration_active ? `${m.count}/${minSamples}` : adj === 0 ? "متوازن" : `${adj > 0 ? "+" : ""}${adj}%`;
+      return `<div class="lm-card">
+        <div class="lm-head"><span>${esc(m.label_ar)}</span><span class="lm-offset ${cls}">${tag}</span></div>
+        <div class="lm-meta"><span>توقع ${m.avg_predicted}%</span><span>فعلي ${m.actual_rate}%</span><span>${m.hits}/${m.count}</span></div>
+      </div>`;
+    }).join("");
+
+    // Personal market breakdown
+    const mStats = new Map();
+    for (const p of all) {
+      if (p.status !== "won" && p.status !== "lost") continue;
+      const cur = mStats.get(p.market_key) || { label: p.market_label, total: 0, won: 0 };
+      cur.total++;
+      if (p.status === "won") cur.won++;
+      mStats.set(p.market_key, cur);
+    }
+    if (mStats.size > 0) {
+      $("myMarketsCard").hidden = false;
+      const arr = [...mStats.values()].sort((a, b) => (b.won / b.total) - (a.won / a.total));
+      $("myMarketsBreakdown").innerHTML = arr.map((x) => {
+        const rate = (x.won / x.total) * 100;
+        return `<div class="ctype-box">
+          <div class="ctype-head"><span>${esc(x.label)}</span></div>
+          <div class="ctype-stats"><strong>${rate.toFixed(0)}%</strong><small>${x.won}/${x.total} ناجح</small></div>
+          <div class="meter-track"><div class="meter-fill ${rate >= 65 ? "emerald" : rate >= 45 ? "amber" : "danger"}" style="width:${rate}%"></div></div>
+        </div>`;
+      }).join("");
+    } else {
+      $("myMarketsCard").hidden = true;
+    }
+
+    // Filtered chronological picks list
+    const filtered = all.filter((x) => state.myPicksFilter === "all" || x.status === state.myPicksFilter);
+    if (!filtered.length) {
+      $("myPicksList").innerHTML = "";
+      $("myPicksEmpty").hidden = false;
+      return;
+    }
+    $("myPicksEmpty").hidden = true;
+    $("myPicksList").innerHTML = filtered.map((p) => {
+      const stTxt = p.status === "won" ? "نجح" : p.status === "lost" ? "لم ينجح" : "قيد الانتظار";
+      const stCls = p.status === "won" ? "prob-high" : p.status === "lost" ? "prob-danger" : "prob-med";
+      return `
+        <article class="mp-card">
+          <div class="mp-card-top">
+            <div>
+              <h3 class="mp-title">${esc(p.home)} × ${esc(p.away)}</h3>
+              <div class="mp-sub">${esc(p.league_ar || "")} · ${fmtFull(p.kickoff_utc)}</div>
+            </div>
+            <span class="conf-tag ${stCls}">${stTxt}</span>
+          </div>
+          <div class="mp-mid">
+            <span><strong>${esc(p.market_label)}</strong>${p.final_score ? ` · النتيجة ${esc(p.final_score)}` : ""}</span>
+            <span class="prob-chip prob-${tier(p.predicted_prob)}" style="padding:2px 8px;font-size:.78rem">${p.predicted_prob}%</span>
+          </div>
+          ${p.note ? `<p class="mp-note">${esc(p.note)}</p>` : ""}
+          <div class="mp-actions">
+            <div class="mp-status-btns">
+              <button class="mp-mini-btn ${p.status === "won" ? "active-won" : ""}" data-mp-set="${esc(p.id)}" data-mp-val="won" type="button">✓ نجح</button>
+              <button class="mp-mini-btn ${p.status === "lost" ? "active-lost" : ""}" data-mp-set="${esc(p.id)}" data-mp-val="lost" type="button">✗ خسر</button>
+              <button class="mp-mini-btn" data-mp-set="${esc(p.id)}" data-mp-val="pending" type="button">↺ انتظار</button>
+            </div>
+            <div class="mp-status-btns">
+              <button class="mp-mini-btn" data-mp-note="${esc(p.id)}" type="button">ملاحظة</button>
+              <button class="mp-mini-btn danger" data-mp-del="${esc(p.id)}" type="button">حذف</button>
+            </div>
           </div>
         </article>`;
     }).join("");
@@ -832,7 +1036,7 @@
             ${c.available ? `<div class="disc-box"><div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, c.home.avg_for * 10)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, c.away.avg_for * 10)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div></div>` : ""}
             ${y.available ? `<div class="disc-box"><div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-am" style="width:${Math.min(100, y.home.avg_for * 20)}%"></div></div><div class="b-track"><div class="b-fill-am" style="width:${Math.min(100, y.away.avg_for * 20)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div></div>` : ""}
           </div>
-          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
+          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓" : "+ أضف"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
         </div>` : ""}
 
       <div class="modal-sec">
@@ -868,7 +1072,7 @@
       <div class="modal-sec">
         <div class="modal-sec-head"><h3>احتمالات النتيجة والأهداف المرتّبة</h3><span class="chip-muted">${m.ai_validated ? "مُراجَع بـ Gemini" : "محلي"}</span></div>
         <div class="prob-stack">
-          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
+          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
         </div>
       </div>`;
     $("matchModalBackdrop").hidden = false;
@@ -909,7 +1113,7 @@
 
   function switchView(v, updateHash = true) {
     state.view = v;
-    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
+    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", "my-picks": "viewMyPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
     Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
     $("heroBento").hidden = v !== "matches";
     const info = PAGES[v] || PAGES.matches;
@@ -1021,9 +1225,69 @@
     });
 
     $("couponsGrid").addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-track-match]"); if (tr) { e.stopPropagation(); toggleMyPick(tr.dataset.trackMatch, tr.dataset.trackKey); return; }
       const cp = e.target.closest("[data-copy-coupon]"); if (cp) { copyCouponText(cp.dataset.copyCoupon); return; }
       const fv = e.target.closest("[data-fav-coupon]"); if (fv) { toggleFavCoupon(fv.dataset.favCoupon); return; }
       const o = e.target.closest("[data-open-match]"); if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
+    });
+
+    // My Picks filter, manual toggle, note, delete & JSON backup
+    $("myPicksFilterGroup").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-mp-filter]"); if (!b) return;
+      state.myPicksFilter = b.dataset.mpFilter;
+      document.querySelectorAll("#myPicksFilterGroup .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderMyPicks();
+    });
+    $("myPicksList").addEventListener("click", (e) => {
+      const setB = e.target.closest("[data-mp-set]");
+      if (setB) {
+        const it = state.myPicks.find((x) => x.id === setB.dataset.mpSet);
+        if (it) { it.status = setB.dataset.mpVal; writeJson(STORE.myPicks, state.myPicks); renderMyPicks(); toast("تم تحديث حالة التوقع"); }
+        return;
+      }
+      const noteB = e.target.closest("[data-mp-note]");
+      if (noteB) {
+        const it = state.myPicks.find((x) => x.id === noteB.dataset.mpNote);
+        if (it) {
+          const val = window.prompt("أضف ملاحظة شخصية لهذا التوقع:", it.note || "");
+          if (val !== null) { it.note = val.trim(); writeJson(STORE.myPicks, state.myPicks); renderMyPicks(); toast("تم حفظ الملاحظة"); }
+        }
+        return;
+      }
+      const delB = e.target.closest("[data-mp-del]");
+      if (delB) {
+        state.myPicks = state.myPicks.filter((x) => x.id !== delB.dataset.mpDel);
+        writeJson(STORE.myPicks, state.myPicks); renderMyPicks(); renderTopPicks(); renderCoupons(); toast("تم حذف التوقع");
+      }
+    });
+    $("exportMyPicksBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ app: "kora-radar", version: 1, exported_at: new Date().toISOString(), picks: state.myPicks }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `kora-radar-my-picks-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast("تم تصدير النسخة الاحتياطية");
+    });
+    $("importMyPicksBtn").addEventListener("click", () => $("importMyPicksInput").click());
+    $("importMyPicksInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.picks) ? parsed.picks : null);
+          if (!arr) throw new Error("Invalid format");
+          const byId = new Map(state.myPicks.map((x) => [x.id, x]));
+          arr.forEach((p) => { if (p && p.id && p.match_id && p.market_key) byId.set(p.id, p); });
+          state.myPicks = [...byId.values()].sort((a, b) => (b.added_at || "").localeCompare(a.added_at || ""));
+          writeJson(STORE.myPicks, state.myPicks);
+          renderMyPicks(); renderTopPicks(); renderCoupons();
+          toast(`تم استيراد ${arr.length} توقع بنجاح`);
+        } catch { toast("ملف JSON غير صالح"); }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
     });
 
     $("matchesGrid").addEventListener("click", (e) => {
@@ -1033,6 +1297,8 @@
       if (c) { state.formMode = "overall"; renderModal(c.dataset.matchId); }
     });
     $("topPicksGrid").addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-track-match]");
+      if (tr) { toggleMyPick(tr.dataset.trackMatch, tr.dataset.trackKey); return; }
       const f = e.target.closest("[data-fav-pick-match]");
       if (f) { toggleFavPick(f.dataset.favPickMatch, f.dataset.favPickKey); return; }
       const o = e.target.closest("[data-open-match]");
@@ -1053,6 +1319,8 @@
     $("closeModalBtn").addEventListener("click", closeModal);
     $("matchModalBackdrop").addEventListener("click", (e) => { if (e.target === $("matchModalBackdrop")) closeModal(); });
     $("matchModalBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-track-match]");
+      if (tr) { toggleMyPick(tr.dataset.trackMatch, tr.dataset.trackKey); return; }
       const fm = e.target.closest("[data-form-mode]");
       if (fm) { state.formMode = fm.dataset.formMode; if (state.selectedId) renderModal(state.selectedId); return; }
       const f = e.target.closest("[data-fav-pick-match]");
@@ -1077,7 +1345,8 @@
     updateFavCount(); bindEvents();
     try {
       state.data = await loadData();
-      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderStats(); renderTrack(); renderFavorites();
+      autoGradeMyPicks();
+      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderMyPicks(); renderStats(); renderTrack(); renderFavorites();
       injectSportsEventsSchema(state.data.matches);
       const initialHash = (window.location.hash || "").replace("#", "");
       if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
