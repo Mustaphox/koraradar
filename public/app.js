@@ -1,237 +1,184 @@
 /* ==========================================================================
-   رادار الكرة — Pro Glassmorphism Dashboard Frontend (Zero API Keys)
-   Collapsible Desktop Sidebar + Mobile Slide-over Menu + 5 Organized Pages
-   Includes Real Corners & Yellow Cards Analytics
+   رادار الكرة v2 — Floating Command Header, Bento Spotlight & Crisp SVG UI
+   Reads ONLY from data/today_matches.json (zero API keys)
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  const STORAGE_KEYS = {
+  const STORE = {
     theme: "kora_radar_theme",
-    sidebarCollapsed: "kora_radar_sidebar_collapsed",
+    collapsed: "kora_radar_sidebar_collapsed",
     favMatches: "kora_radar_fav_matches",
     favPicks: "kora_radar_fav_picks",
   };
 
-  const DATA_CANDIDATES = [
-    "./data/today_matches.json",
-    "../data/today_matches.json",
-  ];
+  const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
 
-  const PAGE_META = {
-    matches: {
-      title: "مباريات اليوم",
-      subtitle: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء",
-    },
-    "top-picks": {
-      title: "أقوى الاحتمالات",
-      subtitle: "تصفية تفاعلية لأعلى القراءات في الأهداف والفرص والركنيات والبطاقات",
-    },
-    stats: {
-      title: "الركنيات والبطاقات الصفراء",
-      subtitle: "متوسطات حقيقية ومعدلات متوقعة مستخرجة من أحدث مباريات الموسم",
-    },
-    track: {
-      title: "سجل المصداقية",
-      subtitle: "تتبع شفاف لأداء الاحتمالات التاريخية ومنهجية الحساب",
-    },
-    favorites: {
-      title: "المفضلة",
-      subtitle: "مبارياتك واحتمالاتك المحفوظة تلقائياً في متصفحك",
-    },
+  const PAGES = {
+    matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
+    "top-picks": { title: "أقوى الاحتمالات", sub: "تصفية تفاعلية عبر جميع الأسواق والمباريات" },
+    stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
+    track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
+    favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك المحفوظة تلقائياً في متصفحك" },
   };
 
-  const TEAM_COLORS = [
-    "#2aa381", "#4b7fd1", "#7c67c9", "#c95b6e", "#d4943a",
-    "#2f9aa8", "#be5b8b", "#5c6bc0", "#2f8f7b", "#cc7343",
-  ];
+  const COLORS = ["#249e79", "#3b74c9", "#6f5ec0", "#bd5165", "#c78b32", "#288f9e", "#ad5481", "#5262b8"];
 
   const USER_TZ = (() => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined; } catch { return undefined; }
   })();
-
-  const TIME_FMT = new Intl.DateTimeFormat("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
-  const UPDATED_FMT = new Intl.DateTimeFormat("ar-u-nu-latn", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
-  const FULL_DT_FMT = new Intl.DateTimeFormat("ar-u-nu-latn", { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
-  const TZ_LABEL = (() => {
+  const FMT_TIME = new Intl.DateTimeFormat("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
+  const FMT_UPD = new Intl.DateTimeFormat("ar-u-nu-latn", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
+  const FMT_DATE = new Intl.DateTimeFormat("ar-u-nu-latn", { weekday: "short", day: "numeric", month: "short", timeZone: USER_TZ });
+  const FMT_FULL = new Intl.DateTimeFormat("ar-u-nu-latn", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: USER_TZ });
+  const TZ_TAG = (() => {
     try {
       const p = new Intl.DateTimeFormat("en", { timeZone: USER_TZ, timeZoneName: "shortOffset" }).formatToParts(new Date());
-      return p.find((x) => x.type === "timeZoneName")?.value || "توقيتك المحلي";
-    } catch { return "توقيتك المحلي"; }
+      return p.find((x) => x.type === "timeZoneName")?.value || "محلي";
+    } catch { return "محلي"; }
   })();
 
+  // Crisp inline SVG icon helpers (zero emoji clutter)
+  const ICO = {
+    star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9 2.9-6z"/></svg>`,
+    target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>`,
+    flag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 20V4.5l10 3.5L5 11.5"/></svg>`,
+    card: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6.5" y="3.5" width="11" height="17" rx="2" fill="currentColor" opacity="0.22"/><rect x="6.5" y="3.5" width="11" height="17" rx="2"/></svg>`,
+    bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.8l3.2 1.8"/></svg>`,
+    spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/></svg>`,
+  };
+
   const state = {
-    dataset: null,
-    activeView: "matches",
+    data: null,
+    view: "matches",
     search: "",
-    statusFilter: "all",
-    leagueFilter: "all",
+    status: "all",
+    league: "all",
     threshold: 80,
-    marketFilter: "all",
+    market: "all",
     sortBy: "probability",
     statsSort: "corners",
     formMode: "overall",
-    selectedMatchId: null,
+    selectedId: null,
     favTab: "matches",
-    favMatches: loadJson(STORAGE_KEYS.favMatches, []),
-    favPicks: loadJson(STORAGE_KEYS.favPicks, []),
+    favMatches: readJson(STORE.favMatches, []),
+    favPicks: readJson(STORE.favPicks, []),
   };
 
   const $ = (id) => document.getElementById(id);
 
-  function loadJson(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch { return fallback; }
+  function readJson(k, fb) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; }
   }
-
-  function saveJson(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* ignore */ }
+  function writeJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ }
   }
-
-  function esc(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-
-  function hashColor(name) {
-    let h = 0;
-    const s = String(name || "FC");
+  function hashClr(name) {
+    let h = 0; const s = String(name || "FC");
     for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-    return TEAM_COLORS[Math.abs(h) % TEAM_COLORS.length];
+    return COLORS[Math.abs(h) % COLORS.length];
   }
+  function ini(ar, en) { return (ar || en || "؟").trim().replace(/^ال/, "").slice(0, 2); }
 
-  function initials(ar, en) {
-    return (ar || en || "؟").trim().replace(/^ال/, "").slice(0, 2);
-  }
-
-  function renderLogo(team) {
-    const color = hashColor(team.name || team.name_ar);
-    const ini = esc(initials(team.name_ar, team.name));
+  function crest(team) {
+    const c = hashClr(team.name || team.name_ar);
+    const t = esc(ini(team.name_ar, team.name));
     if (team.logo) {
-      return `<div class="team-logo-wrap">
-        <img src="${esc(team.logo)}" alt="${esc(team.name_ar)}" loading="lazy"
-             onerror="this.parentElement.innerHTML='<span class=&quot;team-monogram&quot; style=&quot;background:${color}&quot;>${ini}</span>'" />
-      </div>`;
+      return `<div class="team-crest"><img src="${esc(team.logo)}" alt="${esc(team.name_ar)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;team-mono&quot; style=&quot;background:${c}&quot;>${t}</span>'" /></div>`;
     }
-    return `<div class="team-logo-wrap"><span class="team-monogram" style="background:${color}">${ini}</span></div>`;
+    return `<div class="team-crest"><span class="team-mono" style="background:${c}">${t}</span></div>`;
   }
 
-  function renderMiniCrest(team) {
-    const color = hashColor(team.name || team.name_ar);
-    const ini = esc(initials(team.name_ar, team.name));
+  function miniCrest(team) {
+    const c = hashClr(team.name || team.name_ar);
+    const t = esc(ini(team.name_ar, team.name));
     if (team.logo) {
-      return `<span class="mini-crest">
-        <img src="${esc(team.logo)}" alt="${esc(team.name_ar)}" loading="lazy"
-             onerror="this.parentElement.innerHTML='<span class=&quot;team-monogram&quot; style=&quot;font-size:0.62rem;border-radius:6px;background:${color}&quot;>${ini}</span>'" />
-      </span>`;
+      return `<span class="mini-crest"><img src="${esc(team.logo)}" alt="${esc(team.name_ar)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;team-mono&quot; style=&quot;font-size:.6rem;border-radius:6px;background:${c}&quot;>${t}</span>'" /></span>`;
     }
-    return `<span class="mini-crest"><span class="team-monogram" style="font-size:0.62rem;border-radius:6px;background:${color}">${ini}</span></span>`;
+    return `<span class="mini-crest"><span class="team-mono" style="font-size:.6rem;border-radius:6px;background:${c}">${t}</span></span>`;
   }
 
-  function starSvg() {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
-    </svg>`;
+  function tier(pct) { return pct >= 80 ? "high" : pct >= 65 ? "med" : pct >= 45 ? "low" : "danger"; }
+  function ringColor(pct) { return pct >= 80 ? "var(--emerald)" : pct >= 65 ? "var(--amber)" : "var(--ink-3)"; }
+
+  function ringSvg(pct) {
+    const r = 19, circ = 2 * Math.PI * r, off = circ * (1 - Math.min(100, Math.max(0, pct)) / 100);
+    return `<div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 46 46">
+        <circle class="ring-bg" cx="23" cy="23" r="${r}" />
+        <circle class="ring-fg" cx="23" cy="23" r="${r}" stroke="${ringColor(pct)}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" />
+      </svg>
+      <span class="ring-val">${pct}%</span>
+    </div>`;
   }
 
-  function probTier(pct) {
-    if (pct >= 80) return "high";
-    if (pct >= 65) return "med";
-    if (pct >= 45) return "low";
-    return "danger";
-  }
-
-  function parseUtc(isoStr) {
-    if (!isoStr) return null;
-    const raw = String(isoStr).trim();
+  function parseUtc(iso) {
+    if (!iso) return null;
+    const raw = String(iso).trim();
     const norm = /(?:Z|[+-]\d{2}:\d{2})$/i.test(raw) ? raw : `${raw.replace(" ", "T")}Z`;
     const d = new Date(norm);
     return Number.isNaN(d.getTime()) ? null : d;
   }
-
-  function fmtTime(iso) {
-    const d = parseUtc(iso);
-    return d ? TIME_FMT.format(d) : "—";
-  }
-
-  function fmtUpdated(iso) {
-    const d = parseUtc(iso);
-    return d ? UPDATED_FMT.format(d) : "غير معروف";
-  }
-
-  function fmtFullDt(iso) {
-    const d = parseUtc(iso);
-    return d ? `${FULL_DT_FMT.format(d)} (${TZ_LABEL})` : "—";
-  }
+  const fmtTime = (iso) => { const d = parseUtc(iso); return d ? FMT_TIME.format(d) : "—"; };
+  const fmtUpd = (iso) => { const d = parseUtc(iso); return d ? FMT_UPD.format(d) : "—"; };
+  const fmtDate = (iso) => { const d = parseUtc(iso); return d ? FMT_DATE.format(d) : "—"; };
+  const fmtFull = (iso) => { const d = parseUtc(iso); return d ? `${FMT_FULL.format(d)} (${TZ_TAG})` : "—"; };
 
   function effStatus(m) {
-    const raw = m.status || "upcoming";
-    if (raw === "live" || raw === "finished" || raw === "postponed") return raw;
+    const r = m.status || "upcoming";
+    if (r === "live" || r === "finished" || r === "postponed") return r;
     const k = parseUtc(m.kickoff);
-    if (!k) return raw;
-    const diffMin = (Date.now() - k.getTime()) / 60000;
-    if (diffMin >= 0 && diffMin <= 115) return "live";
-    return "upcoming";
+    if (!k) return r;
+    const diff = (Date.now() - k.getTime()) / 60000;
+    return diff >= 0 && diff <= 115 ? "live" : "upcoming";
   }
 
-  function statusLabel(m) {
+  function stLabel(m) {
     const eff = effStatus(m);
-    if (eff === "live") {
-      if (m.status === "live" && m.minute) return { cls: "live", text: `مباشر ${m.minute}'` };
-      return { cls: "live", text: m.status === "live" ? "مباشر الآن" : `جارية (${fmtTime(m.kickoff)})` };
-    }
+    if (eff === "live") return { cls: "live", text: m.status === "live" && m.minute ? `مباشر ${m.minute}'` : "مباشر الآن" };
     if (eff === "finished") return { cls: "finished", text: "انتهت" };
     if (eff === "postponed") return { cls: "finished", text: "مؤجلة" };
     const k = parseUtc(m.kickoff);
-    const localTime = fmtTime(m.kickoff);
+    const t = fmtTime(m.kickoff);
     if (k) {
       const ahead = Math.round((k.getTime() - Date.now()) / 60000);
-      if (ahead > 0 && ahead <= 90) return { cls: "upcoming", text: `${localTime} (بعد ${ahead} د)` };
+      if (ahead > 0 && ahead <= 90) return { cls: "upcoming", text: `${t} · بعد ${ahead} د` };
     }
-    return { cls: "upcoming", text: localTime };
+    return { cls: "upcoming", text: t };
   }
 
   let toastTimer = null;
-  function showToast(msg) {
-    const el = $("toast");
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2000);
   }
 
-  // Theme & Sidebar state
+  // Theme & Sidebar
   function applyTheme(t) {
     const theme = t === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#eaf0f7" : "#0c1421");
-    $("sideThemeLabel").textContent = theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن";
-    try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch { /* ignore */ }
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", theme === "light" ? "#eef2f7" : "#0b111c");
+    $("sideThemeLabel").textContent = theme === "dark" ? "المظهر الفاتح" : "المظهر الداكن";
+    try { localStorage.setItem(STORE.theme, theme); } catch { /* ignore */ }
   }
 
-  function isDesktop() {
-    return window.matchMedia("(min-width: 980px)").matches;
-  }
-
+  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
   function toggleSidebar() {
     if (isDesktop()) {
-      const collapsed = $("appShell").classList.toggle("sidebar-collapsed");
-      saveJson(STORAGE_KEYS.sidebarCollapsed, collapsed);
+      const c = $("appShell").classList.toggle("sidebar-collapsed");
+      writeJson(STORE.collapsed, c);
     } else {
       const open = $("sidebar").classList.toggle("mobile-open");
       $("sidebarBackdrop").hidden = !open;
       document.body.style.overflow = open ? "hidden" : "";
     }
   }
-
   function closeMobileSidebar() {
     $("sidebar").classList.remove("mobile-open");
     $("sidebarBackdrop").hidden = true;
@@ -239,145 +186,166 @@
   }
 
   // Favorites
-  const makePickKey = (mid, key) => `${mid}::${key}`;
-  const isMatchFav = (mid) => state.favMatches.includes(mid);
-  const isPickFav = (mid, key) => state.favPicks.includes(makePickKey(mid, key));
-
-  function updateFavBadges() {
-    const total = state.favMatches.length + state.favPicks.length;
-    $("favCountBadge").textContent = String(total);
-    $("favCountBadge").hidden = total === 0;
-    $("sideCountFavs").textContent = String(total);
+  const pickKey = (mid, mk) => `${mid}::${mk}`;
+  const isFavMatch = (mid) => state.favMatches.includes(mid);
+  const isFavPick = (mid, mk) => state.favPicks.includes(pickKey(mid, mk));
+  function updateFavCount() {
+    const n = state.favMatches.length + state.favPicks.length;
+    $("favCountBadge").textContent = String(n);
+    $("favCountBadge").hidden = n === 0;
+    $("sideCountFavs").textContent = String(n);
   }
-
   function toggleFavMatch(mid) {
     const i = state.favMatches.indexOf(mid);
-    if (i >= 0) { state.favMatches.splice(i, 1); showToast("تمت إزالة المباراة من المفضلة"); }
-    else { state.favMatches.unshift(mid); showToast("تم حفظ المباراة في المفضلة"); }
-    saveJson(STORAGE_KEYS.favMatches, state.favMatches);
-    updateFavBadges();
-    renderMatches();
-    renderFavoritesPage();
+    if (i >= 0) { state.favMatches.splice(i, 1); toast("أُزيلت المباراة من المفضلة"); }
+    else { state.favMatches.unshift(mid); toast("حُفظت المباراة في المفضلة"); }
+    writeJson(STORE.favMatches, state.favMatches);
+    updateFavCount(); renderMatches(); renderFavorites();
   }
-
-  function toggleFavPick(mid, key) {
-    const k = makePickKey(mid, key);
+  function toggleFavPick(mid, mk) {
+    const k = pickKey(mid, mk);
     const i = state.favPicks.indexOf(k);
-    if (i >= 0) { state.favPicks.splice(i, 1); showToast("تمت إزالة الاحتمال من المفضلة"); }
-    else { state.favPicks.unshift(k); showToast("تم حفظ الاحتمال في المفضلة"); }
-    saveJson(STORAGE_KEYS.favPicks, state.favPicks);
-    updateFavBadges();
-    renderTopPicks();
-    renderFavoritesPage();
-    if (state.selectedMatchId === mid) renderMatchModal(mid);
+    if (i >= 0) { state.favPicks.splice(i, 1); toast("أُزيل الاحتمال من المفضلة"); }
+    else { state.favPicks.unshift(k); toast("حُفظ الاحتمال في المفضلة"); }
+    writeJson(STORE.favPicks, state.favPicks);
+    updateFavCount(); renderTopPicks(); renderFavorites();
+    if (state.selectedId === mid) renderModal(mid);
   }
 
-  // Combined markets helper (core + corners + cards)
-  function allMarketsForMatch(m) {
-    return [...(m.probabilities || []), ...(m.special_markets || [])];
-  }
+  const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || [])];
 
-  // Load JSON
   async function loadData() {
     let lastErr = null;
-    for (const p of DATA_CANDIDATES) {
+    for (const url of DATA_URLS) {
       try {
-        const res = await fetch(`${p}?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) continue;
-        const json = await res.json();
-        if (json && Array.isArray(json.matches)) return json;
-      } catch (err) { lastErr = err; }
+        const j = await res.json();
+        if (j && Array.isArray(j.matches)) return j;
+      } catch (e) { lastErr = e; }
     }
-    throw lastErr || new Error("Could not load today_matches.json");
+    throw lastErr || new Error("Data load failed");
   }
 
-  // Global KPIs & Sidebar Live Summary
-  function renderOverviewMeta() {
-    const meta = state.dataset.meta || {};
-    const matches = state.dataset.matches || [];
-    const updated = fmtUpdated(meta.last_updated);
+  // Spotlight Featured Match + Header + KPIs
+  function renderSpotlight() {
+    const matches = state.data.matches || [];
+    const card = $("spotlightCard");
+    if (!matches.length) { card.hidden = true; return; }
+    card.hidden = false;
 
-    $("lastUpdatedText").textContent = `آخر تحديث: ${updated}`;
-    $("lastUpdatedBadge").title = `آخر تحديث بتوقيتك المحلي: ${fmtFullDt(meta.last_updated)}`;
-    $("sideUpdatedText").textContent = `محدّث: ${updated}`;
+    // Pick best upcoming/live high-confidence match from top leagues
+    const ranked = [...matches].sort((a, b) => {
+      const aLive = effStatus(a) === "live" ? 0 : effStatus(a) === "upcoming" ? 1 : 2;
+      const bLive = effStatus(b) === "live" ? 0 : effStatus(b) === "upcoming" ? 1 : 2;
+      if (aLive !== bLive) return aLive - bLive;
+      const aScore = (a.top_pick?.probability || 0) - (a.league?.priority || 20) * 1.1;
+      const bScore = (b.top_pick?.probability || 0) - (b.league?.priority || 20) * 1.1;
+      return bScore - aScore;
+    });
+    const m = ranked[0];
+    const st = stLabel(m);
+    const top = m.top_pick || (m.probabilities && m.probabilities[0]);
+    const hasScore = m.score && m.score.home != null && m.score.away != null;
+    const cTot = m.stats?.corners?.available ? m.stats.corners.expected_total : "—";
+    const yTot = m.stats?.cards?.available ? m.stats.cards.expected_total : "—";
 
-    const banner = $("noticeBanner");
-    if (meta.is_sample_data) {
-      banner.hidden = false;
-      banner.classList.remove("live-mode");
-      $("noticeTag").textContent = "معاينة تجريبية";
-      $("noticeText").textContent = meta.note_ar || "";
-    } else if (meta.note_ar) {
-      banner.hidden = false;
-      banner.classList.add("live-mode");
-      $("noticeTag").textContent = meta.mode === "light" ? "تحديث خفيف" : "تحديث حي";
-      $("noticeText").textContent = meta.note_ar;
-    } else {
-      banner.hidden = true;
-    }
+    card.dataset.openMatch = m.id;
+    card.innerHTML = `
+      <div class="spot-top">
+        <span class="spot-kicker">${ICO.spark} أبرز قراءة اليوم</span>
+        <span class="spot-league">${esc(m.league?.name_ar || "")}</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-team">${crest(m.home)}<strong>${esc(m.home.name_ar)}</strong></div>
+        <div class="spot-center">
+          ${hasScore ? `<span class="spot-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}
+          <span class="spot-time">${esc(st.text)}</span>
+        </div>
+        <div class="spot-team">${crest(m.away)}<strong>${esc(m.away.name_ar)}</strong></div>
+      </div>
+      <div class="spot-footer">
+        <div>
+          <div class="spot-pick-label">${esc(top ? top.label_ar : "تحليل المباراة")}</div>
+          <div class="spot-pick-sub">xG ${Number(m.stats?.xg_total || 0).toFixed(1)} · ركنيات ${cTot} · بطاقات ${yTot}</div>
+        </div>
+        ${top ? `<div class="spot-ring-wrap">${ringSvg(top.probability)}</div>` : ""}
+      </div>`;
+  }
 
-    const q = $("quotaPill");
-    if (!meta.is_sample_data && meta.provider === "espn") {
-      q.hidden = false;
-      q.textContent = "بيانات الموسم الحالي (2026-27)";
-    } else if (meta.quota && !meta.is_sample_data) {
-      q.hidden = false;
-      q.textContent = `استهلاك اليوم: ${meta.quota.requests_used_today}/${meta.quota.daily_budget}`;
-    } else {
-      q.hidden = true;
-    }
+  function renderMeta() {
+    const meta = state.data.meta || {};
+    const matches = state.data.matches || [];
+    const upd = fmtUpd(meta.last_updated);
+
+    $("hdrDateChip").textContent = fmtDate(meta.date || meta.last_updated);
+    $("lastUpdatedText").textContent = upd;
+    $("lastUpdatedBadge").title = `آخر تحديث بتوقيتك المحلي: ${fmtFull(meta.last_updated)}`;
+    $("sideUpdatedText").textContent = `محدّث ${upd}`;
 
     const leagues = new Set(matches.map((m) => m.league?.name_ar).filter(Boolean)).size;
-    const liveCount = matches.filter((m) => effStatus(m) === "live").length;
-    const highCount = matches.reduce((acc, m) => acc + allMarketsForMatch(m).filter((p) => p.probability >= 80).length, 0);
+    const liveN = matches.filter((m) => effStatus(m) === "live").length;
+    const highN = matches.reduce((a, m) => a + allMarkets(m).filter((p) => p.probability >= 80).length, 0);
+    const cArr = matches.map((m) => m.stats?.corners?.expected_total).filter((v) => typeof v === "number");
+    const yArr = matches.map((m) => m.stats?.cards?.expected_total).filter((v) => typeof v === "number");
+    const avgC = cArr.length ? (cArr.reduce((a, b) => a + b, 0) / cArr.length).toFixed(1) : "—";
+    const avgY = yArr.length ? (yArr.reduce((a, b) => a + b, 0) / yArr.length).toFixed(1) : "—";
+    const tr = state.data.track_record || {};
+    const r80 = Number(tr.high_80_total || 0) > 0 ? `${Number(tr.hit_rate_80).toFixed(0)}%` : "—";
 
-    const cVals = matches.map((m) => m.stats?.corners?.expected_total).filter((v) => typeof v === "number");
-    const yVals = matches.map((m) => m.stats?.cards?.expected_total).filter((v) => typeof v === "number");
-    const avgC = cVals.length ? (cVals.reduce((a, b) => a + b, 0) / cVals.length).toFixed(1) : "—";
-    const avgY = yVals.length ? (yVals.reduce((a, b) => a + b, 0) / yVals.length).toFixed(1) : "—";
-
-    const tr = state.dataset.track_record || {};
-    const rate80 = Number(tr.high_80_total || 0) > 0 ? `${Number(tr.hit_rate_80).toFixed(0)}%` : "—";
+    $("hdrLivePill").hidden = liveN === 0;
+    $("hdrLiveText").textContent = `${liveN} مباشر`;
 
     $("kpiTotalMatches").textContent = String(matches.length);
     $("kpiLeaguesSub").textContent = `عبر ${leagues} بطولات`;
-    $("kpiHighPicks").textContent = String(highCount);
+    $("kpiHighPicks").textContent = String(highN);
+    $("kpiSourceSub").textContent = meta.provider === "espn" ? "بيانات الموسم الحالي 2026-27" : "محرك بواسون + Gemini";
     $("kpiAvgCorners").textContent = avgC;
     $("kpiAvgCards").textContent = avgY;
 
     $("sideCountMatches").textContent = String(matches.length);
-    $("sideCountStats").textContent = String(cVals.length);
-    $("sideTrackRate").textContent = rate80;
+    $("sideCountStats").textContent = String(cArr.length);
+    $("sideTrackRate").textContent = r80;
     $("sideStatLeagues").textContent = String(leagues);
-    $("sideStatLive").textContent = String(liveCount);
-    $("sideStatHigh").textContent = String(highCount);
+    $("sideStatLive").textContent = String(liveN);
+    $("sideStatHigh").textContent = String(highN);
     $("sideStatCorners").textContent = avgC;
     $("sideStatCards").textContent = avgY;
+
+    const nb = $("noticeBanner");
+    if (meta.is_sample_data || meta.note_ar) {
+      nb.hidden = false;
+      $("noticeTag").textContent = meta.is_sample_data ? "معاينة تجريبية" : meta.mode === "light" ? "تحديث خفيف" : "تحديث حي";
+      $("noticeText").textContent = meta.note_ar || "";
+      const qp = $("quotaPill");
+      if (!meta.is_sample_data && meta.provider === "espn") {
+        qp.hidden = false; qp.textContent = meta.gemini_used ? "تحليل Gemini مفعّل" : "حساب محلي";
+      } else { qp.hidden = true; }
+    } else { nb.hidden = true; }
+
+    renderSpotlight();
   }
 
-  // Page 1: Matches
   function renderLeagueFilters() {
-    const matches = state.dataset.matches || [];
-    const prio = new Map();
-    const counts = new Map();
+    const matches = state.data.matches || [];
+    const prio = new Map(), cnt = new Map();
     matches.forEach((m) => {
-      const name = m.league?.name_ar;
-      if (!name) return;
-      if (!prio.has(name)) prio.set(name, m.league.priority || 50);
-      counts.set(name, (counts.get(name) || 0) + 1);
+      const n = m.league?.name_ar; if (!n) return;
+      if (!prio.has(n)) prio.set(n, m.league.priority || 50);
+      cnt.set(n, (cnt.get(n) || 0) + 1);
     });
     const sorted = [...prio.entries()].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
     $("leagueFilterGroup").innerHTML = [
-      `<button class="pill ${state.leagueFilter === "all" ? "active" : ""}" data-league="all" type="button">كل البطولات <span class="pill-count">${matches.length}</span></button>`,
-      ...sorted.map((lg) => `<button class="pill ${state.leagueFilter === lg ? "active" : ""}" data-league="${esc(lg)}" type="button">${esc(lg)} <span class="pill-count">${counts.get(lg) || 0}</span></button>`),
+      `<button class="pill ${state.league === "all" ? "active" : ""}" data-league="all" type="button">الكل <span class="pill-n">${matches.length}</span></button>`,
+      ...sorted.map((lg) => `<button class="pill ${state.league === lg ? "active" : ""}" data-league="${esc(lg)}" type="button">${esc(lg)} <span class="pill-n">${cnt.get(lg)}</span></button>`),
     ].join("");
   }
 
-  function filteredMatches() {
+  function matchList() {
     const q = state.search.trim().toLowerCase();
-    return (state.dataset.matches || []).filter((m) => {
-      if (state.statusFilter !== "all" && effStatus(m) !== state.statusFilter) return false;
-      if (state.leagueFilter !== "all" && m.league?.name_ar !== state.leagueFilter) return false;
+    return (state.data.matches || []).filter((m) => {
+      if (state.status !== "all" && effStatus(m) !== state.status) return false;
+      if (state.league !== "all" && m.league?.name_ar !== state.league) return false;
       if (q) {
         const hay = [m.home?.name_ar, m.home?.name, m.away?.name_ar, m.away?.name, m.league?.name_ar, m.league?.name].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
@@ -387,11 +355,11 @@
   }
 
   function renderMatches() {
-    const all = state.dataset.matches || [];
-    const list = filteredMatches();
+    const all = state.data.matches || [];
+    const list = matchList();
     $("matchesSummaryLine").textContent = list.length === all.length
-      ? `عرض جميع مباريات اليوم (${all.length} مباراة)`
-      : `عرض ${list.length} من أصل ${all.length} مباراة`;
+      ? `${all.length} مباراة اليوم`
+      : `${list.length} من أصل ${all.length} مباراة`;
 
     if (!list.length) {
       $("matchesGrid").innerHTML = "";
@@ -401,613 +369,426 @@
     $("matchesEmpty").hidden = true;
 
     $("matchesGrid").innerHTML = list.map((m) => {
-      const st = statusLabel(m);
+      const st = stLabel(m);
       const eff = effStatus(m);
-      const fav = isMatchFav(m.id);
       const top = m.top_pick || (m.probabilities && m.probabilities[0]);
-      const tier = top ? probTier(top.probability) : "low";
-      const hasScore = m.score && m.score.home !== null && m.score.away !== null;
+      const t = top ? tier(top.probability) : "low";
+      const hasScore = m.score && m.score.home != null && m.score.away != null;
       const xg = m.stats?.xg_total;
       const cTot = m.stats?.corners?.available ? m.stats.corners.expected_total : null;
       const yTot = m.stats?.cards?.available ? m.stats.cards.expected_total : null;
-
       const flags = [];
-      if (m.stats?.congestion?.any) flags.push(`<span class="flag-pill congestion">⚡ ضغط مباريات</span>`);
-      if (m.stats?.h2h?.age_warning) flags.push(`<span class="flag-pill">⏳ مواجهات قديمة</span>`);
+      if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
+      if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
 
       return `
         <article class="match-card" data-match-id="${esc(m.id)}" tabindex="0" role="button">
-          <div class="match-card-top">
-            <span class="league-tag">${esc(m.league?.name_ar || "")}</span>
-            <div class="top-right-group">
-              <span class="status-chip ${st.cls}" title="${esc(fmtFullDt(m.kickoff))}">
-                ${eff === "live" ? '<span class="live-dot-sm"></span>' : ""}${esc(st.text)}
-              </span>
-              <button class="fav-star-btn ${fav ? "active" : ""}" data-fav-match="${esc(m.id)}" type="button" aria-label="حفظ المباراة">${starSvg()}</button>
+          <div class="mc-head">
+            <span class="mc-league">${esc(m.league?.name_ar || "")}</span>
+            <div class="mc-head-end">
+              <span class="status-tag ${st.cls}" title="${esc(fmtFull(m.kickoff))}">${eff === "live" ? '<span class="live-beacon sm"></span>' : ""}${esc(st.text)}</span>
+              <button class="star-btn ${isFavMatch(m.id) ? "active" : ""}" data-fav-match="${esc(m.id)}" type="button" aria-label="المفضلة">${ICO.star}</button>
             </div>
           </div>
 
-          <div class="teams-row">
-            <div class="team-col">${renderLogo(m.home)}<span class="team-name">${esc(m.home.name_ar)}</span></div>
-            <div class="center-score">
-              ${hasScore ? `<span class="score-text">${esc(m.score.home)} - ${esc(m.score.away)}</span>` : `<span class="vs-pill">VS</span>`}
-            </div>
-            <div class="team-col">${renderLogo(m.away)}<span class="team-name">${esc(m.away.name_ar)}</span></div>
+          <div class="mc-stage">
+            <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span></div>
+            <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}</div>
+            <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span></div>
           </div>
 
-          <div class="card-mini-stats">
-            <div class="mini-stat-chip"><span>⚽ xG</span><strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></div>
-            <div class="mini-stat-chip"><span>🚩 ركنيات</span><strong class="text-info">${cTot != null ? Number(cTot).toFixed(1) : "—"}</strong></div>
-            <div class="mini-stat-chip"><span>🟨 بطاقات</span><strong class="text-amber">${yTot != null ? Number(yTot).toFixed(1) : "—"}</strong></div>
+          <div class="mc-metrics-row">
+            <span class="mc-metric">${ICO.target} xG <strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></span>
+            <span class="mc-metric c-sky">${ICO.flag} ركنيات <strong>${cTot != null ? Number(cTot).toFixed(1) : "—"}</strong></span>
+            <span class="mc-metric c-amber">${ICO.card} بطاقات <strong>${yTot != null ? Number(yTot).toFixed(1) : "—"}</strong></span>
           </div>
 
-          ${flags.length ? `<div class="card-flags">${flags.join("")}</div>` : ""}
+          ${flags.length ? `<div class="mc-flags">${flags.join("")}</div>` : ""}
 
           ${top ? `
-            <div class="card-top-pick">
-              <div class="pick-meta">
-                <div class="pick-kicker">
-                  <span>أعلى احتمال</span>
-                  <span class="conf-badge conf-${esc(top.confidence)}">${esc(top.confidence_ar)}</span>
+            <div class="mc-pick">
+              <div class="mc-pick-top">
+                <div class="mc-pick-info">
+                  <div class="mc-pick-kicker">أعلى احتمال <span class="conf-tag conf-${esc(top.confidence)}">${esc(top.confidence_ar)}</span></div>
+                  <div class="mc-pick-label">${esc(top.short_ar)}</div>
                 </div>
-                <span class="pick-label">${esc(top.short_ar)}</span>
+                <span class="prob-chip prob-${t}">${top.probability}%</span>
               </div>
-              <span class="prob-badge prob-${tier}">${esc(top.probability)}%</span>
+              <div class="meter-track"><div class="meter-fill ${t}" style="width:${top.probability}%"></div></div>
             </div>` : ""}
         </article>`;
     }).join("");
-  }
-
-  // Page 2: Top Picks (including Corners & Cards!)
-  function filteredTopPicks() {
-    const out = [];
-    for (const m of state.dataset.matches || []) {
-      for (const p of allMarketsForMatch(m)) {
-        if (p.probability < state.threshold) continue;
-        if (state.marketFilter !== "all" && p.category !== state.marketFilter) continue;
-        out.push({ match: m, pick: p });
-      }
-    }
-    if (state.sortBy === "kickoff") {
-      out.sort((a, b) => (a.match.kickoff || "").localeCompare(b.match.kickoff || "") || b.pick.probability - a.pick.probability);
-    } else {
-      out.sort((a, b) => b.pick.probability - a.pick.probability || (a.match.kickoff || "").localeCompare(b.match.kickoff || ""));
-    }
-    return out;
   }
 
   function renderTopPicks() {
     $("thresholdReadout").textContent = `${state.threshold}%`;
-    const list = filteredTopPicks();
+    const list = [];
+    for (const m of state.data.matches || []) {
+      for (const p of allMarkets(m)) {
+        if (p.probability < state.threshold) continue;
+        if (state.market !== "all" && p.category !== state.market) continue;
+        list.push({ m, p });
+      }
+    }
+    list.sort((a, b) => state.sortBy === "kickoff"
+      ? (a.m.kickoff || "").localeCompare(b.m.kickoff || "") || b.p.probability - a.p.probability
+      : b.p.probability - a.p.probability || (a.m.kickoff || "").localeCompare(b.m.kickoff || ""));
+
     $("sideCountPicks").textContent = String(list.length);
-    $("picksSummaryBar").textContent = `عرض ${list.length} احتمال بنسبة ${state.threshold}% أو أعلى عبر ${new Set(list.map((x) => x.match.id)).size} مباراة.`;
+    $("picksSummaryBar").textContent = `عرض ${list.length} احتمال بنسبة ${state.threshold}% فأعلى عبر ${new Set(list.map((x) => x.m.id)).size} مباراة.`;
 
     if (!list.length) {
-      $("topPicksGrid").innerHTML = "";
-      $("topPicksEmpty").hidden = false;
-      return;
+      $("topPicksGrid").innerHTML = ""; $("topPicksEmpty").hidden = false; return;
     }
     $("topPicksEmpty").hidden = true;
 
-    $("topPicksGrid").innerHTML = list.map(({ match: m, pick: p }) => {
-      const st = statusLabel(m);
-      const tier = probTier(p.probability);
-      const fav = isPickFav(m.id, p.market_key);
-      const catTag = p.category === "corners" ? "🚩 ركنيات" : p.category === "cards" ? "🟨 بطاقات" : "";
-
+    $("topPicksGrid").innerHTML = list.map(({ m, p }) => {
+      const st = stLabel(m);
+      const t = tier(p.probability);
+      const cat = p.category === "corners" ? "الركنيات · " : p.category === "cards" ? "البطاقات · " : "";
       return `
         <article class="pick-card">
-          <div class="pick-card-head">
-            <div class="pick-teams-inline" data-open-match="${esc(m.id)}">
-              <div class="mini-crest-pair">${renderMiniCrest(m.home)}${renderMiniCrest(m.away)}</div>
+          <div class="pair-head">
+            <div class="pair-click" data-open-match="${esc(m.id)}">
+              <div class="mini-pair">${miniCrest(m.home)}${miniCrest(m.away)}</div>
               <div>
-                <h3 class="pick-match-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</h3>
-                <div class="pick-match-sub">
-                  <span>${esc(m.league?.name_ar || "")}</span>
-                  <span>•</span>
-                  <span class="status-chip ${st.cls}">${esc(st.text)}</span>
-                </div>
+                <h3 class="pair-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</h3>
+                <div class="pair-sub"><span>${esc(m.league?.name_ar || "")}</span><span class="status-tag ${st.cls}">${esc(st.text)}</span></div>
               </div>
             </div>
-            <button class="fav-star-btn ${fav ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button" aria-label="حفظ الاحتمال">${starSvg()}</button>
+            <button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button>
           </div>
-          <div class="pick-card-mid">
-            <div>
-              <div class="pick-market-name">${catTag ? `${catTag} • ` : ""}${esc(p.label_ar)}</div>
-              <span class="conf-badge conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span>
-            </div>
-            <span class="prob-badge prob-${tier}">${esc(p.probability)}%</span>
+          <div class="pick-market-bar">
+            <div><div class="pick-market-title">${cat}${esc(p.label_ar)}</div><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div>
+            <span class="prob-chip prob-${t}">${p.probability}%</span>
           </div>
           <p class="pick-reason">${esc(p.reason_ar)}</p>
-          <div class="pick-card-foot">
-            <span class="drawer-item-sub">${m.stats?.h2h?.age_warning ? "⏳ ملاحظة: H2H قديمة" : "✓ بيانات الموسم الحالي"}</span>
-            <button class="link-btn" data-open-match="${esc(m.id)}" type="button">تفاصيل المباراة ←</button>
+          <div class="pick-foot">
+            <span>${m.stats?.h2h?.age_warning ? "ملاحظة: H2H قديمة" : "بيانات الموسم الحالي"}</span>
+            <button class="text-link" data-open-match="${esc(m.id)}" type="button">تفاصيل المباراة</button>
           </div>
         </article>`;
     }).join("");
   }
 
-  // Page 3: Corners & Yellow Cards Dedicated Page
-  function renderStatsPage() {
-    const matches = (state.dataset.matches || []).filter(
-      (m) => m.stats?.corners?.available || m.stats?.cards?.available
-    );
-    $("statsCoverageText").textContent = `بيانات متاحة لـ ${matches.length} من أصل ${(state.dataset.matches || []).length} مباراة`;
-
-    if (!matches.length) {
-      $("statsCardsGrid").innerHTML = "";
-      $("statsEmpty").hidden = false;
-      return;
-    }
+  function renderStats() {
+    const items = (state.data.matches || []).filter((m) => m.stats?.corners?.available || m.stats?.cards?.available);
+    $("statsCoverageText").textContent = `${items.length} من أصل ${(state.data.matches || []).length} مباراة`;
+    if (!items.length) { $("statsCardsGrid").innerHTML = ""; $("statsEmpty").hidden = false; return; }
     $("statsEmpty").hidden = true;
 
-    const sorted = [...matches];
-    if (state.statsSort === "cards") {
-      sorted.sort((a, b) => (b.stats?.cards?.expected_total || 0) - (a.stats?.cards?.expected_total || 0));
-    } else if (state.statsSort === "kickoff") {
-      sorted.sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || ""));
-    } else {
-      sorted.sort((a, b) => (b.stats?.corners?.expected_total || 0) - (a.stats?.corners?.expected_total || 0));
-    }
+    const sorted = [...items].sort((a, b) => {
+      if (state.statsSort === "cards") return (b.stats?.cards?.expected_total || 0) - (a.stats?.cards?.expected_total || 0);
+      if (state.statsSort === "kickoff") return (a.kickoff || "").localeCompare(b.kickoff || "");
+      return (b.stats?.corners?.expected_total || 0) - (a.stats?.corners?.expected_total || 0);
+    });
 
     $("statsCardsGrid").innerHTML = sorted.map((m) => {
-      const st = statusLabel(m);
-      const c = m.stats?.corners || {};
-      const y = m.stats?.cards || {};
-      const cLines = (m.special_markets || []).filter((x) => x.category === "corners").sort((a, b) => a.market_key.localeCompare(b.market_key));
-      const yLines = (m.special_markets || []).filter((x) => x.category === "cards").sort((a, b) => a.market_key.localeCompare(b.market_key));
-
+      const st = stLabel(m), c = m.stats?.corners || {}, y = m.stats?.cards || {};
+      const cL = (m.special_markets || []).filter((x) => x.category === "corners").sort((a, b) => a.market_key.localeCompare(b.market_key));
+      const yL = (m.special_markets || []).filter((x) => x.category === "cards").sort((a, b) => a.market_key.localeCompare(b.market_key));
       return `
-        <article class="stat-match-card">
-          <div class="pick-card-head">
-            <div class="pick-teams-inline" data-open-match="${esc(m.id)}">
-              <div class="mini-crest-pair">${renderMiniCrest(m.home)}${renderMiniCrest(m.away)}</div>
+        <article class="stat-card">
+          <div class="pair-head">
+            <div class="pair-click" data-open-match="${esc(m.id)}">
+              <div class="mini-pair">${miniCrest(m.home)}${miniCrest(m.away)}</div>
               <div>
-                <h3 class="pick-match-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</h3>
-                <div class="pick-match-sub">
-                  <span>${esc(m.league?.name_ar || "")}</span>
-                  <span>•</span>
-                  <span class="status-chip ${st.cls}">${esc(st.text)}</span>
-                </div>
+                <h3 class="pair-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</h3>
+                <div class="pair-sub"><span>${esc(m.league?.name_ar || "")}</span><span class="status-tag ${st.cls}">${esc(st.text)}</span></div>
               </div>
             </div>
-            <button class="link-btn" data-open-match="${esc(m.id)}" type="button">التفاصيل ←</button>
+            <button class="text-link" data-open-match="${esc(m.id)}" type="button">التفاصيل</button>
           </div>
-
-          <div class="stat-card-metrics">
-            <div class="discipline-box">
-              <div class="discipline-head"><span>🚩 الركنيات</span><strong class="discipline-total text-info">${c.available ? Number(c.expected_total).toFixed(1) : "—"}</strong></div>
-              ${c.available ? `
-                <div class="discipline-split"><span>${esc(m.home.name_ar)}: <strong>${c.home.avg_for}</strong></span><span>${esc(m.away.name_ar)}: <strong>${c.away.avg_for}</strong></span></div>
-                <div class="discipline-lines">${cLines.map((l) => `<span class="line-chip prob-${probTier(l.probability)}">${esc(l.short_ar)}: ${l.probability}%</span>`).join("")}</div>
-              ` : `<div class="drawer-item-sub">غير متاحة</div>`}
+          <div class="dual-stat-boxes">
+            <div class="disc-box">
+              <div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.available ? c.expected_total : "—"}</strong></div>
+              ${c.available ? `<div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div>
+              <div class="disc-lines">${cL.map((l) => `<span class="line-tag prob-${tier(l.probability)}">${esc(l.short_ar)} · ${l.probability}%</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
             </div>
-
-            <div class="discipline-box">
-              <div class="discipline-head"><span>🟨 البطاقات الصفراء</span><strong class="discipline-total text-amber">${y.available ? Number(y.expected_total).toFixed(1) : "—"}</strong></div>
-              ${y.available ? `
-                <div class="discipline-split"><span>${esc(m.home.name_ar)}: <strong>${y.home.avg_for}</strong></span><span>${esc(m.away.name_ar)}: <strong>${y.away.avg_for}</strong></span></div>
-                <div class="discipline-lines">${yLines.map((l) => `<span class="line-chip prob-${probTier(l.probability)}">${esc(l.short_ar)}: ${l.probability}%</span>`).join("")}</div>
-              ` : `<div class="drawer-item-sub">غير متاحة</div>`}
+            <div class="disc-box">
+              <div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.available ? y.expected_total : "—"}</strong></div>
+              ${y.available ? `<div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div>
+              <div class="disc-lines">${yL.map((l) => `<span class="line-tag prob-${tier(l.probability)}">${esc(l.short_ar)} · ${l.probability}%</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
             </div>
           </div>
         </article>`;
     }).join("");
   }
 
-  // Page 4: Track Record
-  function renderTrackPage() {
-    const tr = state.dataset.track_record || {};
-    const t80 = Number(tr.high_80_total || 0);
-    const h80 = Number(tr.high_80_hits || 0);
-    const r80 = Number(tr.hit_rate_80 || 0);
-    const t65 = Number(tr.medium_65_total || 0);
-    const h65 = Number(tr.medium_65_hits || 0);
-    const r65 = Number(tr.hit_rate_65 || 0);
-
-    $("trackRate80").textContent = t80 > 0 ? `${r80.toFixed(1)}%` : "—";
-    $("trackSummaryText").innerHTML = t80 > 0
-      ? `نجح <strong>${h80}</strong> من أصل <strong>${t80}</strong> احتمال فوق 80% في المباريات المنتهية.`
-      : "يتم التقييم تلقائياً بعد انتهاء أول دفعة من المباريات.";
-    $("trackProgressFill").style.width = `${Math.min(100, Math.max(0, r80))}%`;
-
-    $("trackRate65").textContent = t65 > 0 ? `${r65.toFixed(1)}%` : "—";
-    $("trackSummary65Text").innerHTML = t65 > 0
-      ? `نجح <strong>${h65}</strong> من أصل <strong>${t65}</strong> احتمال فوق 65%.`
-      : "سيبدأ العرض فور اكتمال تقييم المباريات.";
-    $("trackProgressFill65").style.width = `${Math.min(100, Math.max(0, r65))}%`;
-
-    const recent = Array.isArray(tr.recent_results) ? tr.recent_results : [];
-    $("recentResultsStrip").innerHTML = recent.length
-      ? recent.map((item) => `
-          <div class="result-chip">
-            <div>
-              <span class="r-label">${esc(item.match_label)}</span>
-              <span class="r-sub">${esc(item.pick_ar)} (${esc(item.probability)}%) • ${esc(item.date || "")}</span>
-            </div>
-            <span class="result-mark ${item.hit ? "hit" : "miss"}">${item.hit ? "✓" : "✗"}</span>
-          </div>`).join("")
-      : `<div class="drawer-item-sub">لا توجد نتائج مقيّمة بعد.</div>`;
+  function renderTrack() {
+    const tr = state.data.track_record || {};
+    const t80 = +tr.high_80_total || 0, h80 = +tr.high_80_hits || 0, r80 = +tr.hit_rate_80 || 0;
+    const t65 = +tr.medium_65_total || 0, h65 = +tr.medium_65_hits || 0, r65 = +tr.hit_rate_65 || 0;
+    $("trackRate80").textContent = t80 ? `${r80.toFixed(1)}%` : "—";
+    $("trackSummaryText").textContent = t80 ? `تحقق ${h80} من أصل ${t80} احتمال في المباريات المنتهية.` : "يبدأ التقييم تلقائياً بعد انتهاء أول مباريات اليوم.";
+    $("trackProgressFill").style.width = `${Math.min(100, r80)}%`;
+    $("trackRate65").textContent = t65 ? `${r65.toFixed(1)}%` : "—";
+    $("trackSummary65Text").textContent = t65 ? `تحقق ${h65} من أصل ${t65} احتمال ضمن عينة أوسع.` : "يبدأ التقييم تلقائياً بعد انتهاء أول مباريات اليوم.";
+    $("trackProgressFill65").style.width = `${Math.min(100, r65)}%`;
+    const list = Array.isArray(tr.recent_results) ? tr.recent_results : [];
+    $("recentResultsStrip").innerHTML = list.length
+      ? list.map((it) => `<div class="result-item"><div><strong>${esc(it.match_label)}</strong><small>${esc(it.pick_ar)} (${it.probability}%) · ${esc(it.date || "")}</small></div><span class="res-dot ${it.hit ? "hit" : "miss"}">${it.hit ? "✓" : "✗"}</span></div>`).join("")
+      : `<div class="track-desc">لا توجد نتائج مقيّمة بعد.</div>`;
   }
 
-  // Page 5: Favorites
-  function renderFavoritesPage() {
-    const body = $("favoritesPageBody");
-    const byId = new Map((state.dataset?.matches || []).map((m) => [m.id, m]));
-
+  function renderFavorites() {
+    const el = $("favoritesPageBody");
+    const byId = new Map((state.data?.matches || []).map((m) => [m.id, m]));
     if (state.favTab === "matches") {
       if (!state.favMatches.length) {
-        body.innerHTML = `<div class="empty-state glass-panel" style="grid-column:1/-1"><div class="empty-icon">⭐</div><h3>لا توجد مباريات محفوظة</h3><p>اضغط على النجمة في أي مباراة لحفظها هنا.</p></div>`;
+        el.innerHTML = `<div class="empty-card glass-surface" style="grid-column:1/-1"><h3>لا توجد مباريات محفوظة</h3><p>اضغط على النجمة لحفظ أي مباراة للرجوع إليها سريعاً.</p></div>`;
         return;
       }
-      body.innerHTML = state.favMatches.map((id) => {
+      el.innerHTML = state.favMatches.map((id) => {
         const m = byId.get(id);
-        if (!m) {
-          return `<div class="drawer-item"><div><div class="drawer-item-title">مباراة سابقة (${esc(id)})</div><div class="drawer-item-sub">غير مدرجة بجدول اليوم</div></div><button class="icon-btn glass-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button></div>`;
-        }
-        return `<div class="drawer-item">
-          <div class="drawer-item-main" data-open-match="${esc(m.id)}">
-            <div class="drawer-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div>
-            <div class="drawer-item-sub">${esc(m.league?.name_ar || "")} • ${esc(m.top_pick?.short_ar || "")} (${m.top_pick?.probability || 0}%)</div>
-          </div>
-          <button class="icon-btn glass-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button>
-        </div>`;
+        return m
+          ? `<div class="fav-item"><div class="fav-item-main" data-open-match="${esc(m.id)}"><div class="fav-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div><div class="fav-item-sub">${esc(m.league?.name_ar || "")} · ${esc(m.top_pick?.short_ar || "")} (${m.top_pick?.probability || 0}%)</div></div><button class="icon-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button></div>`
+          : `<div class="fav-item"><div><div class="fav-item-title">مباراة سابقة</div><div class="fav-item-sub">${esc(id)}</div></div><button class="icon-btn" data-rm-fav-match="${esc(id)}" type="button">✕</button></div>`;
       }).join("");
     } else {
       if (!state.favPicks.length) {
-        body.innerHTML = `<div class="empty-state glass-panel" style="grid-column:1/-1"><div class="empty-icon">🎯</div><h3>لا توجد احتمالات محفوظة</h3><p>احفظ أي احتمال من صفحة أقوى الاحتمالات أو تفاصيل المباراة.</p></div>`;
+        el.innerHTML = `<div class="empty-card glass-surface" style="grid-column:1/-1"><h3>لا توجد احتمالات محفوظة</h3><p>احفظ أي احتمال من صفحة أقوى الاحتمالات أو تفاصيل المباراة.</p></div>`;
         return;
       }
-      body.innerHTML = state.favPicks.map((key) => {
-        const [mid, mkey] = key.split("::");
+      el.innerHTML = state.favPicks.map((key) => {
+        const [mid, mk] = key.split("::");
         const m = byId.get(mid);
-        const p = m ? allMarketsForMatch(m).find((x) => x.market_key === mkey) : null;
-        if (!m || !p) {
-          return `<div class="drawer-item"><div><div class="drawer-item-title">احتمال سابق (${esc(mkey)})</div><div class="drawer-item-sub">غير متوفر اليوم</div></div><button class="icon-btn glass-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button></div>`;
-        }
-        return `<div class="drawer-item">
-          <div class="drawer-item-main" data-open-match="${esc(m.id)}">
-            <div class="drawer-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div>
-            <div class="drawer-item-sub">${esc(p.label_ar)} • <strong class="text-${probTier(p.probability)}">${p.probability}%</strong></div>
-          </div>
-          <button class="icon-btn glass-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button>
-        </div>`;
+        const p = m ? allMarkets(m).find((x) => x.market_key === mk) : null;
+        return m && p
+          ? `<div class="fav-item"><div class="fav-item-main" data-open-match="${esc(m.id)}"><div class="fav-item-title">${esc(m.home.name_ar)} × ${esc(m.away.name_ar)}</div><div class="fav-item-sub">${esc(p.label_ar)} · ${p.probability}%</div></div><button class="icon-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button></div>`
+          : `<div class="fav-item"><div><div class="fav-item-title">احتمال سابق</div><div class="fav-item-sub">${esc(mk)}</div></div><button class="icon-btn" data-rm-fav-pick="${esc(key)}" type="button">✕</button></div>`;
       }).join("");
     }
   }
 
-  // Match Detail Modal (with Goals, Form, H2H, Corners, Yellow Cards & All Probabilities)
-  function renderFormBox(name, formObj, tag) {
-    const pills = (formObj?.pills || []).map((r) => `<span class="form-pill ${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</span>`).join("");
-    const rows = (formObj?.recent_matches || []).slice(0, 5).map((rm) => `
-      <div class="mini-recent-item">
-        <span>${esc(rm.opponent)} (${rm.venue === "H" ? "أرض" : "خارج"})</span>
-        <strong>${rm.gf}-${rm.ga}</strong>
-      </div>`).join("");
-    return `
-      <div class="form-box">
-        <div class="form-box-head"><span>${esc(name)}</span><span class="drawer-item-sub">${esc(tag)}</span></div>
-        <div class="form-pills">${pills || `<span class="drawer-item-sub">لا توجد مباريات كافية</span>`}</div>
-        <div class="drawer-item-sub" style="margin-bottom:6px">له: <strong>${Number(formObj?.weighted_gf || 0).toFixed(1)}</strong> • عليه: <strong>${Number(formObj?.weighted_ga || 0).toFixed(1)}</strong></div>
-        <div class="mini-recent-list">${rows}</div>
-      </div>`;
+  function formBox(name, f, tag) {
+    const pills = (f?.pills || []).map((r) => `<span class="f-pill ${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</span>`).join("");
+    const rows = (f?.recent_matches || []).slice(0, 5).map((r) => `<div class="recent-row"><span>${esc(r.opponent)} (${r.venue === "H" ? "أرض" : "خارج"})</span><strong>${r.gf}-${r.ga}</strong></div>`).join("");
+    return `<div class="form-box"><div class="form-top"><span>${esc(name)}</span><small class="track-desc">${esc(tag)}</small></div><div class="form-pills">${pills || `<small class="track-desc">—</small>`}</div><div class="track-desc" style="margin-bottom:6px">له <b>${Number(f?.weighted_gf || 0).toFixed(1)}</b> · عليه <b>${Number(f?.weighted_ga || 0).toFixed(1)}</b></div>${rows}</div>`;
   }
 
-  function renderMatchModal(mid) {
-    const m = (state.dataset.matches || []).find((x) => x.id === mid);
+  function renderModal(mid) {
+    const m = (state.data.matches || []).find((x) => x.id === mid);
     if (!m) return;
-    state.selectedMatchId = mid;
-
-    const st = statusLabel(m);
-    const hasScore = m.score && m.score.home !== null && m.score.away !== null;
-    const stats = m.stats || {};
-    const hForm = state.formMode === "split" ? (stats.home_split || stats.home_form) : stats.home_form;
-    const aForm = state.formMode === "split" ? (stats.away_split || stats.away_form) : stats.away_form;
-    const hGf = Number(hForm?.weighted_gf || 0), aGf = Number(aForm?.weighted_gf || 0);
-    const hGa = Number(hForm?.weighted_ga || 0), aGa = Number(aForm?.weighted_ga || 0);
-    const maxG = Math.max(2.5, hGf, aGf, hGa, aGa);
-    const h2h = stats.h2h || { count: 0, matches: [] };
-    const corners = stats.corners || {};
-    const cards = stats.cards || {};
+    state.selectedId = mid;
+    const st = stLabel(m), s = m.stats || {};
+    const hF = state.formMode === "split" ? (s.home_split || s.home_form) : s.home_form;
+    const aF = state.formMode === "split" ? (s.away_split || s.away_form) : s.away_form;
+    const hGf = +hF?.weighted_gf || 0, aGf = +aF?.weighted_gf || 0, hGa = +hF?.weighted_ga || 0, aGa = +aF?.weighted_ga || 0;
+    const mx = Math.max(2.5, hGf, aGf, hGa, aGa);
+    const hasScore = m.score && m.score.home != null && m.score.away != null;
+    const c = s.corners || {}, y = s.cards || {}, h2h = s.h2h || { count: 0, matches: [] };
     const specials = m.special_markets || [];
-
-    const congestionNotes = [];
-    if (stats.congestion?.home?.alert) congestionNotes.push(`إجهاد: ${m.home.name_ar} لعب قبل ${stats.congestion.home.days_rest} يوم/أيام فقط.`);
-    if (stats.congestion?.away?.alert) congestionNotes.push(`إجهاد: ${m.away.name_ar} لعب قبل ${stats.congestion.away.days_rest} يوم/أيام فقط.`);
+    const alerts = [];
+    if (s.congestion?.home?.alert) alerts.push(`إجهاد: ${m.home.name_ar} لعب قبل ${s.congestion.home.days_rest} أيام فقط.`);
+    if (s.congestion?.away?.alert) alerts.push(`إجهاد: ${m.away.name_ar} لعب قبل ${s.congestion.away.days_rest} أيام فقط.`);
 
     $("matchModalBody").innerHTML = `
       <div class="modal-hero">
-        <div class="modal-league">${esc(m.league?.name_ar || "")} • ${esc(st.text)} • ${esc(TZ_LABEL)}</div>
+        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}</div>
         <div class="modal-teams">
-          <div class="team-col">
-            ${renderLogo(m.home)}
-            <span class="team-name">${esc(m.home.name_ar)}</span>
-            ${m.home.name && m.home.name !== m.home.name_ar ? `<span class="team-name-en">${esc(m.home.name)}</span>` : ""}
-          </div>
-          <div class="center-score">
-            ${hasScore ? `<span class="score-text">${esc(m.score.home)} - ${esc(m.score.away)}</span>` : `<span class="vs-pill">VS</span>`}
-            <span class="drawer-item-sub">xG ${Number(stats.xg_home || 0).toFixed(2)} - ${Number(stats.xg_away || 0).toFixed(2)}</span>
-          </div>
-          <div class="team-col">
-            ${renderLogo(m.away)}
-            <span class="team-name">${esc(m.away.name_ar)}</span>
-            ${m.away.name && m.away.name !== m.away.name_ar ? `<span class="team-name-en">${esc(m.away.name)}</span>` : ""}
-          </div>
+          <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
+          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small></div>
+          <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span>${m.away.name !== m.away.name_ar ? `<span class="mc-team-en">${esc(m.away.name)}</span>` : ""}</div>
         </div>
-        ${m.ai_summary_ar ? `<div class="modal-ai-summary">✨ ${esc(m.ai_summary_ar)}</div>` : ""}
+        ${m.ai_summary_ar ? `<div class="modal-ai">${esc(m.ai_summary_ar)}</div>` : ""}
       </div>
 
-      ${congestionNotes.length ? `<div class="modal-section">${congestionNotes.map((n) => `<div class="h2h-warning" style="background:var(--prob-danger-bg);color:var(--prob-danger);border-color:var(--prob-danger-border)">⚡ ${esc(n)}</div>`).join("")}</div>` : ""}
+      ${alerts.length ? `<div class="modal-sec">${alerts.map((t) => `<div class="h2h-alert" style="background:var(--rose-soft);color:var(--rose);border-color:var(--rose-line)">${esc(t)}</div>`).join("")}</div>` : ""}
 
-      ${(corners.available || cards.available) ? `
-        <div class="modal-section">
-          <div class="modal-section-head"><h3>🚩 الركنيات والبطاقات الصفراء 🟨</h3><span class="disclaimer-chip">متوسط آخر 4 مباريات</span></div>
-          <div class="stat-card-metrics">
-            ${corners.available ? `
-              <div class="discipline-box">
-                <div class="discipline-head"><span>🚩 الركنيات المتوقعة</span><strong class="discipline-total text-info">${corners.expected_total}</strong></div>
-                <div class="dual-bar">
-                  <div class="bar-track left-align"><div class="bar-fill-home" style="width:${Math.min(100, (corners.home.avg_for / 10) * 100)}%"></div></div>
-                  <div class="bar-track"><div class="bar-fill-away" style="width:${Math.min(100, (corners.away.avg_for / 10) * 100)}%"></div></div>
-                </div>
-                <div class="discipline-split"><span>${esc(m.home.name_ar)}: <strong>${corners.home.avg_for}</strong></span><span>${esc(m.away.name_ar)}: <strong>${corners.away.avg_for}</strong></span></div>
-              </div>` : ""}
-            ${cards.available ? `
-              <div class="discipline-box">
-                <div class="discipline-head"><span>🟨 البطاقات الصفراء المتوقعة</span><strong class="discipline-total text-amber">${cards.expected_total}</strong></div>
-                <div class="dual-bar">
-                  <div class="bar-track left-align"><div class="bar-fill-amber" style="width:${Math.min(100, (cards.home.avg_for / 5) * 100)}%"></div></div>
-                  <div class="bar-track"><div class="bar-fill-amber" style="width:${Math.min(100, (cards.away.avg_for / 5) * 100)}%"></div></div>
-                </div>
-                <div class="discipline-split"><span>${esc(m.home.name_ar)}: <strong>${cards.home.avg_for}</strong></span><span>${esc(m.away.name_ar)}: <strong>${cards.away.avg_for}</strong></span></div>
-              </div>` : ""}
+      ${(c.available || y.available) ? `
+        <div class="modal-sec">
+          <div class="modal-sec-head"><h3>الركنيات والبطاقات الصفراء</h3><span class="chip-muted">متوسط آخر 4 مباريات</span></div>
+          <div class="dual-stat-boxes">
+            ${c.available ? `<div class="disc-box"><div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, c.home.avg_for * 10)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, c.away.avg_for * 10)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div></div>` : ""}
+            ${y.available ? `<div class="disc-box"><div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-am" style="width:${Math.min(100, y.home.avg_for * 20)}%"></div></div><div class="b-track"><div class="b-fill-am" style="width:${Math.min(100, y.away.avg_for * 20)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div></div>` : ""}
           </div>
-          ${specials.length ? `
-            <div class="prob-list" style="margin-top:10px">
-              ${specials.map((p) => `
-                <div class="prob-row">
-                  <div class="prob-row-top">
-                    <div class="prob-row-title"><span>${p.category === "corners" ? "🚩" : "🟨"} ${esc(p.label_ar)}</span><span class="conf-badge conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div>
-                    <div class="prob-row-right">
-                      <span class="prob-badge prob-${probTier(p.probability)}">${p.probability}%</span>
-                      <button class="fav-star-btn ${isPickFav(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${starSvg()}</button>
-                    </div>
-                  </div>
-                  <div class="prob-bar-track"><div class="prob-bar-fill ${probTier(p.probability)}" style="width:${p.probability}%"></div></div>
-                  <p class="prob-row-reason">${esc(p.reason_ar)}</p>
-                </div>`).join("")}
-            </div>` : ""}
+          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
         </div>` : ""}
 
-      <div class="modal-section">
-        <div class="modal-section-head">
+      <div class="modal-sec">
+        <div class="modal-sec-head">
           <h3>الأداء في آخر 5 مباريات</h3>
-          <div class="split-toggle">
-            <button class="${state.formMode === "overall" ? "active" : ""}" data-form-mode="overall" type="button">الشكل العام</button>
-            <button class="${state.formMode === "split" ? "active" : ""}" data-form-mode="split" type="button">أرض / خارج الأرض</button>
+          <div class="segmented-control compact">
+            <button class="seg-btn ${state.formMode === "overall" ? "active" : ""}" data-form-mode="overall" type="button">عام</button>
+            <button class="seg-btn ${state.formMode === "split" ? "active" : ""}" data-form-mode="split" type="button">أرض / خارج</button>
           </div>
         </div>
-        <div class="form-grid">
-          ${renderFormBox(m.home.name_ar, hForm, state.formMode === "split" ? "على أرضه" : "آخر 5 مباريات")}
-          ${renderFormBox(m.away.name_ar, aForm, state.formMode === "split" ? "خارج أرضه" : "آخر 5 مباريات")}
+        <div class="form-grid">${formBox(m.home.name_ar, hF, state.formMode === "split" ? "على أرضه" : "آخر 5")}${formBox(m.away.name_ar, aF, state.formMode === "split" ? "خارج أرضه" : "آخر 5")}</div>
+      </div>
+
+      <div class="modal-sec">
+        <div class="modal-sec-head"><h3>مقارنة الأهداف (مسجلة vs مستقبلة)</h3></div>
+        <div class="goals-card">
+          <div><div class="gbar-labels"><span class="c-emerald">${esc(m.home.name_ar)}: ${hGf.toFixed(1)}</span><span>التسجيل</span><span class="c-sky">${esc(m.away.name_ar)}: ${aGf.toFixed(1)}</span></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${(hGf / mx) * 100}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${(aGf / mx) * 100}%"></div></div></div></div>
+          <div><div class="gbar-labels"><span class="c-emerald">${esc(m.home.name_ar)}: ${hGa.toFixed(1)}</span><span>الاستقبال</span><span class="c-sky">${esc(m.away.name_ar)}: ${aGa.toFixed(1)}</span></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${(hGa / mx) * 100}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${(aGa / mx) * 100}%"></div></div></div></div>
         </div>
       </div>
 
-      <div class="modal-section">
-        <div class="modal-section-head"><h3>مقارنة معدل الأهداف (المسجلة vs المستقبلة)</h3></div>
-        <div class="goals-compare">
-          <div class="goal-bar-row">
-            <div class="goal-bar-labels"><span class="text-high">${esc(m.home.name_ar)}: ${hGf.toFixed(1)}</span><span>متوسط التسجيل</span><span class="text-info">${esc(m.away.name_ar)}: ${aGf.toFixed(1)}</span></div>
-            <div class="dual-bar">
-              <div class="bar-track left-align"><div class="bar-fill-home" style="width:${(hGf / maxG) * 100}%"></div></div>
-              <div class="bar-track"><div class="bar-fill-away" style="width:${(aGf / maxG) * 100}%"></div></div>
-            </div>
-          </div>
-          <div class="goal-bar-row">
-            <div class="goal-bar-labels"><span class="text-high">${esc(m.home.name_ar)}: ${hGa.toFixed(1)}</span><span>متوسط الاستقبال</span><span class="text-info">${esc(m.away.name_ar)}: ${aGa.toFixed(1)}</span></div>
-            <div class="dual-bar">
-              <div class="bar-track left-align"><div class="bar-fill-home" style="width:${(hGa / maxG) * 100}%"></div></div>
-              <div class="bar-track"><div class="bar-fill-away" style="width:${(aGa / maxG) * 100}%"></div></div>
-            </div>
-          </div>
+      <div class="modal-sec">
+        <div class="modal-sec-head"><h3>المواجهات المباشرة (H2H)</h3></div>
+        ${h2h.age_warning ? `<div class="h2h-alert">${esc(h2h.age_note_ar || "بعض المواجهات قديمة.")}</div>` : ""}
+        <div class="h2h-kpi">
+          <div><strong>${h2h.home_wins ?? 0} - ${h2h.draws ?? 0} - ${h2h.away_wins ?? 0}</strong><span>فوز / تعادل / خسارة</span></div>
+          <div><strong>${Number(h2h.avg_goals || 0).toFixed(1)}</strong><span>متوسط الأهداف</span></div>
+          <div><strong>${h2h.btts_rate ?? 0}%</strong><span>كلاهما يسجل</span></div>
         </div>
+        ${(h2h.matches || []).length ? h2h.matches.map((h) => `<div class="h2h-row"><span class="track-desc">${esc(h.date)}</span><span style="text-align:end;font-weight:700">${esc(h.home_name)}</span><span class="h2h-score">${h.home_goals}-${h.away_goals}</span><span style="font-weight:700">${esc(h.away_name)}</span></div>`).join("") : `<div class="track-desc">لا توجد مواجهات مسجلة.</div>`}
       </div>
 
-      <div class="modal-section">
-        <div class="modal-section-head"><h3>ملخص المواجهات المباشرة (H2H)</h3></div>
-        ${h2h.age_warning ? `<div class="h2h-warning">⏳ ${esc(h2h.age_note_ar || "بعض المواجهات المباشرة قديمة.")}</div>` : ""}
-        <div class="h2h-stats-row">
-          <div class="h2h-stat"><strong>${h2h.home_wins ?? 0} - ${h2h.draws ?? 0} - ${h2h.away_wins ?? 0}</strong><span>فوز / تعادل / خسارة</span></div>
-          <div class="h2h-stat"><strong>${Number(h2h.avg_goals || 0).toFixed(1)}</strong><span>متوسط الأهداف</span></div>
-          <div class="h2h-stat"><strong>${h2h.btts_rate ?? 0}%</strong><span>كلاهما يسجل</span></div>
-        </div>
-        <div class="h2h-list">
-          ${(h2h.matches || []).length
-            ? h2h.matches.map((hm) => `<div class="h2h-item"><div class="h2h-date"><span>${esc(hm.date)}</span>${hm.is_old ? `<span style="color:var(--prob-med);font-weight:700">قديمة</span>` : ""}</div><span class="h2h-home">${esc(hm.home_name)}</span><span class="h2h-score">${hm.home_goals} - ${hm.away_goals}</span><span class="h2h-away">${esc(hm.away_name)}</span></div>`).join("")
-            : `<div class="drawer-item-sub">لا توجد مواجهات مباشرة مسجلة.</div>`}
-        </div>
-      </div>
-
-      <div class="modal-section">
-        <div class="modal-section-head"><h3>احتمالات النتيجة والأهداف المرتّبة</h3><span class="disclaimer-chip">${m.ai_validated ? "مُراجَع عبر Gemini" : "نموذج إحصائي"}</span></div>
-        <div class="prob-list">
-          ${(m.probabilities || []).map((p) => {
-            const tier = probTier(p.probability);
-            return `
-              <div class="prob-row">
-                <div class="prob-row-top">
-                  <div class="prob-row-title"><span>${esc(p.label_ar)}</span><span class="conf-badge conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div>
-                  <div class="prob-row-right">
-                    <span class="prob-badge prob-${tier}">${p.probability}%</span>
-                    <button class="fav-star-btn ${isPickFav(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${starSvg()}</button>
-                  </div>
-                </div>
-                <div class="prob-bar-track"><div class="prob-bar-fill ${tier}" style="width:${p.probability}%"></div></div>
-                <p class="prob-row-reason">${esc(p.reason_ar)}</p>
-              </div>`;
-          }).join("")}
+      <div class="modal-sec">
+        <div class="modal-sec-head"><h3>احتمالات النتيجة والأهداف المرتّبة</h3><span class="chip-muted">${m.ai_validated ? "مُراجَع بـ Gemini" : "محلي"}</span></div>
+        <div class="prob-stack">
+          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
         </div>
       </div>`;
-
     $("matchModalBackdrop").hidden = false;
     document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
     $("matchModalBackdrop").hidden = true;
-    state.selectedMatchId = null;
+    state.selectedId = null;
     document.body.style.overflow = "";
   }
 
-  // Page switching
-  function switchView(view) {
-    state.activeView = view;
-    const map = {
-      matches: "viewMatches",
-      "top-picks": "viewTopPicks",
-      stats: "viewStats",
-      track: "viewTrack",
-      favorites: "viewFavorites",
-    };
-    Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== view; });
-    $("heroKpiGrid").hidden = view !== "matches";
-
-    const info = PAGE_META[view] || PAGE_META.matches;
+  function switchView(v) {
+    state.view = v;
+    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
+    Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
+    $("heroBento").hidden = v !== "matches";
+    const info = PAGES[v] || PAGES.matches;
     $("activePageTitle").textContent = info.title;
-    $("activePageSubtitle").textContent = info.subtitle;
-
-    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.view === view);
-    });
+    $("activePageSubtitle").textContent = info.sub;
+    document.querySelectorAll(".nav-link[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
     if (!isDesktop()) closeMobileSidebar();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function onSearchInput(val) {
+    state.search = val;
+    if ($("globalSearchInput").value !== val) $("globalSearchInput").value = val;
+    if ($("mobileSearchInput").value !== val) $("mobileSearchInput").value = val;
+    if (val.trim() && state.view !== "matches") switchView("matches");
+    renderMatches();
   }
 
   function bindEvents() {
     $("menuToggleBtn").addEventListener("click", toggleSidebar);
     $("closeSidebarMobileBtn").addEventListener("click", closeMobileSidebar);
     $("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+    $("brandHomeLink").addEventListener("click", (e) => { e.preventDefault(); switchView("matches"); });
 
-    const doToggleTheme = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    $("themeToggleBtn").addEventListener("click", doToggleTheme);
-    $("sideThemeBtn").addEventListener("click", doToggleTheme);
+    const flipTheme = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    $("themeToggleBtn").addEventListener("click", flipTheme);
+    $("sideThemeBtn").addEventListener("click", flipTheme);
     $("topbarFavBtn").addEventListener("click", () => switchView("favorites"));
 
-    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    $("globalSearchInput").addEventListener("input", (e) => onSearchInput(e.target.value));
+    $("mobileSearchInput").addEventListener("input", (e) => onSearchInput(e.target.value));
+    $("mobileSearchToggleBtn").addEventListener("click", () => {
+      const bar = $("mobileSearchBar");
+      bar.hidden = !bar.hidden;
+      if (!bar.hidden) $("mobileSearchInput").focus();
+    });
+    $("mobileSearchCloseBtn").addEventListener("click", () => {
+      $("mobileSearchBar").hidden = true;
+      onSearchInput("");
     });
 
-    $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderMatches(); });
+    document.querySelectorAll(".nav-link[data-view]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+    $("spotlightCard").addEventListener("click", () => {
+      const id = $("spotlightCard").dataset.openMatch;
+      if (id) { state.formMode = "overall"; renderModal(id); }
+    });
 
     $("statusFilterGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-status]");
-      if (!btn) return;
-      state.statusFilter = btn.dataset.status;
-      document.querySelectorAll("#statusFilterGroup .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      const b = e.target.closest("[data-status]"); if (!b) return;
+      state.status = b.dataset.status;
+      document.querySelectorAll("#statusFilterGroup .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
       renderMatches();
     });
 
     $("leagueFilterGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-league]");
-      if (!btn) return;
-      state.leagueFilter = btn.dataset.league;
-      document.querySelectorAll("#leagueFilterGroup .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      const b = e.target.closest("[data-league]"); if (!b) return;
+      state.league = b.dataset.league;
+      document.querySelectorAll("#leagueFilterGroup .pill").forEach((x) => x.classList.toggle("active", x === b));
       renderMatches();
     });
 
     $("resetFiltersBtn").addEventListener("click", () => {
-      state.search = "";
-      state.statusFilter = "all";
-      state.leagueFilter = "all";
-      $("searchInput").value = "";
-      document.querySelectorAll("#statusFilterGroup .pill").forEach((p) => p.classList.toggle("active", p.dataset.status === "all"));
-      renderLeagueFilters();
-      renderMatches();
+      state.status = "all"; state.league = "all"; onSearchInput("");
+      document.querySelectorAll("#statusFilterGroup .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.status === "all"));
+      renderLeagueFilters(); renderMatches();
     });
 
-    $("thresholdSlider").addEventListener("input", (e) => { state.threshold = Number(e.target.value); renderTopPicks(); });
-
+    $("thresholdSlider").addEventListener("input", (e) => { state.threshold = +e.target.value; renderTopPicks(); });
     $("marketFilterGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-market]");
-      if (!btn) return;
-      state.marketFilter = btn.dataset.market;
-      document.querySelectorAll("#marketFilterGroup .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      const b = e.target.closest("[data-market]"); if (!b) return;
+      state.market = b.dataset.market;
+      document.querySelectorAll("#marketFilterGroup .pill").forEach((x) => x.classList.toggle("active", x === b));
       renderTopPicks();
     });
-
-    document.querySelectorAll(".sort-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.sortBy = btn.dataset.sort;
-        document.querySelectorAll(".sort-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        renderTopPicks();
-      });
-    });
+    document.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => {
+      state.sortBy = b.dataset.sort;
+      document.querySelectorAll("[data-sort]").forEach((x) => x.classList.toggle("active", x === b));
+      renderTopPicks();
+    }));
 
     $("statsSortGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-stats-sort]");
-      if (!btn) return;
-      state.statsSort = btn.dataset.statsSort;
-      document.querySelectorAll("#statsSortGroup .pill").forEach((p) => p.classList.toggle("active", p === btn));
-      renderStatsPage();
+      const b = e.target.closest("[data-stats-sort]"); if (!b) return;
+      state.statsSort = b.dataset.statsSort;
+      document.querySelectorAll("#statsSortGroup .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderStats();
     });
 
-    document.querySelectorAll("[data-fav-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.favTab = btn.dataset.favTab;
-        document.querySelectorAll("[data-fav-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderFavoritesPage();
-      });
-    });
-
+    document.querySelectorAll("[data-fav-tab]").forEach((b) => b.addEventListener("click", () => {
+      state.favTab = b.dataset.favTab;
+      document.querySelectorAll("[data-fav-tab]").forEach((x) => x.classList.toggle("active", x === b));
+      renderFavorites();
+    }));
     $("clearFavsBtn").addEventListener("click", () => {
-      if (state.favTab === "matches") { state.favMatches = []; saveJson(STORAGE_KEYS.favMatches, []); }
-      else { state.favPicks = []; saveJson(STORAGE_KEYS.favPicks, []); }
-      updateFavBadges();
-      renderFavoritesPage();
-      renderMatches();
-      renderTopPicks();
-      showToast("تم مسح القائمة");
+      if (state.favTab === "matches") { state.favMatches = []; writeJson(STORE.favMatches, []); }
+      else { state.favPicks = []; writeJson(STORE.favPicks, []); }
+      updateFavCount(); renderFavorites(); renderMatches(); renderTopPicks(); toast("تم مسح القائمة");
     });
 
     $("matchesGrid").addEventListener("click", (e) => {
-      const fav = e.target.closest("[data-fav-match]");
-      if (fav) { e.stopPropagation(); toggleFavMatch(fav.dataset.favMatch); return; }
-      const card = e.target.closest("[data-match-id]");
-      if (card) { state.formMode = "overall"; renderMatchModal(card.dataset.matchId); }
+      const f = e.target.closest("[data-fav-match]");
+      if (f) { e.stopPropagation(); toggleFavMatch(f.dataset.favMatch); return; }
+      const c = e.target.closest("[data-match-id]");
+      if (c) { state.formMode = "overall"; renderModal(c.dataset.matchId); }
     });
-
     $("topPicksGrid").addEventListener("click", (e) => {
-      const fav = e.target.closest("[data-fav-pick-match]");
-      if (fav) { toggleFavPick(fav.dataset.favPickMatch, fav.dataset.favPickKey); return; }
-      const open = e.target.closest("[data-open-match]");
-      if (open) { state.formMode = "overall"; renderMatchModal(open.dataset.openMatch); }
+      const f = e.target.closest("[data-fav-pick-match]");
+      if (f) { toggleFavPick(f.dataset.favPickMatch, f.dataset.favPickKey); return; }
+      const o = e.target.closest("[data-open-match]");
+      if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
-
     $("statsCardsGrid").addEventListener("click", (e) => {
-      const open = e.target.closest("[data-open-match]");
-      if (open) { state.formMode = "overall"; renderMatchModal(open.dataset.openMatch); }
+      const o = e.target.closest("[data-open-match]");
+      if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
-
     $("favoritesPageBody").addEventListener("click", (e) => {
-      const rmM = e.target.closest("[data-rm-fav-match]");
-      if (rmM) { toggleFavMatch(rmM.dataset.rmFavMatch); return; }
-      const rmP = e.target.closest("[data-rm-fav-pick]");
-      if (rmP) { const [mid, mk] = rmP.dataset.rmFavPick.split("::"); toggleFavPick(mid, mk); return; }
-      const open = e.target.closest("[data-open-match]");
-      if (open) { state.formMode = "overall"; renderMatchModal(open.dataset.openMatch); }
+      const rmM = e.target.closest("[data-rm-fav-match]"); if (rmM) { toggleFavMatch(rmM.dataset.rmFavMatch); return; }
+      const rmP = e.target.closest("[data-rm-fav-pick]"); if (rmP) { const [mid, mk] = rmP.dataset.rmFavPick.split("::"); toggleFavPick(mid, mk); return; }
+      const o = e.target.closest("[data-open-match]"); if (o) { state.formMode = "overall"; renderModal(o.dataset.openMatch); }
     });
 
     $("closeModalBtn").addEventListener("click", closeModal);
     $("matchModalBackdrop").addEventListener("click", (e) => { if (e.target === $("matchModalBackdrop")) closeModal(); });
     $("matchModalBody").addEventListener("click", (e) => {
-      const modeBtn = e.target.closest("[data-form-mode]");
-      if (modeBtn) { state.formMode = modeBtn.dataset.formMode; if (state.selectedMatchId) renderMatchModal(state.selectedMatchId); return; }
-      const fav = e.target.closest("[data-fav-pick-match]");
-      if (fav) toggleFavPick(fav.dataset.favPickMatch, fav.dataset.favPickKey);
+      const fm = e.target.closest("[data-form-mode]");
+      if (fm) { state.formMode = fm.dataset.formMode; if (state.selectedId) renderModal(state.selectedId); return; }
+      const f = e.target.closest("[data-fav-pick-match]");
+      if (f) toggleFavPick(f.dataset.favPickMatch, f.dataset.favPickKey);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && isDesktop()) {
+        e.preventDefault(); $("globalSearchInput").focus();
+      } else if (e.key === "Escape") {
         if (!$("matchModalBackdrop").hidden) closeModal();
         else if ($("sidebar").classList.contains("mobile-open")) closeMobileSidebar();
       }
@@ -1015,30 +796,18 @@
   }
 
   async function init() {
-    let savedTheme = "dark";
-    try { savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark"; } catch { /* ignore */ }
-    applyTheme(savedTheme);
-    if (isDesktop() && loadJson(STORAGE_KEYS.sidebarCollapsed, false)) {
-      $("appShell").classList.add("sidebar-collapsed");
-    }
-    updateFavBadges();
-    bindEvents();
-
+    let t = "dark";
+    try { t = localStorage.getItem(STORE.theme) || "dark"; } catch { /* ignore */ }
+    applyTheme(t);
+    if (isDesktop() && readJson(STORE.collapsed, false)) $("appShell").classList.add("sidebar-collapsed");
+    updateFavCount(); bindEvents();
     try {
-      state.dataset = await loadData();
-      renderOverviewMeta();
-      renderLeagueFilters();
-      renderMatches();
-      renderTopPicks();
-      renderStatsPage();
-      renderTrackPage();
-      renderFavoritesPage();
-    } catch (err) {
-      console.error(err);
-      $("viewMatches").hidden = true;
-      $("heroKpiGrid").hidden = true;
-      $("loadErrorState").hidden = false;
-      $("lastUpdatedText").textContent = "خطأ في التحميل";
+      state.data = await loadData();
+      renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderStats(); renderTrack(); renderFavorites();
+    } catch (e) {
+      console.error(e);
+      $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;
+      $("lastUpdatedText").textContent = "خطأ";
     }
   }
 

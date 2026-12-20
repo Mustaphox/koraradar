@@ -3,191 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1522" />
-  <meta name="description" content="رادار الكرة — لوحة إحصائية متكاملة بواجهة زجاجية مريحة للعين لاحتمالات مباريات كرة القدم والركنيات والبطاقات الصفراء." />
-  <title>رادار الكرة — لوحة الاحتمالات والركنيات والبطاقات</title>
+  <meta name="theme-color" content="#0b111c" />
+  <meta name="description" content="رادار الكرة — منصة تحليل احتمالات مباريات كرة القدم والركنيات والبطاقات الصفراء بتصميم زجاجي احترافي ومريح للعين." />
+  <title>رادار الكرة — تحليل المباريات والاحتمالات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Soft eye-friendly aurora backdrop -->
-  <div class="aurora-bg" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="orb orb-3"></span>
-    <span class="mesh-overlay"></span>
+  <!-- Subtle ambient lighting for frosted glass depth (calm & eye-safe) -->
+  <div class="ambient-scene" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="glow glow-c"></span>
+    <span class="grain-grid"></span>
   </div>
 
-  <!-- Mobile Sidebar Backdrop -->
+  <!-- Mobile Drawer Backdrop -->
   <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
   <div class="app-shell" id="appShell">
-    <!-- Persistent Collapsible Glass Sidebar (Desktop) / Slide-over Drawer (Mobile) -->
-    <aside class="sidebar glass-sidebar" id="sidebar" aria-label="القائمة الجانبية">
-      <div class="sidebar-brand-row">
-        <div class="brand-lockup">
-          <div class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+    <!-- Collapsible Side Navigation (Desktop Rail / Mobile Slide-over Drawer) -->
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar-head">
+        <a class="brand" href="#matches" id="brandHomeLink">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="12" cy="12" r="9.2" />
-              <path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8 12 7.2z" fill="currentColor" opacity="0.24" />
-              <path d="M12 2.8v4.4M12 14v7.2M3.6 9l4.8.8M20.4 9l-4.8.8M6.6 18.8l3.2-4.8M17.4 18.8l-3.2-4.8" opacity="0.65" />
+              <circle cx="12" cy="12" r="4.5" opacity="0.55" />
+              <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+              <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3" opacity="0.7" />
             </svg>
           </div>
-          <div class="brand-text sidebar-hide-collapsed">
+          <div class="brand-copy hide-collapsed">
             <strong>رادار الكرة</strong>
-            <span>لوحة التحليل 2026-27</span>
+            <span>موسم 2026-27 • تحليل ذكي</span>
           </div>
-        </div>
+        </a>
 
-        <button class="sidebar-close-mobile icon-btn glass-btn" id="closeSidebarMobileBtn" type="button" aria-label="إغلاق القائمة">
+        <button class="icon-btn subtle-btn mobile-only" id="closeSidebarMobileBtn" type="button" aria-label="إغلاق القائمة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Main Navigation Pages -->
-      <div class="sidebar-section">
-        <div class="sidebar-section-label sidebar-hide-collapsed">الصفحات الرئيسية</div>
-        <nav class="sidebar-nav" aria-label="تنقل الصفحات">
-          <button class="nav-item active" data-view="matches" type="button" title="مباريات اليوم">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title hide-collapsed">التنقل</div>
+        <nav class="side-nav" aria-label="الصفحات">
+          <button class="nav-link active" data-view="matches" type="button" title="مباريات اليوم">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="3" y="4" width="18" height="16" rx="2.5" />
                 <path d="M12 4v16M3 12h18" />
+                <circle cx="12" cy="12" r="2.6" />
               </svg>
             </span>
-            <span class="nav-label sidebar-hide-collapsed">مباريات اليوم</span>
-            <span class="nav-badge sidebar-hide-collapsed" id="sideCountMatches">0</span>
+            <span class="nav-text hide-collapsed">مباريات اليوم</span>
+            <span class="nav-pill hide-collapsed" id="sideCountMatches">0</span>
           </button>
 
-          <button class="nav-item" data-view="top-picks" type="button" title="أقوى الاحتمالات">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+          <button class="nav-link" data-view="top-picks" type="button" title="أقوى الاحتمالات">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
               </svg>
             </span>
-            <span class="nav-label sidebar-hide-collapsed">أقوى الاحتمالات</span>
-            <span class="nav-badge accent sidebar-hide-collapsed" id="sideCountPicks">0</span>
+            <span class="nav-text hide-collapsed">أقوى الاحتمالات</span>
+            <span class="nav-pill emerald hide-collapsed" id="sideCountPicks">0</span>
           </button>
 
-          <button class="nav-item" data-view="stats" type="button" title="الركنيات والبطاقات">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M4 20V5l8 3-8 3" />
-                <rect x="13" y="4" width="7" height="11" rx="1.8" />
+          <button class="nav-link" data-view="stats" type="button" title="الركنيات والبطاقات">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 20V5l7 2.8L5 10.6" />
+                <rect x="13.5" y="4.5" width="6.5" height="10.5" rx="1.6" />
               </svg>
             </span>
-            <span class="nav-label sidebar-hide-collapsed">الركنيات والبطاقات</span>
-            <span class="nav-badge amber sidebar-hide-collapsed" id="sideCountStats">0</span>
+            <span class="nav-text hide-collapsed">الركنيات والبطاقات</span>
+            <span class="nav-pill amber hide-collapsed" id="sideCountStats">0</span>
           </button>
 
-          <button class="nav-item" data-view="track" type="button" title="سجل المصداقية">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M9 12l2 2 4-4" />
-                <path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z" />
+          <button class="nav-link" data-view="track" type="button" title="سجل المصداقية">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2.5l7 3.8v5.8c0 4.9-3.3 8.9-7 9.9-3.7-1-7-5-7-9.9V6.3l7-3.8z" />
+                <path d="M9 12.2l2.1 2.1 4-4.2" />
               </svg>
             </span>
-            <span class="nav-label sidebar-hide-collapsed">سجل المصداقية</span>
-            <span class="nav-badge sidebar-hide-collapsed" id="sideTrackRate">—</span>
+            <span class="nav-text hide-collapsed">سجل المصداقية</span>
+            <span class="nav-pill hide-collapsed" id="sideTrackRate">—</span>
           </button>
 
-          <button class="nav-item" data-view="favorites" type="button" title="المفضلة">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+          <button class="nav-link" data-view="favorites" type="button" title="المفضلة">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9 2.9-6z" />
               </svg>
             </span>
-            <span class="nav-label sidebar-hide-collapsed">المفضلة</span>
-            <span class="nav-badge sidebar-hide-collapsed" id="sideCountFavs">0</span>
+            <span class="nav-text hide-collapsed">المفضلة</span>
+            <span class="nav-pill hide-collapsed" id="sideCountFavs">0</span>
           </button>
         </nav>
       </div>
 
-      <!-- Quick Live Overview inside Sidebar -->
-      <div class="sidebar-section sidebar-hide-collapsed">
-        <div class="sidebar-section-label">ملخص اليوم</div>
-        <div class="side-stats-card">
-          <div class="side-stat-row">
+      <div class="sidebar-group hide-collapsed">
+        <div class="sidebar-group-title">مؤشرات سريعة</div>
+        <div class="side-telemetry">
+          <div class="tel-row">
             <span>البطولات النشطة</span>
             <strong id="sideStatLeagues">0</strong>
           </div>
-          <div class="side-stat-row">
-            <span>مباريات مباشرة</span>
-            <strong class="text-danger" id="sideStatLive">0</strong>
+          <div class="tel-row">
+            <span>مباشر الآن</span>
+            <strong class="c-rose" id="sideStatLive">0</strong>
           </div>
-          <div class="side-stat-row">
+          <div class="tel-row">
             <span>احتمالات +80%</span>
-            <strong class="text-high" id="sideStatHigh">0</strong>
+            <strong class="c-emerald" id="sideStatHigh">0</strong>
           </div>
-          <div class="side-stat-row">
+          <div class="tel-divider"></div>
+          <div class="tel-row">
             <span>متوسط الركنيات</span>
-            <strong class="text-info" id="sideStatCorners">—</strong>
+            <strong class="c-sky" id="sideStatCorners">—</strong>
           </div>
-          <div class="side-stat-row">
+          <div class="tel-row">
             <span>متوسط البطاقات</span>
-            <strong class="text-amber" id="sideStatCards">—</strong>
+            <strong class="c-amber" id="sideStatCards">—</strong>
           </div>
         </div>
       </div>
 
-      <!-- Sidebar Footer Controls -->
-      <div class="sidebar-footer">
-        <button class="side-action-btn" id="sideThemeBtn" type="button" title="تبديل المظهر">
-          <span class="nav-icon">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+      <div class="sidebar-foot">
+        <button class="side-foot-btn" id="sideThemeBtn" type="button" title="تبديل المظهر">
+          <span class="nav-ico">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
             </svg>
           </span>
-          <span class="sidebar-hide-collapsed" id="sideThemeLabel">الوضع الفاتح</span>
+          <span class="hide-collapsed" id="sideThemeLabel">المظهر الفاتح</span>
         </button>
 
-        <div class="side-updated-box sidebar-hide-collapsed" id="sideUpdatedBox">
-          <span class="dot"></span>
-          <span id="sideUpdatedText">جاري التحديث...</span>
+        <div class="side-status-line hide-collapsed">
+          <span class="status-pulse"></span>
+          <span id="sideUpdatedText">جاري المزامنة...</span>
         </div>
       </div>
     </aside>
 
-    <!-- Main Workspace Area -->
+    <!-- Main Workspace -->
     <div class="workspace">
-      <!-- Sticky Top Bar -->
-      <header class="topbar">
-        <div class="topbar-inner">
-          <div class="topbar-start">
-            <button class="icon-btn glass-btn" id="menuToggleBtn" type="button" aria-label="فتح أو إغلاق القائمة الجانبية" title="القائمة الجانبية">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 7h16M4 12h16M4 17h11" />
+      <!-- Redesigned Floating Glass Command Header -->
+      <div class="header-wrap">
+        <header class="command-header" role="banner">
+          <div class="hdr-start">
+            <button class="hdr-icon-btn" id="menuToggleBtn" type="button" aria-label="فتح أو طي القائمة الجانبية" title="القائمة الجانبية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M15 4v16" />
               </svg>
             </button>
 
-            <div class="page-heading">
-              <h1 id="activePageTitle">مباريات اليوم</h1>
-              <p id="activePageSubtitle">تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء</p>
+            <div class="hdr-title-block">
+              <div class="hdr-title-row">
+                <h1 id="activePageTitle">مباريات اليوم</h1>
+                <span class="hdr-date-chip" id="hdrDateChip">—</span>
+              </div>
+              <p class="hdr-subtitle" id="activePageSubtitle">تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء</p>
             </div>
           </div>
 
-          <div class="topbar-end">
-            <div class="update-pill glass-chip" id="lastUpdatedBadge">
-              <span class="dot"></span>
+          <!-- Integrated Desktop Global Search -->
+          <div class="hdr-search desktop-search" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20.5 20.5l-4-4" />
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="ابحث عن فريق أو بطولة..."
+              autocomplete="off"
+              aria-label="بحث عن فريق أو بطولة"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="hdr-end">
+            <button class="hdr-icon-btn mobile-only" id="mobileSearchToggleBtn" type="button" aria-label="بحث">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20.5 20.5l-4-4" />
+              </svg>
+            </button>
+
+            <div class="hdr-live-pill" id="hdrLivePill" title="عدد المباريات المباشرة" hidden>
+              <span class="live-beacon"></span>
+              <span id="hdrLiveText">0 مباشر</span>
+            </div>
+
+            <div class="hdr-sync-chip" id="lastUpdatedBadge" title="توقيت آخر تحديث للبيانات">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5v4.8l3.2 1.8" />
+              </svg>
               <span id="lastUpdatedText">جاري التحميل...</span>
             </div>
 
-            <button class="icon-btn glass-btn" id="topbarFavBtn" type="button" aria-label="المفضلة" title="المفضلة">
+            <button class="hdr-icon-btn has-badge" id="topbarFavBtn" type="button" aria-label="المفضلة" title="المفضلة">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+                <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9 2.9-6z" />
               </svg>
-              <span class="count-badge" id="favCountBadge" hidden>0</span>
+              <span class="badge-dot" id="favCountBadge" hidden>0</span>
             </button>
 
-            <button class="icon-btn glass-btn" id="themeToggleBtn" type="button" aria-label="تبديل المظهر" title="تبديل الوضع">
+            <button class="hdr-theme-switch" id="themeToggleBtn" type="button" aria-label="تبديل الوضع الداكن أو الفاتح" title="تبديل المظهر">
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
@@ -197,230 +232,279 @@
               </svg>
             </button>
           </div>
+        </header>
+
+        <!-- Expandable Mobile Search Strip -->
+        <div class="mobile-search-bar" id="mobileSearchBar" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20.5 20.5l-4-4" />
+          </svg>
+          <input
+            type="search"
+            id="mobileSearchInput"
+            placeholder="ابحث باسم الفريق أو البطولة..."
+            autocomplete="off"
+          />
+          <button class="hdr-clear-btn" id="mobileSearchCloseBtn" type="button" aria-label="إغلاق البحث">إلغاء</button>
         </div>
-      </header>
+      </div>
 
-      <!-- Main Scroll Content -->
-      <main class="page-container">
-        <!-- Data Mode Notice Banner -->
-        <div class="notice-banner glass-panel" id="noticeBanner" hidden>
-          <div class="notice-content">
-            <span class="notice-tag" id="noticeTag">بيانات حية</span>
-            <span id="noticeText"></span>
-          </div>
-          <span class="quota-pill" id="quotaPill" hidden></span>
-        </div>
+      <!-- Main Page Content -->
+      <main class="content">
+        <!-- Bento Spotlight & Metrics (Matches View Only) -->
+        <section class="bento-hero" id="heroBento" aria-label="أبرز قراءة ومؤشرات اليوم">
+          <div class="spotlight-card glass-surface" id="spotlightCard" role="button" tabindex="0"></div>
 
-        <!-- Global KPI Dashboard Strip (visible on Matches page) -->
-        <section class="kpi-grid" id="heroKpiGrid" aria-label="إحصاءات اليوم">
-          <div class="kpi-card glass-panel">
-            <span class="kpi-label">إجمالي المباريات</span>
-            <strong class="kpi-value" id="kpiTotalMatches">—</strong>
-            <span class="kpi-sub" id="kpiLeaguesSub">عبر — بطولات</span>
-          </div>
-          <div class="kpi-card glass-panel">
-            <span class="kpi-label">احتمالات قوية (+80%)</span>
-            <strong class="kpi-value text-high" id="kpiHighPicks">—</strong>
-            <span class="kpi-sub">مدعومة بـ Gemini</span>
-          </div>
-          <div class="kpi-card glass-panel">
-            <span class="kpi-label">معدل الركنيات المتوقع</span>
-            <strong class="kpi-value text-info" id="kpiAvgCorners">—</strong>
-            <span class="kpi-sub">🚩 ركنية / مباراة</span>
-          </div>
-          <div class="kpi-card glass-panel">
-            <span class="kpi-label">معدل البطاقات الصفراء</span>
-            <strong class="kpi-value text-amber" id="kpiAvgCards">—</strong>
-            <span class="kpi-sub">🟨 بطاقة / مباراة</span>
-          </div>
-        </section>
-
-        <!-- PAGE 1: Today's Matches -->
-        <section class="view-panel active" id="viewMatches">
-          <div class="controls-card glass-panel">
-            <div class="controls-row">
-              <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
+          <div class="metrics-matrix">
+            <div class="metric-tile glass-surface">
+              <div class="tile-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <path d="M12 4v16M3 12h18" />
                 </svg>
-                <input
-                  type="search"
-                  id="searchInput"
-                  placeholder="ابحث بالفريق أو البطولة (مثال: أياكس، كلوب بروج، الأهلي، ريال مدريد)..."
-                  autocomplete="off"
-                />
               </div>
-
-              <div class="status-pills" id="statusFilterGroup" role="group" aria-label="تصفية حسب الحالة">
-                <button class="pill active" data-status="all" type="button">الكل</button>
-                <button class="pill" data-status="upcoming" type="button">قريبة</button>
-                <button class="pill" data-status="live" type="button">
-                  <span class="live-dot-sm"></span>مباشر
-                </button>
-                <button class="pill" data-status="finished" type="button">انتهت</button>
+              <div class="tile-data">
+                <span class="tile-label">مباريات اليوم</span>
+                <strong class="tile-num" id="kpiTotalMatches">—</strong>
+                <span class="tile-sub" id="kpiLeaguesSub">عبر — بطولات</span>
               </div>
             </div>
 
-            <div class="league-pills-wrap">
+            <div class="metric-tile glass-surface">
+              <div class="tile-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+                </svg>
+              </div>
+              <div class="tile-data">
+                <span class="tile-label">احتمالات +80%</span>
+                <strong class="tile-num c-emerald" id="kpiHighPicks">—</strong>
+                <span class="tile-sub" id="kpiSourceSub">بيانات الموسم الحالي</span>
+              </div>
+            </div>
+
+            <div class="metric-tile glass-surface">
+              <div class="tile-icon sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M5 20V4.5l10 3.5L5 11.5" />
+                </svg>
+              </div>
+              <div class="tile-data">
+                <span class="tile-label">معدل الركنيات</span>
+                <strong class="tile-num c-sky" id="kpiAvgCorners">—</strong>
+                <span class="tile-sub">ركنية متوقعة / مباراة</span>
+              </div>
+            </div>
+
+            <div class="metric-tile glass-surface">
+              <div class="tile-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="6.5" y="3.5" width="11" height="17" rx="2" fill="currentColor" opacity="0.2" />
+                  <rect x="6.5" y="3.5" width="11" height="17" rx="2" />
+                </svg>
+              </div>
+              <div class="tile-data">
+                <span class="tile-label">معدل البطاقات</span>
+                <strong class="tile-num c-amber" id="kpiAvgCards">—</strong>
+                <span class="tile-sub">صفراء متوقعة / مباراة</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clean Subtle Data Status Strip -->
+        <div class="meta-strip" id="noticeBanner" hidden>
+          <span class="meta-strip-dot"></span>
+          <span class="meta-strip-tag" id="noticeTag">تحديث حي</span>
+          <span class="meta-strip-text" id="noticeText"></span>
+          <span class="meta-strip-pill" id="quotaPill" hidden></span>
+        </div>
+
+        <!-- PAGE 1: Today's Matches -->
+        <section class="view-section" id="viewMatches">
+          <div class="filter-bar glass-surface">
+            <div class="filter-top-row">
+              <div class="segmented-control" id="statusFilterGroup" role="group" aria-label="تصفية حسب الحالة">
+                <button class="seg-btn active" data-status="all" type="button">الكل</button>
+                <button class="seg-btn" data-status="upcoming" type="button">قريبة</button>
+                <button class="seg-btn" data-status="live" type="button">
+                  <span class="live-beacon sm"></span>مباشر
+                </button>
+                <button class="seg-btn" data-status="finished" type="button">انتهت</button>
+              </div>
+
+              <div class="filter-meta-count" id="matchesSummaryLine">—</div>
+            </div>
+
+            <div class="league-scroll">
               <div class="league-pills" id="leagueFilterGroup" role="group" aria-label="تصفية حسب البطولة"></div>
             </div>
           </div>
 
-          <div class="section-meta-line" id="matchesSummaryLine"></div>
           <div class="matches-grid" id="matchesGrid"></div>
 
-          <div class="empty-state glass-panel" id="matchesEmpty" hidden>
-            <div class="empty-icon">⚽</div>
+          <div class="empty-card glass-surface" id="matchesEmpty" hidden>
+            <div class="empty-svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+            </div>
             <h3>لا توجد مباريات مطابقة للفلتر الحالي</h3>
-            <p>جرّب تغيير البحث أو اختيار حالة أو بطولة أخرى.</p>
-            <button class="secondary-btn" id="resetFiltersBtn" type="button">إعادة ضبط الفلاتر</button>
+            <p>جرّب تعديل كلمة البحث أو اختيار بطولة وحالة أخرى.</p>
+            <button class="btn-soft" id="resetFiltersBtn" type="button">إعادة ضبط الفلاتر</button>
           </div>
         </section>
 
-        <!-- PAGE 2: Top Picks of the Day -->
-        <section class="view-panel" id="viewTopPicks" hidden>
-          <div class="controls-card glass-panel">
-            <div class="slider-section">
-              <div class="slider-header">
+        <!-- PAGE 2: Top Picks -->
+        <section class="view-section" id="viewTopPicks" hidden>
+          <div class="filter-bar glass-surface">
+            <div class="slider-row">
+              <div class="slider-label-wrap">
                 <label for="thresholdSlider">الحد الأدنى لنسبة الاحتمال</label>
-                <span class="threshold-readout" id="thresholdReadout">80%</span>
+                <span class="threshold-badge" id="thresholdReadout">80%</span>
               </div>
               <input type="range" id="thresholdSlider" min="60" max="95" step="1" value="80" />
-              <div class="slider-ticks" aria-hidden="true">
+              <div class="slider-scale" aria-hidden="true">
                 <span>60%</span><span>70%</span><span>80%</span><span>90%</span><span>95%</span>
               </div>
             </div>
 
-            <div class="top-picks-filters-row">
-              <div class="market-pills" id="marketFilterGroup" role="group" aria-label="تصفية حسب السوق">
-                <button class="pill active" data-market="all" type="button">الكل</button>
-                <button class="pill" data-market="over_15" type="button">أكثر من 1.5 هدف</button>
-                <button class="pill" data-market="double_chance" type="button">فرصة مزدوجة</button>
-                <button class="pill" data-market="btts" type="button">كلا الفريقين يسجل</button>
-                <button class="pill" data-market="corners" type="button">🚩 الركنيات</button>
-                <button class="pill" data-market="cards" type="button">🟨 البطاقات الصفراء</button>
+            <div class="filter-bottom-row">
+              <div class="league-scroll">
+                <div class="league-pills" id="marketFilterGroup" role="group" aria-label="تصفية حسب السوق">
+                  <button class="pill active" data-market="all" type="button">الكل</button>
+                  <button class="pill" data-market="over_15" type="button">أكثر من 1.5 هدف</button>
+                  <button class="pill" data-market="double_chance" type="button">فرصة مزدوجة</button>
+                  <button class="pill" data-market="btts" type="button">كلا الفريقين يسجل</button>
+                  <button class="pill" data-market="corners" type="button">الركنيات</button>
+                  <button class="pill" data-market="cards" type="button">البطاقات الصفراء</button>
+                </div>
               </div>
 
-              <div class="sort-control">
-                <span class="sort-label">ترتيب:</span>
-                <button class="sort-btn active" data-sort="probability" type="button">الأعلى احتمالاً</button>
-                <button class="sort-btn" data-sort="kickoff" type="button">وقت البداية</button>
+              <div class="segmented-control compact">
+                <button class="seg-btn active" data-sort="probability" type="button">الأعلى نسبة</button>
+                <button class="seg-btn" data-sort="kickoff" type="button">وقت البداية</button>
               </div>
             </div>
           </div>
 
-          <div class="section-meta-line" id="picksSummaryBar"></div>
+          <div class="inline-summary" id="picksSummaryBar"></div>
           <div class="picks-grid" id="topPicksGrid"></div>
 
-          <div class="empty-state glass-panel" id="topPicksEmpty" hidden>
-            <div class="empty-icon">🎯</div>
-            <h3>لا توجد احتمالات أعلى من هذه النسبة حالياً</h3>
-            <p>اخفض مؤشر النسبة أو غيّر نوع السوق لعرض المزيد.</p>
+          <div class="empty-card glass-surface" id="topPicksEmpty" hidden>
+            <div class="empty-svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
+            <h3>لا توجد احتمالات تتجاوز هذه النسبة حالياً</h3>
+            <p>يمكنك خفض المؤشر قليلاً أو تبديل نوع السوق لعرض المزيد.</p>
           </div>
         </section>
 
-        <!-- PAGE 3: Corners & Yellow Cards Analytics -->
-        <section class="view-panel" id="viewStats" hidden>
-          <div class="controls-card glass-panel">
-            <div class="controls-row">
-              <div class="stats-tabs" id="statsSortGroup" role="group" aria-label="ترتيب إحصاءات الركنيات والبطاقات">
-                <button class="pill active" data-stats-sort="corners" type="button">🚩 الأعلى ركنيات</button>
-                <button class="pill" data-stats-sort="cards" type="button">🟨 الأعلى بطاقات صفراء</button>
-                <button class="pill" data-stats-sort="kickoff" type="button">🕒 وقت البداية</button>
+        <!-- PAGE 3: Corners & Yellow Cards -->
+        <section class="view-section" id="viewStats" hidden>
+          <div class="filter-bar glass-surface">
+            <div class="filter-top-row">
+              <div class="segmented-control" id="statsSortGroup" role="group" aria-label="ترتيب الركنيات والبطاقات">
+                <button class="seg-btn active" data-stats-sort="corners" type="button">الأعلى ركنيات</button>
+                <button class="seg-btn" data-stats-sort="cards" type="button">الأعلى بطاقات</button>
+                <button class="seg-btn" data-stats-sort="kickoff" type="button">وقت البداية</button>
               </div>
-              <div class="section-meta-line" id="statsCoverageText" style="margin:0">—</div>
+              <span class="filter-meta-count" id="statsCoverageText">—</span>
             </div>
           </div>
 
           <div class="stats-grid" id="statsCardsGrid"></div>
 
-          <div class="empty-state glass-panel" id="statsEmpty" hidden>
-            <div class="empty-icon">📊</div>
+          <div class="empty-card glass-surface" id="statsEmpty" hidden>
             <h3>لا توجد بيانات ركنيات أو بطاقات متاحة حالياً</h3>
-            <p>تتوفر هذه الإحصاءات تلقائياً للمباريات التي ينشر فيها المزود إحصاءات Boxscore.</p>
+            <p>ستظهر الإحصاءات تلقائياً عند توفر بيانات المباريات السابقة.</p>
           </div>
         </section>
 
-        <!-- PAGE 4: Track Record (سجل المصداقية) -->
-        <section class="view-panel" id="viewTrack" hidden>
-          <div class="track-hero-grid">
-            <div class="track-card glass-panel">
-              <div class="track-title-row">
-                <h2>معدل نجاح احتمالات +80%</h2>
-                <span class="disclaimer-chip">قراءة تاريخية</span>
+        <!-- PAGE 4: Track Record -->
+        <section class="view-section" id="viewTrack" hidden>
+          <div class="track-grid">
+            <div class="track-box glass-surface">
+              <div class="track-box-head">
+                <div>
+                  <h2>نسبة تحقق احتمالات +80%</h2>
+                  <p class="track-desc" id="trackSummaryText">—</p>
+                </div>
+                <span class="track-pct c-emerald" id="trackRate80">—</span>
               </div>
-              <div class="track-big-metric text-high" id="trackRate80">—</div>
-              <p class="track-summary" id="trackSummaryText">—</p>
-              <div class="track-progress">
-                <div class="track-progress-fill" id="trackProgressFill" style="width: 0%"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill emerald" id="trackProgressFill" style="width:0%"></div></div>
             </div>
 
-            <div class="track-card glass-panel">
-              <div class="track-title-row">
-                <h2>معدل نجاح احتمالات +65%</h2>
-                <span class="disclaimer-chip">عينة أوسع</span>
+            <div class="track-box glass-surface">
+              <div class="track-box-head">
+                <div>
+                  <h2>نسبة تحقق احتمالات +65%</h2>
+                  <p class="track-desc" id="trackSummary65Text">—</p>
+                </div>
+                <span class="track-pct c-amber" id="trackRate65">—</span>
               </div>
-              <div class="track-big-metric text-amber" id="trackRate65">—</div>
-              <p class="track-summary" id="trackSummary65Text">—</p>
-              <div class="track-progress">
-                <div class="track-progress-fill amber" id="trackProgressFill65" style="width: 0%"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill amber" id="trackProgressFill65" style="width:0%"></div></div>
             </div>
           </div>
 
-          <div class="controls-card glass-panel" style="margin-top:16px">
-            <div class="card-section-title">آخر النتائج المقيّمة</div>
-            <div class="recent-results-strip" id="recentResultsStrip"></div>
+          <div class="panel-block glass-surface">
+            <div class="panel-head">
+              <h3>آخر النتائج المقيّمة</h3>
+              <span class="chip-muted">تقييم آلي بعد انتهاء المباريات</span>
+            </div>
+            <div class="results-grid" id="recentResultsStrip"></div>
           </div>
 
-          <div class="controls-card glass-panel" style="margin-top:16px">
-            <div class="card-section-title">منهجية الحساب والتحليل</div>
-            <div class="methodology-grid">
-              <div class="method-item">
-                <strong>📐 نموذج بواسون (Poisson 7×7)</strong>
-                <p>يحسب توزيع جميع النتائج المحتملة للأهداف بناءً على قوة الهجوم والدفاع الموزونة.</p>
+          <div class="panel-block glass-surface">
+            <div class="panel-head"><h3>منهجية الحساب والتحليل</h3></div>
+            <div class="method-grid">
+              <div class="method-card">
+                <strong>نموذج بواسون (7×7)</strong>
+                <p>حساب توزيع النتائج المحتملة اعتماداً على معدل التسجيل والاستقبال الموزون.</p>
               </div>
-              <div class="method-item">
-                <strong>🕒 ترجيح الأداء الحديث</strong>
-                <p>آخر 5 مباريات فعلية في الموسم الحالي عبر جميع البطولات تحمل أوزاناً تنازلية للأحدث.</p>
+              <div class="method-card">
+                <strong>ترجيح الأداء الحديث</strong>
+                <p>آخر 5 مباريات فعلية في الموسم الحالي عبر جميع البطولات بأوزان أعلى للأحدث.</p>
               </div>
-              <div class="method-item">
-                <strong>🚩 الركنيات والبطاقات الصفراء</strong>
-                <p>متوسطات حقيقية مستخرجة مباشرة من إحصاءات Boxscore لأحدث 4 مباريات لكل فريق.</p>
+              <div class="method-card">
+                <strong>الركنيات والبطاقات الصفراء</strong>
+                <p>معدلات مستخرجة مباشرة من إحصاءات Boxscore لآخر 4 مباريات لكل فريق.</p>
               </div>
-              <div class="method-item">
-                <strong>✨ تدقيق Gemini الذكي</strong>
-                <p>يراجع مستويات الثقة ويصيغ تفسيراً عربياً مختصراً في دفعة واحدة دون اختراع أرقام.</p>
+              <div class="method-card">
+                <strong>مراجعة Gemini الذكية</strong>
+                <p>تدقيق مستويات الثقة وصياغة تعليل عربي مختصر في طلب مجمّع واحد.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- PAGE 5: Favorites (المفضلة) -->
-        <section class="view-panel" id="viewFavorites" hidden>
-          <div class="controls-card glass-panel">
-            <div class="controls-row">
-              <div class="stats-tabs">
-                <button class="pill active" data-fav-tab="matches" type="button">المباريات المحفوظة</button>
-                <button class="pill" data-fav-tab="picks" type="button">الاحتمالات المحفوظة</button>
+        <!-- PAGE 5: Favorites -->
+        <section class="view-section" id="viewFavorites" hidden>
+          <div class="filter-bar glass-surface">
+            <div class="filter-top-row">
+              <div class="segmented-control">
+                <button class="seg-btn active" data-fav-tab="matches" type="button">المباريات المحفوظة</button>
+                <button class="seg-btn" data-fav-tab="picks" type="button">الاحتمالات المحفوظة</button>
               </div>
-              <button class="secondary-btn" id="clearFavsBtn" type="button">مسح الكل</button>
+              <button class="btn-soft" id="clearFavsBtn" type="button">مسح القائمة</button>
             </div>
           </div>
-          <div class="favorites-grid" id="favoritesPageBody"></div>
+          <div class="fav-grid" id="favoritesPageBody"></div>
         </section>
 
-        <!-- Load Error State -->
-        <section class="empty-state glass-panel" id="loadErrorState" hidden>
-          <div class="empty-icon">⚠️</div>
+        <!-- Load Error -->
+        <section class="empty-card glass-surface" id="loadErrorState" hidden>
           <h3>تعذر تحميل ملف البيانات</h3>
-          <p id="loadErrorText">تأكد من تشغيل الموقع عبر خادم محلي أو عبر رابط GitHub Pages.</p>
+          <p>تأكد من تشغيل الموقع عبر خادم محلي أو عبر رابط GitHub Pages.</p>
         </section>
 
-        <footer class="app-footer">
-          تعتمد جميع الاحتمالات على نماذج إحصائية تاريخية (الأهداف + الركنيات + البطاقات الصفراء) وليست ضماناً للنتائج.
+        <footer class="site-footer">
+          جميع النسب المعروضة هي قراءات إحصائية تاريخية مبنية على بيانات الموسم الحالي وليست ضماناً للنتائج.
         </footer>
       </main>
     </div>
@@ -428,9 +512,9 @@
 
   <!-- Match Detail Glass Modal -->
   <div class="modal-backdrop" id="matchModalBackdrop" hidden>
-    <div class="modal-sheet glass-modal" role="dialog" aria-modal="true" aria-label="تفاصيل المباراة">
-      <div class="modal-handle" aria-hidden="true"></div>
-      <button class="modal-close glass-btn" id="closeModalBtn" type="button" aria-label="إغلاق">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="تفاصيل المباراة">
+      <div class="modal-grabber" aria-hidden="true"></div>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="إغلاق">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
@@ -439,7 +523,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
