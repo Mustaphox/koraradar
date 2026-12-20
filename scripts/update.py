@@ -1124,7 +1124,7 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
     }
 
     try:
-        resp = http_post_json(url, payload, headers={"Content-Type": "application/json"}, timeout=60)
+        resp = http_post_json(url, payload, headers={"Content-Type": "application/json"}, timeout=120)
         text = (
             resp.get("candidates", [{}])[0]
             .get("content", {})
