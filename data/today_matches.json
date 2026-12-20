@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-20",
-    "last_updated": "2026-12-20T15:29:34Z",
+    "last_updated": "2026-12-20T19:43:13Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -13,260 +13,344 @@
     "quota": {
       "date": "2026-12-20",
       "daily_budget": 95,
-      "requests_used_today": 642,
+      "requests_used_today": 661,
       "requests_used_last_run": 19,
       "api_remaining": 99
     },
     "learning_summary": {
-      "total_graded": 60,
+      "total_graded": 260,
       "min_samples": 20,
       "max_adjustment": 6,
-      "active_markets": 0,
+      "active_markets": 10,
       "strongest_market": {
         "market_key": "away_win",
         "label_ar": "فوز الضيف (2)",
-        "count": 6,
-        "hits": 4,
-        "avg_predicted": 30.7,
-        "actual_rate": 66.7,
-        "bias": 36.0,
-        "calibration_adjustment": 0,
-        "calibration_active": false
+        "count": 26,
+        "hits": 10,
+        "avg_predicted": 29.2,
+        "actual_rate": 38.5,
+        "bias": 9.3,
+        "calibration_adjustment": 6,
+        "calibration_active": true
       },
       "weakest_market": {
         "market_key": "double_chance_1x",
         "label_ar": "1X فرصة مزدوجة",
-        "count": 6,
-        "hits": 2,
-        "avg_predicted": 69.2,
-        "actual_rate": 33.3,
-        "bias": -35.9,
-        "calibration_adjustment": 0,
-        "calibration_active": false
+        "count": 26,
+        "hits": 16,
+        "avg_predicted": 70.5,
+        "actual_rate": 61.5,
+        "bias": -9.0,
+        "calibration_adjustment": -5,
+        "calibration_active": true
       },
       "markets": [
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
-          "count": 6,
-          "hits": 4,
-          "avg_predicted": 30.7,
-          "actual_rate": 66.7,
-          "bias": 36.0,
-          "calibration_adjustment": 0,
-          "calibration_active": false
+          "count": 26,
+          "hits": 10,
+          "avg_predicted": 29.2,
+          "actual_rate": 38.5,
+          "bias": 9.3,
+          "calibration_adjustment": 6,
+          "calibration_active": true
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "1X فرصة مزدوجة",
-          "count": 6,
-          "hits": 2,
-          "avg_predicted": 69.2,
-          "actual_rate": 33.3,
-          "bias": -35.9,
-          "calibration_adjustment": 0,
-          "calibration_active": false
+          "count": 26,
+          "hits": 16,
+          "avg_predicted": 70.5,
+          "actual_rate": 61.5,
+          "bias": -9.0,
+          "calibration_adjustment": -5,
+          "calibration_active": true
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
-          "count": 6,
-          "hits": 0,
-          "avg_predicted": 23.2,
-          "actual_rate": 0.0,
-          "bias": -23.2,
-          "calibration_adjustment": 0,
-          "calibration_active": false
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف",
-          "count": 6,
-          "hits": 5,
-          "avg_predicted": 61.0,
-          "actual_rate": 83.3,
-          "bias": 22.3,
-          "calibration_adjustment": 0,
-          "calibration_active": false
-        },
-        {
-          "market_key": "over_15",
-          "label_ar": "أكثر من 1.5 هدف",
-          "count": 6,
-          "hits": 6,
-          "avg_predicted": 79.7,
-          "actual_rate": 100.0,
-          "bias": 20.3,
-          "calibration_adjustment": 0,
-          "calibration_active": false
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "X2 فرصة مزدوجة",
-          "count": 6,
+          "count": 26,
           "hits": 4,
-          "avg_predicted": 54.3,
-          "actual_rate": 66.7,
-          "bias": 12.4,
-          "calibration_adjustment": 0,
-          "calibration_active": false
-        },
-        {
-          "market_key": "home_win",
-          "label_ar": "فوز المضيف (1)",
-          "count": 6,
-          "hits": 2,
-          "avg_predicted": 45.7,
-          "actual_rate": 33.3,
-          "bias": -12.4,
-          "calibration_adjustment": 0,
-          "calibration_active": false
+          "avg_predicted": 23.7,
+          "actual_rate": 15.4,
+          "bias": -8.3,
+          "calibration_adjustment": -5,
+          "calibration_active": true
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف",
-          "count": 6,
-          "hits": 3,
-          "avg_predicted": 60.5,
-          "actual_rate": 50.0,
-          "bias": -10.5,
-          "calibration_adjustment": 0,
-          "calibration_active": false
+          "count": 26,
+          "hits": 15,
+          "avg_predicted": 65.3,
+          "actual_rate": 57.7,
+          "bias": -7.6,
+          "calibration_adjustment": -5,
+          "calibration_active": true
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف",
+          "count": 26,
+          "hits": 16,
+          "avg_predicted": 55.9,
+          "actual_rate": 61.5,
+          "bias": 5.6,
+          "calibration_adjustment": 3,
+          "calibration_active": true
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف",
+          "count": 26,
+          "hits": 21,
+          "avg_predicted": 77.4,
+          "actual_rate": 80.8,
+          "bias": 3.4,
+          "calibration_adjustment": 2,
+          "calibration_active": true
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلاهما يسجل (نعم)",
-          "count": 6,
-          "hits": 4,
-          "avg_predicted": 60.3,
-          "actual_rate": 66.7,
-          "bias": 6.4,
-          "calibration_adjustment": 0,
-          "calibration_active": false
+          "count": 26,
+          "hits": 15,
+          "avg_predicted": 55.6,
+          "actual_rate": 57.7,
+          "bias": 2.1,
+          "calibration_adjustment": 1,
+          "calibration_active": true
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلاهما يسجل (لا)",
-          "count": 6,
-          "hits": 2,
-          "avg_predicted": 39.7,
-          "actual_rate": 33.3,
-          "bias": -6.4,
+          "count": 26,
+          "hits": 11,
+          "avg_predicted": 44.4,
+          "actual_rate": 42.3,
+          "bias": -2.1,
+          "calibration_adjustment": -1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "X2 فرصة مزدوجة",
+          "count": 26,
+          "hits": 14,
+          "avg_predicted": 53.0,
+          "actual_rate": 53.8,
+          "bias": 0.8,
           "calibration_adjustment": 0,
-          "calibration_active": false
+          "calibration_active": true
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز المضيف (1)",
+          "count": 26,
+          "hits": 12,
+          "avg_predicted": 46.7,
+          "actual_rate": 46.2,
+          "bias": -0.5,
+          "calibration_adjustment": 0,
+          "calibration_active": true
         }
       ],
       "reflection_ar": "النظام في مرحلة جمع البيانات الأولية؛ تبدأ المعايرة التلقائية لكل سوق فور اكتمال 20 مباراة مقيّمة (بحد أقصى ±6%).",
-      "last_updated": "2026-12-20T15:29:34Z"
+      "last_updated": "2026-12-20T19:43:13Z"
     }
   },
   "track_record": {
-    "high_80_total": 28,
-    "high_80_hits": 23,
-    "hit_rate_80": 82.1,
-    "medium_65_total": 54,
-    "medium_65_hits": 41,
-    "hit_rate_65": 75.9,
-    "last_evaluated": "2026-12-20T15:29:34Z",
+    "high_80_total": 41,
+    "high_80_hits": 33,
+    "hit_rate_80": 80.5,
+    "medium_65_total": 74,
+    "medium_65_hits": 55,
+    "hit_rate_65": 74.3,
+    "last_evaluated": "2026-12-20T19:43:13Z",
     "recent_results": [
       {
-        "match_id": "espn-401875504",
-        "match_label": "كامبور 1-2 غرونينغن",
+        "match_id": "espn-401878908",
+        "match_label": "يونيون سانت جيلواز 2-2 كلوب بروج",
         "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 94,
+        "probability": 86,
         "hit": true,
         "date": "2026-12-20"
       },
       {
-        "match_id": "espn-401875509",
-        "match_label": "فينورد 1-4 تفينتي",
+        "match_id": "espn-401882761",
+        "match_label": "خيتافي 1-0 ليفانتي",
         "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 81,
+        "hit": false,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401882766",
+        "match_label": "ألافيس 2-0 إلتشي",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 85,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401875045",
+        "match_label": "جنوى 0-2 أودينيزي",
+        "pick_ar": "1X فرصة مزدوجة",
         "probability": 77,
-        "hit": true,
+        "hit": false,
         "date": "2026-12-20"
       },
       {
-        "match_id": "espn-401882759",
-        "match_label": "رايو فاليكانو 3-2 ملقا",
+        "match_id": "espn-401884694",
+        "match_label": "1. FC Union Berlin 1-5 هوفنهايم",
         "pick_ar": "أكثر من 1.5 هدف",
         "probability": 84,
         "hit": true,
         "date": "2026-12-20"
       },
       {
-        "match_id": "espn-401878910",
-        "match_label": "ستاندار لييج 0-2 أندرلخت",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 77,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401874836",
-        "match_label": "فيورنتينا 1-3 بولونيا",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 74,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401875506",
-        "match_label": "إن إي سي نيميغن 3-0 أدو دين هاغ",
-        "pick_ar": "1X فرصة مزدوجة",
-        "probability": 74,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "mock-1004",
-        "match_label": "بايرن ميونخ 3-1 بوروسيا دورتموند",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 90,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "mock-1008",
-        "match_label": "مانشستر سيتي 2-1 تشيلسي",
+        "match_id": "espn-401879204",
+        "match_label": "أرسنال 3-2 مانشستر يونايتد",
         "pick_ar": "أكثر من 1.5 هدف",
         "probability": 87,
         "hit": true,
         "date": "2026-12-20"
       },
       {
-        "match_id": "hist-901",
-        "match_label": "برشلونة 2-0 ريال سوسيداد",
-        "pick_ar": "1X فرصة مزدوجة",
-        "probability": 86,
-        "hit": true,
-        "date": "2026-12-19"
+        "match_id": "espn-401932097",
+        "match_label": "ريال باماكو 1-3 بلاك بولز",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 76,
+        "hit": false,
+        "date": "2026-12-20"
       },
       {
-        "match_id": "hist-902",
-        "match_label": "نابولي 0-1 لاتسيو",
+        "match_id": "espn-401932099",
+        "match_label": "الأهلي المصري 3-1 الرجاء البيضاوي",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 93,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401932155",
+        "match_label": "ويليتي 1-0 نواذيبو",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401932151",
+        "match_label": "كولومب سبورتيف 0-1 أورلاندو بايرتس",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 94,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401875507",
+        "match_label": "غو أهيد إيغلز 0-0 أياكس",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 86,
+        "hit": false,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401885361",
+        "match_label": "C.D. Nacional 1-1 Moreirense",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 76,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401882764",
+        "match_label": "سيلتا فيغو 0-2 أتلتيكو مدريد",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 78,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401878909",
+        "match_label": "سينت ترويدن 5-1 كورتريك",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 80,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401884697",
+        "match_label": "فرايبورغ 2-1 شتوتغارت",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 84,
+        "hit": true,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401875118",
+        "match_label": "فينيتسيا 1-2 مونزا",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 75,
+        "hit": false,
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401874785",
+        "match_label": "تورينو 1-0 كالياري",
         "pick_ar": "أكثر من 1.5 هدف",
         "probability": 81,
         "hit": false,
-        "date": "2026-12-19"
+        "date": "2026-12-20"
       },
       {
-        "match_id": "hist-903",
-        "match_label": "باير ليفركوزن 3-1 فرانكفورت",
+        "match_id": "espn-401878738",
+        "match_label": "سندرلاند 2-2 كريستال بالاس",
         "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 88,
+        "probability": 76,
         "hit": true,
-        "date": "2026-12-18"
+        "date": "2026-12-20"
       },
       {
-        "match_id": "hist-904",
-        "match_label": "الهلال 3-0 الاتفاق",
-        "pick_ar": "1X فرصة مزدوجة",
-        "probability": 91,
+        "match_id": "espn-401879198",
+        "match_label": "نوتنغهام فورست 2-1 إيفرتون",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 77,
         "hit": true,
-        "date": "2026-12-18"
+        "date": "2026-12-20"
+      },
+      {
+        "match_id": "espn-401878739",
+        "match_label": "برايتون 4-0 إيبسويتش تاون",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-20"
       }
     ],
     "evaluated_ids": [
+      "espn-401878908:over_15",
+      "espn-401882761:over_15",
+      "espn-401882766:over_15",
+      "espn-401875045:double_chance_1x",
+      "espn-401884694:over_15",
+      "espn-401879204:over_15",
+      "espn-401932097:under_35",
+      "espn-401932099:double_chance_1x",
+      "espn-401932155:under_35",
+      "espn-401932151:under_35",
+      "espn-401875507:over_15",
+      "espn-401885361:over_15",
+      "espn-401882764:over_15",
+      "espn-401878909:over_15",
+      "espn-401884697:over_15",
+      "espn-401875118:double_chance_1x",
+      "espn-401874785:over_15",
+      "espn-401878738:over_15",
+      "espn-401879198:over_15",
+      "espn-401878739:double_chance_1x",
       "espn-401875504:over_15",
       "espn-401875509:over_15",
       "espn-401882759:over_15",
@@ -276,14 +360,14 @@
       "mock-1004:over_15",
       "mock-1008:over_15"
     ],
-    "coupons_total": 0,
-    "coupons_hits": 0,
-    "coupons_hit_rate": 0.0,
+    "coupons_total": 2,
+    "coupons_hits": 1,
+    "coupons_hit_rate": 50.0,
     "coupons_by_type": {
       "safe": {
-        "total": 0,
-        "hits": 0,
-        "hit_rate": 0.0
+        "total": 1,
+        "hits": 1,
+        "hit_rate": 100.0
       },
       "goals": {
         "total": 0,
@@ -291,13 +375,94 @@
         "hit_rate": 0.0
       },
       "balanced": {
-        "total": 0,
+        "total": 1,
         "hits": 0,
         "hit_rate": 0.0
       }
     },
-    "recent_coupons": [],
-    "evaluated_coupon_ids": []
+    "recent_coupons": [
+      {
+        "key": "2026-12-20:balanced",
+        "date": "2026-12-20",
+        "id": "balanced",
+        "title_ar": "الكوبون المتوازن",
+        "badge_ar": "متوازن",
+        "match_count": 4,
+        "hits_count": 3,
+        "won": false,
+        "average_probability": 82.2,
+        "combined_probability": 45.2,
+        "picks": [
+          {
+            "match_label": "برايتون × إيبسويتش تاون",
+            "score": "4-0",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 86,
+            "hit": true
+          },
+          {
+            "match_label": "غو أهيد إيغلز × أياكس",
+            "score": "0-0",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 86,
+            "hit": false
+          },
+          {
+            "match_label": "ويليتي × نواذيبو",
+            "score": "1-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 86,
+            "hit": true
+          },
+          {
+            "match_label": "يونيون سانت جيلواز × كلوب بروج",
+            "score": "2-2",
+            "market_short_ar": "أكثر من 2.5 هدف",
+            "probability": 71,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "key": "2026-12-20:safe",
+        "date": "2026-12-20",
+        "id": "safe",
+        "title_ar": "الكوبون الآمن",
+        "badge_ar": "آمن",
+        "match_count": 3,
+        "hits_count": 3,
+        "won": true,
+        "average_probability": 93.7,
+        "combined_probability": 82.2,
+        "picks": [
+          {
+            "match_label": "كولومب سبورتيف × أورلاندو بايرتس",
+            "score": "0-1",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 94,
+            "hit": true
+          },
+          {
+            "match_label": "كامبور × غرونينغن",
+            "score": "1-2",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 94,
+            "hit": true
+          },
+          {
+            "match_label": "الأهلي المصري × الرجاء البيضاوي",
+            "score": "3-1",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 93,
+            "hit": true
+          }
+        ]
+      }
+    ],
+    "evaluated_coupon_ids": [
+      "2026-12-20:balanced",
+      "2026-12-20:safe"
+    ]
   },
   "coupons": [
     {
@@ -311,7 +476,7 @@
       "combined_probability": 82.2,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
-      "status": "pending",
+      "status": "won",
       "picks": [
         {
           "match_id": "espn-401932151",
@@ -327,12 +492,12 @@
           "probability": 94,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401875504",
@@ -369,12 +534,12 @@
           "probability": 93,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 3,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         }
       ]
     },
@@ -389,7 +554,7 @@
       "combined_probability": 61.3,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
-      "status": "pending",
+      "status": "live",
       "picks": [
         {
           "match_id": "espn-401882763",
@@ -426,10 +591,10 @@
           "probability": 89,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "live",
           "score": {
-            "home": null,
-            "away": null
+            "home": 2,
+            "away": 0
           },
           "hit": null
         },
@@ -447,12 +612,12 @@
           "probability": 87,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 3,
+            "away": 2
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401875505",
@@ -468,10 +633,10 @@
           "probability": 87,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "live",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 0
           },
           "hit": null
         }
@@ -488,7 +653,7 @@
       "combined_probability": 45.2,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "lost",
       "picks": [
         {
           "match_id": "espn-401878739",
@@ -504,12 +669,12 @@
           "probability": 86,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
-            "home": 3,
+            "home": 4,
             "away": 0
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401875507",
@@ -525,12 +690,12 @@
           "probability": 86,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 0
           },
-          "hit": null
+          "hit": false
         },
         {
           "match_id": "espn-401932155",
@@ -546,12 +711,12 @@
           "probability": 86,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 1,
+            "away": 0
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401878908",
@@ -567,12 +732,12 @@
           "probability": 71,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 2,
+            "away": 2
           },
-          "hit": null
+          "hit": true
         }
       ]
     }
@@ -3857,9 +4022,9 @@
     {
       "id": "espn-401878739",
       "kickoff": "2026-12-20T14:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 70,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -3881,7 +4046,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
       },
       "score": {
-        "home": 3,
+        "home": 4,
         "away": 0
       },
       "stats": {
@@ -4403,9 +4568,9 @@
     {
       "id": "espn-401879198",
       "kickoff": "2026-12-20T14:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 65,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -4428,7 +4593,7 @@
       },
       "score": {
         "home": 2,
-        "away": 0
+        "away": 1
       },
       "stats": {
         "xg_home": 1.41,
@@ -4949,9 +5114,9 @@
     {
       "id": "espn-401878738",
       "kickoff": "2026-12-20T14:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 70,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -4973,7 +5138,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
       },
       "score": {
-        "home": 1,
+        "home": 2,
         "away": 2
       },
       "stats": {
@@ -5495,9 +5660,9 @@
     {
       "id": "espn-401874785",
       "kickoff": "2026-12-20T14:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 70,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ita.1",
         "name": "ita.1",
@@ -6041,9 +6206,9 @@
     {
       "id": "espn-401875118",
       "kickoff": "2026-12-20T14:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 71,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ita.1",
         "name": "ita.1",
@@ -6587,9 +6752,9 @@
     {
       "id": "espn-401884697",
       "kickoff": "2026-12-20T14:30:00Z",
-      "status": "live",
-      "status_short": "HT",
-      "minute": 45,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ger.1",
         "name": "ger.1",
@@ -6611,8 +6776,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
       },
       "score": {
-        "home": 1,
-        "away": 0
+        "home": 2,
+        "away": 1
       },
       "stats": {
         "xg_home": 2.04,
@@ -7133,9 +7298,9 @@
     {
       "id": "espn-401878909",
       "kickoff": "2026-12-20T15:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 28,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -7157,8 +7322,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png"
       },
       "score": {
-        "home": 2,
-        "away": 0
+        "home": 5,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.93,
@@ -7679,9 +7844,9 @@
     {
       "id": "espn-401882764",
       "kickoff": "2026-12-20T15:15:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 14,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "esp.1",
         "name": "esp.1",
@@ -7704,7 +7869,7 @@
       },
       "score": {
         "home": 0,
-        "away": 0
+        "away": 2
       },
       "stats": {
         "xg_home": 1.2,
@@ -8225,9 +8390,9 @@
     {
       "id": "espn-401885361",
       "kickoff": "2026-12-20T15:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "por.1",
         "name": "por.1",
@@ -8249,8 +8414,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.45,
@@ -8771,9 +8936,9 @@
     {
       "id": "espn-401875507",
       "kickoff": "2026-12-20T15:45:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ned.1",
         "name": "ned.1",
@@ -8795,8 +8960,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.84,
@@ -9317,9 +9482,9 @@
     {
       "id": "espn-401932151",
       "kickoff": "2026-12-20T16:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "caf.champions",
         "name": "caf.champions",
@@ -9341,8 +9506,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 1
       },
       "stats": {
         "xg_home": 0.56,
@@ -9795,9 +9960,9 @@
     {
       "id": "espn-401932155",
       "kickoff": "2026-12-20T16:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "caf.champions",
         "name": "caf.champions",
@@ -9819,8 +9984,8 @@
         "logo": ""
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.18,
@@ -10264,9 +10429,9 @@
     {
       "id": "espn-401932099",
       "kickoff": "2026-12-20T16:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "caf.confed",
         "name": "caf.confed",
@@ -10288,8 +10453,8 @@
         "logo": ""
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 3,
+        "away": 1
       },
       "stats": {
         "xg_home": 2.66,
@@ -10748,9 +10913,9 @@
     {
       "id": "espn-401932097",
       "kickoff": "2026-12-20T16:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "caf.confed",
         "name": "caf.confed",
@@ -10772,8 +10937,8 @@
         "logo": ""
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 3
       },
       "stats": {
         "xg_home": 1.03,
@@ -11217,9 +11382,9 @@
     {
       "id": "espn-401879204",
       "kickoff": "2026-12-20T16:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -11241,8 +11406,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 3,
+        "away": 2
       },
       "stats": {
         "xg_home": 2.25,
@@ -11763,9 +11928,9 @@
     {
       "id": "espn-401884694",
       "kickoff": "2026-12-20T16:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ger.1",
         "name": "ger.1",
@@ -11787,8 +11952,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 5
       },
       "stats": {
         "xg_home": 1.19,
@@ -12309,9 +12474,9 @@
     {
       "id": "espn-401875045",
       "kickoff": "2026-12-20T17:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ita.1",
         "name": "ita.1",
@@ -12333,8 +12498,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 2
       },
       "stats": {
         "xg_home": 1.71,
@@ -12855,9 +13020,9 @@
     {
       "id": "espn-401882766",
       "kickoff": "2026-12-20T17:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "esp.1",
         "name": "esp.1",
@@ -12879,8 +13044,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 2,
+        "away": 0
       },
       "stats": {
         "xg_home": 2.07,
@@ -13392,9 +13557,9 @@
     {
       "id": "espn-401882761",
       "kickoff": "2026-12-20T17:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "esp.1",
         "name": "esp.1",
@@ -13416,8 +13581,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.73,
@@ -13938,9 +14103,9 @@
     {
       "id": "espn-401878908",
       "kickoff": "2026-12-20T17:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -13962,8 +14127,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 2,
+        "away": 2
       },
       "stats": {
         "xg_home": 2.22,
@@ -14484,9 +14649,9 @@
     {
       "id": "espn-401878907",
       "kickoff": "2026-12-20T18:15:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 68,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -14508,8 +14673,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 2,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.77,
@@ -15030,9 +15195,9 @@
     {
       "id": "espn-401884693",
       "kickoff": "2026-12-20T18:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 55,
       "league": {
         "id": "ger.1",
         "name": "ger.1",
@@ -15054,8 +15219,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 1,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.61,
@@ -15576,9 +15741,9 @@
     {
       "id": "espn-401932115",
       "kickoff": "2026-12-20T19:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 43,
       "league": {
         "id": "caf.confed",
         "name": "caf.confed",
@@ -15600,8 +15765,8 @@
         "logo": ""
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.34,
@@ -16045,9 +16210,9 @@
     {
       "id": "espn-401875505",
       "kickoff": "2026-12-20T19:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 40,
       "league": {
         "id": "ned.1",
         "name": "ned.1",
@@ -16069,8 +16234,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 2.61,
