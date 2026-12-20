@@ -250,6 +250,10 @@
   function applyTheme(theme) {
     const t = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", t);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", t === "light" ? "#ebf0f6" : "#0d1522");
+    }
     try {
       localStorage.setItem(STORAGE_KEYS.theme, t);
     } catch { /* ignore */ }
@@ -410,21 +414,38 @@
     }
   }
 
-  // Render league pills dynamically
+  function renderMiniCrest(team) {
+    const color = hashColor(team.name || team.name_ar);
+    const initials = escapeHtml(teamInitials(team.name_ar, team.name));
+    if (team.logo) {
+      return `<span class="mini-crest">
+        <img src="${escapeHtml(team.logo)}" alt="${escapeHtml(team.name_ar)}" loading="lazy"
+             onerror="this.parentElement.innerHTML='<span class=&quot;team-monogram&quot; style=&quot;font-size:0.62rem;border-radius:6px;background:${color}&quot;>${initials}</span>'" />
+      </span>`;
+    }
+    return `<span class="mini-crest"><span class="team-monogram" style="font-size:0.62rem;border-radius:6px;background:${color}">${initials}</span></span>`;
+  }
+
+  // Render league pills dynamically with match counts
   function renderLeagueFilters() {
     const matches = state.dataset.matches || [];
     const seen = new Map();
+    const counts = new Map();
     matches.forEach((m) => {
-      if (m.league && !seen.has(m.league.name_ar)) {
-        seen.set(m.league.name_ar, m.league.priority || 50);
+      if (m.league && m.league.name_ar) {
+        const name = m.league.name_ar;
+        if (!seen.has(name)) {
+          seen.set(name, m.league.priority || 50);
+        }
+        counts.set(name, (counts.get(name) || 0) + 1);
       }
     });
     const sorted = [...seen.entries()].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
 
     const html = [
-      `<button class="pill ${state.leagueFilter === "all" ? "active" : ""}" data-league="all" type="button">كل البطولات</button>`,
+      `<button class="pill ${state.leagueFilter === "all" ? "active" : ""}" data-league="all" type="button">كل البطولات <span class="pill-count">${matches.length}</span></button>`,
       ...sorted.map((lg) =>
-        `<button class="pill ${state.leagueFilter === lg ? "active" : ""}" data-league="${escapeHtml(lg)}" type="button">${escapeHtml(lg)}</button>`
+        `<button class="pill ${state.leagueFilter === lg ? "active" : ""}" data-league="${escapeHtml(lg)}" type="button">${escapeHtml(lg)} <span class="pill-count">${counts.get(lg) || 0}</span></button>`
       ),
     ].join("");
     $("leagueFilterGroup").innerHTML = html;
@@ -455,6 +476,12 @@
     const list = getFilteredMatches();
     const grid = $("matchesGrid");
     const empty = $("matchesEmpty");
+    const summaryEl = $("matchesSummaryLine");
+    if (summaryEl) {
+      summaryEl.textContent = list.length === allMatches.length
+        ? `عرض جميع مباريات اليوم (${allMatches.length} مباراة)`
+        : `عرض ${list.length} من أصل ${allMatches.length} مباراة`;
+    }
 
     if (!list.length) {
       grid.innerHTML = "";
@@ -503,7 +530,7 @@
             <div class="center-score">
               ${hasScore
                 ? `<span class="score-text">${escapeHtml(m.score.home)} - ${escapeHtml(m.score.away)}</span>`
-                : `<span class="vs-text">VS</span>`
+                : `<span class="vs-pill">VS</span>`
               }
               ${xg !== null && xg !== undefined ? `<span class="xg-mini">xG ${Number(xg).toFixed(1)}</span>` : ""}
             </div>
@@ -577,14 +604,18 @@
       return `
         <article class="pick-card">
           <div class="pick-card-head">
-            <div>
-              <h3 class="pick-match-title" data-open-match="${escapeHtml(m.id)}">
-                ${escapeHtml(m.home.name_ar)} × ${escapeHtml(m.away.name_ar)}
-              </h3>
-              <div class="pick-match-sub">
-                <span>${escapeHtml(m.league?.name_ar || "")}</span>
-                <span>•</span>
-                <span class="status-chip ${st.cls}">${escapeHtml(st.text)}</span>
+            <div class="pick-teams-inline" data-open-match="${escapeHtml(m.id)}">
+              <div class="mini-crest-pair">
+                ${renderMiniCrest(m.home)}
+                ${renderMiniCrest(m.away)}
+              </div>
+              <div>
+                <h3 class="pick-match-title">${escapeHtml(m.home.name_ar)} × ${escapeHtml(m.away.name_ar)}</h3>
+                <div class="pick-match-sub">
+                  <span>${escapeHtml(m.league?.name_ar || "")}</span>
+                  <span>•</span>
+                  <span class="status-chip ${st.cls}">${escapeHtml(st.text)}</span>
+                </div>
               </div>
             </div>
             <button class="fav-star-btn ${fav ? "active" : ""}" data-fav-pick-match="${escapeHtml(m.id)}" data-fav-pick-key="${escapeHtml(p.market_key)}" type="button" aria-label="حفظ الاحتمال" title="حفظ الاحتمال">
@@ -676,17 +707,19 @@
           <div class="team-col">
             ${renderTeamLogo(m.home)}
             <span class="team-name">${escapeHtml(m.home.name_ar)}</span>
+            ${m.home.name && m.home.name !== m.home.name_ar ? `<span class="team-name-en">${escapeHtml(m.home.name)}</span>` : ""}
           </div>
           <div class="center-score">
             ${hasScore
               ? `<span class="score-text">${escapeHtml(m.score.home)} - ${escapeHtml(m.score.away)}</span>`
-              : `<span class="vs-text">VS</span>`
+              : `<span class="vs-pill">VS</span>`
             }
             <span class="xg-mini">الأهداف المتوقعة: ${Number(stats.xg_home || 0).toFixed(2)} - ${Number(stats.xg_away || 0).toFixed(2)}</span>
           </div>
           <div class="team-col">
             ${renderTeamLogo(m.away)}
             <span class="team-name">${escapeHtml(m.away.name_ar)}</span>
+            ${m.away.name && m.away.name !== m.away.name_ar ? `<span class="team-name-en">${escapeHtml(m.away.name)}</span>` : ""}
           </div>
         </div>
         ${m.ai_summary_ar ? `<div class="modal-ai-summary">✨ ${escapeHtml(m.ai_summary_ar)}</div>` : ""}

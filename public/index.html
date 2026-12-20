@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="تطبيق إحصائي حديث لعرض احتمالات مباريات كرة القدم بتحليل ذكي وموثوق باللغة العربية." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="رادار الكرة — منصة إحصائية عصرية بواجهة زجاجية مريحة للعين لعرض احتمالات مباريات كرة القدم بتحليل ذكي." />
   <title>رادار الكرة — احتمالات مباريات اليوم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,45 +12,50 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient pitch glow -->
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- Soft eye-friendly ambient aurora backdrop for glassmorphism depth -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="mesh-overlay"></span>
+  </div>
 
-  <!-- Top App Header -->
+  <!-- Floating Glass Header -->
   <header class="app-header">
     <div class="container header-inner">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M12 7.5l3.5 2.5-1.3 4h-4.4L8.5 10 12 7.5z" fill="currentColor" opacity="0.22" />
-            <path d="M12 2.5v5M12 14v7.5M3.5 9l5 1M20.5 9l-5 1M6.5 19l3.3-5M17.5 19l-3.3-5" opacity="0.7" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="9.2" />
+            <path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8 12 7.2z" fill="currentColor" opacity="0.22" />
+            <path d="M12 2.8v4.4M12 14v7.2M3.6 9l4.8.8M20.4 9l-4.8.8M6.6 18.8l3.2-4.8M17.4 18.8l-3.2-4.8" opacity="0.65" />
           </svg>
         </div>
-        <div>
+        <div class="brand-copy">
           <h1 class="brand-title">رادار الكرة</h1>
-          <p class="brand-sub">احتمالات إحصائية مدعومة بالذكاء الاصطناعي</p>
+          <p class="brand-sub">تحليل إحصائي هادئ • احتمالات الموسم الحالي</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="update-badge" id="lastUpdatedBadge" title="تاريخ ووقت آخر تحديث للبيانات">
+        <div class="update-badge glass-chip" id="lastUpdatedBadge" title="تاريخ ووقت آخر تحديث للبيانات">
           <span class="dot"></span>
           <span id="lastUpdatedText">جاري التحميل...</span>
         </div>
 
-        <button class="icon-btn" id="openFavoritesBtn" type="button" aria-label="المفضلة" title="المفضلة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button class="icon-btn glass-btn" id="openFavoritesBtn" type="button" aria-label="المفضلة" title="المفضلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
           <span class="count-badge" id="favCountBadge" hidden>0</span>
         </button>
 
-        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الليلي/النهاري">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button class="icon-btn glass-btn" id="themeToggleBtn" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الداكن/الفاتح">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
           </svg>
         </button>
@@ -58,8 +64,8 @@
   </header>
 
   <main class="container main-content">
-    <!-- Data Mode Banner (hidden when empty) -->
-    <div class="notice-banner" id="noticeBanner" hidden>
+    <!-- Data Mode Banner -->
+    <div class="notice-banner glass-panel" id="noticeBanner" hidden>
       <div class="notice-content">
         <span class="notice-tag" id="noticeTag">بيانات تجريبية</span>
         <span id="noticeText"></span>
@@ -67,8 +73,8 @@
       <span class="quota-pill" id="quotaPill" hidden></span>
     </div>
 
-    <!-- Track Record Summary Card (سجل المصداقية) -->
-    <section class="track-card" id="trackRecordSection" aria-label="سجل المصداقية">
+    <!-- Hero Stats & Track Record Glass Card -->
+    <section class="track-card glass-panel" id="trackRecordSection" aria-label="سجل المصداقية">
       <div class="track-main">
         <div class="track-info">
           <div class="track-title-row">
@@ -93,7 +99,7 @@
             <span class="metric-label">نسبة النجاح (+65%)</span>
             <strong class="metric-val metric-amber" id="trackRate65">—</strong>
           </div>
-          <button class="toggle-results-btn" id="toggleRecentResultsBtn" type="button" aria-expanded="false">
+          <button class="toggle-results-btn glass-btn" id="toggleRecentResultsBtn" type="button" aria-expanded="false">
             <span>آخر النتائج</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 9l6 6 6-6" />
@@ -110,17 +116,17 @@
     </section>
 
     <!-- Primary View Navigation Tabs -->
-    <nav class="main-tabs" aria-label="التنقل الرئيسي">
+    <nav class="main-tabs glass-panel" aria-label="التنقل الرئيسي">
       <button class="tab-btn active" data-view="matches" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="16" rx="2" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" />
           <path d="M12 4v16M3 12h18" />
         </svg>
         <span>مباريات اليوم</span>
         <span class="tab-count" id="matchesTabCount">0</span>
       </button>
       <button class="tab-btn" data-view="top-picks" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
         </svg>
         <span>أقوى الاحتمالات</span>
@@ -128,9 +134,9 @@
       </button>
     </nav>
 
-    <!-- VIEW 1: Today's Matches (مباريات اليوم) -->
+    <!-- VIEW 1: Today's Matches -->
     <section class="view-panel active" id="viewMatches">
-      <div class="controls-card">
+      <div class="controls-card glass-panel">
         <div class="controls-row">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -140,7 +146,7 @@
             <input
               type="search"
               id="searchInput"
-              placeholder="ابحث باسم الفريق (مثال: ليفربول، ريال مدريد، الهلال)..."
+              placeholder="ابحث بالفريق أو البطولة (مثال: أياكس، كلوب بروج، الأهلي، ريال مدريد)..."
               autocomplete="off"
             />
           </div>
@@ -160,9 +166,10 @@
         </div>
       </div>
 
+      <div class="matches-summary-line" id="matchesSummaryLine"></div>
       <div class="matches-grid" id="matchesGrid"></div>
 
-      <div class="empty-state" id="matchesEmpty" hidden>
+      <div class="empty-state glass-panel" id="matchesEmpty" hidden>
         <div class="empty-icon">⚽</div>
         <h3>لا توجد مباريات مطابقة للفلتر الحالي</h3>
         <p>جرّب تغيير البحث أو اختيار حالة أو بطولة أخرى.</p>
@@ -170,9 +177,9 @@
       </div>
     </section>
 
-    <!-- VIEW 2: Top Picks of the Day (أقوى الاحتمالات) -->
+    <!-- VIEW 2: Top Picks of the Day -->
     <section class="view-panel" id="viewTopPicks" hidden>
-      <div class="controls-card top-picks-controls">
+      <div class="controls-card glass-panel top-picks-controls">
         <div class="slider-section">
           <div class="slider-header">
             <label for="thresholdSlider">الحد الأدنى لنسبة الاحتمال</label>
@@ -214,7 +221,7 @@
       <div class="picks-summary-bar" id="picksSummaryBar"></div>
       <div class="picks-grid" id="topPicksGrid"></div>
 
-      <div class="empty-state" id="topPicksEmpty" hidden>
+      <div class="empty-state glass-panel" id="topPicksEmpty" hidden>
         <div class="empty-icon">🎯</div>
         <h3>لا توجد احتمالات أعلى من هذه النسبة حالياً</h3>
         <p>يمكنك خفض مؤشر النسبة قليلاً لعرض المزيد من الخيارات المتاحة.</p>
@@ -222,7 +229,7 @@
     </section>
 
     <!-- Error / File Protocol State -->
-    <section class="empty-state" id="loadErrorState" hidden>
+    <section class="empty-state glass-panel" id="loadErrorState" hidden>
       <div class="empty-icon">⚠️</div>
       <h3>تعذر تحميل ملف البيانات</h3>
       <p id="loadErrorText">تأكد من تشغيل الموقع عبر خادم محلي (مثل XAMPP أو <code>python -m http.server</code>) وعدم فتح الملف مباشرة بصيغة file://.</p>
@@ -235,11 +242,11 @@
     </p>
   </footer>
 
-  <!-- Match Detail Modal / Sheet -->
+  <!-- Match Detail Glass Modal / Sheet -->
   <div class="modal-backdrop" id="matchModalBackdrop" hidden>
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet glass-modal" role="dialog" aria-modal="true" aria-label="تفاصيل المباراة">
       <div class="modal-handle" aria-hidden="true"></div>
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="إغلاق">
+      <button class="modal-close glass-btn" id="closeModalBtn" type="button" aria-label="إغلاق">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
@@ -248,15 +255,15 @@
     </div>
   </div>
 
-  <!-- Favorites Slide-over Drawer (المفضلة) -->
+  <!-- Favorites Slide-over Glass Drawer -->
   <div class="drawer-backdrop" id="favDrawerBackdrop" hidden>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="المفضلة">
+    <aside class="drawer-panel glass-modal" role="dialog" aria-modal="true" aria-label="المفضلة">
       <div class="drawer-header">
         <div>
           <h2>المفضلة</h2>
           <p class="drawer-sub">محفوظة تلقائياً في متصفحك بدون تسجيل دخول</p>
         </div>
-        <button class="icon-btn" id="closeFavDrawerBtn" type="button" aria-label="إغلاق المفضلة">
+        <button class="icon-btn glass-btn" id="closeFavDrawerBtn" type="button" aria-label="إغلاق المفضلة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
@@ -276,30 +283,30 @@
     </aside>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-bottom-nav" aria-label="تنقل الجوال">
+  <!-- Floating Mobile Glass Dock -->
+  <nav class="mobile-bottom-nav glass-dock" aria-label="تنقل الجوال">
     <button class="mnav-btn active" data-view="matches" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
         <path d="M12 4v16M3 12h18" />
       </svg>
       <span>المباريات</span>
     </button>
     <button class="mnav-btn" data-view="top-picks" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
         <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
       </svg>
       <span>الأقوى</span>
     </button>
     <button class="mnav-btn" id="mobileFavBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
       </svg>
       <span>المفضلة</span>
     </button>
   </nav>
 
-  <!-- Subtle Toast Notification -->
+  <!-- Subtle Glass Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
