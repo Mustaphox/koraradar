@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-20",
-    "last_updated": "2026-12-20T10:02:52Z",
+    "last_updated": "2026-12-20T10:07:34Z",
     "timezone": "UTC",
     "mode": "heavy",
     "is_sample_data": false,
     "provider": "api-football",
-    "gemini_used": false,
-    "gemini_model": "gemini-3.8-flash",
-    "gemini_status": "no_matches",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات محلياً (تحليل Gemini غير مفعّل أو تعذر الوصول إليه).",
+    "gemini_used": true,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_status": "ok",
+    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة. (ملاحظة: استخدمت الخطة المجانية موسم 2024 لمتوسطات الأداء مع مواجهات H2H محدثة).",
     "quota": {
       "date": "2026-12-20",
       "daily_budget": 95,
-      "requests_used_today": 13,
-      "requests_used_last_run": 13,
+      "requests_used_today": 27,
+      "requests_used_last_run": 14,
       "api_remaining": 99
     }
   },
@@ -25,7 +25,7 @@
     "medium_65_total": 48,
     "medium_65_hits": 35,
     "hit_rate_65": 72.9,
-    "last_evaluated": "2026-12-20T10:02:52Z",
+    "last_evaluated": "2026-12-20T10:07:34Z",
     "recent_results": [
       {
         "match_id": "mock-1004",
@@ -81,5 +81,1356 @@
       "mock-1008:over_15"
     ]
   },
-  "matches": []
+  "matches": [
+    {
+      "id": "1557520",
+      "season": 2026,
+      "kickoff": "2026-12-20T14:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "priority": 4
+      },
+      "home": {
+        "id": 51,
+        "name": "Brighton",
+        "name_ar": "برايتون",
+        "logo": "https://media.api-sports.io/football/teams/51.png"
+      },
+      "away": {
+        "id": 57,
+        "name": "Ipswich",
+        "name_ar": "Ipswich",
+        "logo": "https://media.api-sports.io/football/teams/57.png"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 2.3,
+        "xg_away": 1.12,
+        "xg_total": 3.41,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.75,
+          "weighted_ga": 1.16,
+          "avg_gf": 2.6,
+          "avg_ga": 1.2,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 13,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "توتنهام",
+              "venue": "A",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-19",
+              "opponent": "ليفربول",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-10",
+              "opponent": "Wolves",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-04",
+              "opponent": "نيوكاسل",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "وست هام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "D",
+            "W",
+            "D",
+            "L"
+          ],
+          "weighted_gf": 1.98,
+          "weighted_ga": 1.89,
+          "avg_gf": 1.8,
+          "avg_ga": 2.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.8,
+          "points": 8,
+          "recent_matches": [
+            {
+              "date": "2025-05-19",
+              "opponent": "ليفربول",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-04",
+              "opponent": "نيوكاسل",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "وست هام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2025-04-12",
+              "opponent": "Leicester",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-02",
+              "opponent": "أستون فيلا",
+              "venue": "H",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "L",
+            "L",
+            "D",
+            "L"
+          ],
+          "weighted_gf": 0.6,
+          "weighted_ga": 2.2,
+          "avg_gf": 0.6,
+          "avg_ga": 2.2,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.4,
+          "points": 1,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "وست هام",
+              "venue": "H",
+              "gf": 1,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-18",
+              "opponent": "Leicester",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-10",
+              "opponent": "Brentford",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-03",
+              "opponent": "Everton",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "D",
+            "L",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 1.05,
+          "weighted_ga": 2.07,
+          "avg_gf": 1.2,
+          "avg_ga": 2.0,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2025-05-18",
+              "opponent": "Leicester",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-03",
+              "opponent": "Everton",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-13",
+              "opponent": "تشيلسي",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-02",
+              "opponent": "Bournemouth",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 1,
+          "draws": 3,
+          "away_wins": 1,
+          "avg_goals": 1.0,
+          "btts_rate": 20,
+          "over_15_rate": 40,
+          "age_warning": true,
+          "stale_count": 4,
+          "oldest_year": 2015,
+          "age_note_ar": "تنبيه: 4 من أصل 5 مواجهات مباشرة أقدم من سنتين (بعضها يعود إلى 2015).",
+          "matches": [
+            {
+              "date": "2025-01-16",
+              "home_name": "Ipswich",
+              "away_name": "برايتون",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2024-09-14",
+              "home_name": "برايتون",
+              "away_name": "Ipswich",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": true
+            },
+            {
+              "date": "2017-02-14",
+              "home_name": "برايتون",
+              "away_name": "Ipswich",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": true
+            },
+            {
+              "date": "2016-09-27",
+              "home_name": "Ipswich",
+              "away_name": "برايتون",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": true
+            },
+            {
+              "date": "2015-12-29",
+              "home_name": "برايتون",
+              "away_name": "Ipswich",
+              "home_goals": 0,
+              "away_goals": 1,
+              "is_old": true
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 573
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 573
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "معدلات الأهداف المتوقعة تدعم تجاوز هذا الحاجز بسهولة."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 83,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "الفوارق الفنية الحالية تجعل خسارة برايتون أمراً مستبعداً جداً."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 68,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القدرة الهجومية لبرايتون قد ترفع حصيلة الأهداف الإجمالية."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 65,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "سلسلة نتائج برايتون الإيجابية تعزز فرص تحقيق الفوز المباشر."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 58,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "ضعف هجوم إيبسويتش قد يحد من قدرتهم على التسجيل."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 54,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "النشاط الهجومي لبرايتون قد يدفع المباراة نحو عدد أهداف أكبر."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 42,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمالية خروج برايتون بشباك نظيفة تبدو منطقية."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 37,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "فرص إيبسويتش في الخروج بنتيجة إيجابية ضئيلة جداً."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 18,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المباراة تميل بوضوح نحو طرف واحد."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 16,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تراجع مستوى إيبسويتش يجعل فوزهم خارج الديار أمراً صعباً."
+        }
+      ],
+      "top_pick": {
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 86,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "معدلات الأهداف المتوقعة تدعم تجاوز هذا الحاجز بسهولة."
+      },
+      "ai_summary_ar": "يتمتع برايتون بأفضلية واضحة بفضل قوته الهجومية العالية وتراجع مستوى إيبسويتش بشكل حاد.",
+      "ai_validated": true
+    },
+    {
+      "id": "1557525",
+      "season": 2026,
+      "kickoff": "2026-12-20T14:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "priority": 4
+      },
+      "home": {
+        "id": 65,
+        "name": "Nottingham Forest",
+        "name_ar": "Nottingham Forest",
+        "logo": "https://media.api-sports.io/football/teams/65.png"
+      },
+      "away": {
+        "id": 45,
+        "name": "Everton",
+        "name_ar": "Everton",
+        "logo": "https://media.api-sports.io/football/teams/45.png"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.12,
+        "xg_away": 1.3,
+        "xg_total": 2.42,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "W",
+            "D",
+            "D",
+            "L"
+          ],
+          "weighted_gf": 1.04,
+          "weighted_ga": 1.33,
+          "avg_gf": 1.0,
+          "avg_ga": 1.4,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.6,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "تشيلسي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-18",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-11",
+              "opponent": "Leicester",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-05-05",
+              "opponent": "Crystal Palace",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2025-05-01",
+              "opponent": "Brentford",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 5,
+          "pills": [
+            "L",
+            "D",
+            "L",
+            "L",
+            "L"
+          ],
+          "weighted_gf": 0.47,
+          "weighted_ga": 1.6,
+          "avg_gf": 0.4,
+          "avg_ga": 1.6,
+          "over_15_rate": 0.6,
+          "btts_rate": 0.2,
+          "points": 1,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "تشيلسي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-11",
+              "opponent": "Leicester",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-05-01",
+              "opponent": "Brentford",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-27",
+              "opponent": "مانشستر سيتي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-12",
+              "opponent": "Everton",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 1.2,
+          "weighted_ga": 1.62,
+          "avg_gf": 1.2,
+          "avg_ga": 1.4,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.4,
+          "points": 7,
+          "recent_matches": [
+            {
+              "date": "2025-08-03",
+              "opponent": "مانشستر يونايتد",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-07-30",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-07-26",
+              "opponent": "Bournemouth",
+              "venue": "H",
+              "gf": 0,
+              "ga": 3,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-25",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-18",
+              "opponent": "Southampton",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "weighted_gf": 1.47,
+          "weighted_ga": 1.31,
+          "avg_gf": 1.4,
+          "avg_ga": 1.2,
+          "over_15_rate": 0.6,
+          "btts_rate": 0.6,
+          "points": 7,
+          "recent_matches": [
+            {
+              "date": "2025-08-03",
+              "opponent": "مانشستر يونايتد",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-07-30",
+              "opponent": "وست هام",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-05-25",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-10",
+              "opponent": "Fulham",
+              "venue": "A",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "تشيلسي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 1,
+          "draws": 0,
+          "away_wins": 4,
+          "avg_goals": 2.0,
+          "btts_rate": 0,
+          "over_15_rate": 80,
+          "age_warning": false,
+          "stale_count": 1,
+          "oldest_year": 2024,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2025-12-30",
+              "home_name": "Nottingham Forest",
+              "away_name": "Everton",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2025-12-06",
+              "home_name": "Everton",
+              "away_name": "Nottingham Forest",
+              "home_goals": 3,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2025-04-12",
+              "home_name": "Nottingham Forest",
+              "away_name": "Everton",
+              "home_goals": 0,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2024-12-29",
+              "home_name": "Everton",
+              "away_name": "Nottingham Forest",
+              "home_goals": 0,
+              "away_goals": 2,
+              "is_old": false
+            },
+            {
+              "date": "2024-04-21",
+              "home_name": "Everton",
+              "away_name": "Nottingham Forest",
+              "home_goals": 2,
+              "away_goals": 0,
+              "is_old": true
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 573
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 503
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 78,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "ضعف الفعالية الهجومية للطرفين يرجح مباراة قليلة الأهداف."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 72,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "من المرجح تسجيل هدفين على الأقل نظراً لطبيعة الدوري."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 68,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "إيفرتون يمتلك أفضلية طفيفة في الأداء الفردي والجماعي."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 58,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "صعوبة نوتينغهام في التسجيل تقلل من فرصهم في تجنب الخسارة."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 55,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "سجل المواجهات المباشرة يخلو من تبادل الأهداف غالباً."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 45,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "ضعف الخطوط الهجومية يجعل التسجيل من الطرفين غير مرجح."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 42,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تحسن نتائج إيفرتون الأخيرة يعطيهم أفضلية نسبية."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 41,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "طبيعة الفريقين الدفاعية تميل لنتائج منخفضة الأهداف."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 31,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "معاناة نوتينغهام في التسجيل تجعل فوزهم صعباً."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 27,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "التعادل نتيجة واردة في ظل تقارب المستويات الدفاعية."
+        }
+      ],
+      "top_pick": {
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 78,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "ضعف الفعالية الهجومية للطرفين يرجح مباراة قليلة الأهداف."
+      },
+      "ai_summary_ar": "مواجهة متكافئة دفاعياً مع أفضلية طفيفة لإيفرتون في ظل تذبذب أداء نوتينغهام فورست.",
+      "ai_validated": true
+    },
+    {
+      "id": "1557526",
+      "season": 2026,
+      "kickoff": "2026-12-20T14:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": 39,
+        "name": "Premier League",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "priority": 4
+      },
+      "home": {
+        "id": 746,
+        "name": "Sunderland",
+        "name_ar": "Sunderland",
+        "logo": "https://media.api-sports.io/football/teams/746.png"
+      },
+      "away": {
+        "id": 52,
+        "name": "Crystal Palace",
+        "name_ar": "Crystal Palace",
+        "logo": "https://media.api-sports.io/football/teams/52.png"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.18,
+        "xg_away": 1.21,
+        "xg_total": 2.39,
+        "home_form": {
+          "sample_size": 5,
+          "pills": [
+            "W",
+            "W",
+            "L",
+            "L",
+            "L"
+          ],
+          "weighted_gf": 1.02,
+          "weighted_ga": 1.16,
+          "avg_gf": 0.8,
+          "avg_ga": 1.2,
+          "over_15_rate": 0.6,
+          "btts_rate": 0.4,
+          "points": 6,
+          "recent_matches": [
+            {
+              "date": "2025-05-24",
+              "opponent": "Sheffield Utd",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-09",
+              "opponent": "Coventry",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-03",
+              "opponent": "QPR",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-26",
+              "opponent": "Oxford United",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-21",
+              "opponent": "Blackburn",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 4,
+          "pills": [
+            "L",
+            "L",
+            "L",
+            "W"
+          ],
+          "weighted_gf": 0.19,
+          "weighted_ga": 0.81,
+          "avg_gf": 0.25,
+          "avg_ga": 0.75,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 3,
+          "recent_matches": [
+            {
+              "date": "2025-05-03",
+              "opponent": "QPR",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-21",
+              "opponent": "Blackburn",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-12",
+              "opponent": "Swansea",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2025-03-29",
+              "opponent": "Millwall",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.87,
+          "weighted_ga": 0.87,
+          "avg_gf": 1.8,
+          "avg_ga": 0.8,
+          "over_15_rate": 0.8,
+          "btts_rate": 0.6,
+          "points": 11,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "ليفربول",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2025-05-20",
+              "opponent": "Wolves",
+              "venue": "H",
+              "gf": 4,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-17",
+              "opponent": "مانشستر سيتي",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-11",
+              "opponent": "توتنهام",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-05-05",
+              "opponent": "Nottingham Forest",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 5,
+          "pills": [
+            "D",
+            "W",
+            "D",
+            "L",
+            "L"
+          ],
+          "weighted_gf": 1.4,
+          "weighted_ga": 2.13,
+          "avg_gf": 1.4,
+          "avg_ga": 2.6,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.6,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2025-05-25",
+              "opponent": "ليفربول",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2025-05-11",
+              "opponent": "توتنهام",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2025-04-23",
+              "opponent": "أرسنال",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2025-04-16",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 0,
+              "ga": 5,
+              "result": "L"
+            },
+            {
+              "date": "2025-04-12",
+              "opponent": "مانشستر سيتي",
+              "venue": "A",
+              "gf": 2,
+              "ga": 5,
+              "result": "L"
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 2,
+          "draws": 1,
+          "away_wins": 2,
+          "avg_goals": 2.6,
+          "btts_rate": 40,
+          "over_15_rate": 60,
+          "age_warning": false,
+          "stale_count": 2,
+          "oldest_year": 2016,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-12-16",
+              "home_name": "Crystal Palace",
+              "away_name": "Sunderland",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2026-01-17",
+              "home_name": "Sunderland",
+              "away_name": "Crystal Palace",
+              "home_goals": 2,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-09-13",
+              "home_name": "Crystal Palace",
+              "away_name": "Sunderland",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2017-02-04",
+              "home_name": "Crystal Palace",
+              "away_name": "Sunderland",
+              "home_goals": 0,
+              "away_goals": 4,
+              "is_old": true
+            },
+            {
+              "date": "2016-09-24",
+              "home_name": "Sunderland",
+              "away_name": "Crystal Palace",
+              "home_goals": 2,
+              "away_goals": 3,
+              "is_old": true
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 574
+          },
+          "away": {
+            "alert": false,
+            "days_rest": 573
+          },
+          "any": false
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 78,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "التحفظ الدفاعي المتوقع يقلل من فرص تسجيل أهداف كثيرة."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 69,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "تجاوز هدفين يبدو سيناريو واقعياً للمباراة."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 66,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "سلسلة نتائج كريستال بالاس الإيجابية تمنحهم ثقة أكبر."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 62,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تراجع مستوى سندرلاند الأخير يقلل من فرصهم."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 52,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "احتمالية عدم تسجيل أحد الطرفين قائمة بقوة."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 48,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تقارب المستوى قد يؤدي لتبادل الأهداف."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 42,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الحذر التكتيكي قد يحد من عدد الأهداف."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 38,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الفوارق في الفورمة الحالية تصب لصالح الضيوف."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 34,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "سندرلاند يمر بفترة صعبة تؤثر على حظوظه."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 28,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تقارب الإحصائيات يجعل التعادل خياراً وارداً."
+        }
+      ],
+      "top_pick": {
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 78,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "التحفظ الدفاعي المتوقع يقلل من فرص تسجيل أهداف كثيرة."
+      },
+      "ai_summary_ar": "مباراة متقاربة جداً مع أفضلية طفيفة لكريستال بالاس بفضل استقرار مستواهم الأخير.",
+      "ai_validated": true
+    }
+  ]
 }

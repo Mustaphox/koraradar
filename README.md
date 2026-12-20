@@ -66,7 +66,7 @@ python scripts/update.py
 4. *(اختياري)* في تبويب **Variables** يمكنك تعديل:
    - `FOOTBALL_PROVIDER` (`api-football` أو `football-data`)
    - `MAX_HEAVY_MATCHES` (افتراضياً `12` مباراة يومياً لحماية الحصة)
-   - `GEMINI_MODEL` (افتراضياً `gemini-3.8-flash` — نموذج مجاني نشط يدعم `responseSchema`)
+   - `GEMINI_MODEL` (افتراضياً `gemini-3.5-flash-lite` — نموذج مجاني سريع جداً يدعم `responseSchema`)
    - `QUIET_HOURS_SKIP` (افتراضياً `true` لتخطي الاتصال ليلاً بين 02:00–07:59 UTC عند غياب مباريات مباشرة)
 5. انتقل إلى تبويب **Actions** وفعّل Workflow باسم **Update Football Probabilities Data**.
    - يمكنك الضغط على **Run workflow** للتشغيل اليدوي الفوري، وبعدها سيعمل تلقائياً كل ساعة.
@@ -123,7 +123,7 @@ Zero `pip install` needed — `scripts/update.py` uses only the Python 3.11+ sta
 2. Go to **Settings → Secrets and variables → Actions** and add repository secrets:
    - `FOOTBALL_API_KEY`
    - `GEMINI_API_KEY`
-   - *(Optional variable)* `GEMINI_MODEL` (defaults to `gemini-3.8-flash`; falls back safely to local Poisson probabilities on HTTP `404` or `429`).
+   - *(Optional variable)* `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`; falls back safely to local Poisson probabilities on HTTP `404` or `429`).
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
 4. Under **Settings → Pages → Build and deployment**, set **Source** to **`GitHub Actions`**.
    - `.github/workflows/pages.yml` automatically stages `public/` + `data/today_matches.json` into `_site/` (`./data/today_matches.json`) and deploys to `https://<username>.github.io/<repo>/` on every push to `main` and after every hourly `update.yml` run.

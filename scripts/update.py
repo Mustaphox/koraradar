@@ -29,7 +29,9 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -44,7 +46,9 @@ DATA_DIR = ROOT_DIR / "data"
 OUTPUT_FILE = DATA_DIR / "today_matches.json"
 ENV_FILE = ROOT_DIR / ".env"
 
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"  # Current active free-tier model supporting responseSchema
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # Fast (3.8s) active free-tier model supporting responseSchema
+GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite"  # Backup model when primary hits transient 503/429
+API_FOOTBALL_MIN_INTERVAL = 6.5  # Free plan limit is 10 req/min; 6.5s spacing keeps runs at ~9 req/min
 RECENCY_WEIGHTS = [1.5, 1.3, 1.1, 0.9, 0.7]  # Most recent -> oldest
 MAX_GOALS_MATRIX = 7  # 0..6 goals inclusive for Poisson score grid
 QUIET_HOURS_UTC = set(range(2, 8))  # 02:00..07:59 UTC
@@ -53,7 +57,39 @@ CONGESTION_DAYS = 3  # < 3 days since last match triggers alert
 MAX_RECENT_EVALUATIONS = 20
 MAX_EVALUATED_IDS = 150
 
-# Major league priority (lower number = higher priority when capping daily calls)
+# Exact API-Football league IDs -> (priority, Arabic name)
+# Matching by ID prevents minor leagues (e.g. Kenya/Hong-Kong "Premier League")
+# from outranking top European/Arab leagues.
+LEAGUE_PRIORITY_BY_ID: Dict[int, Tuple[int, str]] = {
+    2: (1, "دوري أبطال أوروبا"),
+    3: (2, "الدوري الأوروبي"),
+    848: (3, "دوري المؤتمر الأوروبي"),
+    39: (4, "الدوري الإنجليزي الممتاز"),
+    140: (5, "الدوري الإسباني"),
+    135: (6, "الدوري الإيطالي"),
+    78: (7, "الدوري الألماني"),
+    61: (8, "الدوري الفرنسي"),
+    307: (9, "دوري روشن السعودي"),
+    233: (10, "الدوري المصري الممتاز"),
+    200: (11, "البطولة المغربية"),
+    12: (12, "دوري أبطال أفريقيا"),
+    20: (13, "كأس الكونفيدرالية الأفريقية"),
+    17: (14, "دوري أبطال آسيا للنخبة"),
+    88: (15, "الدوري الهولندي"),
+    94: (16, "الدوري البرتغالي"),
+    203: (17, "الدوري التركي"),
+    45: (18, "كأس الاتحاد الإنجليزي"),
+    143: (19, "كأس ملك إسبانيا"),
+    137: (20, "كأس إيطاليا"),
+    40: (21, "دوري البطولة الإنجليزية"),
+    141: (22, "دوري الدرجة الثانية الإسباني"),
+    136: (23, "دوري الدرجة الثانية الإيطالي"),
+    79: (24, "دوري الدرجة الثانية الألماني"),
+    186: (25, "الدوري الجزائري"),
+    202: (26, "الدوري التونسي"),
+}
+
+# Exact fallback map (used when provider is football-data.org or league ID missing)
 LEAGUE_PRIORITY: Dict[str, Tuple[int, str]] = {
     "UEFA Champions League": (1, "دوري أبطال أوروبا"),
     "UEFA Europa League": (2, "الدوري الأوروبي"),
@@ -64,18 +100,32 @@ LEAGUE_PRIORITY: Dict[str, Tuple[int, str]] = {
     "Serie A": (6, "الدوري الإيطالي"),
     "Bundesliga": (7, "الدوري الألماني"),
     "Ligue 1": (8, "الدوري الفرنسي"),
-    "Pro League": (9, "دوري روشن السعودي"),
     "Saudi Pro League": (9, "دوري روشن السعودي"),
     "Egyptian Premier League": (10, "الدوري المصري الممتاز"),
-    "Premier League Egypt": (10, "الدوري المصري الممتاز"),
     "Botola Pro": (11, "البطولة المغربية"),
-    "Eredivisie": (12, "الدوري الهولندي"),
-    "Primeira Liga": (13, "الدوري البرتغالي"),
-    "FA Cup": (14, "كأس الاتحاد الإنجليزي"),
-    "Copa del Rey": (15, "كأس ملك إسبانيا"),
-    "Coppa Italia": (16, "كأس إيطاليا"),
+    "CAF Champions League": (12, "دوري أبطال أفريقيا"),
+    "Eredivisie": (15, "الدوري الهولندي"),
+    "Primeira Liga": (16, "الدوري البرتغالي"),
     "Super Lig": (17, "الدوري التركي"),
-    "Champions League": (1, "دوري أبطال أوروبا"),
+    "FA Cup": (18, "كأس الاتحاد الإنجليزي"),
+    "Copa del Rey": (19, "كأس ملك إسبانيا"),
+    "Coppa Italia": (20, "كأس إيطاليا"),
+}
+
+MAJOR_LEAGUE_COUNTRIES: Dict[str, set[str]] = {
+    "Premier League": {"England"},
+    "La Liga": {"Spain"},
+    "Primera Division": {"Spain"},
+    "Serie A": {"Italy"},
+    "Bundesliga": {"Germany"},
+    "Ligue 1": {"France"},
+    "Saudi Pro League": {"Saudi-Arabia", "Saudi Arabia"},
+    "Pro League": {"Saudi-Arabia", "Saudi Arabia"},
+    "Egyptian Premier League": {"Egypt"},
+    "Botola Pro": {"Morocco"},
+    "Eredivisie": {"Netherlands"},
+    "Primeira Liga": {"Portugal"},
+    "Super Lig": {"Turkey"},
 }
 
 # Friendly Arabic display names for popular clubs (fallback: original API name)
@@ -258,14 +308,16 @@ def translate_team(name: str) -> str:
     return TEAM_NAME_AR.get(name, name)
 
 
-def translate_league(name: str) -> Tuple[int, str]:
+def translate_league(name: str, country: str = "", league_id: Optional[int] = None) -> Tuple[int, str]:
+    if league_id is not None and league_id in LEAGUE_PRIORITY_BY_ID:
+        return LEAGUE_PRIORITY_BY_ID[league_id]
     if name in LEAGUE_PRIORITY:
-        return LEAGUE_PRIORITY[name]
-    lower = name.lower()
-    for key, val in LEAGUE_PRIORITY.items():
-        if key.lower() in lower:
-            return val
-    return (50, name)
+        allowed_countries = MAJOR_LEAGUE_COUNTRIES.get(name)
+        if not allowed_countries or not country or country in allowed_countries:
+            return LEAGUE_PRIORITY[name]
+    if name == "Pro League" and country in MAJOR_LEAGUE_COUNTRIES["Pro League"]:
+        return (9, "دوري روشن السعودي")
+    return (50, f"{name} ({country})" if country and country != "World" and name in MAJOR_LEAGUE_COUNTRIES else name)
 
 
 def clamp(value: float, low: float, high: float) -> float:
@@ -361,11 +413,17 @@ class BaseFootballProvider:
     def __init__(self, api_key: str, quota: QuotaTracker) -> None:
         self.api_key = api_key
         self.quota = quota
+        self.fallback_season_used: Optional[int] = None
 
     def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
         raise NotImplementedError
 
-    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
+    def fetch_team_recent_matches(
+        self,
+        team_id: int,
+        limit: int = 10,
+        season: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
         raise NotImplementedError
 
     def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
@@ -378,7 +436,20 @@ class ApiFootballProvider(BaseFootballProvider):
     name = "api-football"
     BASE_URL = "https://v3.football.api-sports.io"
 
-    def _get(self, endpoint: str, params: Dict[str, Any]) -> Dict[str, Any]:
+    def __init__(self, api_key: str, quota: QuotaTracker) -> None:
+        super().__init__(api_key, quota)
+        self._free_tier_season: Optional[int] = None
+        self._last_request_ts: float = 0.0
+
+    def _throttle(self) -> None:
+        """Respect API-Football Free tier limit (10 requests/minute)."""
+        if self._last_request_ts > 0:
+            elapsed = time.monotonic() - self._last_request_ts
+            wait_s = API_FOOTBALL_MIN_INTERVAL - elapsed
+            if wait_s > 0:
+                time.sleep(wait_s)
+
+    def _get(self, endpoint: str, params: Dict[str, Any], allow_errors: bool = False) -> Dict[str, Any]:
         if not self.quota.can_spend(1):
             raise RuntimeError(f"Daily quota budget reached ({self.quota.used_today}/{self.quota.daily_budget}).")
         qs = urllib.parse.urlencode(params)
@@ -387,17 +458,45 @@ class ApiFootballProvider(BaseFootballProvider):
             "x-apisports-key": self.api_key,
             "Accept": "application/json",
         }
-        body, resp_headers = http_get_json(url, headers)
-        rem_raw = resp_headers.get("x-ratelimit-requests-remaining")
-        rem = int(rem_raw) if rem_raw and rem_raw.isdigit() else None
-        self.quota.record(1, api_remaining=rem)
-        if body.get("errors"):
+        body: Dict[str, Any] = {}
+        for attempt in range(2):
+            self._throttle()
+            try:
+                body, resp_headers = http_get_json(url, headers)
+            except urllib.error.HTTPError as exc:
+                self._last_request_ts = time.monotonic()
+                if exc.code == 429 and attempt == 0:
+                    print("[warn] API-Football HTTP 429 (rate limit/min). Sleeping 62s before 1 retry...", file=sys.stderr)
+                    time.sleep(62)
+                    continue
+                raise
+            self._last_request_ts = time.monotonic()
+            rem_raw = resp_headers.get("x-ratelimit-requests-remaining")
+            rem = int(rem_raw) if rem_raw and rem_raw.isdigit() else None
+            self.quota.record(1, api_remaining=rem)
+            errs = body.get("errors")
+            if isinstance(errs, dict) and errs.get("rateLimit") and attempt == 0:
+                print("[warn] API-Football rateLimit error. Sleeping 62s before 1 retry...", file=sys.stderr)
+                time.sleep(62)
+                continue
+            break
+
+        if not allow_errors and body.get("errors"):
             errs = body["errors"]
             if isinstance(errs, dict) and errs:
                 raise RuntimeError(f"API-Football error: {errs}")
             if isinstance(errs, list) and errs:
                 raise RuntimeError(f"API-Football error: {errs}")
         return body
+
+    @staticmethod
+    def _parse_allowed_season(plan_msg: str) -> Optional[int]:
+        """Extract max allowed season year from messages like 'try from 2022 to 2024.'"""
+        m = re.search(r"to\s+(20\d{2})", plan_msg or "")
+        if m:
+            return int(m.group(1))
+        years = re.findall(r"(20\d{2})", plan_msg or "")
+        return int(years[-1]) if years else None
 
     @staticmethod
     def _normalize_status(short: str) -> str:
@@ -418,22 +517,25 @@ class ApiFootballProvider(BaseFootballProvider):
         status = fixture.get("status", {})
         short = status.get("short", "NS")
         league_name = league.get("name", "Football League")
-        priority, league_ar = translate_league(league_name)
+        league_country = league.get("country", "")
+        league_id = league.get("id")
+        priority, league_ar = translate_league(league_name, league_country, league_id)
         home_raw = teams.get("home", {}).get("name", "Home")
         away_raw = teams.get("away", {}).get("name", "Away")
 
         return {
             "id": str(fixture.get("id")),
             "fixture_id_num": int(fixture.get("id") or 0),
+            "season": league.get("season"),
             "kickoff": normalize_utc_iso(fixture.get("date")),
             "status": self._normalize_status(short),
             "status_short": short,
             "minute": status.get("elapsed"),
             "league": {
-                "id": league.get("id"),
+                "id": league_id,
                 "name": league_name,
                 "name_ar": league_ar,
-                "country": league.get("country", ""),
+                "country": league_country,
                 "logo": league.get("logo") or "",
                 "priority": priority,
             },
@@ -460,26 +562,54 @@ class ApiFootballProvider(BaseFootballProvider):
         raw = body.get("response", [])
         return [self._normalize_fixture(x) for x in raw if x.get("fixture", {}).get("id")]
 
-    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
-        body = self._get("fixtures", {"team": team_id, "last": limit, "status": "FT", "timezone": "UTC"})
+    def _parse_finished_matches(self, body: Dict[str, Any], limit: int) -> List[Dict[str, Any]]:
         matches = []
         for item in body.get("response", []):
             norm = self._normalize_fixture(item)
-            if norm["score"]["home"] is not None and norm["score"]["away"] is not None:
+            if norm["status"] == "finished" and norm["score"]["home"] is not None and norm["score"]["away"] is not None:
                 matches.append(norm)
         # Most recent first
         matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
-        return matches
+        return matches[:limit]
+
+    def fetch_team_recent_matches(
+        self,
+        team_id: int,
+        limit: int = 10,
+        season: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        # NOTE: API-Football Free plans reject the `last=` parameter and current seasons (>2024).
+        # Query by `season` without `last=`, and cache any free-tier max season automatically.
+        target_season = self._free_tier_season or season or utc_now().year
+        body = self._get(
+            "fixtures",
+            {"team": team_id, "season": target_season, "status": "FT", "timezone": "UTC"},
+            allow_errors=True,
+        )
+        errs = body.get("errors")
+        if isinstance(errs, dict) and errs:
+            plan_msg = str(errs.get("plan", ""))
+            fallback_yr = self._parse_allowed_season(plan_msg)
+            if fallback_yr and fallback_yr != target_season and self.quota.can_spend(1):
+                print(
+                    f"[info] API-Football Free plan season limit detected; switching form history to season={fallback_yr}."
+                )
+                self._free_tier_season = fallback_yr
+                self.fallback_season_used = fallback_yr
+                body = self._get(
+                    "fixtures",
+                    {"team": team_id, "season": fallback_yr, "status": "FT", "timezone": "UTC"},
+                    allow_errors=True,
+                )
+                errs = body.get("errors")
+            if isinstance(errs, dict) and errs:
+                raise RuntimeError(f"API-Football error: {errs}")
+        return self._parse_finished_matches(body, limit)
 
     def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
-        body = self._get("fixtures/headtohead", {"h2h": f"{home_id}-{away_id}", "last": limit, "timezone": "UTC"})
-        matches = []
-        for item in body.get("response", []):
-            norm = self._normalize_fixture(item)
-            if norm["score"]["home"] is not None and norm["score"]["away"] is not None:
-                matches.append(norm)
-        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
-        return matches[:limit]
+        # NOTE: Omit `last=` because API-Football Free plans block it; slice locally after sorting.
+        body = self._get("fixtures/headtohead", {"h2h": f"{home_id}-{away_id}", "timezone": "UTC"})
+        return self._parse_finished_matches(body, limit)
 
 
 class FootballDataOrgProvider(BaseFootballProvider):
@@ -520,7 +650,8 @@ class FootballDataOrgProvider(BaseFootballProvider):
         away = m.get("awayTeam", {})
         score_ft = (m.get("score") or {}).get("fullTime") or {}
         comp_name = comp.get("name", "Football League")
-        priority, league_ar = translate_league(comp_name)
+        comp_country = (m.get("area") or {}).get("name", "")
+        priority, league_ar = translate_league(comp_name, comp_country, None)
         home_raw = home.get("shortName") or home.get("name", "Home")
         away_raw = away.get("shortName") or away.get("name", "Away")
         st = m.get("status", "TIMED")
@@ -562,7 +693,12 @@ class FootballDataOrgProvider(BaseFootballProvider):
         body = self._get("matches", {"dateFrom": date_str, "dateTo": date_str})
         return [self._normalize_match(m) for m in body.get("matches", []) if m.get("id")]
 
-    def fetch_team_recent_matches(self, team_id: int, limit: int = 10) -> List[Dict[str, Any]]:
+    def fetch_team_recent_matches(
+        self,
+        team_id: int,
+        limit: int = 10,
+        season: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
         body = self._get(f"teams/{team_id}/matches", {"status": "FINISHED", "limit": limit})
         matches = [self._normalize_match(m) for m in body.get("matches", [])]
         matches = [m for m in matches if m["score"]["home"] is not None and m["score"]["away"] is not None]
@@ -1113,7 +1249,6 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
         "required": ["matches"],
     }
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -1123,52 +1258,74 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
         },
     }
 
-    try:
-        resp = http_post_json(url, payload, headers={"Content-Type": "application/json"}, timeout=120)
-        text = (
-            resp.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "")
-        )
-        if not text:
-            raise ValueError("Empty text response from Gemini API.")
-        parsed = json.loads(text)
-    except urllib.error.HTTPError as exc:
-        err_detail = ""
-        try:
-            raw_err = exc.read().decode("utf-8", errors="replace")
-            err_json = json.loads(raw_err)
-            err_detail = err_json.get("error", {}).get("message", raw_err[:240])
-        except Exception:
-            err_detail = str(exc.reason)
+    models_to_try = [model]
+    if GEMINI_FALLBACK_MODEL not in models_to_try:
+        models_to_try.append(GEMINI_FALLBACK_MODEL)
 
-        if exc.code == 404:
+    parsed: Optional[Dict[str, Any]] = None
+    last_status = "error"
+    used_model = model
+
+    for candidate in models_to_try:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{urllib.parse.quote(candidate)}:generateContent?key={urllib.parse.quote(api_key)}"
+        )
+        try:
+            resp = http_post_json(url, payload, headers={"Content-Type": "application/json"}, timeout=120)
+            text = (
+                resp.get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+            )
+            if not text:
+                raise ValueError("Empty text response from Gemini API.")
+            parsed = json.loads(text)
+            used_model = candidate
+            break
+        except urllib.error.HTTPError as exc:
+            err_detail = ""
+            try:
+                raw_err = exc.read().decode("utf-8", errors="replace")
+                err_json = json.loads(raw_err)
+                err_detail = err_json.get("error", {}).get("message", raw_err[:240])
+            except Exception:
+                err_detail = str(exc.reason)
+
+            if exc.code == 404:
+                print(
+                    f"[warn] Gemini model '{candidate}' not found (HTTP 404): {err_detail}. "
+                    f"Update GEMINI_MODEL (default: {DEFAULT_GEMINI_MODEL}).",
+                    file=sys.stderr,
+                )
+                last_status = "model_not_found_404"
+            elif exc.code == 429:
+                print(
+                    f"[warn] Gemini rate limit / quota exceeded (HTTP 429) for model '{candidate}': {err_detail}.",
+                    file=sys.stderr,
+                )
+                last_status = "rate_limited_429"
+            else:
+                print(
+                    f"[warn] Gemini API HTTP {exc.code} for model '{candidate}': {err_detail}.",
+                    file=sys.stderr,
+                )
+                last_status = f"http_{exc.code}"
+            if exc.code in {404, 429, 503} and candidate != models_to_try[-1]:
+                print(f"[info] Retrying Gemini batch with fallback model '{models_to_try[-1]}'...", file=sys.stderr)
+                continue
+            print("[warn] Saving local Poisson probabilities instead.", file=sys.stderr)
+            return False, last_status
+        except Exception as exc:
             print(
-                f"[warn] Gemini model '{model}' not found (HTTP 404): {err_detail}. "
-                f"Update GEMINI_MODEL (default: {DEFAULT_GEMINI_MODEL}). Saving local Poisson probabilities instead.",
+                f"[warn] Gemini batch enhancement skipped ({exc}). Using local Arabic reasoning.",
                 file=sys.stderr,
             )
-            return False, "model_not_found_404"
-        if exc.code == 429:
-            print(
-                f"[warn] Gemini rate limit / quota exceeded (HTTP 429) for model '{model}': {err_detail}. "
-                f"Saving local Poisson probabilities instead.",
-                file=sys.stderr,
-            )
-            return False, "rate_limited_429"
-        print(
-            f"[warn] Gemini API HTTP {exc.code} for model '{model}': {err_detail}. "
-            f"Saving local Poisson probabilities instead.",
-            file=sys.stderr,
-        )
-        return False, f"http_{exc.code}"
-    except Exception as exc:
-        print(
-            f"[warn] Gemini batch enhancement skipped ({exc}). Using local Arabic reasoning.",
-            file=sys.stderr,
-        )
-        return False, "error"
+            return False, "error"
+
+    if parsed is None:
+        return False, last_status
 
     by_id = {str(item.get("match_id")): item for item in parsed.get("matches", [])}
     applied = 0
@@ -1196,7 +1353,7 @@ def enhance_with_gemini(matches: List[Dict[str, Any]], api_key: str, model: str)
         m["ai_validated"] = True
         applied += 1
 
-    print(f"[info] Gemini ({model}) validated and enriched {applied}/{len(matches)} matches in 1 batched request.")
+    print(f"[info] Gemini ({used_model}) validated and enriched {applied}/{len(matches)} matches in 1 batched request.")
     return (applied > 0), ("ok" if applied > 0 else "empty_match_set")
 
 
@@ -2065,7 +2222,7 @@ def run_heavy_mode(
 
     processed_matches: List[Dict[str, Any]] = []
     for fx in selected:
-        # Each match needs 3 API calls (home last 10, away last 10, H2H)
+        # Each match needs 3 API calls (home recent, away recent, H2H), +1 once if free-tier season fallback triggers
         if not provider.quota.can_spend(3):
             print(
                 f"[warn] Stopping heavy loop early at {len(processed_matches)} matches to protect daily quota "
@@ -2073,13 +2230,19 @@ def run_heavy_mode(
             )
             break
         try:
-            home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10)
-            away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10)
+            fx_season = fx.get("season")
+            home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
+            away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
             model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw)
             processed_matches.append(model_match)
         except Exception as exc:
             print(f"[warn] Failed to enrich match {fx['id']} ({fx['home']['name']} vs {fx['away']['name']}): {exc}", file=sys.stderr)
+
+    if selected and not processed_matches:
+        raise RuntimeError(
+            f"All {len(selected)} selected fixtures failed during enrichment — refusing to overwrite with empty matches list."
+        )
 
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
@@ -2087,14 +2250,21 @@ def run_heavy_mode(
     # Single batched Gemini call for ALL matches
     gemini_used, gemini_status = enhance_with_gemini(processed_matches, gemini_key, gemini_model)
 
+    free_tier_note = (
+        f" (ملاحظة: استخدمت الخطة المجانية موسم {provider.fallback_season_used} لمتوسطات الأداء مع مواجهات H2H محدثة)."
+        if provider.fallback_season_used
+        else ""
+    )
     if gemini_used:
-        note_ar = "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة."
+        note_ar = f"تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.{free_tier_note}"
     elif gemini_status == "model_not_found_404":
-        note_ar = f"تم حفظ الاحتمالات الإحصائية محلياً (نموذج Gemini '{gemini_model}' غير متاح - HTTP 404)."
+        note_ar = f"تم حفظ الاحتمالات الإحصائية محلياً (نموذج Gemini '{gemini_model}' غير متاح - HTTP 404).{free_tier_note}"
     elif gemini_status == "rate_limited_429":
-        note_ar = "تم حفظ الاحتمالات الإحصائية محلياً (تم تجاوز حد طلبات Gemini مؤقتاً - HTTP 429)."
+        note_ar = f"تم حفظ الاحتمالات الإحصائية محلياً (تم تجاوز حد طلبات Gemini مؤقتاً - HTTP 429).{free_tier_note}"
+    elif gemini_status == "http_503":
+        note_ar = f"تم حفظ الاحتمالات الإحصائية محلياً (خادم Gemini مزدحم مؤقتاً - HTTP 503).{free_tier_note}"
     else:
-        note_ar = "تم تحديث الإحصاءات والاحتمالات محلياً (تحليل Gemini غير مفعّل أو تعذر الوصول إليه)."
+        note_ar = f"تم تحديث الإحصاءات والاحتمالات محلياً (تحليل Gemini غير مفعّل أو تعذر الوصول إليه).{free_tier_note}"
 
     track_record = update_track_record(prev_data, processed_matches, now_iso)
     return {

@@ -29,7 +29,7 @@ concurrency:
 jobs:
   update-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
       data_changed: ${{ steps.commit.outputs.data_changed }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
@@ -48,7 +48,7 @@ jobs:
           FOOTBALL_PROVIDER: ${{ vars.FOOTBALL_PROVIDER || 'api-football' }}
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_HEAVY_MATCHES: ${{ vars.MAX_HEAVY_MATCHES || '12' }}
           DAILY_REQUEST_BUDGET: ${{ vars.DAILY_REQUEST_BUDGET || '95' }}
           QUIET_HOURS_SKIP: ${{ vars.QUIET_HOURS_SKIP || 'true' }}
