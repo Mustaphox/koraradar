@@ -541,9 +541,10 @@
     const cPill = $("couponsTrackPill");
     if (cTot > 0) {
       cPill.hidden = false;
-      cPill.textContent = `سجل الكوبونات: ${cHits}/${cTot} (${Number(tr.coupons_hit_rate || 0).toFixed(0)}%)`;
+      cPill.textContent = `سجل الكوبونات: ${cHits}/${cTot} (${Number(tr.coupons_hit_rate || 0).toFixed(0)}%) ←`;
     } else {
-      cPill.hidden = true;
+      cPill.hidden = false;
+      cPill.textContent = "سجل نجاح الكوبونات ←";
     }
 
     if (!coupons.length) {
@@ -556,6 +557,9 @@
     $("couponsGrid").innerHTML = coupons.map((c) => {
       const saved = isFavCoupon(c);
       const countLbl = c.match_count === 3 ? "3 مباريات" : `${c.match_count} مباريات`;
+      const doneLegs = (c.picks || []).filter((p) => p.hit !== null && p.hit !== undefined);
+      const wonLegs = doneLegs.filter((p) => p.hit === true).length;
+      const legProgress = doneLegs.length > 0 ? ` · تحقق ${wonLegs}/${c.match_count}` : "";
       const stTxt = c.status === "won" ? "ناجح" : c.status === "lost" ? "لم يتحقق" : c.status === "live" ? "جارٍ الآن" : "قيد الانتظار";
       const stCls = c.status === "won" ? "prob-high" : c.status === "lost" ? "prob-danger" : c.status === "live" ? "prob-med" : "prob-low";
 
@@ -568,7 +572,7 @@
                 <span class="coupon-type-badge ${esc(c.id)}">${esc(c.badge_ar)}</span>
               </div>
               <div class="coupon-meta-badges">
-                <span>${esc(countLbl)}</span>
+                <span>${esc(countLbl)}${esc(legProgress)}</span>
                 <span>·</span>
                 <span class="conf-tag conf-${esc(c.confidence)}">${esc(c.confidence_ar)}</span>
                 ${c.ai_validated ? `<span>· مُراجَع بـ Gemini</span>` : ""}
@@ -687,6 +691,59 @@
     $("recentResultsStrip").innerHTML = list.length
       ? list.map((it) => `<div class="result-item"><div><strong>${esc(it.match_label)}</strong><small>${esc(it.pick_ar)} (${it.probability}%) · ${esc(it.date || "")}</small></div><span class="res-dot ${it.hit ? "hit" : "miss"}">${it.hit ? "✓" : "✗"}</span></div>`).join("")
       : `<div class="track-desc">لا توجد نتائج مقيّمة بعد.</div>`;
+
+    // Dedicated Coupon Success Record
+    const cTot = +tr.coupons_total || 0, cHits = +tr.coupons_hits || 0, cRate = +tr.coupons_hit_rate || 0;
+    $("couponRecordTotalChip").textContent = `${cTot} كوبون مقيّم`;
+    $("couponRecordRate").textContent = cTot ? `${cRate.toFixed(1)}%` : "—";
+    $("couponRecordSummary").textContent = cTot
+      ? `نجح ${cHits} من أصل ${cTot} كوبون مكتمل (يشترط تحقق جميع مباريات الكوبون).`
+      : "سيُحفظ كل كوبون وتُحسب نسبة نجاحه تلقائياً بمجرد انتهاء جميع مبارياته اليومية.";
+    $("couponRecordFill").style.width = `${Math.min(100, cRate)}%`;
+
+    const byType = tr.coupons_by_type || {};
+    const typeDefs = [
+      { id: "safe", title: "الكوبون الآمن", badge: "آمن" },
+      { id: "goals", title: "كوبون الأهداف", badge: "أهداف" },
+      { id: "balanced", title: "الكوبون المتوازن", badge: "متوازن" },
+    ];
+    $("couponTypesBreakdown").innerHTML = typeDefs.map((td) => {
+      const b = byType[td.id] || { total: 0, hits: 0, hit_rate: 0 };
+      const tot = +b.total || 0, hits = +b.hits || 0, rate = +b.hit_rate || 0;
+      return `
+        <div class="ctype-box">
+          <div class="ctype-head"><span>${td.title}</span><span class="coupon-type-badge ${td.id}">${td.badge}</span></div>
+          <div class="ctype-stats"><strong>${tot ? `${rate.toFixed(0)}%` : "—"}</strong><small>${hits}/${tot} ناجح</small></div>
+          <div class="meter-track"><div class="meter-fill ${td.id === "safe" ? "emerald" : td.id === "balanced" ? "amber" : "low"}" style="width:${tot ? Math.min(100, rate) : 0}%"></div></div>
+        </div>`;
+    }).join("");
+
+    const cHist = Array.isArray(tr.recent_coupons) ? tr.recent_coupons : [];
+    $("couponHistoryList").innerHTML = cHist.length
+      ? cHist.map((ch) => `
+          <div class="chist-card">
+            <div class="chist-head">
+              <div>
+                <div class="chist-title">
+                  <span>${esc(ch.title_ar)}</span>
+                  <span class="coupon-type-badge ${esc(ch.id)}">${esc(ch.badge_ar)}</span>
+                </div>
+                <div class="chist-meta">${esc(ch.date)} · تحقق ${ch.hits_count}/${ch.match_count} · مجمّعة ${Number(ch.combined_probability).toFixed(1)}%</div>
+              </div>
+              <span class="conf-tag ${ch.won ? "prob-high" : "prob-danger"}">${ch.won ? "ناجح ✓" : "لم يتحقق ✗"}</span>
+            </div>
+            <div class="chist-legs">
+              ${(ch.picks || []).map((lg) => `
+                <div class="chist-leg">
+                  <span class="chist-leg-main">${esc(lg.match_label)} ${lg.score ? `(${esc(lg.score)})` : ""} · ${esc(lg.market_short_ar)}</span>
+                  <span class="chist-leg-end">
+                    <span>${lg.probability}%</span>
+                    <span class="coupon-hit-mark ${lg.hit ? "hit" : "miss"}" style="width:17px;height:17px;font-size:.62rem">${lg.hit ? "✓" : "✗"}</span>
+                  </span>
+                </div>`).join("")}
+            </div>
+          </div>`).join("")
+      : `<div class="track-desc">لم يُكتمل أي كوبون يومي بعد — ستظهر البطاقات المؤرشفة هنا فور انتهاء مباريات الكوبون.</div>`;
   }
 
   function renderFavorites() {
@@ -855,6 +912,7 @@
     $("themeToggleBtn").addEventListener("click", flipTheme);
     $("sideThemeBtn").addEventListener("click", flipTheme);
     $("topbarFavBtn").addEventListener("click", () => switchView("favorites"));
+    $("couponsTrackPill").addEventListener("click", () => switchView("track"));
 
     $("globalSearchInput").addEventListener("input", (e) => onSearchInput(e.target.value));
     $("mobileSearchInput").addEventListener("input", (e) => onSearchInput(e.target.value));

@@ -1563,6 +1563,84 @@ a { color: inherit; text-decoration: none; }
 .coupon-action-btn svg { width: 15px; height: 15px; }
 .coupon-action-btn.saved svg { fill: currentColor; }
 
+.coupon-action-btn svg { width: 15px; height: 15px; }
+.coupon-action-btn.saved svg { fill: currentColor; }
+
+/* Coupon Track Record & Per-Type Breakdown */
+.meta-strip-pill { cursor: pointer; }
+.meta-strip-pill:hover { border-color: var(--emerald-line); color: var(--emerald); }
+
+.coupon-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .coupon-types-grid { grid-template-columns: 1fr; }
+}
+.ctype-box {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ctype-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.ctype-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.ctype-stats strong { font-size: 1.18rem; font-weight: 800; }
+.ctype-stats small { font-size: 0.7rem; color: var(--ink-3); }
+
+.coupon-history-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 780px) {
+  .coupon-history-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.chist-card {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.chist-title { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; }
+.chist-meta { font-size: 0.7rem; color: var(--ink-3); }
+.chist-legs { display: flex; flex-direction: column; gap: 4px; }
+.chist-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.73rem;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.chist-leg-main { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chist-leg-end { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
 .toast {
   position: fixed;
   bottom: 22px;

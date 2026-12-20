@@ -79,7 +79,29 @@
     "evaluated_ids": [
       "mock-1004:over_15",
       "mock-1008:over_15"
-    ]
+    ],
+    "coupons_total": 0,
+    "coupons_hits": 0,
+    "coupons_hit_rate": 0.0,
+    "coupons_by_type": {
+      "safe": {
+        "total": 0,
+        "hits": 0,
+        "hit_rate": 0.0
+      },
+      "goals": {
+        "total": 0,
+        "hits": 0,
+        "hit_rate": 0.0
+      },
+      "balanced": {
+        "total": 0,
+        "hits": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "recent_coupons": [],
+    "evaluated_coupon_ids": []
   },
   "matches": [
     {

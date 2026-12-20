@@ -429,7 +429,7 @@
             <span class="meta-strip-dot"></span>
             <span class="meta-strip-tag">الكوبونات الذكية</span>
             <span class="meta-strip-text">النسبة المجمّعة هي حاصل الضرب الإحصائي الحقيقي للاحتمالات (وليست متوسطاً) — قراءات تاريخية وليست ضمانات.</span>
-            <span class="meta-strip-pill" id="couponsTrackPill" hidden>—</span>
+            <button class="meta-strip-pill" id="couponsTrackPill" type="button" title="عرض سجل نجاح الكوبونات">سجل الكوبونات ←</button>
           </div>
 
           <div class="coupons-grid" id="couponsGrid"></div>
@@ -490,6 +490,23 @@
               </div>
               <div class="meter-track"><div class="meter-fill amber" id="trackProgressFill65" style="width:0%"></div></div>
             </div>
+          </div>
+
+          <div class="panel-block glass-surface">
+            <div class="panel-head">
+              <h3>سجل نجاح الكوبونات الذكية</h3>
+              <span class="chip-muted" id="couponRecordTotalChip">0 كوبون مقيّم</span>
+            </div>
+            <div class="track-box-head">
+              <div>
+                <p class="track-desc" id="couponRecordSummary">يبدأ تقييم كل كوبون وحفظه هنا تلقائياً بعد انتهاء جميع مبارياته.</p>
+              </div>
+              <span class="track-pct c-sky" id="couponRecordRate">—</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill emerald" id="couponRecordFill" style="width:0%"></div></div>
+
+            <div class="coupon-types-grid" id="couponTypesBreakdown"></div>
+            <div class="coupon-history-grid" id="couponHistoryList"></div>
           </div>
 
           <div class="panel-block glass-surface">

@@ -2781,6 +2781,12 @@ def update_track_record(
         "coupons_total": 0,
         "coupons_hits": 0,
         "coupons_hit_rate": 0.0,
+        "coupons_by_type": {
+            "safe": {"total": 0, "hits": 0, "hit_rate": 0.0},
+            "goals": {"total": 0, "hits": 0, "hit_rate": 0.0},
+            "balanced": {"total": 0, "hits": 0, "hit_rate": 0.0},
+        },
+        "recent_coupons": [],
         "evaluated_coupon_ids": [],
     }
     tr = dict(default_tr)
@@ -2789,7 +2795,17 @@ def update_track_record(
         tr.update(old_tr)
         tr["recent_results"] = list(old_tr.get("recent_results", []))
         tr["evaluated_ids"] = list(old_tr.get("evaluated_ids", []))
+        tr["recent_coupons"] = list(old_tr.get("recent_coupons", []))
         tr["evaluated_coupon_ids"] = list(old_tr.get("evaluated_coupon_ids", []))
+        old_by_type = old_tr.get("coupons_by_type") or {}
+        tr["coupons_by_type"] = {
+            cid: {
+                "total": int((old_by_type.get(cid) or {}).get("total", 0)),
+                "hits": int((old_by_type.get(cid) or {}).get("hits", 0)),
+                "hit_rate": float((old_by_type.get(cid) or {}).get("hit_rate", 0.0)),
+            }
+            for cid in ("safe", "goals", "balanced")
+        }
 
     seen = set(tr["evaluated_ids"])
 
@@ -2841,22 +2857,65 @@ def update_track_record(
             seen.add(eval_id)
             tr["evaluated_ids"].insert(0, eval_id)
 
-    # Track completed daily coupons (won/lost) cleanly without duplication
+    # Track completed daily coupons (won/lost) with full per-type & leg-level log
     seen_coupons = set(tr["evaluated_coupon_ids"])
     c_date = date_str or (prev_data.get("meta", {}).get("date") if prev_data else None) or now_iso[:10]
     for c in (coupons or []):
         st = c.get("status")
         if st not in {"won", "lost"}:
             continue
-        cid_key = f"{c_date}:{c.get('id')}"
+        cid = str(c.get("id") or "")
+        cid_key = f"{c_date}:{cid}"
         if cid_key in seen_coupons:
             continue
+        won = st == "won"
+        picks = c.get("picks") or []
+        hits_count = sum(1 for p in picks if p.get("hit") is True)
         tr["coupons_total"] = int(tr.get("coupons_total", 0)) + 1
-        if st == "won":
+        if won:
             tr["coupons_hits"] = int(tr.get("coupons_hits", 0)) + 1
+        if cid in tr["coupons_by_type"]:
+            tr["coupons_by_type"][cid]["total"] += 1
+            if won:
+                tr["coupons_by_type"][cid]["hits"] += 1
+
+        tr["recent_coupons"].insert(
+            0,
+            {
+                "key": cid_key,
+                "date": c_date,
+                "id": cid,
+                "title_ar": c.get("title_ar", cid),
+                "badge_ar": c.get("badge_ar", cid),
+                "match_count": len(picks),
+                "hits_count": hits_count,
+                "won": won,
+                "average_probability": float(c.get("average_probability", 0.0)),
+                "combined_probability": float(c.get("combined_probability", 0.0)),
+                "picks": [
+                    {
+                        "match_label": f"{p.get('home_name_ar', '')} × {p.get('away_name_ar', '')}",
+                        "score": (
+                            f"{p['score']['home']}-{p['score']['away']}"
+                            if (p.get("score") or {}).get("home") is not None
+                            and (p.get("score") or {}).get("away") is not None
+                            else ""
+                        ),
+                        "market_short_ar": p.get("market_short_ar", ""),
+                        "probability": int(p.get("probability", 0)),
+                        "hit": bool(p.get("hit")),
+                    }
+                    for p in picks
+                ],
+            },
+        )
         seen_coupons.add(cid_key)
         tr["evaluated_coupon_ids"].insert(0, cid_key)
 
+    for cid, bucket in tr["coupons_by_type"].items():
+        bucket["hit_rate"] = round((bucket["hits"] / bucket["total"]) * 100, 1) if bucket["total"] > 0 else 0.0
+
+    tr["recent_coupons"] = tr["recent_coupons"][:30]
     tr["evaluated_coupon_ids"] = tr["evaluated_coupon_ids"][:MAX_EVALUATED_IDS]
     tr["coupons_hit_rate"] = (
         round((tr["coupons_hits"] / tr["coupons_total"]) * 100, 1) if tr.get("coupons_total", 0) > 0 else 0.0
@@ -3546,6 +3605,52 @@ def build_mock_dataset(date_str: str, now_iso: str) -> Dict[str, Any]:
             {"match_id": "hist-904", "match_label": "الهلال 3-0 الاتفاق", "pick_ar": "1X فرصة مزدوجة", "probability": 91, "hit": True, "date": d_ago(2)},
         ],
         "evaluated_ids": ["mock-1004:over_15", "mock-1008:over_15"],
+        "coupons_total": 9,
+        "coupons_hits": 6,
+        "coupons_hit_rate": 66.7,
+        "coupons_by_type": {
+            "safe": {"total": 3, "hits": 3, "hit_rate": 100.0},
+            "goals": {"total": 3, "hits": 2, "hit_rate": 66.7},
+            "balanced": {"total": 3, "hits": 1, "hit_rate": 33.3},
+        },
+        "recent_coupons": [
+            {
+                "key": f"{d_ago(1)}:safe",
+                "date": d_ago(1),
+                "id": "safe",
+                "title_ar": "الكوبون الآمن",
+                "badge_ar": "آمن",
+                "match_count": 3,
+                "hits_count": 3,
+                "won": True,
+                "average_probability": 87.0,
+                "combined_probability": 65.8,
+                "picks": [
+                    {"match_label": "برشلونة × ريال سوسيداد", "score": "2-0", "market_short_ar": "1X فرصة مزدوجة", "probability": 86, "hit": True},
+                    {"match_label": "باير ليفركوزن × فرانكفورت", "score": "3-1", "market_short_ar": "أكثر من 1.5 هدف", "probability": 88, "hit": True},
+                    {"match_label": "الهلال × الاتفاق", "score": "3-0", "market_short_ar": "1X فرصة مزدوجة", "probability": 87, "hit": True},
+                ],
+            },
+            {
+                "key": f"{d_ago(1)}:goals",
+                "date": d_ago(1),
+                "id": "goals",
+                "title_ar": "كوبون الأهداف",
+                "badge_ar": "أهداف",
+                "match_count": 4,
+                "hits_count": 3,
+                "won": False,
+                "average_probability": 82.5,
+                "combined_probability": 46.2,
+                "picks": [
+                    {"match_label": "بايرن ميونخ × دورتموند", "score": "3-1", "market_short_ar": "أكثر من 1.5 هدف", "probability": 86, "hit": True},
+                    {"match_label": "مانشستر سيتي × تشيلسي", "score": "2-1", "market_short_ar": "أكثر من 1.5 هدف", "probability": 84, "hit": True},
+                    {"match_label": "نابولي × لاتسيو", "score": "0-1", "market_short_ar": "أكثر من 1.5 هدف", "probability": 81, "hit": False},
+                    {"match_label": "ليفربول × أرسنال", "score": "2-2", "market_short_ar": "أكثر من 1.5 هدف", "probability": 79, "hit": True},
+                ],
+            },
+        ],
+        "evaluated_coupon_ids": [f"{d_ago(1)}:safe", f"{d_ago(1)}:goals"],
     }
 
     for m in matches:
