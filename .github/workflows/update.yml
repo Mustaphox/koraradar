@@ -45,11 +45,11 @@ jobs:
 
       - name: Run zero-dependency updater script
         env:
-          FOOTBALL_PROVIDER: ${{ vars.FOOTBALL_PROVIDER || 'api-football' }}
+          FOOTBALL_PROVIDER: ${{ vars.FOOTBALL_PROVIDER || 'espn' }}
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-          MAX_HEAVY_MATCHES: ${{ vars.MAX_HEAVY_MATCHES || '12' }}
+          MAX_HEAVY_MATCHES: ${{ vars.MAX_HEAVY_MATCHES || '14' }}
           DAILY_REQUEST_BUDGET: ${{ vars.DAILY_REQUEST_BUDGET || '95' }}
           QUIET_HOURS_SKIP: ${{ vars.QUIET_HOURS_SKIP || 'true' }}
           UPDATE_MODE: ${{ github.event.inputs.mode || 'auto' }}

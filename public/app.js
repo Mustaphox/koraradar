@@ -359,9 +359,12 @@
       banner.hidden = true;
     }
 
-    if (meta.quota && !meta.is_sample_data) {
+    if (meta.quota && !meta.is_sample_data && meta.provider !== "espn") {
       quotaPill.hidden = false;
       quotaPill.textContent = `استهلاك اليوم: ${meta.quota.requests_used_today}/${meta.quota.daily_budget}`;
+    } else if (!meta.is_sample_data && meta.provider === "espn") {
+      quotaPill.hidden = false;
+      quotaPill.textContent = "بيانات الموسم الحالي (2026-27)";
     } else {
       quotaPill.hidden = true;
     }

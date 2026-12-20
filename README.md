@@ -64,8 +64,8 @@ python scripts/update.py
    - `FOOTBALL_API_KEY`: مفتاح API-Football (أو football-data.org).
    - `GEMINI_API_KEY`: مفتاح Gemini API.
 4. *(اختياري)* في تبويب **Variables** يمكنك تعديل:
-   - `FOOTBALL_PROVIDER` (`api-football` أو `football-data`)
-   - `MAX_HEAVY_MATCHES` (افتراضياً `12` مباراة يومياً لحماية الحصة)
+   - `FOOTBALL_PROVIDER` (افتراضياً `espn` لجلب **أحدث مباريات الموسم الحالي 2026-27** عبر جميع البطولات بدون قيد موسم 2024؛ أو `api-football` / `football-data` لمن لديه اشتراك مدفوع أو توكن)
+   - `MAX_HEAVY_MATCHES` (افتراضياً `14` مباراة يومياً)
    - `GEMINI_MODEL` (افتراضياً `gemini-3.5-flash-lite` — نموذج مجاني سريع جداً يدعم `responseSchema`)
    - `QUIET_HOURS_SKIP` (افتراضياً `true` لتخطي الاتصال ليلاً بين 02:00–07:59 UTC عند غياب مباريات مباشرة)
 5. انتقل إلى تبويب **Actions** وفعّل Workflow باسم **Update Football Probabilities Data**.

@@ -46,6 +46,7 @@ DATA_DIR = ROOT_DIR / "data"
 OUTPUT_FILE = DATA_DIR / "today_matches.json"
 ENV_FILE = ROOT_DIR / ".env"
 
+DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutoff, no rate-limit cap
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # Fast (3.8s) active free-tier model supporting responseSchema
 GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite"  # Backup model when primary hits transient 503/429
 API_FOOTBALL_MIN_INTERVAL = 6.5  # Free plan limit is 10 req/min; 6.5s spacing keeps runs at ~9 req/min
@@ -128,6 +129,27 @@ MAJOR_LEAGUE_COUNTRIES: Dict[str, set[str]] = {
     "Super Lig": {"Turkey"},
 }
 
+# ESPN public league slugs -> (priority, Arabic display name)
+ESPN_LEAGUES: List[Tuple[str, int, str]] = [
+    ("uefa.champions", 1, "دوري أبطال أوروبا"),
+    ("uefa.europa", 2, "الدوري الأوروبي"),
+    ("uefa.europa.conf", 3, "دوري المؤتمر الأوروبي"),
+    ("eng.1", 4, "الدوري الإنجليزي الممتاز"),
+    ("esp.1", 5, "الدوري الإسباني"),
+    ("ita.1", 6, "الدوري الإيطالي"),
+    ("ger.1", 7, "الدوري الألماني"),
+    ("fra.1", 8, "الدوري الفرنسي"),
+    ("ksa.1", 9, "دوري روشن السعودي"),
+    ("caf.champions", 12, "دوري أبطال أفريقيا"),
+    ("afc.champions", 14, "دوري أبطال آسيا للنخبة"),
+    ("ned.1", 15, "الدوري الهولندي"),
+    ("por.1", 16, "الدوري البرتغالي"),
+    ("tur.1", 17, "الدوري التركي"),
+    ("eng.fa", 18, "كأس الاتحاد الإنجليزي"),
+    ("esp.copa_del_rey", 19, "كأس ملك إسبانيا"),
+    ("ita.coppa_italia", 20, "كأس إيطاليا"),
+]
+
 # Friendly Arabic display names for popular clubs (fallback: original API name)
 TEAM_NAME_AR: Dict[str, str] = {
     "Arsenal": "أرسنال",
@@ -141,10 +163,35 @@ TEAM_NAME_AR: Dict[str, str] = {
     "Newcastle United": "نيوكاسل",
     "Aston Villa": "أستون فيلا",
     "Brighton": "برايتون",
+    "Brighton & Hove Albion": "برايتون",
+    "Ipswich Town": "إيبسويتش تاون",
+    "Nottingham Forest": "نوتنغهام فورست",
+    "Everton": "إيفرتون",
+    "Crystal Palace": "كريستال بالاس",
+    "Sunderland": "سندرلاند",
+    "AFC Bournemouth": "بورنموث",
+    "Leeds United": "ليدز يونايتد",
+    "Fulham": "فولهام",
+    "Brentford": "برينتفورد",
+    "Wolverhampton Wanderers": "وولفرهامبتون",
     "West Ham": "وست هام",
+    "West Ham United": "وست هام",
     "Real Madrid": "ريال مدريد",
     "Barcelona": "برشلونة",
     "Atletico Madrid": "أتلتيكو مدريد",
+    "Atlético Madrid": "أتلتيكو مدريد",
+    "Celta Vigo": "سيلتا فيغو",
+    "Rayo Vallecano": "رايو فاليكانو",
+    "Malaga": "ملقا",
+    "Málaga": "ملقا",
+    "Alaves": "ألافيس",
+    "Alavés": "ألافيس",
+    "Elche": "إلتشي",
+    "Getafe": "خيتافي",
+    "Levante": "ليفانتي",
+    "Valencia": "فالنسيا",
+    "Osasuna": "أوساسونا",
+    "Girona": "جيرونا",
     "Sevilla": "إشبيلية",
     "Real Sociedad": "ريال سوسيداد",
     "Athletic Club": "أتلتيك بلباو",
@@ -152,6 +199,7 @@ TEAM_NAME_AR: Dict[str, str] = {
     "Real Betis": "ريال بيتيس",
     "Inter": "إنتر ميلان",
     "Inter Milan": "إنتر ميلان",
+    "Internazionale": "إنتر ميلان",
     "AC Milan": "ميلان",
     "Milan": "ميلان",
     "Juventus": "يوفنتوس",
@@ -161,17 +209,50 @@ TEAM_NAME_AR: Dict[str, str] = {
     "Lazio": "لاتسيو",
     "Atalanta": "أتالانتا",
     "Fiorentina": "فيورنتينا",
+    "Bologna": "بولونيا",
+    "Torino": "تورينو",
+    "Como": "كومو",
+    "Parma": "بارما",
+    "Genoa": "جنوى",
+    "Udinese": "أودينيزي",
+    "Sassuolo": "ساسولو",
     "Bayern Munich": "بايرن ميونخ",
     "Borussia Dortmund": "بوروسيا دورتموند",
     "Bayer Leverkusen": "باير ليفركوزن",
     "RB Leipzig": "لايبزيغ",
     "Eintracht Frankfurt": "آينتراخت فرانكفورت",
     "VfB Stuttgart": "شتوتغارت",
+    "SC Freiburg": "فرايبورغ",
+    "Werder Bremen": "فيردر بريمن",
+    "Borussia Mönchengladbach": "بوروسيا مونشنغلادباخ",
+    "TSG Hoffenheim": "هوفنهايم",
+    "VfL Wolfsburg": "فولفسبورغ",
+    "FC Augsburg": "أوغسبورغ",
+    "Mainz": "ماينز",
+    "Union Berlin": "يونيون برلين",
+    "Feyenoord Rotterdam": "فينورد",
+    "PSV Eindhoven": "آيندهوفن",
+    "Ajax Amsterdam": "أياكس",
+    "AZ Alkmaar": "ألكمار",
+    "FC Twente": "تفينتي",
+    "FC Utrecht": "أوتريخت",
+    "Sporting CP": "سبورتينغ لشبونة",
+    "SL Benfica": "بنفيكا",
+    "FC Porto": "بورتو",
+    "SC Braga": "سبورتينغ براغا",
+    "Galatasaray": "غلطة سراي",
+    "Fenerbahce": "فنربخشة",
+    "Fenerbahçe": "فنربخشة",
+    "Besiktas": "بشكتاش",
+    "Beşiktaş": "بشكتاش",
+    "Trabzonspor": "طرابزون سبور",
     "Paris Saint Germain": "باريس سان جيرمان",
+    "Paris Saint-Germain": "باريس سان جيرمان",
     "PSG": "باريس سان جيرمان",
     "Marseille": "مارسيليا",
     "Lyon": "ليون",
     "Monaco": "موناكو",
+    "AS Monaco": "موناكو",
     "Lille": "ليل",
     "Al-Hilal": "الهلال",
     "Al Hilal": "الهلال",
@@ -192,7 +273,9 @@ TEAM_NAME_AR: Dict[str, str] = {
     "Feyenoord": "فينورد",
     "Benfica": "بنفيكا",
     "Porto": "بورتو",
-    "Sporting CP": "سبورتينغ لشبونة",
+    "Orlando Pirates": "أورلاندو بايرتس",
+    "FC Nouadhibou": "نواذيبو",
+    "Nouadhibou": "نواذيبو",
 }
 
 MARKET_META: Dict[str, Dict[str, str]] = {
@@ -713,8 +796,280 @@ class FootballDataOrgProvider(BaseFootballProvider):
         return matches[:limit]
 
 
+class EspnSoccerProvider(BaseFootballProvider):
+    """
+    Live current-season (2026-27) soccer provider using ESPN public endpoints.
+    No API key required, no 2024 season cutoff, and provides:
+      - Today's fixtures & live scores across major European, Arab, African & Asian leagues
+      - Actual latest last-5 form across ALL competitions (for accurate recency + congestion)
+      - Full 2026-27 team schedule for home/away splits
+      - Head-to-head matchups (`seasonseries`)
+    """
+
+    name = "espn"
+    BASE_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+    HEADERS = {"User-Agent": "Mozilla/5.0 (KoraRadar/1.0)", "Accept": "application/json"}
+
+    def __init__(self, api_key: str, quota: QuotaTracker) -> None:
+        super().__init__(api_key, quota)
+        self._summary_cache: Dict[str, Dict[str, Any]] = {}
+        self._schedule_cache: Dict[Tuple[str, int], List[Dict[str, Any]]] = {}
+        self._fixture_slug_map: Dict[str, str] = {}
+        self._fixture_team_slug: Dict[int, str] = {}
+
+    @staticmethod
+    def _parse_score_val(val: Any) -> Optional[int]:
+        if val is None or val == "":
+            return None
+        if isinstance(val, dict):
+            v = val.get("value")
+            if v is None:
+                v = val.get("displayValue")
+            return int(float(v)) if v is not None and str(v).strip() != "" else None
+        try:
+            return int(float(val))
+        except (ValueError, TypeError):
+            return None
+
+    @staticmethod
+    def _normalize_status(state: str, detail: str = "") -> Tuple[str, str]:
+        st = (state or "pre").lower()
+        if st == "in":
+            return "live", ("HT" if "HT" in detail.upper() else "LIVE")
+        if st == "post":
+            if any(k in detail.upper() for k in ("POST", "CANC", "ABD", "SUSP")):
+                return "postponed", "PST"
+            return "finished", "FT"
+        if any(k in detail.upper() for k in ("POST", "CANC", "ABD", "SUSP")):
+            return "postponed", "PST"
+        return "upcoming", "NS"
+
+    @staticmethod
+    def _extract_minute(status_obj: Dict[str, Any], norm_status: str) -> Optional[int]:
+        if norm_status == "finished":
+            return 90
+        if norm_status != "live":
+            return None
+        clk = str(status_obj.get("displayClock") or "")
+        m = re.match(r"(\d+)", clk)
+        return int(m.group(1)) if m else None
+
+    def _normalize_event(self, ev: Dict[str, Any], slug: str, priority: int, league_ar: str) -> Optional[Dict[str, Any]]:
+        eid = str(ev.get("id") or "")
+        comps = ev.get("competitions") or []
+        if not eid or not comps:
+            return None
+        comp = comps[0]
+        competitors = comp.get("competitors") or []
+        home = next((c for c in competitors if c.get("homeAway") == "home"), None)
+        away = next((c for c in competitors if c.get("homeAway") == "away"), None)
+        if not home or not away:
+            return None
+
+        status_obj = ev.get("status") or comp.get("status") or {}
+        st_type = status_obj.get("type") or {}
+        norm_status, short_code = self._normalize_status(
+            st_type.get("state", "pre"),
+            str(st_type.get("shortDetail") or st_type.get("name") or ""),
+        )
+        home_team = home.get("team") or {}
+        away_team = away.get("team") or {}
+        home_id = int(home_team.get("id") or 0)
+        away_id = int(away_team.get("id") or 0)
+        home_raw = home_team.get("displayName") or home_team.get("name") or "Home"
+        away_raw = away_team.get("displayName") or away_team.get("name") or "Away"
+        home_logo = home_team.get("logo") or ((home_team.get("logos") or [{}])[0].get("href") or "")
+        away_logo = away_team.get("logo") or ((away_team.get("logos") or [{}])[0].get("href") or "")
+
+        hg = self._parse_score_val(home.get("score")) if norm_status in {"live", "finished"} else None
+        ag = self._parse_score_val(away.get("score")) if norm_status in {"live", "finished"} else None
+
+        self._fixture_slug_map[eid] = slug
+        if home_id:
+            self._fixture_team_slug.setdefault(home_id, slug)
+        if away_id:
+            self._fixture_team_slug.setdefault(away_id, slug)
+
+        return {
+            "id": f"espn-{eid}",
+            "fixture_id_num": int(eid) if eid.isdigit() else 0,
+            "espn_event_id": eid,
+            "espn_slug": slug,
+            "kickoff": normalize_utc_iso(ev.get("date")),
+            "status": norm_status,
+            "status_short": short_code,
+            "minute": self._extract_minute(status_obj, norm_status),
+            "league": {
+                "id": slug,
+                "name": slug,
+                "name_ar": league_ar,
+                "country": "",
+                "logo": "",
+                "priority": priority,
+            },
+            "home": {
+                "id": home_id,
+                "name": home_raw,
+                "name_ar": translate_team(home_raw),
+                "logo": home_logo,
+            },
+            "away": {
+                "id": away_id,
+                "name": away_raw,
+                "name_ar": translate_team(away_raw),
+                "logo": away_logo,
+            },
+            "score": {"home": hg, "away": ag},
+        }
+
+    def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
+        espn_date = date_str.replace("-", "")
+        all_fixtures: List[Dict[str, Any]] = []
+        seen_ids: set[str] = set()
+        for slug, priority, league_ar in ESPN_LEAGUES:
+            url = f"{self.BASE_URL}/{slug}/scoreboard?dates={espn_date}"
+            try:
+                body, _ = http_get_json(url, self.HEADERS, timeout=15)
+                self.quota.record(1)
+            except Exception as exc:
+                print(f"[warn] ESPN scoreboard fetch skipped for {slug}: {exc}", file=sys.stderr)
+                continue
+            for ev in body.get("events", []):
+                norm = self._normalize_event(ev, slug, priority, league_ar)
+                if norm and norm["id"] not in seen_ids:
+                    seen_ids.add(norm["id"])
+                    all_fixtures.append(norm)
+        return all_fixtures
+
+    def _get_summary(self, slug: str, event_id: str) -> Dict[str, Any]:
+        if event_id in self._summary_cache:
+            return self._summary_cache[event_id]
+        url = f"{self.BASE_URL}/{slug}/summary?event={event_id}"
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=18)
+            self.quota.record(1)
+        except Exception as exc:
+            print(f"[warn] ESPN summary fetch failed for {slug}/{event_id}: {exc}", file=sys.stderr)
+            body = {}
+        self._summary_cache[event_id] = body
+        return body
+
+    def _parse_last_five_for_team(self, summary: Dict[str, Any], team_id: int) -> List[Dict[str, Any]]:
+        """Parse ESPN's cross-competition `lastFiveGames` using explicit homeTeamScore/awayTeamScore."""
+        out: List[Dict[str, Any]] = []
+        for entry in summary.get("lastFiveGames", []):
+            t = entry.get("team") or {}
+            if int(t.get("id") or 0) != team_id:
+                continue
+            t_name = t.get("displayName") or ""
+            for g in entry.get("events", []):
+                hid = int(g.get("homeTeamId") or 0)
+                aid = int(g.get("awayTeamId") or 0)
+                hg = self._parse_score_val(g.get("homeTeamScore"))
+                ag = self._parse_score_val(g.get("awayTeamScore"))
+                if not hid or not aid or hg is None or ag is None:
+                    continue
+                opp = g.get("opponent") or {}
+                opp_name = opp.get("displayName") or "Opponent"
+                if hid == team_id:
+                    h_name, a_name = t_name, opp_name
+                else:
+                    h_name, a_name = opp_name, t_name
+                out.append(
+                    {
+                        "id": f"espn-{g.get('id') or g.get('gameDate')}",
+                        "kickoff": normalize_utc_iso(g.get("gameDate")),
+                        "status": "finished",
+                        "home": {"id": hid, "name": h_name, "name_ar": translate_team(h_name)},
+                        "away": {"id": aid, "name": a_name, "name_ar": translate_team(a_name)},
+                        "score": {"home": hg, "away": ag},
+                    }
+                )
+        out.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return out
+
+    def fetch_team_recent_matches(
+        self,
+        team_id: int,
+        limit: int = 12,
+        season: Optional[int] = None,
+        fixture_id: int = 0,
+        slug: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        lg_slug = slug or self._fixture_team_slug.get(team_id) or "eng.1"
+        merged_by_key: Dict[str, Dict[str, Any]] = {}
+
+        # 1) Cross-competition last 5 games (includes European cups & latest match dates for congestion)
+        if fixture_id:
+            summ = self._get_summary(lg_slug, str(fixture_id))
+            for m in self._parse_last_five_for_team(summ, team_id):
+                k = (m.get("kickoff") or "")[:10]
+                merged_by_key[k] = m
+
+        # 2) Full 2026-27 league schedule (gives deeper real home/away split)
+        cache_key = (lg_slug, team_id)
+        if cache_key not in self._schedule_cache:
+            sched_matches: List[Dict[str, Any]] = []
+            try:
+                url = f"{self.BASE_URL}/{lg_slug}/teams/{team_id}/schedule?fixture=false"
+                body, _ = http_get_json(url, self.HEADERS, timeout=15)
+                self.quota.record(1)
+                for ev in body.get("events", []):
+                    norm = self._normalize_event(ev, lg_slug, 50, lg_slug)
+                    if norm and norm["status"] == "finished" and norm["score"]["home"] is not None:
+                        sched_matches.append(norm)
+            except Exception as exc:
+                print(f"[warn] ESPN schedule fetch skipped for {lg_slug}/team/{team_id}: {exc}", file=sys.stderr)
+            self._schedule_cache[cache_key] = sched_matches
+
+        for m in self._schedule_cache[cache_key]:
+            k = (m.get("kickoff") or "")[:10]
+            if k not in merged_by_key:
+                merged_by_key[k] = m
+
+        results = sorted(merged_by_key.values(), key=lambda m: m.get("kickoff") or "", reverse=True)
+        return results[:limit]
+
+    def fetch_h2h(self, home_id: int, away_id: int, fixture_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+        lg_slug = self._fixture_slug_map.get(str(fixture_id), "eng.1")
+        summ = self._get_summary(lg_slug, str(fixture_id))
+        matches: List[Dict[str, Any]] = []
+        for series in summ.get("seasonseries", []):
+            for ev in series.get("events", []):
+                st_type = ev.get("statusType") or {}
+                if not st_type.get("completed") and str(ev.get("status", "")).lower() != "post":
+                    continue
+                comps = ev.get("competitors") or []
+                h = next((c for c in comps if c.get("homeAway") == "home"), None)
+                a = next((c for c in comps if c.get("homeAway") == "away"), None)
+                if not h or not a:
+                    continue
+                hg = self._parse_score_val(h.get("score"))
+                ag = self._parse_score_val(a.get("score"))
+                if hg is None or ag is None:
+                    continue
+                ht = h.get("team") or {}
+                at = a.get("team") or {}
+                h_raw = ht.get("displayName") or "Home"
+                a_raw = at.get("displayName") or "Away"
+                matches.append(
+                    {
+                        "id": f"espn-h2h-{ev.get('id')}",
+                        "kickoff": normalize_utc_iso(ev.get("date")),
+                        "status": "finished",
+                        "home": {"id": int(ht.get("id") or 0), "name": h_raw, "name_ar": translate_team(h_raw)},
+                        "away": {"id": int(at.get("id") or 0), "name": a_raw, "name_ar": translate_team(a_raw)},
+                        "score": {"home": hg, "away": ag},
+                    }
+                )
+        matches.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        return matches[:limit]
+
+
 def build_provider(provider_name: str, api_key: str, quota: QuotaTracker) -> BaseFootballProvider:
-    norm = (provider_name or "api-football").strip().lower()
+    norm = (provider_name or DEFAULT_PROVIDER).strip().lower()
+    if norm in {"espn", "espn-soccer"}:
+        return EspnSoccerProvider(api_key, quota)
     if norm in {"football-data", "football-data.org", "fd"}:
         return FootballDataOrgProvider(api_key, quota)
     return ApiFootballProvider(api_key, quota)
@@ -2222,8 +2577,8 @@ def run_heavy_mode(
 
     processed_matches: List[Dict[str, Any]] = []
     for fx in selected:
-        # Each match needs 3 API calls (home recent, away recent, H2H), +1 once if free-tier season fallback triggers
-        if not provider.quota.can_spend(3):
+        # Each match uses up to 3 calls (or cached summary/schedule on ESPN)
+        if provider.name != "espn" and not provider.quota.can_spend(3):
             print(
                 f"[warn] Stopping heavy loop early at {len(processed_matches)} matches to protect daily quota "
                 f"({provider.quota.used_today}/{provider.quota.daily_budget})."
@@ -2231,8 +2586,22 @@ def run_heavy_mode(
             break
         try:
             fx_season = fx.get("season")
-            home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
-            away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
+            if isinstance(provider, EspnSoccerProvider):
+                home_recent = provider.fetch_team_recent_matches(
+                    fx["home"]["id"],
+                    limit=12,
+                    fixture_id=fx["fixture_id_num"],
+                    slug=fx.get("espn_slug"),
+                )
+                away_recent = provider.fetch_team_recent_matches(
+                    fx["away"]["id"],
+                    limit=12,
+                    fixture_id=fx["fixture_id_num"],
+                    slug=fx.get("espn_slug"),
+                )
+            else:
+                home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
+                away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
             model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw)
             processed_matches.append(model_match)
@@ -2243,6 +2612,12 @@ def run_heavy_mode(
         raise RuntimeError(
             f"All {len(selected)} selected fixtures failed during enrichment — refusing to overwrite with empty matches list."
         )
+
+    # Hide internal ESPN helper keys from final JSON output
+    for m in processed_matches:
+        m.pop("espn_event_id", None)
+        m.pop("espn_slug", None)
+        m.pop("season", None)
 
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
@@ -2332,14 +2707,16 @@ def run_light_mode(
     }
 
 
-def decide_mode(requested: str, prev_data: Optional[Dict[str, Any]], date_str: str, quiet_skip: bool) -> str:
+def decide_mode(requested: str, prev_data: Optional[Dict[str, Any]], date_str: str, quiet_skip: bool, provider_name: str = "") -> str:
     req = (requested or "auto").strip().lower()
     if req in {"heavy", "light", "mock"}:
         return req
 
     # Auto mode decision logic
+    same_provider = (not provider_name) or (prev_data and prev_data.get("meta", {}).get("provider") == provider_name)
     has_today_real = bool(
         prev_data
+        and same_provider
         and prev_data.get("meta", {}).get("date") == date_str
         and not prev_data.get("meta", {}).get("is_sample_data", False)
         and len(prev_data.get("matches", [])) > 0
@@ -2366,7 +2743,7 @@ def main() -> int:
     load_dotenv_file(ENV_FILE)
 
     date_str = args.date or utc_now().strftime("%Y-%m-%d")
-    provider_name = os.getenv("FOOTBALL_PROVIDER", "api-football")
+    provider_name = os.getenv("FOOTBALL_PROVIDER", DEFAULT_PROVIDER).strip().lower() or DEFAULT_PROVIDER
     football_key = os.getenv("FOOTBALL_API_KEY", "").strip()
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     gemini_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
@@ -2377,16 +2754,17 @@ def main() -> int:
 
     prev_data = load_existing_data(OUTPUT_FILE)
 
-    # Graceful fallback to realistic mock sample data if API key is missing
-    if requested_mode == "mock" or is_placeholder_key(football_key):
+    # Graceful fallback to realistic mock sample data if mock requested or keyed provider lacks a key
+    needs_key = provider_name not in {"espn", "espn-soccer"}
+    if requested_mode == "mock" or (needs_key and is_placeholder_key(football_key)):
         if requested_mode != "mock":
-            print("[info] FOOTBALL_API_KEY not configured — generating realistic mock sample data for immediate preview.")
+            print(f"[info] FOOTBALL_API_KEY not configured for provider '{provider_name}' — generating mock sample data.")
         data = build_mock_dataset(date_str, iso_utc())
         atomic_write_json(OUTPUT_FILE, data)
         print(f"[done] Wrote {len(data['matches'])} sample matches to {OUTPUT_FILE}")
         return 0
 
-    mode = decide_mode(requested_mode, prev_data, date_str, quiet_skip)
+    mode = decide_mode(requested_mode, prev_data, date_str, quiet_skip, provider_name=provider_name)
     if mode == "skip":
         print(f"[info] Quiet hours ({utc_now().strftime('%H:%M')} UTC) and no live matches — skipping API call to save quota.")
         return 0
