@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-21",
-    "last_updated": "2026-12-21T09:59:35Z",
+    "last_updated": "2026-12-21T15:17:16Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (7 مباراة) وإحصاءات الركنيات والبطاقات (1 مباراة).",
     "quota": {
       "date": "2026-12-21",
       "daily_budget": 95,
-      "requests_used_today": 317,
-      "requests_used_last_run": 127,
+      "requests_used_today": 339,
+      "requests_used_last_run": 22,
       "api_remaining": null
     },
     "learning_summary": {
@@ -171,7 +171,7 @@
         }
       ],
       "reflection_ar": "تعلم النظام أهمية تعديل احتمالات أسواق الأهداف بناءً على الانحياز التاريخي الملحوظ في البيانات، وسيراقب لاحقاً مدى دقة هذه التعديلات في الأسواق ذات الانحياز السالب.",
-      "last_updated": "2026-12-21T09:59:35Z"
+      "last_updated": "2026-12-21T15:17:16Z"
     }
   },
   "track_record": {
@@ -181,7 +181,7 @@
     "medium_65_total": 80,
     "medium_65_hits": 60,
     "hit_rate_65": 75.0,
-    "last_evaluated": "2026-12-21T09:59:35Z",
+    "last_evaluated": "2026-12-21T15:17:16Z",
     "recent_results": [
       {
         "match_id": "espn-401882763",
@@ -539,7 +539,7 @@
       "combined_probability": 80.4,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
-      "status": "pending",
+      "status": "live",
       "picks": [
         {
           "match_id": "espn-401879202",
@@ -576,10 +576,10 @@
           "probability": 94,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "live",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 1
           },
           "hit": null
         },
@@ -695,7 +695,7 @@
       "combined_probability": 76.1,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
-      "status": "pending",
+      "status": "live",
       "picks": [
         {
           "match_id": "espn-401900900",
@@ -711,10 +711,10 @@
           "probability": 89,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "live",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 1
           },
           "hit": null
         },
@@ -767,9 +767,9 @@
     {
       "id": "espn-401900900",
       "kickoff": "2026-12-21T14:45:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 30,
       "league": {
         "id": "ksa.1",
         "name": "ksa.1",
@@ -791,8 +791,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 1
       },
       "stats": {
         "xg_home": 0.77,
@@ -1581,7 +1581,22 @@
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "المعدل الانضباطي المتوقع 3.7 بطاقة صفراء (الرياض 1.7 • الهلال 1.2 بطاقة/مباراة)."
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": false,
+        "corners_home": 0,
+        "corners_away": 3,
+        "corners_total": 3,
+        "yellow_home": 0,
+        "yellow_away": 0,
+        "yellow_total": 0,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 0,
+        "shots_on_target_away": 3,
+        "possession_home": 33.6,
+        "possession_away": 66.4
+      }
     },
     {
       "id": "espn-401900903",
@@ -2062,21 +2077,21 @@
           "available": true,
           "provider": "DraftKings",
           "home_pct": 46.2,
-          "draw_pct": 24.3,
-          "away_pct": 29.6,
+          "draw_pct": 23.7,
+          "away_pct": 30.1,
           "over_under_line": 3.5,
-          "over_pct": 41.7,
-          "under_pct": 58.3,
+          "over_pct": 44.6,
+          "under_pct": 55.4,
           "opening_home_pct": 46.2,
           "move_home_pct": 0.0,
           "opening_draw_pct": 24.3,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": -0.6,
           "opening_away_pct": 29.6,
-          "move_away_pct": 0.0,
+          "move_away_pct": 0.5,
           "opening_over_pct": 41.7,
-          "move_over_pct": 0.0,
+          "move_over_pct": 2.9,
           "movement_signal_ar": null,
-          "has_movement": false
+          "has_movement": true
         },
         "lineups": {
           "confirmed": false,
@@ -2881,22 +2896,22 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 62.9,
-          "draw_pct": 21.4,
-          "away_pct": 15.7,
+          "home_pct": 60.2,
+          "draw_pct": 22.5,
+          "away_pct": 17.2,
           "over_under_line": 2.5,
-          "over_pct": 55.4,
-          "under_pct": 44.6,
+          "over_pct": 53.5,
+          "under_pct": 46.5,
           "opening_home_pct": 62.9,
-          "move_home_pct": 0.0,
+          "move_home_pct": -2.7,
           "opening_draw_pct": 21.4,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": 1.1,
           "opening_away_pct": 15.7,
-          "move_away_pct": 0.0,
+          "move_away_pct": 1.5,
           "opening_over_pct": 55.4,
-          "move_over_pct": 0.0,
-          "movement_signal_ar": null,
-          "has_movement": false
+          "move_over_pct": -1.9,
+          "movement_signal_ar": "تراجع ثقة السوق في المستضيف (-2.7%)",
+          "has_movement": true
         },
         "lineups": {
           "confirmed": false,
