@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-21",
-    "last_updated": "2026-12-21T09:41:50Z",
+    "last_updated": "2026-12-21T09:59:35Z",
     "timezone": "UTC",
     "mode": "heavy",
     "is_sample_data": false,
@@ -13,8 +13,8 @@
     "quota": {
       "date": "2026-12-21",
       "daily_budget": 95,
-      "requests_used_today": 190,
-      "requests_used_last_run": 95,
+      "requests_used_today": 317,
+      "requests_used_last_run": 127,
       "api_remaining": null
     },
     "learning_summary": {
@@ -170,8 +170,8 @@
           "calibration_active": true
         }
       ],
-      "reflection_ar": "لاحظ النظام انحيازاً إيجابياً في أسواق الأهداف (over_25) وسيقوم لاحقاً بمراقبة دقة توقعات التعادل نظراً للانحياز السالب المكتشف في هذا السوق.",
-      "last_updated": "2026-12-21T09:41:50Z"
+      "reflection_ar": "تعلم النظام أهمية تعديل احتمالات أسواق الأهداف بناءً على الانحياز التاريخي الملحوظ في البيانات، وسيراقب لاحقاً مدى دقة هذه التعديلات في الأسواق ذات الانحياز السالب.",
+      "last_updated": "2026-12-21T09:59:35Z"
     }
   },
   "track_record": {
@@ -181,7 +181,7 @@
     "medium_65_total": 80,
     "medium_65_hits": 60,
     "hit_rate_65": 75.0,
-    "last_evaluated": "2026-12-21T09:41:50Z",
+    "last_evaluated": "2026-12-21T09:59:35Z",
     "recent_results": [
       {
         "match_id": "espn-401882763",
@@ -535,8 +535,8 @@
       "summary_ar": "ثلاث مباريات مختارة بأعلى احتمالية تاريخية ومستوى ثقة مرتفع لتقليل المخاطر.",
       "ai_validated": false,
       "match_count": 3,
-      "average_probability": 93.7,
-      "combined_probability": 82.2,
+      "average_probability": 93.0,
+      "combined_probability": 80.4,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
       "status": "pending",
@@ -584,17 +584,17 @@
           "hit": null
         },
         {
-          "match_id": "espn-401882765",
-          "kickoff": "2026-12-21T20:00:00Z",
-          "league_ar": "الدوري الإسباني",
-          "home_name_ar": "أتلتيك بلباو",
-          "away_name_ar": "ريال بيتيس",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-          "market_key": "over_15",
-          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 93,
+          "match_id": "espn-401885360",
+          "kickoff": "2026-12-21T18:45:00Z",
+          "league_ar": "الدوري البرتغالي",
+          "home_name_ar": "Rio Ave",
+          "away_name_ar": "بنفيكا",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "market_key": "double_chance_x2",
+          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "market_short_ar": "X2 فرصة مزدوجة",
+          "probability": 91,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -610,57 +610,15 @@
       "id": "goals",
       "title_ar": "كوبون الأهداف",
       "badge_ar": "أهداف",
-      "summary_ar": "مباريات مختارة بناءً على التوقعات الهجومية المرتفعة.",
+      "summary_ar": "مباريات مرشحة لتسجيل أكثر من هدفين بناءً على الإحصائيات الهجومية.",
       "ai_validated": true,
       "match_count": 3,
-      "average_probability": 91.0,
-      "combined_probability": 75.2,
+      "average_probability": 84.7,
+      "combined_probability": 60.3,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
       "status": "pending",
       "picks": [
-        {
-          "match_id": "espn-401879202",
-          "kickoff": "2026-12-21T20:00:00Z",
-          "league_ar": "الدوري الإنجليزي الممتاز",
-          "home_name_ar": "تشيلسي",
-          "away_name_ar": "أستون فيلا",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-          "market_key": "over_15",
-          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 94,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "espn-401882765",
-          "kickoff": "2026-12-21T20:00:00Z",
-          "league_ar": "الدوري الإسباني",
-          "home_name_ar": "أتلتيك بلباو",
-          "away_name_ar": "ريال بيتيس",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-          "market_key": "over_15",
-          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 93,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
         {
           "match_id": "espn-401900903",
           "kickoff": "2026-12-21T17:00:00Z",
@@ -672,43 +630,7 @@
           "market_key": "over_15",
           "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
           "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 86,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        }
-      ]
-    },
-    {
-      "id": "balanced",
-      "title_ar": "الكوبون المتوازن",
-      "badge_ar": "متوازن",
-      "summary_ar": "توليفة متنوعة تجمع بين نتائج الفرق القوية وتوقعات الأهداف.",
-      "ai_validated": true,
-      "match_count": 4,
-      "average_probability": 80.8,
-      "combined_probability": 41.7,
-      "confidence": "medium",
-      "confidence_ar": "ثقة متوسطة",
-      "status": "pending",
-      "picks": [
-        {
-          "match_id": "espn-401900900",
-          "kickoff": "2026-12-21T14:45:00Z",
-          "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الرياض",
-          "away_name_ar": "الهلال",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-          "market_key": "over_15",
-          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 90,
+          "probability": 88,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -719,16 +641,16 @@
           "hit": null
         },
         {
-          "match_id": "espn-401885360",
-          "kickoff": "2026-12-21T18:45:00Z",
-          "league_ar": "الدوري البرتغالي",
-          "home_name_ar": "Rio Ave",
-          "away_name_ar": "بنفيكا",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "market_key": "away_win",
-          "market_label_ar": "فوز الضيف (2)",
-          "market_short_ar": "فوز الضيف (2)",
+          "match_id": "espn-401879202",
+          "kickoff": "2026-12-21T20:00:00Z",
+          "league_ar": "الدوري الإنجليزي الممتاز",
+          "home_name_ar": "تشيلسي",
+          "away_name_ar": "أستون فيلا",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "market_key": "btts_yes",
+          "market_label_ar": "كلا الفريقين يسجل: نعم",
+          "market_short_ar": "كلاهما يسجل (نعم)",
           "probability": 77,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
@@ -747,10 +669,46 @@
           "away_name_ar": "ريال بيتيس",
           "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
           "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-          "market_key": "btts_yes",
-          "market_label_ar": "كلا الفريقين يسجل: نعم",
-          "market_short_ar": "كلاهما يسجل (نعم)",
-          "probability": 70,
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 89,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title_ar": "الكوبون المتوازن",
+      "badge_ar": "متوازن",
+      "summary_ar": "تنوع في الأسواق والبطولات لتقليل المخاطر مع التركيز على الأفضلية الفنية.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 91.3,
+      "combined_probability": 76.1,
+      "confidence": "high",
+      "confidence_ar": "ثقة عالية",
+      "status": "pending",
+      "picks": [
+        {
+          "match_id": "espn-401900900",
+          "kickoff": "2026-12-21T14:45:00Z",
+          "league_ar": "دوري روشن السعودي",
+          "home_name_ar": "الرياض",
+          "away_name_ar": "الهلال",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 89,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -761,17 +719,38 @@
           "hit": null
         },
         {
-          "match_id": "espn-401885362",
-          "kickoff": "2026-12-21T20:45:00Z",
+          "match_id": "espn-401885360",
+          "kickoff": "2026-12-21T18:45:00Z",
           "league_ar": "الدوري البرتغالي",
-          "home_name_ar": "FC Famalicao",
-          "away_name_ar": "بورتو",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+          "home_name_ar": "Rio Ave",
+          "away_name_ar": "بنفيكا",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
           "market_key": "over_15",
           "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
           "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 86,
+          "probability": 91,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
+        {
+          "match_id": "espn-401879202",
+          "kickoff": "2026-12-21T20:00:00Z",
+          "league_ar": "الدوري الإنجليزي الممتاز",
+          "home_name_ar": "تشيلسي",
+          "away_name_ar": "أستون فيلا",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 94,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -816,26 +795,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 0.8,
-        "xg_away": 3.06,
-        "xg_total": 3.86,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 0.77,
+        "xg_away": 2.86,
+        "xg_total": 3.63,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "L",
             "D",
             "L",
             "L",
-            "L"
+            "L",
+            "W",
+            "L",
+            "D"
           ],
           "weighted_gf": 0.4,
           "weighted_ga": 2.67,
-          "avg_gf": 0.4,
-          "avg_ga": 3.0,
-          "over_15_rate": 0.6,
-          "btts_rate": 0.2,
-          "points": 1,
+          "avg_gf": 0.62,
+          "avg_ga": 2.25,
+          "over_15_rate": 0.625,
+          "btts_rate": 0.375,
+          "points": 5,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -876,25 +858,51 @@
               "gf": 0,
               "ga": 6,
               "result": "L"
+            },
+            {
+              "date": "2026-10-24",
+              "opponent": "التعاون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "Al Diriyah",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "الفيحاء",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 7,
           "pills": [
             "L",
             "L",
             "L",
             "W",
-            "W"
+            "W",
+            "W",
+            "L"
           ],
           "weighted_gf": 1.05,
           "weighted_ga": 3.33,
-          "avg_gf": 1.2,
-          "avg_ga": 3.0,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.4,
-          "points": 6,
+          "avg_gf": 1.0,
+          "avg_ga": 2.71,
+          "over_15_rate": 0.857,
+          "btts_rate": 0.286,
+          "points": 9,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -935,14 +943,33 @@
               "gf": 2,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-08-28",
+              "opponent": "Neom SC",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-21",
+              "opponent": "النصر",
+              "venue": "H",
+              "gf": 0,
+              "ga": 4,
+              "result": "L"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
+            "W",
+            "W",
+            "W",
             "W",
             "W",
             "W"
@@ -950,10 +977,10 @@
           "weighted_gf": 1.82,
           "weighted_ga": 0.6,
           "avg_gf": 2.0,
-          "avg_ga": 0.6,
-          "over_15_rate": 0.6,
-          "btts_rate": 0.4,
-          "points": 13,
+          "avg_ga": 0.62,
+          "over_15_rate": 0.625,
+          "btts_rate": 0.375,
+          "points": 22,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -994,13 +1021,39 @@
               "gf": 3,
               "ga": 1,
               "result": "W"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "الفتح",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "Al Qadsiah",
+              "venue": "A",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-19",
+              "opponent": "Al Hazem",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 7,
           "pills": [
             "D",
+            "W",
+            "W",
             "W",
             "W",
             "W",
@@ -1008,11 +1061,11 @@
           ],
           "weighted_gf": 3.09,
           "weighted_ga": 1.18,
-          "avg_gf": 3.2,
-          "avg_ga": 1.0,
+          "avg_gf": 3.43,
+          "avg_ga": 0.86,
           "over_15_rate": 1.0,
-          "btts_rate": 0.6,
-          "points": 13,
+          "btts_rate": 0.571,
+          "points": 19,
           "recent_matches": [
             {
               "date": "2026-12-11",
@@ -1051,6 +1104,22 @@
               "opponent": "الشباب",
               "venue": "A",
               "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-28",
+              "opponent": "الخليج",
+              "venue": "A",
+              "gf": 5,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-20",
+              "opponent": "الفيحاء",
+              "venue": "A",
+              "gf": 3,
               "ga": 0,
               "result": "W"
             }
@@ -1125,27 +1194,68 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 21965,
+            "name": "Al Riyadh",
             "rank": 15,
+            "rank_change": 0,
             "points": 13,
             "gp": 15,
+            "gd": -21,
+            "ppg": 0.87,
+            "gf_pg": 0.87,
+            "ga_pg": 2.27,
             "wins": 3,
             "draws": 4,
-            "losses": 8,
-            "gd": -21,
+            "losses": 8
+          },
+          "away": {
+            "id": 929,
+            "name": "Al Hilal",
+            "rank": 1,
+            "rank_change": 0,
+            "points": 40,
+            "gp": 15,
+            "gd": 29,
+            "ppg": 2.67,
+            "gf_pg": 2.73,
+            "ga_pg": 0.8,
+            "wins": 13,
+            "draws": 1,
+            "losses": 1
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 15,
+            "gf_pg": 0.87,
+            "ga_pg": 2.27,
             "ppg": 0.87
           },
           "away": {
-            "rank": 1,
-            "points": 40,
             "gp": 15,
-            "wins": 13,
-            "draws": 1,
-            "losses": 1,
-            "gd": 29,
+            "gf_pg": 2.73,
+            "ga_pg": 0.8,
             "ppg": 2.67
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.15,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.974,
+            "label_ar": "جدول أسهل نسبياً"
           },
-          "team_count": 18,
-          "rank_gap": -14
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.05,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.964,
+            "label_ar": "جدول أسهل نسبياً"
+          }
         },
         "market_consensus": {
           "available": true,
@@ -1155,7 +1265,17 @@
           "away_pct": 87.6,
           "over_under_line": 3.5,
           "over_pct": 50.0,
-          "under_pct": 50.0
+          "under_pct": 50.0,
+          "opening_home_pct": 4.5,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 7.9,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 87.6,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 50.0,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -1164,42 +1284,82 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Prince Faisal bin Fahd Stadium"
+        },
         "corners": {
           "available": true,
-          "expected_home": 3.0,
-          "expected_away": 7.7,
-          "expected_total": 10.6,
+          "expected_home": 2.9,
+          "expected_away": 7.5,
+          "expected_total": 10.4,
           "home": {
-            "sample": 4,
-            "avg_for": 4.5,
-            "avg_against": 7.2
+            "sample": 6,
+            "avg_for": 3.8,
+            "avg_against": 7.0
           },
           "away": {
-            "sample": 4,
-            "avg_for": 8.8,
-            "avg_against": 1.2
+            "sample": 6,
+            "avg_for": 8.7,
+            "avg_against": 1.8
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 2.1,
-          "expected_away": 1.9,
-          "expected_total": 4.0,
+          "expected_home": 2.0,
+          "expected_away": 1.7,
+          "expected_total": 3.7,
           "home": {
-            "sample": 4,
-            "avg_for": 2.0,
+            "sample": 6,
+            "avg_for": 1.7,
             "avg_against": 2.2
           },
           "away": {
-            "sample": 4,
-            "avg_for": 1.5,
-            "avg_against": 2.2
-          }
+            "sample": 6,
+            "avg_for": 1.2,
+            "avg_against": 2.3
+          },
+          "fouls_home": 12.2,
+          "fouls_away": 6.8,
+          "fouls_expected_total": 19.0
         },
         "shots_on_target": {
           "available": true,
-          "home": 3.2,
-          "away": 4.2
+          "home": 3.8,
+          "away": 5.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 1.47,
+            "total_shots": 11.2,
+            "sot": 3.8,
+            "shot_accuracy_pct": 33.9,
+            "possession_pct": 42.3,
+            "pass_pct": 80.0,
+            "fouls": 12.2,
+            "blocked_shots": 2.8,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 0.0,
+            "scored_first_rate": 17.0
+          },
+          "away": {
+            "proxy_xg": 2.13,
+            "total_shots": 17.3,
+            "sot": 5.0,
+            "shot_accuracy_pct": 28.9,
+            "possession_pct": 55.4,
+            "pass_pct": 80.0,
+            "fouls": 6.8,
+            "blocked_shots": 5.7,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 83.0
+          }
         }
       },
       "probabilities": [
@@ -1215,32 +1375,32 @@
           "value_edge": -1.5,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الفوارق الفنية الكبيرة تجعل فرصة الهلال في عدم الخسارة قوية جداً."
+          "reason_ar": "تفوق كاسح للهلال في مؤشرات الأداء الهجومي."
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 90,
-          "base_probability": 86,
+          "probability": 89,
+          "base_probability": 85,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "القوة الهجومية للهلال ترفع احتمالية تسجيل هدفين على الأقل في المباراة."
+          "reason_ar": "القدرة الهجومية العالية للهلال ترجح تسجيل هدفين على الأقل."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 86,
-          "base_probability": 83,
+          "probability": 84,
+          "base_probability": 81,
           "calibration_offset": 3,
           "market_implied_pct": 87.6,
-          "value_edge": -1.6,
+          "value_edge": -3.6,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "reason_ar": "الهلال يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـالرياض."
@@ -1250,8 +1410,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 78,
-          "base_probability": 73,
+          "probability": 74,
+          "base_probability": 69,
           "calibration_offset": 5,
           "market_implied_pct": null,
           "value_edge": null,
@@ -1292,11 +1452,11 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 43,
-          "base_probability": 48,
+          "probability": 47,
+          "base_probability": 52,
           "calibration_offset": -5,
           "market_implied_pct": 50.0,
-          "value_edge": -7.0,
+          "value_edge": -3.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "التوازن الدفاعي المتوقع (استقبال 3.3 للمضيف و1.2 للضيف) يحد من غزارة الأهداف."
@@ -1306,11 +1466,11 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 14,
-          "base_probability": 17,
+          "probability": 16,
+          "base_probability": 19,
           "calibration_offset": -3,
           "market_implied_pct": 12.4,
-          "value_edge": 1.6,
+          "value_edge": 3.6,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "أفضلية الأرض لـالرياض (1.1 هدف/مباراة) تقلل فرص خسارته أمام الهلال."
@@ -1320,14 +1480,14 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 9,
-          "base_probability": 12,
+          "probability": 10,
+          "base_probability": 13,
           "calibration_offset": -3,
           "market_implied_pct": 7.9,
-          "value_edge": 1.1,
+          "value_edge": 2.1,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.9 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.6 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "home_win",
@@ -1356,9 +1516,9 @@
         "value_edge": -1.5,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الفوارق الفنية الكبيرة تجعل فرصة الهلال في عدم الخسارة قوية جداً."
+        "reason_ar": "تفوق كاسح للهلال في مؤشرات الأداء الهجومي."
       },
-      "ai_summary_ar": "يتفوق الهلال فنياً بشكل واضح على الرياض في مواجهة تميل كلياً للضيوف.",
+      "ai_summary_ar": "الهلال يمتلك أفضلية واضحة في مواجهة الرياض نظراً لفارق الإمكانيات الهجومية.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -1366,60 +1526,60 @@
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 83,
+          "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 10.6 ركنية (الرياض 4.5 • الهلال 8.8 في آخر المباريات)."
-        },
-        {
-          "market_key": "cards_over_25",
-          "label_ar": "أكثر من 2.5 بطاقة صفراء",
-          "short_ar": "+2.5 بطاقة",
-          "category": "cards",
-          "probability": 75,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (الرياض 2.0 • الهلال 1.5 بطاقة/مباراة)."
+          "reason_ar": "المتوسط المتوقع 10.4 ركنية (الرياض 3.8 • الهلال 8.7 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 73,
+          "probability": 72,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.6 ركنية (الرياض 4.5 • الهلال 8.8 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.4 ركنية (الرياض 3.8 • الهلال 8.7 في آخر المباريات)."
+        },
+        {
+          "market_key": "cards_over_25",
+          "label_ar": "أكثر من 2.5 بطاقة صفراء",
+          "short_ar": "+2.5 بطاقة",
+          "category": "cards",
+          "probability": 71,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 3.7 بطاقة صفراء (الرياض 1.7 • الهلال 1.2 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 62,
+          "probability": 60,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.6 ركنية (الرياض 4.5 • الهلال 8.8 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.4 ركنية (الرياض 3.8 • الهلال 8.7 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_35",
           "label_ar": "أكثر من 3.5 بطاقة صفراء",
           "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 56,
+          "probability": 51,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (الرياض 2.0 • الهلال 1.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.7 بطاقة صفراء (الرياض 1.7 • الهلال 1.2 بطاقة/مباراة)."
         },
         {
           "market_key": "cards_over_45",
           "label_ar": "أكثر من 4.5 بطاقة صفراء",
           "short_ar": "+4.5 بطاقة",
           "category": "cards",
-          "probability": 36,
+          "probability": 31,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (الرياض 2.0 • الهلال 1.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.7 بطاقة صفراء (الرياض 1.7 • الهلال 1.2 بطاقة/مباراة)."
         }
       ]
     },
@@ -1454,26 +1614,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.72,
+        "xg_home": 1.75,
         "xg_away": 1.41,
-        "xg_total": 3.12,
-        "model_engine": "dixon_coles_v2",
+        "xg_total": 3.16,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "L",
             "D",
+            "W",
+            "D",
+            "W",
             "W"
           ],
           "weighted_gf": 1.64,
           "weighted_ga": 1.36,
-          "avg_gf": 1.6,
-          "avg_ga": 1.4,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 8,
+          "avg_gf": 1.88,
+          "avg_ga": 1.12,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.625,
+          "points": 15,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -1514,13 +1677,38 @@
               "gf": 1,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-10-30",
+              "opponent": "Abha",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "Al Diriyah",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "الاتفاق",
+              "venue": "A",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 6,
           "pills": [
             "D",
+            "W",
             "W",
             "W",
             "W",
@@ -1528,11 +1716,11 @@
           ],
           "weighted_gf": 1.49,
           "weighted_ga": 0.56,
-          "avg_gf": 1.6,
-          "avg_ga": 0.6,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 13,
+          "avg_gf": 1.83,
+          "avg_ga": 0.83,
+          "over_15_rate": 0.833,
+          "btts_rate": 0.667,
+          "points": 16,
           "recent_matches": [
             {
               "date": "2026-12-11",
@@ -1573,25 +1761,36 @@
               "gf": 2,
               "ga": 1,
               "result": "W"
+            },
+            {
+              "date": "2026-08-24",
+              "opponent": "Al Hazem",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "L",
             "W",
             "W",
+            "W",
+            "W",
+            "D",
             "W"
           ],
           "weighted_gf": 2.45,
           "weighted_ga": 1.15,
-          "avg_gf": 2.6,
+          "avg_gf": 2.62,
           "avg_ga": 1.0,
-          "over_15_rate": 0.6,
-          "btts_rate": 0.6,
-          "points": 12,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.625,
+          "points": 19,
           "recent_matches": [
             {
               "date": "2026-12-16",
@@ -1632,25 +1831,50 @@
               "gf": 6,
               "ga": 1,
               "result": "W"
+            },
+            {
+              "date": "2026-10-22",
+              "opponent": "الفتح",
+              "venue": "A",
+              "gf": 3,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-19",
+              "opponent": "Al Faisaly",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "التعاون",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 6,
           "pills": [
             "L",
             "W",
             "W",
             "L",
+            "D",
             "D"
           ],
           "weighted_gf": 1.4,
           "weighted_ga": 1.2,
-          "avg_gf": 1.4,
-          "avg_ga": 1.2,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.8,
-          "points": 7,
+          "avg_gf": 1.17,
+          "avg_ga": 1.0,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.667,
+          "points": 8,
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -1690,6 +1914,14 @@
               "venue": "A",
               "gf": 1,
               "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-08-22",
+              "opponent": "الخليج",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
               "result": "D"
             }
           ]
@@ -1763,27 +1995,68 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 2276,
+            "name": "Al Ittihad",
             "rank": 5,
+            "rank_change": 0,
             "points": 32,
             "gp": 15,
+            "gd": 13,
+            "ppg": 2.13,
+            "gf_pg": 1.8,
+            "ga_pg": 0.93,
             "wins": 9,
             "draws": 5,
-            "losses": 1,
-            "gd": 13,
+            "losses": 1
+          },
+          "away": {
+            "id": 793,
+            "name": "Al Shabab",
+            "rank": 6,
+            "rank_change": 0,
+            "points": 23,
+            "gp": 15,
+            "gd": 8,
+            "ppg": 1.53,
+            "gf_pg": 1.8,
+            "ga_pg": 1.27,
+            "wins": 6,
+            "draws": 5,
+            "losses": 4
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 15,
+            "gf_pg": 1.8,
+            "ga_pg": 0.93,
             "ppg": 2.13
           },
           "away": {
-            "rank": 6,
-            "points": 23,
             "gp": 15,
-            "wins": 6,
-            "draws": 5,
-            "losses": 4,
-            "gd": 8,
+            "gf_pg": 1.8,
+            "ga_pg": 1.27,
             "ppg": 1.53
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.19,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.979,
+            "label_ar": "جدول أسهل نسبياً"
           },
-          "team_count": 18,
-          "rank_gap": 1
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.39,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.001,
+            "label_ar": "جدول متوازن"
+          }
         },
         "market_consensus": {
           "available": true,
@@ -1793,7 +2066,17 @@
           "away_pct": 29.6,
           "over_under_line": 3.5,
           "over_pct": 41.7,
-          "under_pct": 58.3
+          "under_pct": 58.3,
+          "opening_home_pct": 46.2,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 24.3,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 29.6,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 41.7,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -1802,42 +2085,82 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Prince Abdullah Al-Faisal Stadium"
+        },
         "corners": {
           "available": true,
-          "expected_home": 7.1,
-          "expected_away": 3.8,
-          "expected_total": 11.0,
+          "expected_home": 6.9,
+          "expected_away": 4.1,
+          "expected_total": 10.9,
           "home": {
-            "sample": 4,
-            "avg_for": 8.2,
-            "avg_against": 3.5
+            "sample": 6,
+            "avg_for": 7.7,
+            "avg_against": 3.7
           },
           "away": {
-            "sample": 4,
-            "avg_for": 4.5,
+            "sample": 6,
+            "avg_for": 4.8,
             "avg_against": 5.5
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 2.5,
-          "expected_away": 1.1,
-          "expected_total": 3.6,
+          "expected_home": 1.9,
+          "expected_away": 1.5,
+          "expected_total": 3.4,
           "home": {
-            "sample": 4,
-            "avg_for": 2.2,
+            "sample": 6,
+            "avg_for": 1.8,
             "avg_against": 1.8
           },
           "away": {
-            "sample": 4,
-            "avg_for": 0.5,
-            "avg_against": 2.8
-          }
+            "sample": 6,
+            "avg_for": 1.2,
+            "avg_against": 2.0
+          },
+          "fouls_home": 10.5,
+          "fouls_away": 10.7,
+          "fouls_expected_total": 21.2
         },
         "shots_on_target": {
           "available": true,
-          "home": 5.2,
-          "away": 7.8
+          "home": 4.7,
+          "away": 8.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 1.94,
+            "total_shots": 15.3,
+            "sot": 4.7,
+            "shot_accuracy_pct": 30.7,
+            "possession_pct": 55.8,
+            "pass_pct": 90.0,
+            "fouls": 10.5,
+            "blocked_shots": 4.8,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 50.0
+          },
+          "away": {
+            "proxy_xg": 2.75,
+            "total_shots": 18.2,
+            "sot": 8.0,
+            "shot_accuracy_pct": 44.0,
+            "possession_pct": 53.9,
+            "pass_pct": 90.0,
+            "fouls": 10.7,
+            "blocked_shots": 4.5,
+            "first_half_goal_rate": 67.0,
+            "early_goal_rate": 50.0,
+            "scored_first_rate": 83.0
+          }
         }
       },
       "probabilities": [
@@ -1846,14 +2169,14 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 86,
-          "base_probability": 82,
+          "probability": 88,
+          "base_probability": 84,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "تاريخ المواجهات المباشرة والقدرات الهجومية تدعم تسجيل هدفين كحد أدنى."
+          "reason_ar": "تاريخ المواجهات المباشرة يشير إلى معدلات تهديفية مرتفعة."
         },
         {
           "market_key": "double_chance_1x",
@@ -1870,6 +2193,20 @@
           "reason_ar": "أفضلية الأرض لـالاتحاد (1.5 هدف/مباراة) تقلل فرص خسارته أمام الشباب."
         },
         {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 66,
+          "base_probability": 61,
+          "calibration_offset": 5,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القوة الهجومية لـالاتحاد (1.5) والشباب (1.4) ترفع احتمالية تجاوز هدفين."
+        },
+        {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
@@ -1882,34 +2219,6 @@
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (80% بالمواجهات المباشرة)."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 65,
-          "base_probability": 60,
-          "calibration_offset": 5,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "القوة الهجومية لـالاتحاد (1.5) والشباب (1.4) ترفع احتمالية تجاوز هدفين."
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "short_ar": "X2 فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 56,
-          "base_probability": 56,
-          "calibration_offset": 0,
-          "market_implied_pct": 53.9,
-          "value_edge": 2.1,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "ثبات أداء الشباب خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام الاتحاد."
         },
         {
           "market_key": "under_35",
@@ -1926,15 +2235,29 @@
           "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.6 للمضيف و1.2 للضيف) يحد من غزارة الأهداف."
         },
         {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 55,
+          "base_probability": 55,
+          "calibration_offset": 0,
+          "market_implied_pct": 53.9,
+          "value_edge": 1.1,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "ثبات أداء الشباب خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام الاتحاد."
+        },
+        {
           "market_key": "home_win",
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 44,
-          "base_probability": 44,
+          "probability": 45,
+          "base_probability": 45,
           "calibration_offset": 0,
           "market_implied_pct": 46.2,
-          "value_edge": -2.2,
+          "value_edge": -1.2,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "الاتحاد يتفوق هجومياً على ملعبه (1.5) مقابل استقبال الشباب (1.2) خارج أرضه."
@@ -1979,7 +2302,7 @@
           "value_edge": -2.3,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.1 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.2 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -1987,16 +2310,16 @@
         "label_ar": "أكثر من 1.5 هدف (+1.5)",
         "short_ar": "أكثر من 1.5 هدف",
         "category": "over_15",
-        "probability": 86,
-        "base_probability": 82,
+        "probability": 88,
+        "base_probability": 84,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "تاريخ المواجهات المباشرة والقدرات الهجومية تدعم تسجيل هدفين كحد أدنى."
+        "reason_ar": "تاريخ المواجهات المباشرة يشير إلى معدلات تهديفية مرتفعة."
       },
-      "ai_summary_ar": "مواجهة متكافئة هجومياً بين الاتحاد والشباب مع توقعات بأهداف متبادلة.",
+      "ai_summary_ar": "مواجهة متكافئة بين الاتحاد والشباب مع ميل طفيف نحو الأهداف.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -2007,7 +2330,7 @@
           "probability": 85,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (الاتحاد 8.2 • الشباب 4.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (الاتحاد 7.7 • الشباب 4.8 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
@@ -2017,47 +2340,47 @@
           "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (الاتحاد 8.2 • الشباب 4.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (الاتحاد 7.7 • الشباب 4.8 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_25",
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
-          "probability": 71,
+          "probability": 66,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.6 بطاقة صفراء (الاتحاد 2.2 • الشباب 0.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.4 بطاقة صفراء (الاتحاد 1.8 • الشباب 1.2 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 66,
+          "probability": 65,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (الاتحاد 8.2 • الشباب 4.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (الاتحاد 7.7 • الشباب 4.8 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_35",
           "label_ar": "أكثر من 3.5 بطاقة صفراء",
           "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 50,
+          "probability": 44,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.6 بطاقة صفراء (الاتحاد 2.2 • الشباب 0.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.4 بطاقة صفراء (الاتحاد 1.8 • الشباب 1.2 بطاقة/مباراة)."
         },
         {
           "market_key": "cards_over_45",
           "label_ar": "أكثر من 4.5 بطاقة صفراء",
           "short_ar": "+4.5 بطاقة",
           "category": "cards",
-          "probability": 30,
+          "probability": 26,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.6 بطاقة صفراء (الاتحاد 2.2 • الشباب 0.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.4 بطاقة صفراء (الاتحاد 1.8 • الشباب 1.2 بطاقة/مباراة)."
         }
       ]
     },
@@ -2092,26 +2415,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.58,
-        "xg_away": 1.04,
-        "xg_total": 2.62,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 1.59,
+        "xg_away": 0.98,
+        "xg_total": 2.57,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "L",
             "L",
+            "W",
+            "W",
+            "W",
             "W",
             "W",
             "W"
           ],
           "weighted_gf": 1.53,
           "weighted_ga": 1.25,
-          "avg_gf": 1.6,
-          "avg_ga": 1.0,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.4,
-          "points": 9,
+          "avg_gf": 1.62,
+          "avg_ga": 0.62,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.25,
+          "points": 18,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -2152,12 +2478,38 @@
               "gf": 1,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Eyupspor",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "Alanyaspor",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "Gaziantep FK",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 7,
           "pills": [
+            "W",
+            "W",
             "W",
             "W",
             "W",
@@ -2166,11 +2518,11 @@
           ],
           "weighted_gf": 2.04,
           "weighted_ga": 0.0,
-          "avg_gf": 2.0,
+          "avg_gf": 2.71,
           "avg_ga": 0.0,
-          "over_15_rate": 0.8,
+          "over_15_rate": 0.857,
           "btts_rate": 0.0,
-          "points": 15,
+          "points": 21,
           "recent_matches": [
             {
               "date": "2026-12-10",
@@ -2211,25 +2563,44 @@
               "gf": 2,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "غلطة سراي",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-09-06",
+              "opponent": "Genclerbirligi",
+              "venue": "H",
+              "gf": 5,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "W",
             "D",
-            "W"
+            "W",
+            "D",
+            "W",
+            "L"
           ],
           "weighted_gf": 1.8,
           "weighted_ga": 1.07,
-          "avg_gf": 1.8,
+          "avg_gf": 1.5,
           "avg_ga": 1.0,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 11,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.625,
+          "points": 15,
           "recent_matches": [
             {
               "date": "2026-12-13",
@@ -2270,25 +2641,52 @@
               "gf": 2,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "Caykur Rizespor",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "Alanyaspor",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-18",
+              "opponent": "Goztepe",
+              "venue": "H",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "D",
             "W",
             "W",
             "W",
+            "L",
+            "L",
+            "W",
             "L"
           ],
           "weighted_gf": 1.64,
           "weighted_ga": 0.96,
-          "avg_gf": 1.6,
-          "avg_ga": 1.0,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 10,
+          "avg_gf": 1.25,
+          "avg_ga": 1.12,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.5,
+          "points": 13,
           "recent_matches": [
             {
               "date": "2026-12-06",
@@ -2327,6 +2725,30 @@
               "opponent": "بشكتاش",
               "venue": "A",
               "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "غلطة سراي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2026-08-29",
+              "opponent": "Konyaspor",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-16",
+              "opponent": "Istanbul Basaksehir",
+              "venue": "A",
+              "gf": 0,
               "ga": 2,
               "result": "L"
             }
@@ -2393,27 +2815,68 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 997,
+            "name": "Trabzonspor",
             "rank": 3,
+            "rank_change": 0,
             "points": 34,
             "gp": 15,
+            "gd": 21,
+            "ppg": 2.27,
+            "gf_pg": 2.13,
+            "ga_pg": 0.73,
             "wins": 11,
             "draws": 1,
-            "losses": 3,
-            "gd": 21,
+            "losses": 3
+          },
+          "away": {
+            "id": 995,
+            "name": "Kocaelispor",
+            "rank": 7,
+            "rank_change": 0,
+            "points": 27,
+            "gp": 15,
+            "gd": 6,
+            "ppg": 1.8,
+            "gf_pg": 1.33,
+            "ga_pg": 0.93,
+            "wins": 8,
+            "draws": 3,
+            "losses": 4
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 15,
+            "gf_pg": 2.13,
+            "ga_pg": 0.73,
             "ppg": 2.27
           },
           "away": {
-            "rank": 7,
-            "points": 27,
             "gp": 15,
-            "wins": 8,
-            "draws": 3,
-            "losses": 4,
-            "gd": 6,
+            "gf_pg": 1.33,
+            "ga_pg": 0.93,
             "ppg": 1.8
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.2,
+            "league_avg_ppg": 1.41,
+            "multiplier": 0.977,
+            "label_ar": "جدول أسهل نسبياً"
           },
-          "team_count": 18,
-          "rank_gap": 4
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.09,
+            "league_avg_ppg": 1.41,
+            "multiplier": 0.965,
+            "label_ar": "جدول أسهل نسبياً"
+          }
         },
         "market_consensus": {
           "available": true,
@@ -2423,7 +2886,17 @@
           "away_pct": 15.7,
           "over_under_line": 2.5,
           "over_pct": 55.4,
-          "under_pct": 44.6
+          "under_pct": 44.6,
+          "opening_home_pct": 62.9,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 21.4,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 15.7,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 55.4,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -2432,42 +2905,82 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Papara Park"
+        },
         "corners": {
           "available": true,
-          "expected_home": 5.2,
-          "expected_away": 3.6,
-          "expected_total": 8.8,
+          "expected_home": 5.6,
+          "expected_away": 4.2,
+          "expected_total": 9.7,
           "home": {
-            "sample": 4,
-            "avg_for": 5.0,
-            "avg_against": 3.2
+            "sample": 6,
+            "avg_for": 6.0,
+            "avg_against": 4.5
           },
           "away": {
-            "sample": 4,
+            "sample": 6,
             "avg_for": 4.2,
-            "avg_against": 5.0
+            "avg_against": 4.7
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 2.3,
-          "expected_away": 2.3,
-          "expected_total": 4.6,
+          "expected_home": 2.0,
+          "expected_away": 2.4,
+          "expected_total": 4.3,
           "home": {
-            "sample": 4,
-            "avg_for": 0.8,
+            "sample": 6,
+            "avg_for": 0.7,
             "avg_against": 1.8
           },
           "away": {
-            "sample": 4,
-            "avg_for": 2.8,
-            "avg_against": 3.8
-          }
+            "sample": 6,
+            "avg_for": 3.0,
+            "avg_against": 3.2
+          },
+          "fouls_home": 9.7,
+          "fouls_away": 15.3,
+          "fouls_expected_total": 25.0
         },
         "shots_on_target": {
           "available": true,
-          "home": 4.8,
-          "away": 5.2
+          "home": 5.7,
+          "away": 5.3
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 2.16,
+            "total_shots": 15.8,
+            "sot": 5.7,
+            "shot_accuracy_pct": 36.1,
+            "possession_pct": 53.1,
+            "pass_pct": 90.0,
+            "fouls": 9.7,
+            "blocked_shots": 3.3,
+            "first_half_goal_rate": 83.0,
+            "early_goal_rate": 50.0,
+            "scored_first_rate": 100.0
+          },
+          "away": {
+            "proxy_xg": 1.92,
+            "total_shots": 13.5,
+            "sot": 5.3,
+            "shot_accuracy_pct": 39.3,
+            "possession_pct": 43.2,
+            "pass_pct": 80.0,
+            "fouls": 15.3,
+            "blocked_shots": 3.2,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 50.0,
+            "scored_first_rate": 67.0
+          }
         }
       },
       "probabilities": [
@@ -2476,36 +2989,36 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 80,
-          "base_probability": 76,
+          "probability": 76,
+          "base_probability": 74,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدلات التهديفية للفريقين تشير إلى إمكانية تجاوز حاجز الهدف الواحد."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.6 هدف) مدعوم بإحصاءات الفريقين بمعدل 2.75 هدف في آخر 4 مواجهات مباشرة."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 75,
-          "base_probability": 78,
+          "probability": 73,
+          "base_probability": 79,
           "calibration_offset": -3,
           "market_implied_pct": 84.3,
-          "value_edge": -9.3,
+          "value_edge": -8.3,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "أفضلية الأرض لـطرابزون سبور (2.0 هدف/مباراة) تقلل فرص خسارته أمام Kocaelispor."
+          "reason_ar": "الأداء الدفاعي القوي لطرابزون يعزز فرص الخروج بنتيجة إيجابية."
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 68,
-          "base_probability": 73,
+          "probability": 69,
+          "base_probability": 74,
           "calibration_offset": -5,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2518,22 +3031,36 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 55,
-          "base_probability": 50,
+          "probability": 54,
+          "base_probability": 49,
           "calibration_offset": 5,
           "market_implied_pct": 55.4,
-          "value_edge": -0.4,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
+          "value_edge": -1.4,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
           "reason_ar": "القوة الهجومية لـطرابزون سبور (2.0) وKocaelispor (1.6) ترفع احتمالية تجاوز هدفين."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 53,
+          "base_probability": 53,
+          "calibration_offset": 0,
+          "market_implied_pct": 62.9,
+          "value_edge": -9.9,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "طرابزون سبور يتفوق هجومياً على ملعبه (2.0) مقابل استقبال Kocaelispor (1.0) خارج أرضه."
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 54,
-          "base_probability": 52,
+          "probability": 52,
+          "base_probability": 50,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2542,40 +3069,12 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (75% بالمواجهات المباشرة)."
         },
         {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 52,
-          "base_probability": 52,
-          "calibration_offset": 0,
-          "market_implied_pct": 62.9,
-          "value_edge": -10.9,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "طرابزون سبور يتفوق هجومياً على ملعبه (2.0) مقابل استقبال Kocaelispor (1.0) خارج أرضه."
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "short_ar": "X2 فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 48,
-          "base_probability": 48,
-          "calibration_offset": 0,
-          "market_implied_pct": 37.1,
-          "value_edge": 10.9,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "ثبات أداء Kocaelispor خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام طرابزون سبور."
-        },
-        {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 46,
-          "base_probability": 48,
+          "probability": 48,
+          "base_probability": 50,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2584,15 +3083,29 @@
           "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
         },
         {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 47,
+          "base_probability": 47,
+          "calibration_offset": 0,
+          "market_implied_pct": 37.1,
+          "value_edge": 9.9,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ثبات أداء Kocaelispor خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام طرابزون سبور."
+        },
+        {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 25,
-          "base_probability": 22,
+          "probability": 24,
+          "base_probability": 21,
           "calibration_offset": 3,
           "market_implied_pct": 15.7,
-          "value_edge": 9.3,
+          "value_edge": 8.3,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "Kocaelispor يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـطرابزون سبور."
@@ -2617,16 +3130,16 @@
         "label_ar": "أكثر من 1.5 هدف (+1.5)",
         "short_ar": "أكثر من 1.5 هدف",
         "category": "over_15",
-        "probability": 80,
-        "base_probability": 76,
+        "probability": 76,
+        "base_probability": 74,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "medium",
         "confidence_ar": "ثقة متوسطة",
-        "reason_ar": "المعدلات التهديفية للفريقين تشير إلى إمكانية تجاوز حاجز الهدف الواحد."
+        "reason_ar": "المتوسط التهديفي المتوقع (2.6 هدف) مدعوم بإحصاءات الفريقين بمعدل 2.75 هدف في آخر 4 مواجهات مباشرة."
       },
-      "ai_summary_ar": "يسعى طرابزون لاستغلال عاملي الأرض والجمهور أمام كوجالي سبور في لقاء متوازن.",
+      "ai_summary_ar": "طرابزون سبور يسعى لاستغلال عاملي الأرض والجمهور أمام كوجالي سبور.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -2634,60 +3147,60 @@
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
-          "probability": 84,
+          "probability": 81,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.6 بطاقة صفراء (طرابزون سبور 0.8 • Kocaelispor 2.8 بطاقة/مباراة)."
-        },
-        {
-          "market_key": "cards_over_35",
-          "label_ar": "أكثر من 3.5 بطاقة صفراء",
-          "short_ar": "+3.5 بطاقة",
-          "category": "cards",
-          "probability": 67,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.6 بطاقة صفراء (طرابزون سبور 0.8 • Kocaelispor 2.8 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 4.3 بطاقة صفراء (طرابزون سبور 0.7 • Kocaelispor 3.0 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_75",
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 65,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 8.8 ركنية (طرابزون سبور 5.0 • Kocaelispor 4.2 في آخر المباريات)."
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (طرابزون سبور 6.0 • Kocaelispor 4.2 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 51,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.8 ركنية (طرابزون سبور 5.0 • Kocaelispor 4.2 في آخر المباريات)."
+          "probability": 64,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (طرابزون سبور 6.0 • Kocaelispor 4.2 في آخر المباريات)."
         },
         {
-          "market_key": "cards_over_45",
-          "label_ar": "أكثر من 4.5 بطاقة صفراء",
-          "short_ar": "+4.5 بطاقة",
+          "market_key": "cards_over_35",
+          "label_ar": "أكثر من 3.5 بطاقة صفراء",
+          "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 49,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.6 بطاقة صفراء (طرابزون سبور 0.8 • Kocaelispor 2.8 بطاقة/مباراة)."
+          "probability": 63,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.3 بطاقة صفراء (طرابزون سبور 0.7 • Kocaelispor 3.0 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 38,
+          "probability": 51,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.8 ركنية (طرابزون سبور 5.0 • Kocaelispor 4.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (طرابزون سبور 6.0 • Kocaelispor 4.2 في آخر المباريات)."
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "أكثر من 4.5 بطاقة صفراء",
+          "short_ar": "+4.5 بطاقة",
+          "category": "cards",
+          "probability": 44,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.3 بطاقة صفراء (طرابزون سبور 0.7 • Kocaelispor 3.0 بطاقة/مباراة)."
         }
       ]
     },
@@ -2722,26 +3235,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.04,
-        "xg_away": 2.68,
-        "xg_total": 3.72,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 0.95,
+        "xg_away": 2.62,
+        "xg_total": 3.57,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "D",
             "L",
-            "L"
+            "L",
+            "L",
+            "L",
+            "W"
           ],
           "weighted_gf": 1.02,
           "weighted_ga": 1.04,
-          "avg_gf": 0.8,
-          "avg_ga": 1.0,
-          "over_15_rate": 0.4,
-          "btts_rate": 0.4,
-          "points": 5,
+          "avg_gf": 1.0,
+          "avg_ga": 1.62,
+          "over_15_rate": 0.625,
+          "btts_rate": 0.5,
+          "points": 8,
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -2782,24 +3298,50 @@
               "gf": 0,
               "ga": 1,
               "result": "L"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "Académico de Viseu",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "FC Famalicao",
+              "venue": "H",
+              "gf": 0,
+              "ga": 4,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "C.D. Nacional",
+              "venue": "H",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 7,
           "pills": [
             "D",
             "L",
             "L",
             "W",
-            "D"
+            "D",
+            "L",
+            "L"
           ],
           "weighted_gf": 1.42,
           "weighted_ga": 2.29,
-          "avg_gf": 1.6,
-          "avg_ga": 2.4,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
+          "avg_gf": 1.14,
+          "avg_ga": 2.57,
+          "over_15_rate": 0.857,
+          "btts_rate": 0.429,
           "points": 5,
           "recent_matches": [
             {
@@ -2841,12 +3383,31 @@
               "gf": 3,
               "ga": 3,
               "result": "D"
+            },
+            {
+              "date": "2026-08-28",
+              "opponent": "سبورتينغ لشبونة",
+              "venue": "H",
+              "gf": 0,
+              "ga": 4,
+              "result": "L"
+            },
+            {
+              "date": "2026-08-15",
+              "opponent": "بورتو",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
+            "W",
+            "W",
+            "W",
             "W",
             "W",
             "W",
@@ -2855,11 +3416,11 @@
           ],
           "weighted_gf": 3.89,
           "weighted_ga": 0.95,
-          "avg_gf": 4.0,
-          "avg_ga": 0.8,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.6,
-          "points": 15,
+          "avg_gf": 3.25,
+          "avg_ga": 0.88,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.625,
+          "points": 24,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -2900,25 +3461,51 @@
               "gf": 4,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "Estrela",
+              "venue": "A",
+              "gf": 3,
+              "ga": 2,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-02",
+              "opponent": "Alverca",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-26",
+              "opponent": "Santa Clara",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 7,
           "pills": [
             "W",
             "W",
             "W",
             "L",
+            "W",
+            "W",
             "W"
           ],
           "weighted_gf": 2.87,
           "weighted_ga": 1.16,
-          "avg_gf": 2.8,
-          "avg_ga": 1.2,
+          "avg_gf": 3.43,
+          "avg_ga": 0.86,
           "over_15_rate": 1.0,
-          "btts_rate": 0.6,
-          "points": 12,
+          "btts_rate": 0.429,
+          "points": 18,
           "recent_matches": [
             {
               "date": "2026-12-05",
@@ -2957,6 +3544,22 @@
               "opponent": "Moreirense",
               "venue": "A",
               "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-09-05",
+              "opponent": "Maritimo",
+              "venue": "A",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-17",
+              "opponent": "Casa Pia",
+              "venue": "A",
+              "gf": 7,
               "ga": 0,
               "result": "W"
             }
@@ -3031,37 +3634,88 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 3822,
+            "name": "Rio Ave",
             "rank": 15,
+            "rank_change": 0,
             "points": 12,
             "gp": 14,
+            "gd": -14,
+            "ppg": 0.86,
+            "gf_pg": 0.93,
+            "ga_pg": 1.93,
             "wins": 3,
             "draws": 3,
-            "losses": 8,
-            "gd": -14,
+            "losses": 8
+          },
+          "away": {
+            "id": 1929,
+            "name": "Benfica",
+            "rank": 2,
+            "rank_change": 0,
+            "points": 37,
+            "gp": 14,
+            "gd": 29,
+            "ppg": 2.64,
+            "gf_pg": 2.93,
+            "ga_pg": 0.86,
+            "wins": 12,
+            "draws": 1,
+            "losses": 1
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 14,
+            "gf_pg": 0.93,
+            "ga_pg": 1.93,
             "ppg": 0.86
           },
           "away": {
-            "rank": 2,
-            "points": 37,
             "gp": 14,
-            "wins": 12,
-            "draws": 1,
-            "losses": 1,
-            "gd": 29,
+            "gf_pg": 2.93,
+            "ga_pg": 0.86,
             "ppg": 2.64
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.21,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.982,
+            "label_ar": "جدول متوازن"
           },
-          "team_count": 18,
-          "rank_gap": -13
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.27,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.988,
+            "label_ar": "جدول متوازن"
+          }
         },
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 5.3,
-          "draw_pct": 9.1,
-          "away_pct": 85.6,
+          "home_pct": 5.0,
+          "draw_pct": 9.0,
+          "away_pct": 86.0,
           "over_under_line": 3.5,
-          "over_pct": 55.8,
-          "under_pct": 44.2
+          "over_pct": 56.3,
+          "under_pct": 43.7,
+          "opening_home_pct": 5.0,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 9.0,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 86.0,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 56.3,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -3070,45 +3724,99 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Estádio do Rio Ave"
+        },
         "corners": {
           "available": true,
-          "expected_home": 2.1,
-          "expected_away": 5.9,
-          "expected_total": 8.0,
+          "expected_home": 2.3,
+          "expected_away": 6.5,
+          "expected_total": 8.8,
           "home": {
-            "sample": 3,
-            "avg_for": 2.0,
-            "avg_against": 6.3
+            "sample": 5,
+            "avg_for": 2.4,
+            "avg_against": 6.4
           },
           "away": {
-            "sample": 4,
-            "avg_for": 6.0,
+            "sample": 6,
+            "avg_for": 7.2,
             "avg_against": 2.0
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 3.1,
-          "expected_away": 2.4,
-          "expected_total": 5.5,
+          "expected_home": 2.7,
+          "expected_away": 1.7,
+          "expected_total": 4.4,
           "home": {
-            "sample": 3,
-            "avg_for": 2.7,
-            "avg_against": 3.3
+            "sample": 5,
+            "avg_for": 2.4,
+            "avg_against": 2.4
           },
           "away": {
-            "sample": 4,
-            "avg_for": 1.5,
-            "avg_against": 3.5
-          }
+            "sample": 6,
+            "avg_for": 1.0,
+            "avg_against": 3.0
+          },
+          "fouls_home": 14.8,
+          "fouls_away": 9.7,
+          "fouls_expected_total": 24.5
         },
         "shots_on_target": {
           "available": true,
-          "home": 3.7,
-          "away": 10.5
+          "home": 3.8,
+          "away": 9.2
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 1.31,
+            "total_shots": 8.6,
+            "sot": 3.8,
+            "shot_accuracy_pct": 44.2,
+            "possession_pct": 53.9,
+            "pass_pct": 80.0,
+            "fouls": 14.8,
+            "blocked_shots": 1.2,
+            "first_half_goal_rate": 60.0,
+            "early_goal_rate": 40.0,
+            "scored_first_rate": 40.0
+          },
+          "away": {
+            "proxy_xg": 3.23,
+            "total_shots": 21.7,
+            "sot": 9.2,
+            "shot_accuracy_pct": 42.4,
+            "possession_pct": 63.4,
+            "pass_pct": 90.0,
+            "fouls": 9.7,
+            "blocked_shots": 4.8,
+            "first_half_goal_rate": 83.0,
+            "early_goal_rate": 83.0,
+            "scored_first_rate": 83.0
+          }
         }
       },
       "probabilities": [
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 91,
+          "base_probability": 91,
+          "calibration_offset": 0,
+          "market_implied_pct": 95.0,
+          "value_edge": -4.0,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "ثبات أداء بنفيكا خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام Rio Ave."
+        },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
@@ -3121,43 +3829,29 @@
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "القدرة التهديفية العالية لبنفيكا ترفع من احتمالات تجاوز هذا الرقم."
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "short_ar": "X2 فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 90,
-          "base_probability": 90,
-          "calibration_offset": 0,
-          "market_implied_pct": 94.7,
-          "value_edge": -4.7,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "استقرار نتائج بنفيكا يجعل خيار عدم خسارته منطقياً جداً."
+          "reason_ar": "القوة الهجومية لبنفيكا تضمن فرصاً وافرة للتسجيل."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 77,
-          "base_probability": 74,
+          "probability": 82,
+          "base_probability": 76,
           "calibration_offset": 3,
-          "market_implied_pct": 85.6,
-          "value_edge": -8.6,
+          "market_implied_pct": 86.0,
+          "value_edge": -7.0,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "بنفيكا يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـRio Ave."
+          "reason_ar": "الفارق الكبير في جودة الفريقين يرجح كفة الضيوف."
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 76,
-          "base_probability": 71,
+          "probability": 74,
+          "base_probability": 69,
           "calibration_offset": 5,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3170,8 +3864,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 61,
-          "base_probability": 59,
+          "probability": 59,
+          "base_probability": 57,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3184,11 +3878,11 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 44,
-          "base_probability": 49,
+          "probability": 46,
+          "base_probability": 51,
           "calibration_offset": -5,
-          "market_implied_pct": 44.2,
-          "value_edge": -0.2,
+          "market_implied_pct": 43.7,
+          "value_edge": 2.3,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "التوازن الدفاعي المتوقع (استقبال 2.3 للمضيف و1.2 للضيف) يحد من غزارة الأهداف."
@@ -3198,8 +3892,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 39,
-          "base_probability": 41,
+          "probability": 41,
+          "base_probability": 43,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3212,11 +3906,11 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 23,
-          "base_probability": 26,
+          "probability": 21,
+          "base_probability": 24,
           "calibration_offset": -3,
-          "market_implied_pct": 14.4,
-          "value_edge": 8.6,
+          "market_implied_pct": 14.0,
+          "value_edge": 7.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "أفضلية الأرض لـRio Ave (1.4 هدف/مباراة) تقلل فرص خسارته أمام بنفيكا."
@@ -3229,42 +3923,42 @@
           "probability": 12,
           "base_probability": 15,
           "calibration_offset": -3,
-          "market_implied_pct": 9.1,
-          "value_edge": 2.9,
+          "market_implied_pct": 9.0,
+          "value_edge": 3.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.7 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.6 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 10,
-          "base_probability": 10,
+          "probability": 9,
+          "base_probability": 9,
           "calibration_offset": 0,
-          "market_implied_pct": 5.3,
-          "value_edge": 4.7,
+          "market_implied_pct": 5.0,
+          "value_edge": 4.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "Rio Ave يتفوق هجومياً على ملعبه (1.4) مقابل استقبال بنفيكا (1.2) خارج أرضه."
         }
       ],
       "top_pick": {
-        "market_key": "over_15",
-        "label_ar": "أكثر من 1.5 هدف (+1.5)",
-        "short_ar": "أكثر من 1.5 هدف",
-        "category": "over_15",
+        "market_key": "double_chance_x2",
+        "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+        "short_ar": "X2 فرصة مزدوجة",
+        "category": "double_chance",
         "probability": 91,
-        "base_probability": 87,
-        "calibration_offset": 2,
-        "market_implied_pct": null,
-        "value_edge": null,
+        "base_probability": 91,
+        "calibration_offset": 0,
+        "market_implied_pct": 95.0,
+        "value_edge": -4.0,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "القدرة التهديفية العالية لبنفيكا ترفع من احتمالات تجاوز هذا الرقم."
+        "reason_ar": "ثبات أداء بنفيكا خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام Rio Ave."
       },
-      "ai_summary_ar": "يخوض بنفيكا اختباراً سهلاً نسبياً أمام ريو آفي في ظل تفوقه الهجومي الكبير.",
+      "ai_summary_ar": "بنفيكا في مهمة سهلة نسبياً أمام ريو آفي لتعزيز صدارته.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -3272,60 +3966,60 @@
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
-          "probability": 91,
+          "probability": 81,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (Rio Ave 2.7 • بنفيكا 1.5 بطاقة/مباراة)."
-        },
-        {
-          "market_key": "cards_over_35",
-          "label_ar": "أكثر من 3.5 بطاقة صفراء",
-          "short_ar": "+3.5 بطاقة",
-          "category": "cards",
-          "probability": 80,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (Rio Ave 2.7 • بنفيكا 1.5 بطاقة/مباراة)."
-        },
-        {
-          "market_key": "cards_over_45",
-          "label_ar": "أكثر من 4.5 بطاقة صفراء",
-          "short_ar": "+4.5 بطاقة",
-          "category": "cards",
-          "probability": 64,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (Rio Ave 2.7 • بنفيكا 1.5 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 4.4 بطاقة صفراء (Rio Ave 2.4 • بنفيكا 1.0 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_75",
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 54,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.0 ركنية (Rio Ave 2.0 • بنفيكا 6.0 في آخر المباريات)."
+          "probability": 65,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 8.8 ركنية (Rio Ave 2.4 • بنفيكا 7.2 في آخر المباريات)."
+        },
+        {
+          "market_key": "cards_over_35",
+          "label_ar": "أكثر من 3.5 بطاقة صفراء",
+          "short_ar": "+3.5 بطاقة",
+          "category": "cards",
+          "probability": 64,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.4 بطاقة صفراء (Rio Ave 2.4 • بنفيكا 1.0 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 41,
+          "probability": 52,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.0 ركنية (Rio Ave 2.0 • بنفيكا 6.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 8.8 ركنية (Rio Ave 2.4 • بنفيكا 7.2 في آخر المباريات)."
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "أكثر من 4.5 بطاقة صفراء",
+          "short_ar": "+4.5 بطاقة",
+          "category": "cards",
+          "probability": 45,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.4 بطاقة صفراء (Rio Ave 2.4 • بنفيكا 1.0 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 28,
+          "probability": 39,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.0 ركنية (Rio Ave 2.0 • بنفيكا 6.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 8.8 ركنية (Rio Ave 2.4 • بنفيكا 7.2 في آخر المباريات)."
         }
       ]
     },
@@ -3360,26 +4054,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.84,
-        "xg_away": 2.34,
-        "xg_total": 4.18,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 1.87,
+        "xg_away": 2.06,
+        "xg_total": 3.93,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "D",
             "W",
             "W",
             "L",
+            "L",
+            "L",
+            "W",
             "L"
           ],
           "weighted_gf": 2.38,
           "weighted_ga": 2.02,
-          "avg_gf": 2.2,
-          "avg_ga": 2.2,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.8,
-          "points": 7,
+          "avg_gf": 1.62,
+          "avg_ga": 1.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.5,
+          "points": 10,
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -3420,25 +4117,52 @@
               "gf": 1,
               "ga": 4,
               "result": "L"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "سندرلاند",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "مانشستر يونايتد",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-24",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "W",
             "L",
             "W",
-            "L"
+            "L",
+            "W",
+            "D",
+            "W"
           ],
           "weighted_gf": 1.82,
           "weighted_ga": 1.29,
-          "avg_gf": 1.6,
-          "avg_ga": 1.4,
+          "avg_gf": 2.38,
+          "avg_ga": 1.62,
           "over_15_rate": 1.0,
-          "btts_rate": 0.4,
-          "points": 9,
+          "btts_rate": 0.625,
+          "points": 16,
           "recent_matches": [
             {
               "date": "2026-12-05",
@@ -3479,25 +4203,52 @@
               "gf": 0,
               "ga": 2,
               "result": "L"
+            },
+            {
+              "date": "2026-10-10",
+              "opponent": "بورنموث",
+              "venue": "H",
+              "gf": 5,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-09-12",
+              "opponent": "Hull City",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D"
+            },
+            {
+              "date": "2026-08-30",
+              "opponent": "برايتون",
+              "venue": "H",
+              "gf": 4,
+              "ga": 3,
+              "result": "W"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "D",
             "W",
+            "D",
+            "D",
+            "D",
             "D"
           ],
           "weighted_gf": 3.05,
           "weighted_ga": 1.25,
-          "avg_gf": 2.8,
-          "avg_ga": 1.4,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.8,
-          "points": 9,
+          "avg_gf": 2.38,
+          "avg_ga": 1.5,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.75,
+          "points": 12,
           "recent_matches": [
             {
               "date": "2026-12-13",
@@ -3538,25 +4289,50 @@
               "gf": 2,
               "ga": 2,
               "result": "D"
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "سندرلاند",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "مانشستر يونايتد",
+              "venue": "A",
+              "gf": 4,
+              "ga": 4,
+              "result": "D"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 6,
           "pills": [
             "W",
             "D",
             "D",
             "W",
-            "W"
+            "W",
+            "D"
           ],
           "weighted_gf": 3.45,
           "weighted_ga": 1.53,
-          "avg_gf": 3.2,
-          "avg_ga": 1.6,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 11,
+          "avg_gf": 2.67,
+          "avg_ga": 1.33,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.5,
+          "points": 12,
           "recent_matches": [
             {
               "date": "2026-12-13",
@@ -3597,6 +4373,14 @@
               "gf": 3,
               "ga": 2,
               "result": "W"
+            },
+            {
+              "date": "2026-09-05",
+              "opponent": "Hull City",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
             }
           ]
         },
@@ -3669,27 +4453,68 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 363,
+            "name": "Chelsea",
             "rank": 9,
+            "rank_change": 0,
             "points": 23,
             "gp": 15,
+            "gd": 3,
+            "ppg": 1.53,
+            "gf_pg": 2.0,
+            "ga_pg": 1.8,
             "wins": 7,
             "draws": 2,
-            "losses": 6,
-            "gd": 3,
+            "losses": 6
+          },
+          "away": {
+            "id": 362,
+            "name": "Aston Villa",
+            "rank": 11,
+            "rank_change": 0,
+            "points": 22,
+            "gp": 15,
+            "gd": 4,
+            "ppg": 1.47,
+            "gf_pg": 1.8,
+            "ga_pg": 1.53,
+            "wins": 5,
+            "draws": 7,
+            "losses": 3
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 15,
+            "gf_pg": 2.0,
+            "ga_pg": 1.8,
             "ppg": 1.53
           },
           "away": {
-            "rank": 11,
-            "points": 22,
             "gp": 15,
-            "wins": 5,
-            "draws": 7,
-            "losses": 3,
-            "gd": 4,
+            "gf_pg": 1.8,
+            "ga_pg": 1.53,
             "ppg": 1.47
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.37,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.002,
+            "label_ar": "جدول متوازن"
           },
-          "team_count": 20,
-          "rank_gap": 2
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 0.98,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.959,
+            "label_ar": "جدول أسهل نسبياً"
+          }
         },
         "market_consensus": {
           "available": true,
@@ -3699,7 +4524,17 @@
           "away_pct": 27.0,
           "over_under_line": 2.5,
           "over_pct": 59.7,
-          "under_pct": 40.3
+          "under_pct": 40.3,
+          "opening_home_pct": 47.9,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 25.2,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 27.0,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 59.7,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -3708,42 +4543,82 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Stamford Bridge"
+        },
         "corners": {
           "available": true,
-          "expected_home": 5.4,
-          "expected_away": 6.2,
-          "expected_total": 11.6,
+          "expected_home": 4.5,
+          "expected_away": 5.6,
+          "expected_total": 10.1,
           "home": {
-            "sample": 4,
-            "avg_for": 6.5,
-            "avg_against": 4.5
+            "sample": 6,
+            "avg_for": 5.2,
+            "avg_against": 3.7
           },
           "away": {
-            "sample": 4,
-            "avg_for": 8.5,
-            "avg_against": 3.8
+            "sample": 6,
+            "avg_for": 8.0,
+            "avg_against": 3.5
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 3.1,
-          "expected_away": 2.4,
-          "expected_total": 5.5,
+          "expected_home": 2.8,
+          "expected_away": 2.9,
+          "expected_total": 5.7,
           "home": {
-            "sample": 4,
-            "avg_for": 3.0,
-            "avg_against": 2.8
+            "sample": 6,
+            "avg_for": 2.8,
+            "avg_against": 3.2
           },
           "away": {
-            "sample": 4,
-            "avg_for": 2.0,
-            "avg_against": 3.2
-          }
+            "sample": 6,
+            "avg_for": 2.5,
+            "avg_against": 2.8
+          },
+          "fouls_home": 8.5,
+          "fouls_away": 10.7,
+          "fouls_expected_total": 19.2
         },
         "shots_on_target": {
           "available": true,
-          "home": 6.5,
-          "away": 6.5
+          "home": 5.5,
+          "away": 6.8
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 2.03,
+            "total_shots": 14.5,
+            "sot": 5.5,
+            "shot_accuracy_pct": 37.9,
+            "possession_pct": 58.3,
+            "pass_pct": 90.0,
+            "fouls": 8.5,
+            "blocked_shots": 4.0,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 50.0,
+            "scored_first_rate": 50.0
+          },
+          "away": {
+            "proxy_xg": 2.58,
+            "total_shots": 18.8,
+            "sot": 6.8,
+            "shot_accuracy_pct": 36.2,
+            "possession_pct": 57.6,
+            "pass_pct": 80.0,
+            "fouls": 10.7,
+            "blocked_shots": 5.8,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 50.0
+          }
         }
       },
       "probabilities": [
@@ -3753,38 +4628,38 @@
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
           "probability": 94,
-          "base_probability": 94,
+          "base_probability": 91,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "النزعة الهجومية للفريقين تجعل تسجيل هدفين أمراً مرجحاً للغاية."
+          "reason_ar": "النزعة الهجومية لدى الطرفين ترفع احتمالية تجاوز الهدفين."
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 81,
-          "base_probability": 77,
+          "probability": 77,
+          "base_probability": 73,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "تاريخ المواجهات المباشرة يعزز احتمالية تسجيل كلا الفريقين."
+          "reason_ar": "سجل المواجهات المباشرة يعكس تقارباً في القدرة على التسجيل."
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 79,
-          "base_probability": 74,
+          "probability": 76,
+          "base_probability": 71,
           "calibration_offset": 5,
           "market_implied_pct": 59.7,
-          "value_edge": 19.3,
+          "value_edge": 16.3,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "reason_ar": "القوة الهجومية لـتشيلسي (1.8) وأستون فيلا (3.5) ترفع احتمالية تجاوز هدفين."
@@ -3794,11 +4669,11 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 65,
-          "base_probability": 65,
+          "probability": 62,
+          "base_probability": 62,
           "calibration_offset": 0,
           "market_implied_pct": 52.2,
-          "value_edge": 12.8,
+          "value_edge": 9.8,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "ثبات أداء أستون فيلا خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام تشيلسي."
@@ -3808,11 +4683,11 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 54,
-          "base_probability": 57,
+          "probability": 59,
+          "base_probability": 62,
           "calibration_offset": -3,
           "market_implied_pct": 73.1,
-          "value_edge": -19.1,
+          "value_edge": -14.1,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "أفضلية الأرض لـتشيلسي (1.8 هدف/مباراة) تقلل فرص خسارته أمام أستون فيلا."
@@ -3822,11 +4697,11 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 46,
-          "base_probability": 43,
+          "probability": 41,
+          "base_probability": 38,
           "calibration_offset": 3,
           "market_implied_pct": 27.0,
-          "value_edge": 19.0,
+          "value_edge": 14.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "أستون فيلا يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـتشيلسي."
@@ -3836,8 +4711,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 36,
-          "base_probability": 41,
+          "probability": 40,
+          "base_probability": 45,
           "calibration_offset": -5,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3850,11 +4725,11 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 35,
-          "base_probability": 35,
+          "probability": 38,
+          "base_probability": 38,
           "calibration_offset": 0,
           "market_implied_pct": 47.9,
-          "value_edge": -12.9,
+          "value_edge": -9.9,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "تشيلسي يتفوق هجومياً على ملعبه (1.8) مقابل استقبال أستون فيلا (1.5) خارج أرضه."
@@ -3864,8 +4739,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 21,
-          "base_probability": 23,
+          "probability": 25,
+          "base_probability": 27,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3878,14 +4753,14 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 19,
-          "base_probability": 22,
+          "probability": 20,
+          "base_probability": 23,
           "calibration_offset": -3,
           "market_implied_pct": 25.2,
-          "value_edge": -6.2,
+          "value_edge": -5.2,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (4.2 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.9 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -3894,15 +4769,15 @@
         "short_ar": "أكثر من 1.5 هدف",
         "category": "over_15",
         "probability": 94,
-        "base_probability": 94,
+        "base_probability": 91,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "النزعة الهجومية للفريقين تجعل تسجيل هدفين أمراً مرجحاً للغاية."
+        "reason_ar": "النزعة الهجومية لدى الطرفين ترفع احتمالية تجاوز الهدفين."
       },
-      "ai_summary_ar": "مباراة مفتوحة بين تشيلسي وأستون فيلا مع توقعات بنسق تهديفي مرتفع.",
+      "ai_summary_ar": "مباراة مفتوحة بين تشيلسي وأستون فيلا مع توقعات بتبادل الأهداف.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -3910,60 +4785,60 @@
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
-          "probability": 91,
+          "probability": 92,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (تشيلسي 3.0 • أستون فيلا 2.0 بطاقة/مباراة)."
-        },
-        {
-          "market_key": "corners_over_75",
-          "label_ar": "أكثر من 7.5 ركنية",
-          "short_ar": "+7.5 ركنية",
-          "category": "corners",
-          "probability": 89,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (تشيلسي 6.5 • أستون فيلا 8.5 في آخر المباريات)."
-        },
-        {
-          "market_key": "corners_over_85",
-          "label_ar": "أكثر من 8.5 ركنية",
-          "short_ar": "+8.5 ركنية",
-          "category": "corners",
-          "probability": 82,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (تشيلسي 6.5 • أستون فيلا 8.5 في آخر المباريات)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.7 بطاقة صفراء (تشيلسي 2.8 • أستون فيلا 2.5 بطاقة/مباراة)."
         },
         {
           "market_key": "cards_over_35",
           "label_ar": "أكثر من 3.5 بطاقة صفراء",
           "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 80,
+          "probability": 81,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (تشيلسي 3.0 • أستون فيلا 2.0 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.7 بطاقة صفراء (تشيلسي 2.8 • أستون فيلا 2.5 بطاقة/مباراة)."
         },
         {
-          "market_key": "corners_over_95",
-          "label_ar": "أكثر من 9.5 ركنية",
-          "short_ar": "+9.5 ركنية",
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 72,
+          "probability": 79,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 10.1 ركنية (تشيلسي 5.2 • أستون فيلا 8.0 في آخر المباريات)."
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "أكثر من 8.5 ركنية",
+          "short_ar": "+8.5 ركنية",
+          "category": "corners",
+          "probability": 68,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (تشيلسي 6.5 • أستون فيلا 8.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.1 ركنية (تشيلسي 5.2 • أستون فيلا 8.0 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_45",
           "label_ar": "أكثر من 4.5 بطاقة صفراء",
           "short_ar": "+4.5 بطاقة",
           "category": "cards",
-          "probability": 64,
+          "probability": 67,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.5 بطاقة صفراء (تشيلسي 3.0 • أستون فيلا 2.0 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.7 بطاقة صفراء (تشيلسي 2.8 • أستون فيلا 2.5 بطاقة/مباراة)."
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
+          "probability": 56,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 10.1 ركنية (تشيلسي 5.2 • أستون فيلا 8.0 في آخر المباريات)."
         }
       ]
     },
@@ -3998,26 +4873,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.79,
-        "xg_away": 1.73,
-        "xg_total": 3.52,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 1.66,
+        "xg_away": 1.61,
+        "xg_total": 3.28,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "W",
             "D",
-            "W"
+            "W",
+            "W",
+            "L",
+            "D"
           ],
           "weighted_gf": 3.29,
           "weighted_ga": 0.4,
-          "avg_gf": 3.0,
-          "avg_ga": 0.4,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.4,
-          "points": 11,
+          "avg_gf": 2.5,
+          "avg_ga": 0.88,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.5,
+          "points": 15,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4058,24 +4936,51 @@
               "gf": 2,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "ملقا",
+              "venue": "A",
+              "gf": 4,
+              "ga": 3,
+              "result": "W"
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "Espanyol",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-07",
+              "opponent": "أوساسونا",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
             }
           ]
         },
         "home_split": {
-          "sample_size": 4,
+          "sample_size": 7,
           "pills": [
             "D",
             "L",
             "W",
+            "W",
+            "D",
+            "D",
             "W"
           ],
-          "weighted_gf": 1.52,
-          "weighted_ga": 0.81,
-          "avg_gf": 1.75,
-          "avg_ga": 0.75,
-          "over_15_rate": 0.75,
-          "btts_rate": 0.5,
-          "points": 7,
+          "weighted_gf": 1.33,
+          "weighted_ga": 0.71,
+          "avg_gf": 1.57,
+          "avg_ga": 0.57,
+          "over_15_rate": 0.714,
+          "btts_rate": 0.429,
+          "points": 12,
           "recent_matches": [
             {
               "date": "2026-12-06",
@@ -4108,25 +5013,52 @@
               "gf": 4,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ألافيس",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-09-12",
+              "opponent": "إلتشي",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-09-05",
+              "opponent": "أتلتيكو مدريد",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "D",
             "D",
             "W",
+            "W",
+            "L",
+            "D",
             "W"
           ],
           "weighted_gf": 2.42,
           "weighted_ga": 1.18,
-          "avg_gf": 2.6,
-          "avg_ga": 1.4,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 11,
+          "avg_gf": 2.0,
+          "avg_ga": 1.12,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.5,
+          "points": 15,
           "recent_matches": [
             {
               "date": "2026-12-15",
@@ -4167,25 +5099,52 @@
               "gf": 3,
               "ga": 1,
               "result": "W"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "رايو فاليكانو",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L"
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "إشبيلية",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "إلتشي",
+              "venue": "A",
+              "gf": 2,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "W",
             "W",
             "D",
+            "W",
+            "D",
+            "D",
             "W"
           ],
           "weighted_gf": 3.25,
           "weighted_ga": 1.55,
-          "avg_gf": 3.0,
-          "avg_ga": 1.4,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.6,
-          "points": 13,
+          "avg_gf": 2.25,
+          "avg_ga": 1.12,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.625,
+          "points": 18,
           "recent_matches": [
             {
               "date": "2026-12-15",
@@ -4225,6 +5184,30 @@
               "venue": "A",
               "gf": 2,
               "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "سيلتا فيغو",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D"
+            },
+            {
+              "date": "2026-09-20",
+              "opponent": "ديبورتيفو",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D"
+            },
+            {
+              "date": "2026-09-14",
+              "opponent": "فياريال",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
               "result": "W"
             }
           ]
@@ -4298,27 +5281,68 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 93,
+            "name": "Athletic Club",
             "rank": 8,
+            "rank_change": 0,
             "points": 24,
             "gp": 16,
+            "gd": 9,
+            "ppg": 1.5,
+            "gf_pg": 1.62,
+            "ga_pg": 1.06,
             "wins": 6,
             "draws": 6,
-            "losses": 4,
-            "gd": 9,
+            "losses": 4
+          },
+          "away": {
+            "id": 244,
+            "name": "Real Betis",
+            "rank": 4,
+            "rank_change": 0,
+            "points": 31,
+            "gp": 16,
+            "gd": 5,
+            "ppg": 1.94,
+            "gf_pg": 1.75,
+            "ga_pg": 1.44,
+            "wins": 9,
+            "draws": 4,
+            "losses": 3
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 16,
+            "gf_pg": 1.62,
+            "ga_pg": 1.06,
             "ppg": 1.5
           },
           "away": {
-            "rank": 4,
-            "points": 31,
             "gp": 16,
-            "wins": 9,
-            "draws": 4,
-            "losses": 3,
-            "gd": 5,
+            "gf_pg": 1.75,
+            "ga_pg": 1.44,
             "ppg": 1.94
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.3,
+            "league_avg_ppg": 1.37,
+            "multiplier": 0.992,
+            "label_ar": "جدول متوازن"
           },
-          "team_count": 20,
-          "rank_gap": -4
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.45,
+            "league_avg_ppg": 1.37,
+            "multiplier": 1.009,
+            "label_ar": "جدول متوازن"
+          }
         },
         "market_consensus": {
           "available": true,
@@ -4328,7 +5352,17 @@
           "away_pct": 24.9,
           "over_under_line": 2.5,
           "over_pct": 57.8,
-          "under_pct": 42.2
+          "under_pct": 42.2,
+          "opening_home_pct": 50.2,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 24.9,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 24.9,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 57.8,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -4337,42 +5371,82 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "San Mamés"
+        },
         "corners": {
           "available": true,
-          "expected_home": 7.1,
-          "expected_away": 4.2,
-          "expected_total": 11.2,
+          "expected_home": 6.1,
+          "expected_away": 4.8,
+          "expected_total": 10.8,
           "home": {
-            "sample": 4,
-            "avg_for": 7.8,
-            "avg_against": 3.5
+            "sample": 6,
+            "avg_for": 7.0,
+            "avg_against": 4.2
           },
           "away": {
-            "sample": 4,
-            "avg_for": 5.2,
-            "avg_against": 5.8
+            "sample": 6,
+            "avg_for": 5.7,
+            "avg_against": 4.7
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 1.7,
-          "expected_away": 1.6,
-          "expected_total": 3.3,
+          "expected_home": 2.0,
+          "expected_away": 1.9,
+          "expected_total": 3.9,
           "home": {
-            "sample": 4,
-            "avg_for": 2.2,
-            "avg_against": 1.2
+            "sample": 6,
+            "avg_for": 2.3,
+            "avg_against": 1.5
           },
           "away": {
-            "sample": 4,
-            "avg_for": 2.0,
-            "avg_against": 1.2
-          }
+            "sample": 6,
+            "avg_for": 2.2,
+            "avg_against": 1.8
+          },
+          "fouls_home": 15.7,
+          "fouls_away": 10.0,
+          "fouls_expected_total": 25.7
         },
         "shots_on_target": {
           "available": true,
-          "home": 7.5,
-          "away": 5.0
+          "home": 7.3,
+          "away": 5.3
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 2.68,
+            "total_shots": 19.0,
+            "sot": 7.3,
+            "shot_accuracy_pct": 38.4,
+            "possession_pct": 59.3,
+            "pass_pct": 90.0,
+            "fouls": 15.7,
+            "blocked_shots": 4.8,
+            "first_half_goal_rate": 67.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 83.0
+          },
+          "away": {
+            "proxy_xg": 2.1,
+            "total_shots": 16.3,
+            "sot": 5.3,
+            "shot_accuracy_pct": 32.5,
+            "possession_pct": 54.0,
+            "pass_pct": 80.0,
+            "fouls": 10.0,
+            "blocked_shots": 4.0,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 17.0,
+            "scored_first_rate": 33.0
+          }
         }
       },
       "probabilities": [
@@ -4381,36 +5455,22 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 93,
-          "base_probability": 89,
+          "probability": 89,
+          "base_probability": 85,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدلات التهديفية للفريقين تدعم تجاوز حاجز الهدف الواحد بسهولة."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 71,
-          "base_probability": 66,
-          "calibration_offset": 5,
-          "market_implied_pct": 57.8,
-          "value_edge": 13.2,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "القوة الهجومية لـأتلتيك بلباو (1.5) وريال بيتيس (3.2) ترفع احتمالية تجاوز هدفين."
+          "reason_ar": "تاريخ المواجهات المباشرة يشير دائماً إلى مباريات غنية بالأهداف."
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 70,
-          "base_probability": 68,
+          "probability": 68,
+          "base_probability": 66,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4419,29 +5479,43 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (100% بالمواجهات المباشرة)."
         },
         {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 67,
+          "base_probability": 62,
+          "calibration_offset": 5,
+          "market_implied_pct": 57.8,
+          "value_edge": 9.2,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القوة الهجومية لـأتلتيك بلباو (1.3) وريال بيتيس (3.2) ترفع احتمالية تجاوز هدفين."
+        },
+        {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 63,
-          "base_probability": 66,
+          "probability": 64,
+          "base_probability": 67,
           "calibration_offset": -3,
           "market_implied_pct": 75.1,
-          "value_edge": -12.1,
+          "value_edge": -11.1,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "أفضلية الأرض لـأتلتيك بلباو (1.5 هدف/مباراة) تقلل فرص خسارته أمام ريال بيتيس."
+          "reason_ar": "أفضلية الأرض لـأتلتيك بلباو (1.3 هدف/مباراة) تقلل فرص خسارته أمام ريال بيتيس."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 58,
-          "base_probability": 58,
+          "probability": 59,
+          "base_probability": 59,
           "calibration_offset": 0,
           "market_implied_pct": 49.8,
-          "value_edge": 8.2,
+          "value_edge": 9.2,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "ثبات أداء ريال بيتيس خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام أتلتيك بلباو."
@@ -4451,39 +5525,39 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 49,
-          "base_probability": 54,
+          "probability": 54,
+          "base_probability": 59,
           "calibration_offset": -5,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.8 للمضيف و1.6 للضيف) يحد من غزارة الأهداف."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.7 للمضيف و1.6 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 42,
-          "base_probability": 42,
+          "probability": 41,
+          "base_probability": 41,
           "calibration_offset": 0,
           "market_implied_pct": 50.2,
-          "value_edge": -8.2,
+          "value_edge": -9.2,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "أتلتيك بلباو يتفوق هجومياً على ملعبه (1.5) مقابل استقبال ريال بيتيس (1.6) خارج أرضه."
+          "reason_ar": "أتلتيك بلباو يتفوق هجومياً على ملعبه (1.3) مقابل استقبال ريال بيتيس (1.6) خارج أرضه."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 37,
-          "base_probability": 34,
+          "probability": 36,
+          "base_probability": 33,
           "calibration_offset": 3,
           "market_implied_pct": 24.9,
-          "value_edge": 12.1,
+          "value_edge": 11.1,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "ريال بيتيس يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـأتلتيك بلباو."
@@ -4493,8 +5567,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 30,
-          "base_probability": 32,
+          "probability": 32,
+          "base_probability": 34,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4507,14 +5581,14 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 21,
-          "base_probability": 24,
+          "probability": 22,
+          "base_probability": 25,
           "calibration_offset": -3,
           "market_implied_pct": 24.9,
-          "value_edge": -3.9,
+          "value_edge": -2.9,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.5 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.3 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -4522,16 +5596,16 @@
         "label_ar": "أكثر من 1.5 هدف (+1.5)",
         "short_ar": "أكثر من 1.5 هدف",
         "category": "over_15",
-        "probability": 93,
-        "base_probability": 89,
+        "probability": 89,
+        "base_probability": 85,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "المعدلات التهديفية للفريقين تدعم تجاوز حاجز الهدف الواحد بسهولة."
+        "reason_ar": "تاريخ المواجهات المباشرة يشير دائماً إلى مباريات غنية بالأهداف."
       },
-      "ai_summary_ar": "صدام قوي بين بلباو وبيتيس يتسم بالندية والقدرة على التسجيل من الطرفين.",
+      "ai_summary_ar": "أتلتيك بلباو يستضيف ريال بيتيس في لقاء متكافئ تكتيكياً.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -4539,60 +5613,60 @@
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 87,
+          "probability": 85,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.2 ركنية (أتلتيك بلباو 7.8 • ريال بيتيس 5.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.8 ركنية (أتلتيك بلباو 7.0 • ريال بيتيس 5.7 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 79,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.2 ركنية (أتلتيك بلباو 7.8 • ريال بيتيس 5.2 في آخر المباريات)."
-        },
-        {
-          "market_key": "corners_over_95",
-          "label_ar": "أكثر من 9.5 ركنية",
-          "short_ar": "+9.5 ركنية",
-          "category": "corners",
-          "probability": 69,
+          "probability": 75,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.2 ركنية (أتلتيك بلباو 7.8 • ريال بيتيس 5.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.8 ركنية (أتلتيك بلباو 7.0 • ريال بيتيس 5.7 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_25",
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
+          "probability": 75,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (أتلتيك بلباو 2.3 • ريال بيتيس 2.2 بطاقة/مباراة)."
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
           "probability": 64,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (أتلتيك بلباو 2.2 • ريال بيتيس 2.0 بطاقة/مباراة)."
+          "reason_ar": "المتوسط المتوقع 10.8 ركنية (أتلتيك بلباو 7.0 • ريال بيتيس 5.7 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_35",
           "label_ar": "أكثر من 3.5 بطاقة صفراء",
           "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 42,
+          "probability": 55,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (أتلتيك بلباو 2.2 • ريال بيتيس 2.0 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (أتلتيك بلباو 2.3 • ريال بيتيس 2.2 بطاقة/مباراة)."
         },
         {
           "market_key": "cards_over_45",
           "label_ar": "أكثر من 4.5 بطاقة صفراء",
           "short_ar": "+4.5 بطاقة",
           "category": "cards",
-          "probability": 24,
+          "probability": 35,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (أتلتيك بلباو 2.2 • ريال بيتيس 2.0 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (أتلتيك بلباو 2.3 • ريال بيتيس 2.2 بطاقة/مباراة)."
         }
       ]
     },
@@ -4627,26 +5701,29 @@
         "away": null
       },
       "stats": {
-        "xg_home": 1.05,
-        "xg_away": 1.92,
-        "xg_total": 2.98,
-        "model_engine": "dixon_coles_v2",
+        "xg_home": 1.03,
+        "xg_away": 2.0,
+        "xg_total": 3.03,
+        "model_engine": "dixon_coles_v3",
         "home_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "D",
             "W",
             "L",
             "W",
-            "L"
+            "L",
+            "W",
+            "L",
+            "W"
           ],
           "weighted_gf": 1.42,
           "weighted_ga": 1.96,
-          "avg_gf": 1.2,
-          "avg_ga": 2.0,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.4,
-          "points": 7,
+          "avg_gf": 1.88,
+          "avg_ga": 1.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.375,
+          "points": 13,
           "recent_matches": [
             {
               "date": "2026-12-13",
@@ -4687,24 +5764,49 @@
               "gf": 0,
               "ga": 3,
               "result": "L"
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "Rio Ave",
+              "venue": "A",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-12",
+              "opponent": "Alverca",
+              "venue": "H",
+              "gf": 1,
+              "ga": 4,
+              "result": "L"
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "C.D. Nacional",
+              "venue": "A",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "home_split": {
-          "sample_size": 5,
+          "sample_size": 6,
           "pills": [
             "W",
             "W",
             "L",
             "D",
-            "D"
+            "D",
+            "L"
           ],
           "weighted_gf": 1.42,
           "weighted_ga": 1.24,
-          "avg_gf": 1.2,
-          "avg_ga": 1.2,
-          "over_15_rate": 0.6,
-          "btts_rate": 0.6,
+          "avg_gf": 1.17,
+          "avg_ga": 1.33,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.667,
           "points": 8,
           "recent_matches": [
             {
@@ -4746,25 +5848,36 @@
               "gf": 0,
               "ga": 0,
               "result": "D"
+            },
+            {
+              "date": "2026-08-16",
+              "opponent": "Maritimo",
+              "venue": "H",
+              "gf": 1,
+              "ga": 2,
+              "result": "L"
             }
           ]
         },
         "away_form": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "W",
             "W",
             "D",
+            "W",
+            "W",
+            "W",
             "W"
           ],
           "weighted_gf": 2.24,
           "weighted_ga": 1.0,
-          "avg_gf": 2.2,
-          "avg_ga": 1.0,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.6,
-          "points": 13,
+          "avg_gf": 2.25,
+          "avg_ga": 0.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.5,
+          "points": 22,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4805,25 +5918,52 @@
               "gf": 2,
               "ga": 0,
               "result": "W"
+            },
+            {
+              "date": "2026-11-08",
+              "opponent": "Vitória de Guimaraes",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "Estoril",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-24",
+              "opponent": "Gil Vicente",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W"
             }
           ]
         },
         "away_split": {
-          "sample_size": 5,
+          "sample_size": 8,
           "pills": [
             "W",
             "W",
             "D",
             "W",
+            "W",
+            "W",
+            "W",
             "W"
           ],
           "weighted_gf": 1.87,
           "weighted_ga": 0.8,
-          "avg_gf": 1.8,
-          "avg_ga": 0.8,
-          "over_15_rate": 0.8,
-          "btts_rate": 0.6,
-          "points": 13,
+          "avg_gf": 2.25,
+          "avg_ga": 0.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.625,
+          "points": 22,
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4862,6 +6002,30 @@
               "opponent": "Gil Vicente",
               "venue": "A",
               "gf": 1,
+              "ga": 0,
+              "result": "W"
+            },
+            {
+              "date": "2026-10-10",
+              "opponent": "Maritimo",
+              "venue": "A",
+              "gf": 2,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-09-12",
+              "opponent": "Casa Pia",
+              "venue": "A",
+              "gf": 4,
+              "ga": 1,
+              "result": "W"
+            },
+            {
+              "date": "2026-08-29",
+              "opponent": "Académico de Viseu",
+              "venue": "A",
+              "gf": 3,
               "ga": 0,
               "result": "W"
             }
@@ -4936,37 +6100,88 @@
         "standings": {
           "available": true,
           "home": {
+            "id": 12698,
+            "name": "FC Famalicao",
             "rank": 10,
+            "rank_change": 0,
             "points": 17,
             "gp": 14,
+            "gd": -1,
+            "ppg": 1.21,
+            "gf_pg": 1.43,
+            "ga_pg": 1.5,
             "wins": 4,
             "draws": 5,
-            "losses": 5,
-            "gd": -1,
+            "losses": 5
+          },
+          "away": {
+            "id": 437,
+            "name": "FC Porto",
+            "rank": 1,
+            "rank_change": 0,
+            "points": 40,
+            "gp": 14,
+            "gd": 25,
+            "ppg": 2.86,
+            "gf_pg": 2.43,
+            "ga_pg": 0.64,
+            "wins": 13,
+            "draws": 1,
+            "losses": 0
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 14,
+            "gf_pg": 1.43,
+            "ga_pg": 1.5,
             "ppg": 1.21
           },
           "away": {
-            "rank": 1,
-            "points": 40,
             "gp": 14,
-            "wins": 13,
-            "draws": 1,
-            "losses": 0,
-            "gd": 25,
+            "gf_pg": 2.43,
+            "ga_pg": 0.64,
             "ppg": 2.86
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.52,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.015,
+            "label_ar": "جدول متوازن"
           },
-          "team_count": 18,
-          "rank_gap": -9
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.44,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.006,
+            "label_ar": "جدول متوازن"
+          }
         },
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 11.8,
-          "draw_pct": 19.7,
-          "away_pct": 68.4,
+          "home_pct": 11.1,
+          "draw_pct": 19.3,
+          "away_pct": 69.6,
           "over_under_line": 2.5,
           "over_pct": 52.5,
-          "under_pct": 47.5
+          "under_pct": 47.5,
+          "opening_home_pct": 11.1,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 19.3,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 69.6,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 52.5,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
         },
         "lineups": {
           "confirmed": false,
@@ -4975,83 +6190,123 @@
           "home_formation": null,
           "away_formation": null
         },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Estádio Municipal 22 de Junho"
+        },
         "corners": {
           "available": true,
-          "expected_home": 5.5,
-          "expected_away": 5.7,
-          "expected_total": 11.1,
+          "expected_home": 4.6,
+          "expected_away": 5.1,
+          "expected_total": 9.7,
           "home": {
-            "sample": 4,
-            "avg_for": 5.5,
-            "avg_against": 4.5
+            "sample": 6,
+            "avg_for": 4.2,
+            "avg_against": 4.8
           },
           "away": {
-            "sample": 3,
-            "avg_for": 7.3,
-            "avg_against": 5.0
+            "sample": 5,
+            "avg_for": 5.8,
+            "avg_against": 4.6
           }
         },
         "cards": {
           "available": true,
-          "expected_home": 2.5,
-          "expected_away": 3.2,
-          "expected_total": 5.8,
+          "expected_home": 2.1,
+          "expected_away": 3.3,
+          "expected_total": 5.4,
           "home": {
-            "sample": 4,
-            "avg_for": 1.8,
-            "avg_against": 2.8
+            "sample": 6,
+            "avg_for": 1.7,
+            "avg_against": 3.2
           },
           "away": {
-            "sample": 3,
-            "avg_for": 3.7,
-            "avg_against": 3.3
-          }
+            "sample": 5,
+            "avg_for": 3.4,
+            "avg_against": 2.6
+          },
+          "fouls_home": 11.2,
+          "fouls_away": 13.4,
+          "fouls_expected_total": 24.6
         },
         "shots_on_target": {
           "available": true,
-          "home": 4.0,
-          "away": 4.7
+          "home": 3.7,
+          "away": 5.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 1.38,
+            "total_shots": 9.8,
+            "sot": 3.7,
+            "shot_accuracy_pct": 37.8,
+            "possession_pct": 46.7,
+            "pass_pct": 80.0,
+            "fouls": 11.2,
+            "blocked_shots": 1.8,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 17.0,
+            "scored_first_rate": 50.0
+          },
+          "away": {
+            "proxy_xg": 1.99,
+            "total_shots": 15.6,
+            "sot": 5.0,
+            "shot_accuracy_pct": 32.1,
+            "possession_pct": 48.3,
+            "pass_pct": 80.0,
+            "fouls": 13.4,
+            "blocked_shots": 5.2,
+            "first_half_goal_rate": 60.0,
+            "early_goal_rate": 20.0,
+            "scored_first_rate": 60.0
+          }
         }
       },
       "probabilities": [
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 84,
+          "base_probability": 84,
+          "calibration_offset": 0,
+          "market_implied_pct": 88.9,
+          "value_edge": -4.9,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "استقرار أداء بورتو يجعله الطرف الأقرب لتجنب الخسارة."
+        },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 86,
+          "probability": 84,
           "base_probability": 82,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "قوة بورتو الهجومية ترفع من احتمالية تسجيل هدفين في اللقاء."
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "short_ar": "X2 فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 82,
-          "base_probability": 82,
-          "calibration_offset": 0,
-          "market_implied_pct": 88.1,
-          "value_edge": -6.1,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "الفوارق الفنية والنتائج الأخيرة ترجح كفة بورتو في عدم الخسارة."
+          "reason_ar": "المتوسط التهديفي المتوقع (3.0 هدف) مدعوم بإحصاءات الفريقين بمعدل 3.0 هدف في آخر 5 مواجهات مباشرة."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 62,
-          "base_probability": 59,
+          "probability": 64,
+          "base_probability": 61,
           "calibration_offset": 3,
-          "market_implied_pct": 68.4,
-          "value_edge": -6.4,
+          "market_implied_pct": 69.6,
+          "value_edge": -5.6,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "بورتو يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـFC Famalicao."
@@ -5061,11 +6316,11 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 61,
-          "base_probability": 56,
+          "probability": 62,
+          "base_probability": 57,
           "calibration_offset": 5,
           "market_implied_pct": 52.5,
-          "value_edge": 8.5,
+          "value_edge": 9.5,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "القوة الهجومية لـFC Famalicao (1.4) وبورتو (1.9) ترفع احتمالية تجاوز هدفين."
@@ -5075,8 +6330,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 60,
-          "base_probability": 65,
+          "probability": 59,
+          "base_probability": 64,
           "calibration_offset": -5,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5089,8 +6344,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 59,
-          "base_probability": 57,
+          "probability": 58,
+          "base_probability": 56,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5103,8 +6358,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 41,
-          "base_probability": 43,
+          "probability": 42,
+          "base_probability": 44,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5117,11 +6372,11 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 38,
-          "base_probability": 41,
+          "probability": 36,
+          "base_probability": 39,
           "calibration_offset": -3,
-          "market_implied_pct": 31.5,
-          "value_edge": 6.5,
+          "market_implied_pct": 30.4,
+          "value_edge": 5.6,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "أفضلية الأرض لـFC Famalicao (1.4 هدف/مباراة) تقلل فرص خسارته أمام بورتو."
@@ -5131,11 +6386,11 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 20,
-          "base_probability": 23,
+          "probability": 19,
+          "base_probability": 22,
           "calibration_offset": -3,
-          "market_implied_pct": 19.7,
-          "value_edge": 0.3,
+          "market_implied_pct": 19.3,
+          "value_edge": -0.3,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (3.0 هدف متوقع) يبقي التعادل خياراً وارداً."
@@ -5145,31 +6400,31 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 18,
-          "base_probability": 18,
+          "probability": 16,
+          "base_probability": 16,
           "calibration_offset": 0,
-          "market_implied_pct": 11.8,
-          "value_edge": 6.2,
+          "market_implied_pct": 11.1,
+          "value_edge": 4.9,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "FC Famalicao يتفوق هجومياً على ملعبه (1.4) مقابل استقبال بورتو (0.8) خارج أرضه."
         }
       ],
       "top_pick": {
-        "market_key": "over_15",
-        "label_ar": "أكثر من 1.5 هدف (+1.5)",
-        "short_ar": "أكثر من 1.5 هدف",
-        "category": "over_15",
-        "probability": 86,
-        "base_probability": 82,
-        "calibration_offset": 2,
-        "market_implied_pct": null,
-        "value_edge": null,
+        "market_key": "double_chance_x2",
+        "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+        "short_ar": "X2 فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 84,
+        "base_probability": 84,
+        "calibration_offset": 0,
+        "market_implied_pct": 88.9,
+        "value_edge": -4.9,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "قوة بورتو الهجومية ترفع من احتمالية تسجيل هدفين في اللقاء."
+        "reason_ar": "استقرار أداء بورتو يجعله الطرف الأقرب لتجنب الخسارة."
       },
-      "ai_summary_ar": "يحل بورتو ضيفاً ثقيلاً على فاماليكاو في مباراة تميل لصالح الضيوف.",
+      "ai_summary_ar": "بورتو يتطلع لمواصلة سلسلة انتصاراته أمام فاماليكاو.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -5177,60 +6432,60 @@
           "label_ar": "أكثر من 2.5 بطاقة صفراء",
           "short_ar": "+2.5 بطاقة",
           "category": "cards",
-          "probability": 93,
+          "probability": 91,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (FC Famalicao 1.8 • بورتو 3.7 بطاقة/مباراة)."
-        },
-        {
-          "market_key": "corners_over_75",
-          "label_ar": "أكثر من 7.5 ركنية",
-          "short_ar": "+7.5 ركنية",
-          "category": "corners",
-          "probability": 86,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (FC Famalicao 5.5 • بورتو 7.3 في آخر المباريات)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.4 بطاقة صفراء (FC Famalicao 1.7 • بورتو 3.4 بطاقة/مباراة)."
         },
         {
           "market_key": "cards_over_35",
           "label_ar": "أكثر من 3.5 بطاقة صفراء",
           "short_ar": "+3.5 بطاقة",
           "category": "cards",
-          "probability": 83,
+          "probability": 79,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (FC Famalicao 1.8 • بورتو 3.7 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.4 بطاقة صفراء (FC Famalicao 1.7 • بورتو 3.4 بطاقة/مباراة)."
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
+          "category": "corners",
+          "probability": 75,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (FC Famalicao 4.2 • بورتو 5.8 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 78,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (FC Famalicao 5.5 • بورتو 7.3 في آخر المباريات)."
+          "probability": 63,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (FC Famalicao 4.2 • بورتو 5.8 في آخر المباريات)."
         },
         {
           "market_key": "cards_over_45",
           "label_ar": "أكثر من 4.5 بطاقة صفراء",
           "short_ar": "+4.5 بطاقة",
           "category": "cards",
-          "probability": 69,
+          "probability": 63,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (FC Famalicao 1.8 • بورتو 3.7 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 5.4 بطاقة صفراء (FC Famalicao 1.7 • بورتو 3.4 بطاقة/مباراة)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 67,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (FC Famalicao 5.5 • بورتو 7.3 في آخر المباريات)."
+          "probability": 50,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (FC Famalicao 4.2 • بورتو 5.8 في آخر المباريات)."
         }
       ]
     }

@@ -2021,6 +2021,16 @@ a { color: inherit; text-decoration: none; }
   cursor: not-allowed;
 }
 
+.mv-tag {
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.mv-tag.up { color: var(--emerald); background: var(--emerald-soft); }
+.mv-tag.dn { color: var(--rose); background: var(--rose-soft); }
+
 .brier-chip { font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.02em; }
 
 .toast {

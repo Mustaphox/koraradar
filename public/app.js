@@ -1307,13 +1307,18 @@
     const mc = s.market_consensus?.available ? s.market_consensus : null;
     const lu = s.lineups?.confirmed ? s.lineups : null;
     const sot = s.shots_on_target?.available ? s.shots_on_target : null;
+    const adv = s.advanced_metrics?.available ? s.advanced_metrics : null;
+    const sosH = s.sos?.home?.available ? s.sos.home : null;
+    const sosA = s.sos?.away?.available ? s.sos.away : null;
+    const sb = s.season_baseline?.available ? s.season_baseline : null;
+    const inj = s.injuries && (s.injuries.available || s.injuries.referee) ? s.injuries : null;
     const alerts = [];
     if (s.congestion?.home?.alert) alerts.push(`إجهاد: ${m.home.name_ar} لعب قبل ${s.congestion.home.days_rest} أيام فقط.`);
     if (s.congestion?.away?.alert) alerts.push(`إجهاد: ${m.away.name_ar} لعب قبل ${s.congestion.away.days_rest} أيام فقط.`);
 
     $("matchModalBody").innerHTML = `
       <div class="modal-hero">
-        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}</div>
+        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v3" ? " · Dixon-Coles v3" : s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}${inj?.venue ? ` · ${esc(inj.venue)}` : ""}</div>
         <div class="modal-teams">
           <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${hRankBadge}${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
           <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small>${sot ? `<small class="track-desc">تسديدات/مرمى ${sot.home} - ${sot.away}</small>` : ""}</div>
@@ -1323,6 +1328,15 @@
       </div>
 
       ${alerts.length ? `<div class="modal-sec">${alerts.map((t) => `<div class="h2h-alert" style="background:var(--rose-soft);color:var(--rose);border-color:var(--rose-line)">${esc(t)}</div>`).join("")}</div>` : ""}
+
+      ${(inj?.available || inj?.referee) ? `
+        <div class="modal-sec">
+          <div class="modal-sec-head"><h3>الغيابات والحكم</h3>${inj.referee ? `<span class="chip-muted">الحكم: ${esc(inj.referee)}</span>` : ""}</div>
+          ${inj.available ? `<div class="lineups-grid">
+            <div class="lineup-card"><div class="lineup-head"><strong>${esc(m.home.name_ar)}</strong><span class="rank-pill">${(inj.home || []).length} غياب</span></div><div class="lineup-players">${(inj.home || []).length ? inj.home.map((n) => `<span>${esc(n)}</span>`).join("") : `<small class="track-desc">لا توجد غيابات مسجلة</small>`}</div></div>
+            <div class="lineup-card"><div class="lineup-head"><strong>${esc(m.away.name_ar)}</strong><span class="rank-pill">${(inj.away || []).length} غياب</span></div><div class="lineup-players">${(inj.away || []).length ? inj.away.map((n) => `<span>${esc(n)}</span>`).join("") : `<small class="track-desc">لا توجد غيابات مسجلة</small>`}</div></div>
+          </div>` : ""}
+        </div>` : ""}
 
       ${lu ? `
         <div class="modal-sec">
@@ -1343,12 +1357,51 @@
         <div class="modal-sec">
           <div class="modal-sec-head"><h3>مقارنة النموذج مع إجماع السوق</h3><span class="chip-muted">${esc(mc.provider || "Market")} · بعد إزالة الهامش</span></div>
           <div class="market-compare-grid">
-            ${mc.home_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.home.name_ar)}</small><strong>${mc.home_pct}%</strong></div>` : ""}
-            ${mc.draw_pct != null ? `<div class="market-compare-box"><small>تعادل</small><strong>${mc.draw_pct}%</strong></div>` : ""}
-            ${mc.away_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.away.name_ar)}</small><strong>${mc.away_pct}%</strong></div>` : ""}
-            ${mc.over_under_line != null && mc.over_pct != null ? `<div class="market-compare-box"><small>أكثر من ${mc.over_under_line}</small><strong>${mc.over_pct}%</strong></div>` : ""}
+            ${mc.home_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.home.name_ar)}</small><strong>${mc.home_pct}%</strong>${mc.move_home_pct ? `<em class="mv-tag ${mc.move_home_pct > 0 ? "up" : "dn"}">${mc.move_home_pct > 0 ? "+" : ""}${mc.move_home_pct}%</em>` : ""}</div>` : ""}
+            ${mc.draw_pct != null ? `<div class="market-compare-box"><small>تعادل</small><strong>${mc.draw_pct}%</strong>${mc.move_draw_pct ? `<em class="mv-tag ${mc.move_draw_pct > 0 ? "up" : "dn"}">${mc.move_draw_pct > 0 ? "+" : ""}${mc.move_draw_pct}%</em>` : ""}</div>` : ""}
+            ${mc.away_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.away.name_ar)}</small><strong>${mc.away_pct}%</strong>${mc.move_away_pct ? `<em class="mv-tag ${mc.move_away_pct > 0 ? "up" : "dn"}">${mc.move_away_pct > 0 ? "+" : ""}${mc.move_away_pct}%</em>` : ""}</div>` : ""}
+            ${mc.over_under_line != null && mc.over_pct != null ? `<div class="market-compare-box"><small>أكثر من ${mc.over_under_line}</small><strong>${mc.over_pct}%</strong>${mc.move_over_pct ? `<em class="mv-tag ${mc.move_over_pct > 0 ? "up" : "dn"}">${mc.move_over_pct > 0 ? "+" : ""}${mc.move_over_pct}%</em>` : ""}</div>` : ""}
+          </div>
+          ${mc.movement_signal_ar ? `<div class="h2h-alert" style="margin-top:8px;background:var(--sky-soft);color:var(--sky);border-color:var(--sky-line)">حركة السوق: ${esc(mc.movement_signal_ar)}</div>` : ""}
+        </div>` : ""}
+
+      ${(sb || sosH || sosA) ? `
+        <div class="modal-sec">
+          <div class="modal-sec-head"><h3>معدل الموسم وصعوبة الجدول</h3><span class="chip-muted">من جدول الدوري الكامل</span></div>
+          <div class="lineups-grid">
+            <div class="lineup-card">
+              <div class="lineup-head"><strong>${esc(m.home.name_ar)}</strong>${sosH ? `<span class="rank-pill">${esc(sosH.label_ar)}</span>` : ""}</div>
+              <div class="track-desc">${sb?.home ? `الموسم (${sb.home.gp} مباراة): له <b>${sb.home.gf_pg}</b> · عليه <b>${sb.home.ga_pg}</b> · PPG <b>${sb.home.ppg}</b>` : "معدل الموسم قيد التجميع"}</div>
+              ${sosH ? `<div class="track-desc">معدل قوة آخر ${sosH.sample} خصوم: <b>${sosH.avg_opp_ppg}</b> PPG</div>` : ""}
+            </div>
+            <div class="lineup-card">
+              <div class="lineup-head"><strong>${esc(m.away.name_ar)}</strong>${sosA ? `<span class="rank-pill">${esc(sosA.label_ar)}</span>` : ""}</div>
+              <div class="track-desc">${sb?.away ? `الموسم (${sb.away.gp} مباراة): له <b>${sb.away.gf_pg}</b> · عليه <b>${sb.away.ga_pg}</b> · PPG <b>${sb.away.ppg}</b>` : "معدل الموسم قيد التجميع"}</div>
+              ${sosA ? `<div class="track-desc">معدل قوة آخر ${sosA.sample} خصوم: <b>${sosA.avg_opp_ppg}</b> PPG</div>` : ""}
+            </div>
           </div>
         </div>` : ""}
+
+      ${adv ? (() => {
+        const h = adv.home || {}, a = adv.away || {};
+        const row = (lbl, hv, av, suf = "", maxRef = null) => {
+          if (hv == null && av == null) return "";
+          const hn = hv ?? 0, an = av ?? 0, mxA = maxRef || Math.max(1, hn + an);
+          return `<div><div class="gbar-labels"><span>${hv != null ? hv + suf : "—"}</span><span>${lbl}</span><span>${av != null ? av + suf : "—"}</span></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, (hn / mxA) * 100)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, (an / mxA) * 100)}%"></div></div></div></div>`;
+        };
+        return `<div class="modal-sec">
+          <div class="modal-sec-head"><h3>مؤشرات الأداء والسيطرة</h3><span class="chip-muted">متوسط آخر ${adv.sample_size || 6} مباريات</span></div>
+          <div class="goals-card">
+            ${row("xG تقديري (التسديدات)", h.proxy_xg, a.proxy_xg)}
+            ${row("الاستحواذ", h.possession_pct, a.possession_pct, "%", 100)}
+            ${row("دقة التمرير", h.pass_pct, a.pass_pct, "%", 100)}
+            ${row("إجمالي التسديدات", h.total_shots, a.total_shots)}
+            ${row("الأخطاء المرتكبة", h.fouls, a.fouls)}
+            ${row("هدف في الشوط الأول", h.first_half_goal_rate, a.first_half_goal_rate, "%", 100)}
+            ${row("التسجيل أولاً", h.scored_first_rate, a.scored_first_rate, "%", 100)}
+          </div>
+        </div>`;
+      })() : ""}
 
       ${m.actual_stats ? (() => {
         const a = m.actual_stats;

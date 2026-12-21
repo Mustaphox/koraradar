@@ -695,6 +695,120 @@ def extract_lineups_snapshot(summary: Dict[str, Any], home_id: int, away_id: int
     return out
 
 
+def extract_injuries_and_officials(summary: Dict[str, Any], home_id: int, away_id: int) -> Dict[str, Any]:
+    """Extract injuries/absences and referee/venue metadata when published by ESPN."""
+    gi = summary.get("gameInfo") or {}
+    officials = gi.get("officials") or []
+    referee = None
+    for off in officials:
+        nm = (off.get("displayName") or off.get("fullName") or "").strip()
+        if nm:
+            referee = nm
+            break
+    venue_name = ((gi.get("venue") or {}).get("fullName") or "").strip() or None
+
+    raw_inj = summary.get("injuries") or []
+    home_inj: List[str] = []
+    away_inj: List[str] = []
+    for grp in raw_inj:
+        tid = int((grp.get("team") or {}).get("id") or 0)
+        is_home = tid == int(home_id)
+        for item in (grp.get("injuries") or []):
+            ath = (item.get("athlete") or {})
+            nm = (ath.get("shortName") or ath.get("displayName") or "").strip()
+            st = (item.get("status") or "").strip()
+            if not nm:
+                continue
+            label = f"{nm} ({st})" if st else nm
+            if is_home:
+                home_inj.append(label)
+            else:
+                away_inj.append(label)
+
+    return {
+        "available": bool(home_inj or away_inj),
+        "home": home_inj[:6],
+        "away": away_inj[:6],
+        "referee": referee,
+        "venue": venue_name,
+    }
+
+
+def merge_market_line_movement(prev_mc: Optional[Dict[str, Any]], curr_mc: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Preserve opening vig-free odds across hourly refreshes and compute line movement signals."""
+    if not curr_mc or not curr_mc.get("available"):
+        return prev_mc or {"available": False}
+    out = dict(curr_mc)
+    base = prev_mc if (prev_mc and prev_mc.get("available")) else {}
+
+    for key in ("home", "draw", "away", "over"):
+        cur_v = out.get(f"{key}_pct")
+        op_key = f"opening_{key}_pct"
+        mv_key = f"move_{key}_pct"
+        if cur_v is not None:
+            op_v = base.get(op_key, base.get(f"{key}_pct", cur_v))
+            out[op_key] = round(float(op_v), 1)
+            out[mv_key] = round(float(cur_v) - float(op_v), 1)
+
+    mh = float(out.get("move_home_pct") or 0.0)
+    md = float(out.get("move_draw_pct") or 0.0)
+    ma = float(out.get("move_away_pct") or 0.0)
+    sig = None
+    if abs(mh) >= 2.5 and abs(mh) >= abs(ma):
+        sig = f"تحرك لصالح المستضيف ({mh:+.1f}%)" if mh > 0 else f"تراجع ثقة السوق في المستضيف ({mh:+.1f}%)"
+    elif abs(ma) >= 2.5:
+        sig = f"تحرك لصالح الضيف ({ma:+.1f}%)" if ma > 0 else f"تراجع ثقة السوق في الضيف ({ma:+.1f}%)"
+    elif abs(md) >= 2.5:
+        sig = f"تحرك على احتمال التعادل ({md:+.1f}%)"
+    out["movement_signal_ar"] = sig
+    out["has_movement"] = bool(sig or abs(float(out.get("move_over_pct") or 0.0)) >= 2.5)
+    return out
+
+
+def compute_team_sos(
+    recent_matches: List[Dict[str, Any]],
+    team_id: int,
+    league_table: Optional[Dict[str, Any]],
+    limit: int = 6,
+) -> Dict[str, Any]:
+    """Compute Strength of Schedule from full league table PPG for recent opponents."""
+    if not league_table or not league_table.get("by_id"):
+        return {"available": False, "avg_opp_ppg": None, "multiplier": 1.0, "label_ar": "غير متاح"}
+    by_id = league_table["by_id"]
+    by_name = league_table.get("by_name") or {}
+    lg_avg = float(league_table.get("avg_ppg") or 1.35)
+    opps: List[float] = []
+    for m in recent_matches[:limit]:
+        h_obj = m.get("home") or {}
+        a_obj = m.get("away") or {}
+        opp = a_obj if int(h_obj.get("id") or 0) == int(team_id) else h_obj
+        opp_id = int(opp.get("id") or 0)
+        entry = by_id.get(opp_id)
+        if not entry:
+            nm = str(opp.get("name") or "").strip().lower()
+            entry = by_name.get(nm)
+        opps.append(float(entry["ppg"]) if entry else lg_avg)
+    if not opps:
+        return {"available": False, "avg_opp_ppg": None, "multiplier": 1.0, "label_ar": "غير متاح"}
+    avg_opp = sum(opps) / len(opps)
+    diff = clamp(avg_opp - lg_avg, -0.8, 0.8)
+    mult = round(clamp(1.0 + diff * 0.11, 0.91, 1.09), 3)
+    if diff >= 0.18:
+        lbl = "جدول صعب"
+    elif diff <= -0.18:
+        lbl = "جدول أسهل نسبياً"
+    else:
+        lbl = "جدول متوازن"
+    return {
+        "available": True,
+        "sample": len(opps),
+        "avg_opp_ppg": round(avg_opp, 2),
+        "league_avg_ppg": round(lg_avg, 2),
+        "multiplier": mult,
+        "label_ar": lbl,
+    }
+
+
 def http_get_json(url: str, headers: Dict[str, str], timeout: int = 20) -> Tuple[Dict[str, Any], Dict[str, str]]:
     req = urllib.request.Request(url, headers=headers, method="GET")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1000,6 +1114,12 @@ class ApiFootballProvider(BaseFootballProvider):
             ya: List[float] = []
             sf: List[float] = []
             sa: List[float] = []
+            tsf: List[float] = []
+            flf: List[float] = []
+            psf: List[float] = []
+            pcf: List[float] = []
+            bkf: List[float] = []
+            h1_n = h1_tot = early_n = sfst_n = 0
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -1014,6 +1134,24 @@ class ApiFootballProvider(BaseFootballProvider):
                         yf.append(own["yellows"])
                     if own.get("sot", -1.0) >= 0:
                         sf.append(own["sot"])
+                    if own.get("total_shots", -1.0) >= 0:
+                        tsf.append(own["total_shots"])
+                    if own.get("fouls", -1.0) >= 0:
+                        flf.append(own["fouls"])
+                    if own.get("poss", -1.0) >= 0:
+                        psf.append(own["poss"])
+                    if own.get("pass_pct", -1.0) >= 0:
+                        pcf.append(own["pass_pct"])
+                    if own.get("blocked", -1.0) >= 0:
+                        bkf.append(own["blocked"])
+                    if own.get("has_key_events", 0.0) > 0:
+                        h1_tot += 1
+                        if own.get("h1_goal", 0.0) > 0:
+                            h1_n += 1
+                        if own.get("early_goal", 0.0) > 0:
+                            early_n += 1
+                        if own.get("scored_first", 0.0) > 0:
+                            sfst_n += 1
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
@@ -1021,16 +1159,33 @@ class ApiFootballProvider(BaseFootballProvider):
                         ya.append(opp["yellows"])
                     if opp.get("sot", -1.0) >= 0:
                         sa.append(opp["sot"])
+            avg_sot = round(sum(sf) / len(sf), 1) if sf else None
+            avg_ts = round(sum(tsf) / len(tsf), 1) if tsf else None
+            avg_cf = round(sum(cf) / len(cf), 1) if cf else None
+            proxy_xg = None
+            if avg_sot is not None:
+                proxy_xg = round(clamp(0.055 * (avg_ts or (avg_sot * 2.5)) + 0.21 * avg_sot + 0.015 * (avg_cf or 4.5), 0.3, 3.6), 2)
             return {
                 "corners_sample": len(cf),
-                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_for": avg_cf,
                 "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
                 "sot_sample": len(sf),
-                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_for": avg_sot,
                 "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
+                "total_shots": avg_ts,
+                "shot_accuracy_pct": round((avg_sot / avg_ts) * 100.0, 1) if (avg_sot is not None and avg_ts and avg_ts > 0) else None,
+                "fouls": round(sum(flf) / len(flf), 1) if flf else None,
+                "possession_pct": round(sum(psf) / len(psf), 1) if psf else None,
+                "pass_pct": round(sum(pcf) / len(pcf), 1) if pcf else None,
+                "blocked_shots": round(sum(bkf) / len(bkf), 1) if bkf else None,
+                "proxy_xg": proxy_xg,
+                "key_events_sample": h1_tot,
+                "first_half_goal_rate": round((h1_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "early_goal_rate": round((early_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "scored_first_rate": round((sfst_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -1137,6 +1292,41 @@ class ApiFootballProvider(BaseFootballProvider):
                 "available": hs["sot_for"] is not None and as_["sot_for"] is not None,
                 "home": hs["sot_for"],
                 "away": as_["sot_for"],
+            }
+            if cards_block.get("available"):
+                if hs.get("fouls") is not None and as_.get("fouls") is not None:
+                    cards_block["fouls_home"] = hs["fouls"]
+                    cards_block["fouls_away"] = as_["fouls"]
+                    cards_block["fouls_expected_total"] = round(hs["fouls"] + as_["fouls"], 1)
+            model_m["stats"]["advanced_metrics"] = {
+                "available": any(v is not None for v in (hs.get("proxy_xg"), hs.get("possession_pct"), hs.get("total_shots"))),
+                "sample_size": max(hs.get("sot_sample", 0), as_.get("sot_sample", 0)),
+                "home": {
+                    "proxy_xg": hs.get("proxy_xg"),
+                    "total_shots": hs.get("total_shots"),
+                    "sot": hs.get("sot_for"),
+                    "shot_accuracy_pct": hs.get("shot_accuracy_pct"),
+                    "possession_pct": hs.get("possession_pct"),
+                    "pass_pct": hs.get("pass_pct"),
+                    "fouls": hs.get("fouls"),
+                    "blocked_shots": hs.get("blocked_shots"),
+                    "first_half_goal_rate": hs.get("first_half_goal_rate"),
+                    "early_goal_rate": hs.get("early_goal_rate"),
+                    "scored_first_rate": hs.get("scored_first_rate"),
+                },
+                "away": {
+                    "proxy_xg": as_.get("proxy_xg"),
+                    "total_shots": as_.get("total_shots"),
+                    "sot": as_.get("sot_for"),
+                    "shot_accuracy_pct": as_.get("shot_accuracy_pct"),
+                    "possession_pct": as_.get("possession_pct"),
+                    "pass_pct": as_.get("pass_pct"),
+                    "fouls": as_.get("fouls"),
+                    "blocked_shots": as_.get("blocked_shots"),
+                    "first_half_goal_rate": as_.get("first_half_goal_rate"),
+                    "early_goal_rate": as_.get("early_goal_rate"),
+                    "scored_first_rate": as_.get("scored_first_rate"),
+                },
             }
             model_m["special_markets"] = special_markets
 
@@ -1343,6 +1533,12 @@ class FootballDataOrgProvider(BaseFootballProvider):
             ya: List[float] = []
             sf: List[float] = []
             sa: List[float] = []
+            tsf: List[float] = []
+            flf: List[float] = []
+            psf: List[float] = []
+            pcf: List[float] = []
+            bkf: List[float] = []
+            h1_n = h1_tot = early_n = sfst_n = 0
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -1357,6 +1553,24 @@ class FootballDataOrgProvider(BaseFootballProvider):
                         yf.append(own["yellows"])
                     if own.get("sot", -1.0) >= 0:
                         sf.append(own["sot"])
+                    if own.get("total_shots", -1.0) >= 0:
+                        tsf.append(own["total_shots"])
+                    if own.get("fouls", -1.0) >= 0:
+                        flf.append(own["fouls"])
+                    if own.get("poss", -1.0) >= 0:
+                        psf.append(own["poss"])
+                    if own.get("pass_pct", -1.0) >= 0:
+                        pcf.append(own["pass_pct"])
+                    if own.get("blocked", -1.0) >= 0:
+                        bkf.append(own["blocked"])
+                    if own.get("has_key_events", 0.0) > 0:
+                        h1_tot += 1
+                        if own.get("h1_goal", 0.0) > 0:
+                            h1_n += 1
+                        if own.get("early_goal", 0.0) > 0:
+                            early_n += 1
+                        if own.get("scored_first", 0.0) > 0:
+                            sfst_n += 1
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
@@ -1364,16 +1578,33 @@ class FootballDataOrgProvider(BaseFootballProvider):
                         ya.append(opp["yellows"])
                     if opp.get("sot", -1.0) >= 0:
                         sa.append(opp["sot"])
+            avg_sot = round(sum(sf) / len(sf), 1) if sf else None
+            avg_ts = round(sum(tsf) / len(tsf), 1) if tsf else None
+            avg_cf = round(sum(cf) / len(cf), 1) if cf else None
+            proxy_xg = None
+            if avg_sot is not None:
+                proxy_xg = round(clamp(0.055 * (avg_ts or (avg_sot * 2.5)) + 0.21 * avg_sot + 0.015 * (avg_cf or 4.5), 0.3, 3.6), 2)
             return {
                 "corners_sample": len(cf),
-                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_for": avg_cf,
                 "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
                 "sot_sample": len(sf),
-                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_for": avg_sot,
                 "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
+                "total_shots": avg_ts,
+                "shot_accuracy_pct": round((avg_sot / avg_ts) * 100.0, 1) if (avg_sot is not None and avg_ts and avg_ts > 0) else None,
+                "fouls": round(sum(flf) / len(flf), 1) if flf else None,
+                "possession_pct": round(sum(psf) / len(psf), 1) if psf else None,
+                "pass_pct": round(sum(pcf) / len(pcf), 1) if pcf else None,
+                "blocked_shots": round(sum(bkf) / len(bkf), 1) if bkf else None,
+                "proxy_xg": proxy_xg,
+                "key_events_sample": h1_tot,
+                "first_half_goal_rate": round((h1_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "early_goal_rate": round((early_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "scored_first_rate": round((sfst_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -1481,6 +1712,41 @@ class FootballDataOrgProvider(BaseFootballProvider):
                 "home": hs["sot_for"],
                 "away": as_["sot_for"],
             }
+            if cards_block.get("available"):
+                if hs.get("fouls") is not None and as_.get("fouls") is not None:
+                    cards_block["fouls_home"] = hs["fouls"]
+                    cards_block["fouls_away"] = as_["fouls"]
+                    cards_block["fouls_expected_total"] = round(hs["fouls"] + as_["fouls"], 1)
+            model_m["stats"]["advanced_metrics"] = {
+                "available": any(v is not None for v in (hs.get("proxy_xg"), hs.get("possession_pct"), hs.get("total_shots"))),
+                "sample_size": max(hs.get("sot_sample", 0), as_.get("sot_sample", 0)),
+                "home": {
+                    "proxy_xg": hs.get("proxy_xg"),
+                    "total_shots": hs.get("total_shots"),
+                    "sot": hs.get("sot_for"),
+                    "shot_accuracy_pct": hs.get("shot_accuracy_pct"),
+                    "possession_pct": hs.get("possession_pct"),
+                    "pass_pct": hs.get("pass_pct"),
+                    "fouls": hs.get("fouls"),
+                    "blocked_shots": hs.get("blocked_shots"),
+                    "first_half_goal_rate": hs.get("first_half_goal_rate"),
+                    "early_goal_rate": hs.get("early_goal_rate"),
+                    "scored_first_rate": hs.get("scored_first_rate"),
+                },
+                "away": {
+                    "proxy_xg": as_.get("proxy_xg"),
+                    "total_shots": as_.get("total_shots"),
+                    "sot": as_.get("sot_for"),
+                    "shot_accuracy_pct": as_.get("shot_accuracy_pct"),
+                    "possession_pct": as_.get("possession_pct"),
+                    "pass_pct": as_.get("pass_pct"),
+                    "fouls": as_.get("fouls"),
+                    "blocked_shots": as_.get("blocked_shots"),
+                    "first_half_goal_rate": as_.get("first_half_goal_rate"),
+                    "early_goal_rate": as_.get("early_goal_rate"),
+                    "scored_first_rate": as_.get("scored_first_rate"),
+                },
+            }
             model_m["special_markets"] = special_markets
 
 
@@ -1503,8 +1769,89 @@ class EspnSoccerProvider(BaseFootballProvider):
         self._summary_cache: Dict[str, Dict[str, Any]] = {}
         self._schedule_cache: Dict[Tuple[str, int], List[Dict[str, Any]]] = {}
         self._boxscore_cache: Dict[str, Dict[int, Dict[str, float]]] = {}
+        self._league_table_cache: Dict[str, Dict[str, Any]] = {}
         self._fixture_slug_map: Dict[str, str] = {}
         self._fixture_team_slug: Dict[int, str] = {}
+
+    def fetch_league_table(self, slug: str) -> Dict[str, Any]:
+        """Fetch full league standings table once per league (cached) for season baselines & SoS."""
+        if slug in self._league_table_cache:
+            return self._league_table_cache[slug]
+        url = f"https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings"
+        table: Dict[str, Any] = {"available": False, "by_id": {}, "by_name": {}, "avg_ppg": 1.35, "avg_gf": 1.35}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=15)
+            self.quota.record(1)
+            entries: List[Dict[str, Any]] = []
+            for ch in (body.get("children") or []):
+                entries.extend((ch.get("standings") or {}).get("entries") or [])
+            if not entries:
+                entries = (body.get("standings") or {}).get("entries") or []
+            ppgs: List[float] = []
+            gfs: List[float] = []
+            for e in entries:
+                t_raw = e.get("team")
+                tid = int(t_raw.get("id") or 0) if isinstance(t_raw, dict) else 0
+                t_name = (t_raw.get("displayName") or "") if isinstance(t_raw, dict) else str(t_raw or "")
+                st = {x.get("name"): x.get("value") for x in (e.get("stats") or []) if x.get("name")}
+                gp = int(st.get("gamesPlayed") or 0)
+                pts = int(st.get("points") or 0)
+                gf = float(st.get("pointsFor") or 0.0)
+                ga = float(st.get("pointsAgainst") or 0.0)
+                ppg = round(pts / gp, 2) if gp > 0 else float(st.get("ppg") or 0.0)
+                gf_pg = round(gf / gp, 2) if gp > 0 else 0.0
+                ga_pg = round(ga / gp, 2) if gp > 0 else 0.0
+                rec = {
+                    "id": tid,
+                    "name": t_name,
+                    "rank": int(st.get("rank") or 0),
+                    "rank_change": int(st.get("rankChange") or 0),
+                    "points": pts,
+                    "gp": gp,
+                    "gd": int(st.get("pointDifferential") or 0),
+                    "ppg": ppg,
+                    "gf_pg": gf_pg,
+                    "ga_pg": ga_pg,
+                    "wins": int(st.get("wins") or 0),
+                    "draws": int(st.get("ties") or 0),
+                    "losses": int(st.get("losses") or 0),
+                }
+                if tid:
+                    table["by_id"][tid] = rec
+                if t_name:
+                    table["by_name"][t_name.strip().lower()] = rec
+                if gp >= 3:
+                    ppgs.append(ppg)
+                    gfs.append(gf_pg)
+            if table["by_id"] or table["by_name"]:
+                table["available"] = True
+                if ppgs:
+                    table["avg_ppg"] = round(sum(ppgs) / len(ppgs), 2)
+                if gfs:
+                    table["avg_gf"] = round(sum(gfs) / len(gfs), 2)
+        except Exception as exc:
+            print(f"[warn] ESPN v2 standings skipped for {slug}: {exc}", file=sys.stderr)
+        self._league_table_cache[slug] = table
+        return table
+
+    def lookup_standings_from_table(
+        self,
+        slug: str,
+        home_id: int,
+        home_name: str,
+        away_id: int,
+        away_name: str,
+        fallback_summary: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        tbl = self.fetch_league_table(slug)
+        if tbl.get("available"):
+            h = tbl["by_id"].get(int(home_id)) or tbl["by_name"].get((home_name or "").strip().lower())
+            a = tbl["by_id"].get(int(away_id)) or tbl["by_name"].get((away_name or "").strip().lower())
+            if h and a:
+                return {"available": True, "home": h, "away": a}
+        if fallback_summary:
+            return extract_standings_snapshot(fallback_summary, home_name, away_name)
+        return {"available": False}
 
     @staticmethod
     def _parse_score_val(val: Any) -> Optional[int]:
@@ -1771,12 +2118,51 @@ class EspnSoccerProvider(BaseFootballProvider):
                 corners = parse_stat_num(stat_map.get("wonCorners"))
                 yellows = parse_stat_num(stat_map.get("yellowCards"))
                 sot = parse_stat_num(stat_map.get("shotsOnTarget"))
-                if corners is not None or yellows is not None or sot is not None:
+                total_shots = parse_stat_num(stat_map.get("totalShots"))
+                fouls = parse_stat_num(stat_map.get("foulsCommitted"))
+                poss = parse_stat_num(stat_map.get("possessionPct"))
+                pass_pct = parse_stat_num(stat_map.get("passPct"))
+                if pass_pct is not None and 0.0 < pass_pct <= 1.0:
+                    pass_pct = round(pass_pct * 100.0, 1)
+                blocked = parse_stat_num(stat_map.get("blockedShots"))
+                if any(v is not None for v in (corners, yellows, sot, total_shots, fouls, poss)):
                     parsed[tid] = {
                         "corners": corners if corners is not None else -1.0,
                         "yellows": yellows if yellows is not None else -1.0,
                         "sot": sot if sot is not None else -1.0,
+                        "total_shots": total_shots if total_shots is not None else -1.0,
+                        "fouls": fouls if fouls is not None else -1.0,
+                        "poss": poss if poss is not None else -1.0,
+                        "pass_pct": pass_pct if pass_pct is not None else -1.0,
+                        "blocked": blocked if blocked is not None else -1.0,
+                        "h1_goal": 0.0,
+                        "early_goal": 0.0,
+                        "scored_first": 0.0,
+                        "has_key_events": 0.0,
                     }
+            # Extract 1st-half goals, early goals (<=30'), and who scored first from keyEvents (free!)
+            key_events = body.get("keyEvents") or []
+            if key_events and parsed:
+                for p_entry in parsed.values():
+                    p_entry["has_key_events"] = 1.0
+                first_scorer_tid = 0
+                scoring_plays = []
+                for ke in key_events:
+                    if not ke.get("scoringPlay"):
+                        continue
+                    clk = float((ke.get("clock") or {}).get("value") or 99999.0)
+                    tid_ke = int((ke.get("team") or {}).get("id") or 0)
+                    scoring_plays.append((clk, tid_ke))
+                scoring_plays.sort(key=lambda x: x[0])
+                if scoring_plays:
+                    first_scorer_tid = scoring_plays[0][1]
+                    if first_scorer_tid in parsed:
+                        parsed[first_scorer_tid]["scored_first"] = 1.0
+                    for clk, tid_ke in scoring_plays:
+                        if clk <= 2700.0 and tid_ke in parsed:
+                            parsed[tid_ke]["h1_goal"] = 1.0
+                        if clk <= 1800.0 and tid_ke in parsed:
+                            parsed[tid_ke]["early_goal"] = 1.0
         except Exception:
             pass
         return event_id, parsed
@@ -1921,6 +2307,12 @@ class EspnSoccerProvider(BaseFootballProvider):
             ya: List[float] = []
             sf: List[float] = []
             sa: List[float] = []
+            tsf: List[float] = []
+            flf: List[float] = []
+            psf: List[float] = []
+            pcf: List[float] = []
+            bkf: List[float] = []
+            h1_n = h1_tot = early_n = sfst_n = 0
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -1935,6 +2327,24 @@ class EspnSoccerProvider(BaseFootballProvider):
                         yf.append(own["yellows"])
                     if own.get("sot", -1.0) >= 0:
                         sf.append(own["sot"])
+                    if own.get("total_shots", -1.0) >= 0:
+                        tsf.append(own["total_shots"])
+                    if own.get("fouls", -1.0) >= 0:
+                        flf.append(own["fouls"])
+                    if own.get("poss", -1.0) >= 0:
+                        psf.append(own["poss"])
+                    if own.get("pass_pct", -1.0) >= 0:
+                        pcf.append(own["pass_pct"])
+                    if own.get("blocked", -1.0) >= 0:
+                        bkf.append(own["blocked"])
+                    if own.get("has_key_events", 0.0) > 0:
+                        h1_tot += 1
+                        if own.get("h1_goal", 0.0) > 0:
+                            h1_n += 1
+                        if own.get("early_goal", 0.0) > 0:
+                            early_n += 1
+                        if own.get("scored_first", 0.0) > 0:
+                            sfst_n += 1
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
@@ -1942,16 +2352,33 @@ class EspnSoccerProvider(BaseFootballProvider):
                         ya.append(opp["yellows"])
                     if opp.get("sot", -1.0) >= 0:
                         sa.append(opp["sot"])
+            avg_sot = round(sum(sf) / len(sf), 1) if sf else None
+            avg_ts = round(sum(tsf) / len(tsf), 1) if tsf else None
+            avg_cf = round(sum(cf) / len(cf), 1) if cf else None
+            proxy_xg = None
+            if avg_sot is not None:
+                proxy_xg = round(clamp(0.055 * (avg_ts or (avg_sot * 2.5)) + 0.21 * avg_sot + 0.015 * (avg_cf or 4.5), 0.3, 3.6), 2)
             return {
                 "corners_sample": len(cf),
-                "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
+                "corners_for": avg_cf,
                 "corners_against": round(sum(ca) / len(ca), 1) if ca else None,
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
                 "sot_sample": len(sf),
-                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_for": avg_sot,
                 "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
+                "total_shots": avg_ts,
+                "shot_accuracy_pct": round((avg_sot / avg_ts) * 100.0, 1) if (avg_sot is not None and avg_ts and avg_ts > 0) else None,
+                "fouls": round(sum(flf) / len(flf), 1) if flf else None,
+                "possession_pct": round(sum(psf) / len(psf), 1) if psf else None,
+                "pass_pct": round(sum(pcf) / len(pcf), 1) if pcf else None,
+                "blocked_shots": round(sum(bkf) / len(bkf), 1) if bkf else None,
+                "proxy_xg": proxy_xg,
+                "key_events_sample": h1_tot,
+                "first_half_goal_rate": round((h1_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "early_goal_rate": round((early_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
+                "scored_first_rate": round((sfst_n / h1_tot) * 100.0, 0) if h1_tot > 0 else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -2058,6 +2485,41 @@ class EspnSoccerProvider(BaseFootballProvider):
                 "available": hs["sot_for"] is not None and as_["sot_for"] is not None,
                 "home": hs["sot_for"],
                 "away": as_["sot_for"],
+            }
+            if cards_block.get("available"):
+                if hs.get("fouls") is not None and as_.get("fouls") is not None:
+                    cards_block["fouls_home"] = hs["fouls"]
+                    cards_block["fouls_away"] = as_["fouls"]
+                    cards_block["fouls_expected_total"] = round(hs["fouls"] + as_["fouls"], 1)
+            model_m["stats"]["advanced_metrics"] = {
+                "available": any(v is not None for v in (hs.get("proxy_xg"), hs.get("possession_pct"), hs.get("total_shots"))),
+                "sample_size": max(hs.get("sot_sample", 0), as_.get("sot_sample", 0)),
+                "home": {
+                    "proxy_xg": hs.get("proxy_xg"),
+                    "total_shots": hs.get("total_shots"),
+                    "sot": hs.get("sot_for"),
+                    "shot_accuracy_pct": hs.get("shot_accuracy_pct"),
+                    "possession_pct": hs.get("possession_pct"),
+                    "pass_pct": hs.get("pass_pct"),
+                    "fouls": hs.get("fouls"),
+                    "blocked_shots": hs.get("blocked_shots"),
+                    "first_half_goal_rate": hs.get("first_half_goal_rate"),
+                    "early_goal_rate": hs.get("early_goal_rate"),
+                    "scored_first_rate": hs.get("scored_first_rate"),
+                },
+                "away": {
+                    "proxy_xg": as_.get("proxy_xg"),
+                    "total_shots": as_.get("total_shots"),
+                    "sot": as_.get("sot_for"),
+                    "shot_accuracy_pct": as_.get("shot_accuracy_pct"),
+                    "possession_pct": as_.get("possession_pct"),
+                    "pass_pct": as_.get("pass_pct"),
+                    "fouls": as_.get("fouls"),
+                    "blocked_shots": as_.get("blocked_shots"),
+                    "first_half_goal_rate": as_.get("first_half_goal_rate"),
+                    "early_goal_rate": as_.get("early_goal_rate"),
+                    "scored_first_rate": as_.get("scored_first_rate"),
+                },
             }
             model_m["special_markets"] = special_markets
 
@@ -2544,16 +3006,20 @@ def calculate_match_model(
     standings: Optional[Dict[str, Any]] = None,
     lineups: Optional[Dict[str, Any]] = None,
     sot_avg: Optional[Tuple[Optional[float], Optional[float]]] = None,
+    injuries: Optional[Dict[str, Any]] = None,
+    home_sos: Optional[Dict[str, Any]] = None,
+    away_sos: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Compute weighted form, home/away splits, H2H, congestion alerts, and ranked probabilities."""
+    """Compute weighted form, deeper home/away splits, season baseline, SoS, H2H, congestion & Dixon-Coles v3 probabilities."""
     ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
     home_id = fixture["home"]["id"]
     away_id = fixture["away"]["id"]
 
-    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=5)
-    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=5)
-    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=5)
-    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=5)
+    # Deeper sample from full 2026-27 league schedule (up to 8 matches overall & split)
+    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=8)
+    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=8)
+    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=8)
+    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=8)
 
     h2h = analyze_h2h(home_id, h2h_raw, ref_date)
     home_congestion = compute_congestion_alert(home_recent, fixture.get("kickoff"))
@@ -2574,8 +3040,24 @@ def calculate_match_model(
         a_att = away_overall["weighted_gf"]
         a_def = away_overall["weighted_ga"]
 
-    # Expected goals (Dixon-Coles lambdas) with softened home advantage (1.05 / 0.96),
-    # league scoring pace prior, standings strength differential, SOT momentum & fatigue.
+    # Stabilize against small-sample flukes using full-season league GF/GA per game (35% weight when GP >= 5)
+    season_baseline: Dict[str, Any] = {"available": False}
+    if standings and standings.get("available"):
+        sh = standings.get("home") or {}
+        sa = standings.get("away") or {}
+        if int(sh.get("gp") or 0) >= 5 and sh.get("gf_pg") is not None and sh.get("ga_pg") is not None:
+            h_att = 0.65 * h_att + 0.35 * float(sh["gf_pg"])
+            h_def = 0.65 * h_def + 0.35 * float(sh["ga_pg"])
+            season_baseline["available"] = True
+            season_baseline["home"] = {"gp": sh["gp"], "gf_pg": sh["gf_pg"], "ga_pg": sh["ga_pg"], "ppg": sh.get("ppg")}
+        if int(sa.get("gp") or 0) >= 5 and sa.get("gf_pg") is not None and sa.get("ga_pg") is not None:
+            a_att = 0.65 * a_att + 0.35 * float(sa["gf_pg"])
+            a_def = 0.65 * a_def + 0.35 * float(sa["ga_pg"])
+            season_baseline["available"] = True
+            season_baseline["away"] = {"gp": sa["gp"], "gf_pg": sa["gf_pg"], "ga_pg": sa["ga_pg"], "ppg": sa.get("ppg")}
+
+    # Expected goals (Dixon-Coles v3 lambdas) with softened home advantage (1.05 / 0.96),
+    # league scoring pace prior, standings strength gap, Strength of Schedule (SoS), SOT & fatigue.
     h_fatigue = 0.96 if home_congestion["alert"] else 1.0
     a_fatigue = 0.96 if away_congestion["alert"] else 1.0
     lg_slug = str((fixture.get("league") or {}).get("id") or "")
@@ -2590,14 +3072,18 @@ def calculate_match_model(
         h_str = clamp(1.0 + ppg_diff * 0.08, 0.86, 1.16)
         a_str = clamp(1.0 - ppg_diff * 0.08, 0.86, 1.16)
 
+    # Strength-of-Schedule adjustment (recent form earned vs stronger opponents carries slightly more weight)
+    h_sos_m = float((home_sos or {}).get("multiplier") or 1.0)
+    a_sos_m = float((away_sos or {}).get("multiplier") or 1.0)
+
     # Gentle Shots-on-Target momentum adjustment when available
     h_sot_mult, a_sot_mult = 1.0, 1.0
     if sot_avg and sot_avg[0] is not None and sot_avg[1] is not None:
         h_sot_mult = clamp(0.94 + (sot_avg[0] / 4.5) * 0.08, 0.93, 1.08)
         a_sot_mult = clamp(0.94 + (sot_avg[1] / 4.5) * 0.08, 0.93, 1.08)
 
-    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sot_mult * h_fatigue
-    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sot_mult * a_fatigue
+    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sos_m * h_sot_mult * h_fatigue
+    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sos_m * a_sot_mult * a_fatigue
 
     # Gentle H2H total-goals anchor (15% if fresh, 5% if old)
     if h2h["count"] >= 2:
@@ -2739,7 +3225,7 @@ def calculate_match_model(
             "xg_home": round(lam_home, 2),
             "xg_away": round(lam_away, 2),
             "xg_total": xg_total,
-            "model_engine": "dixon_coles_v2",
+            "model_engine": "dixon_coles_v3",
             "home_form": home_overall,
             "home_split": home_split,
             "away_form": away_overall,
@@ -2751,8 +3237,14 @@ def calculate_match_model(
                 "any": has_congestion,
             },
             "standings": standings or {"available": False},
+            "season_baseline": season_baseline,
+            "sos": {
+                "home": home_sos or {"available": False},
+                "away": away_sos or {"available": False},
+            },
             "market_consensus": mc or {"available": False},
             "lineups": lineups or {"confirmed": False},
+            "injuries": injuries or {"available": False},
         },
         "probabilities": probabilities,
         "top_pick": probabilities[0],
@@ -2814,6 +3306,31 @@ def enhance_with_gemini(
                 "h2h_age_warning": m["stats"]["h2h"]["age_warning"],
                 "congestion_home": m["stats"]["congestion"]["home"]["alert"],
                 "congestion_away": m["stats"]["congestion"]["away"]["alert"],
+                "standings_rank": [
+                    (m["stats"].get("standings", {}).get("home") or {}).get("rank"),
+                    (m["stats"].get("standings", {}).get("away") or {}).get("rank"),
+                ],
+                "sos_label": [
+                    (m["stats"].get("sos", {}).get("home") or {}).get("label_ar"),
+                    (m["stats"].get("sos", {}).get("away") or {}).get("label_ar"),
+                ],
+                "proxy_xg": [
+                    (m["stats"].get("advanced_metrics", {}).get("home") or {}).get("proxy_xg"),
+                    (m["stats"].get("advanced_metrics", {}).get("away") or {}).get("proxy_xg"),
+                ],
+                "possession_avg": [
+                    (m["stats"].get("advanced_metrics", {}).get("home") or {}).get("possession_pct"),
+                    (m["stats"].get("advanced_metrics", {}).get("away") or {}).get("possession_pct"),
+                ],
+                "first_half_goal_rate": [
+                    (m["stats"].get("advanced_metrics", {}).get("home") or {}).get("first_half_goal_rate"),
+                    (m["stats"].get("advanced_metrics", {}).get("away") or {}).get("first_half_goal_rate"),
+                ],
+                "market_move_signal": (m["stats"].get("market_consensus") or {}).get("movement_signal_ar"),
+                "injuries_count": [
+                    len((m["stats"].get("injuries") or {}).get("home") or []),
+                    len((m["stats"].get("injuries") or {}).get("away") or []),
+                ],
                 "base_probabilities": [
                     {
                         "market_key": p["market_key"],
@@ -4398,25 +4915,35 @@ def run_heavy_mode(
             standings_snap = None
             lineups_snap = None
             if isinstance(provider, EspnSoccerProvider):
+                slug = fx.get("espn_slug") or "eng.1"
                 home_recent = provider.fetch_team_recent_matches(
                     fx["home"]["id"],
-                    limit=12,
+                    limit=15,
                     fixture_id=fx["fixture_id_num"],
-                    slug=fx.get("espn_slug"),
+                    slug=slug,
                 )
                 away_recent = provider.fetch_team_recent_matches(
                     fx["away"]["id"],
-                    limit=12,
+                    limit=15,
                     fixture_id=fx["fixture_id_num"],
-                    slug=fx.get("espn_slug"),
+                    slug=slug,
                 )
-                summ_obj = provider._get_summary(fx.get("espn_slug") or "eng.1", str(fx["fixture_id_num"]))
-                market_consensus = extract_market_consensus(summ_obj)
-                standings_snap = extract_standings_snapshot(summ_obj, fx["home"]["name"], fx["away"]["name"])
+                summ_obj = provider._get_summary(slug, str(fx["fixture_id_num"]))
+                market_consensus = merge_market_line_movement(None, extract_market_consensus(summ_obj))
+                league_table = provider.fetch_league_table(slug)
+                standings_snap = provider.lookup_standings_from_table(
+                    slug, fx["home"]["id"], fx["home"]["name"], fx["away"]["id"], fx["away"]["name"], summ_obj
+                )
                 lineups_snap = extract_lineups_snapshot(summ_obj, fx["home"]["id"], fx["away"]["id"])
+                inj_snap = extract_injuries_and_officials(summ_obj, fx["home"]["id"], fx["away"]["id"])
+                h_sos = compute_team_sos(home_recent, fx["home"]["id"], league_table, limit=6)
+                a_sos = compute_team_sos(away_recent, fx["away"]["id"], league_table, limit=6)
             else:
                 home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
                 away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
+                inj_snap = None
+                h_sos = None
+                a_sos = None
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
             model_match = calculate_match_model(
                 fx, home_recent, away_recent, h2h_raw,
@@ -4424,6 +4951,9 @@ def run_heavy_mode(
                 market_consensus=market_consensus,
                 standings=standings_snap,
                 lineups=lineups_snap,
+                injuries=inj_snap,
+                home_sos=h_sos,
+                away_sos=a_sos,
             )
             if isinstance(provider, EspnSoccerProvider):
                 fx_ref = dict(fx)
@@ -4433,9 +4963,9 @@ def run_heavy_mode(
         except Exception as exc:
             print(f"[warn] Failed to enrich match {fx['id']} ({fx['home']['name']} vs {fx['away']['name']}): {exc}", file=sys.stderr)
 
-    # Enrich all ESPN matches concurrently with REAL corners & yellow cards averages + probabilities
+    # Enrich all ESPN matches concurrently with REAL corners, cards, shots, fouls, possession, 1H goals & Proxy-xG
     if isinstance(provider, EspnSoccerProvider) and espn_discipline_items:
-        provider.compute_discipline_stats(espn_discipline_items, sample_per_team=4)
+        provider.compute_discipline_stats(espn_discipline_items, sample_per_team=6)
         # Also pull actual live/final match boxscores for any match already live or finished today
         provider.enrich_actual_match_stats(processed_matches)
 
@@ -4570,9 +5100,13 @@ def run_light_mode(
             lu = extract_lineups_snapshot(summ, (m.get("home") or {}).get("id", 0), (m.get("away") or {}).get("id", 0))
             if lu.get("confirmed"):
                 m.setdefault("stats", {})["lineups"] = lu
-            mc = extract_market_consensus(summ)
-            if mc.get("available"):
-                m.setdefault("stats", {})["market_consensus"] = mc
+            mc_fresh = extract_market_consensus(summ)
+            if mc_fresh.get("available"):
+                prev_mc = (m.get("stats") or {}).get("market_consensus")
+                m.setdefault("stats", {})["market_consensus"] = merge_market_line_movement(prev_mc, mc_fresh)
+            inj = extract_injuries_and_officials(summ, (m.get("home") or {}).get("id", 0), (m.get("away") or {}).get("id", 0))
+            if inj.get("available") or inj.get("referee"):
+                m.setdefault("stats", {})["injuries"] = inj
 
     coupons = refresh_coupon_statuses(prev_data.get("coupons") or [], merged)
     if not coupons and len(merged) >= 3:
