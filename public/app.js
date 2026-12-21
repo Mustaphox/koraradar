@@ -545,6 +545,10 @@
       const flags = [];
       if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
       if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
+      if (m.stats?.lineups?.confirmed) flags.push(`<span class="micro-flag ok">تشكيلة مؤكدة</span>`);
+      const stnd = m.stats?.standings?.available ? m.stats.standings : null;
+      const hRank = stnd?.home?.rank ? `<span class="rank-pill">#${stnd.home.rank}</span>` : "";
+      const aRank = stnd?.away?.rank ? `<span class="rank-pill">#${stnd.away.rank}</span>` : "";
 
       return `
         <article class="match-card" data-match-id="${esc(m.id)}" tabindex="0" role="button">
@@ -557,9 +561,9 @@
           </div>
 
           <div class="mc-stage">
-            <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span></div>
+            <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)} ${hRank}</span></div>
             <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}</div>
-            <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span></div>
+            <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)} ${aRank}</span></div>
           </div>
 
           <div class="mc-metrics-row">
@@ -763,6 +767,11 @@
       || `يراقب النظام دقة التوقعات يومياً ولا يفعّل التعديل التلقائي (بحد أقصى ±${ls.max_adjustment || 6}%) إلا بعد ${minSamples} مباراة مقيّمة لكل سوق.`;
 
     const hiParts = [];
+    if (ls.brier_score != null) {
+      const bVal = Number(ls.brier_score).toFixed(3);
+      const bCls = ls.brier_score <= 0.21 ? "pos" : ls.brier_score <= 0.25 ? "" : "neg";
+      hiParts.push(`<div class="learn-hi-box"><div><small>جودة المعايرة (Brier Score)</small><strong>${esc(ls.calibration_grade || "—")}</strong></div><span class="lm-offset brier-chip ${bCls}">${bVal}</span></div>`);
+    }
     if (ls.strongest_market) {
       const s = ls.strongest_market;
       hiParts.push(`<div class="learn-hi-box"><div><small>أقوى سوق حالياً</small><strong>${esc(s.label_ar)}</strong></div><span class="lm-offset pos">${s.actual_rate}% (${s.bias >= 0 ? "+" : ""}${s.bias})</span></div>`);
@@ -1024,22 +1033,54 @@
     const hasScore = m.score && m.score.home != null && m.score.away != null;
     const c = s.corners || {}, y = s.cards || {}, h2h = s.h2h || { count: 0, matches: [] };
     const specials = m.special_markets || [];
+    const stnd = s.standings?.available ? s.standings : null;
+    const hRankBadge = stnd?.home?.rank ? `<span class="rank-pill">#${stnd.home.rank} · ${stnd.home.points} ن</span>` : "";
+    const aRankBadge = stnd?.away?.rank ? `<span class="rank-pill">#${stnd.away.rank} · ${stnd.away.points} ن</span>` : "";
+    const mc = s.market_consensus?.available ? s.market_consensus : null;
+    const lu = s.lineups?.confirmed ? s.lineups : null;
+    const sot = s.shots_on_target?.available ? s.shots_on_target : null;
     const alerts = [];
     if (s.congestion?.home?.alert) alerts.push(`إجهاد: ${m.home.name_ar} لعب قبل ${s.congestion.home.days_rest} أيام فقط.`);
     if (s.congestion?.away?.alert) alerts.push(`إجهاد: ${m.away.name_ar} لعب قبل ${s.congestion.away.days_rest} أيام فقط.`);
 
     $("matchModalBody").innerHTML = `
       <div class="modal-hero">
-        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}</div>
+        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}</div>
         <div class="modal-teams">
-          <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
-          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small></div>
-          <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span>${m.away.name !== m.away.name_ar ? `<span class="mc-team-en">${esc(m.away.name)}</span>` : ""}</div>
+          <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${hRankBadge}${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
+          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small>${sot ? `<small class="track-desc">تسديدات/مرمى ${sot.home} - ${sot.away}</small>` : ""}</div>
+          <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span>${aRankBadge}${m.away.name !== m.away.name_ar ? `<span class="mc-team-en">${esc(m.away.name)}</span>` : ""}</div>
         </div>
         ${m.ai_summary_ar ? `<div class="modal-ai">${esc(m.ai_summary_ar)}</div>` : ""}
       </div>
 
       ${alerts.length ? `<div class="modal-sec">${alerts.map((t) => `<div class="h2h-alert" style="background:var(--rose-soft);color:var(--rose);border-color:var(--rose-line)">${esc(t)}</div>`).join("")}</div>` : ""}
+
+      ${lu ? `
+        <div class="modal-sec">
+          <div class="modal-sec-head"><h3>التشكيلة الأساسية المؤكدة</h3><span class="chip-muted">${lu.home_starters} vs ${lu.away_starters} أساسي</span></div>
+          <div class="lineups-grid">
+            <div class="lineup-card">
+              <div class="lineup-head"><strong>${esc(m.home.name_ar)}</strong>${lu.home_formation ? `<span class="rank-pill">${esc(lu.home_formation)}</span>` : ""}</div>
+              ${(lu.home_key_players || []).length ? `<div class="lineup-players">${lu.home_key_players.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : `<small class="track-desc">التشكيلة الأساسية منشورة</small>`}
+            </div>
+            <div class="lineup-card">
+              <div class="lineup-head"><strong>${esc(m.away.name_ar)}</strong>${lu.away_formation ? `<span class="rank-pill">${esc(lu.away_formation)}</span>` : ""}</div>
+              ${(lu.away_key_players || []).length ? `<div class="lineup-players">${lu.away_key_players.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : `<small class="track-desc">التشكيلة الأساسية منشورة</small>`}
+            </div>
+          </div>
+        </div>` : ""}
+
+      ${mc ? `
+        <div class="modal-sec">
+          <div class="modal-sec-head"><h3>مقارنة النموذج مع إجماع السوق</h3><span class="chip-muted">${esc(mc.provider || "Market")} · بعد إزالة الهامش</span></div>
+          <div class="market-compare-grid">
+            ${mc.home_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.home.name_ar)}</small><strong>${mc.home_pct}%</strong></div>` : ""}
+            ${mc.draw_pct != null ? `<div class="market-compare-box"><small>تعادل</small><strong>${mc.draw_pct}%</strong></div>` : ""}
+            ${mc.away_pct != null ? `<div class="market-compare-box"><small>فوز ${esc(m.away.name_ar)}</small><strong>${mc.away_pct}%</strong></div>` : ""}
+            ${mc.over_under_line != null && mc.over_pct != null ? `<div class="market-compare-box"><small>أكثر من ${mc.over_under_line}</small><strong>${mc.over_pct}%</strong></div>` : ""}
+          </div>
+        </div>` : ""}
 
       ${m.actual_stats ? (() => {
         const a = m.actual_stats;
@@ -1103,7 +1144,7 @@
       <div class="modal-sec">
         <div class="modal-sec-head"><h3>احتمالات النتيجة والأهداف المرتّبة</h3><span class="chip-muted">${m.ai_validated ? "مُراجَع بـ Gemini" : "محلي"}</span></div>
         <div class="prob-stack">
-          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
+          ${(m.probabilities || []).map((p) => { const t = tier(p.probability); const edge = p.value_edge != null && p.value_edge >= 4 ? `<span class="value-pill" title="فارق إيجابي مقارنة بسعر السوق (${p.market_implied_pct}%)">قيمة +${p.value_edge}%</span>` : ""; return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span>${edge}</div><div class="prob-end"><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓ في سجلّي" : "+ أضف لتوقعاتي"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}
         </div>
       </div>`;
     $("matchModalBackdrop").hidden = false;
@@ -1398,8 +1439,8 @@
       injectSportsEventsSchema(state.data.matches);
       const initialHash = (window.location.hash || "").replace("#", "");
       if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
-      // Silently check for fresh hourly updates every 10 min & when returning to the tab
-      setInterval(refreshLiveDataSilently, 10 * 60 * 1000);
+      // Silently check for fresh hourly updates every 5 min & when returning to the tab
+      setInterval(refreshLiveDataSilently, 5 * 60 * 1000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLiveDataSilently(); });
     } catch (e) {
       console.error(e);

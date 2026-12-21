@@ -1792,6 +1792,83 @@ a { color: inherit; text-decoration: none; }
   color: var(--emerald);
 }
 
+/* Prediction-Quality Upgrades (Rank, Market Consensus, Value Edge, Lineups, Brier) */
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 800;
+  color: var(--sky);
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.micro-flag.ok {
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+}
+.value-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-line);
+  white-space: nowrap;
+}
+.market-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+.market-compare-box {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.market-compare-box small { font-size: 0.68rem; color: var(--ink-3); font-weight: 600; }
+.market-compare-box strong { font-size: 1rem; font-weight: 800; color: var(--ink); }
+
+.lineups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 9px;
+}
+.lineup-card {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lineup-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.8rem; }
+.lineup-players { display: flex; flex-wrap: wrap; gap: 5px; }
+.lineup-players span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 7px;
+}
+.brier-chip { font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.02em; }
+
 .toast {
   position: fixed;
   bottom: 22px;

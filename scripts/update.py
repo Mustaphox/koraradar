@@ -52,6 +52,25 @@ MIN_SAMPLES_FOR_CALIBRATION = 20
 MAX_CALIBRATION_ADJ = 6  # Gentle cap: max ±6% offset once a market has >=20 graded matches
 CALIBRATION_DAMPING = 0.6  # Damp raw bias so noise never swings probabilities wildly
 MAX_LEARNING_IDS = 1200
+DIXON_COLES_RHO = -0.10  # Low-score correlation correction for 0-0, 1-0, 0-1, 1-1
+
+# League-specific scoring pace multipliers (grounded in multi-season averages)
+LEAGUE_GOAL_FACTOR: Dict[str, float] = {
+    "ned.1": 1.09,
+    "ger.1": 1.07,
+    "ksa.1": 1.06,
+    "bel.1": 1.04,
+    "eng.1": 1.03,
+    "uefa.champions": 1.04,
+    "uefa.europa": 1.02,
+    "por.1": 1.00,
+    "tur.1": 1.02,
+    "esp.1": 0.99,
+    "fra.1": 0.98,
+    "ita.1": 0.95,
+    "caf.confed": 0.88,
+    "caf.champions": 0.86,
+}
 
 DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutoff, no rate-limit cap
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # Fast (3.8s) active free-tier model supporting responseSchema
@@ -546,6 +565,136 @@ def parse_stat_num(val: Any) -> Optional[float]:
         return None
 
 
+def american_odds_to_implied(odds: Any) -> Optional[float]:
+    """Convert American moneyline odds (e.g. -120, +240) to raw implied probability."""
+    if odds is None or odds == "":
+        return None
+    try:
+        val = float(str(odds).strip().replace("+", ""))
+    except ValueError:
+        return None
+    if val == 0:
+        return None
+    if val > 0:
+        return 100.0 / (val + 100.0)
+    return abs(val) / (abs(val) + 100.0)
+
+
+def dixon_coles_tau(i: int, j: int, lam_h: float, lam_a: float, rho: float = DIXON_COLES_RHO) -> float:
+    """Dixon-Coles (1997) adjustment factor for low-scoring football scorelines."""
+    if i == 0 and j == 0:
+        return max(0.05, 1.0 - lam_h * lam_a * rho)
+    if i == 0 and j == 1:
+        return max(0.05, 1.0 + lam_h * rho)
+    if i == 1 and j == 0:
+        return max(0.05, 1.0 + lam_a * rho)
+    if i == 1 and j == 1:
+        return max(0.05, 1.0 - rho)
+    return 1.0
+
+
+def extract_market_consensus(summary: Dict[str, Any]) -> Dict[str, Any]:
+    """Extract vig-free fair market implied probabilities from ESPN summary pickcenter/odds."""
+    entries = summary.get("pickcenter") or summary.get("odds") or []
+    if not entries:
+        return {"available": False}
+    pc = entries[0] or {}
+    p_h = american_odds_to_implied((pc.get("homeTeamOdds") or {}).get("moneyLine"))
+    p_d = american_odds_to_implied((pc.get("drawOdds") or {}).get("moneyLine"))
+    p_a = american_odds_to_implied((pc.get("awayTeamOdds") or {}).get("moneyLine"))
+    out: Dict[str, Any] = {
+        "available": False,
+        "provider": ((pc.get("provider") or {}).get("name") or "Market"),
+    }
+    if p_h and p_d and p_a and (p_h + p_d + p_a) > 0:
+        s = p_h + p_d + p_a
+        out["available"] = True
+        out["home_pct"] = round((p_h / s) * 100.0, 1)
+        out["draw_pct"] = round((p_d / s) * 100.0, 1)
+        out["away_pct"] = round((p_a / s) * 100.0, 1)
+    ou_line = parse_stat_num(pc.get("overUnder"))
+    p_over = american_odds_to_implied(pc.get("overOdds"))
+    p_under = american_odds_to_implied(pc.get("underOdds"))
+    if ou_line is not None and p_over and p_under and (p_over + p_under) > 0:
+        os_ = p_over + p_under
+        out["available"] = True
+        out["over_under_line"] = ou_line
+        out["over_pct"] = round((p_over / os_) * 100.0, 1)
+        out["under_pct"] = round((p_under / os_) * 100.0, 1)
+    return out
+
+
+def extract_standings_snapshot(summary: Dict[str, Any], home_name: str, away_name: str) -> Dict[str, Any]:
+    """Extract league table rank, points, PPG, and GD for both teams from ESPN summary standings."""
+    groups = (summary.get("standings") or {}).get("groups") or []
+    entries = []
+    for g in groups:
+        entries.extend((g.get("standings") or {}).get("entries") or [])
+    if not entries:
+        return {"available": False}
+
+    def match_team(target: str) -> Optional[Dict[str, Any]]:
+        tl = (target or "").strip().lower()
+        if not tl:
+            return None
+        for e in entries:
+            t_raw = e.get("team")
+            t_name = t_raw.get("displayName", "") if isinstance(t_raw, dict) else str(t_raw or "")
+            nl = t_name.strip().lower()
+            if nl == tl or (tl in nl and len(tl) >= 4) or (nl in tl and len(nl) >= 4):
+                st = {x.get("name"): x.get("value") for x in (e.get("stats") or []) if x.get("name")}
+                gp = int(st.get("gamesPlayed") or 0)
+                pts = int(st.get("points") or 0)
+                return {
+                    "rank": int(st.get("rank") or 0),
+                    "points": pts,
+                    "gp": gp,
+                    "wins": int(st.get("wins") or 0),
+                    "draws": int(st.get("ties") or 0),
+                    "losses": int(st.get("losses") or 0),
+                    "gd": int(st.get("pointDifferential") or 0),
+                    "ppg": round(pts / gp, 2) if gp > 0 else 0.0,
+                }
+        return None
+
+    hs = match_team(home_name)
+    as_ = match_team(away_name)
+    if not hs or not as_:
+        return {"available": False}
+    return {
+        "available": True,
+        "home": hs,
+        "away": as_,
+        "team_count": len(entries),
+        "rank_gap": as_["rank"] - hs["rank"],  # positive = home is higher ranked
+    }
+
+
+def extract_lineups_snapshot(summary: Dict[str, Any], home_id: int, away_id: int) -> Dict[str, Any]:
+    """Extract confirmed starting XI formations & counts when announced (~1h pre-kickoff)."""
+    rosters = summary.get("rosters") or []
+    out: Dict[str, Any] = {"confirmed": False, "home_starters": 0, "away_starters": 0, "home_formation": None, "away_formation": None}
+    for r in rosters:
+        tid = int((r.get("team") or {}).get("id") or 0)
+        is_home = (tid == int(home_id)) or (str(r.get("homeAway") or "").lower() == "home")
+        players = r.get("roster") or []
+        starters = [p for p in players if p.get("starter")]
+        names = [((p.get("athlete") or {}).get("shortName") or (p.get("athlete") or {}).get("displayName") or "") for p in starters[:5]]
+        names = [n for n in names if n]
+        if is_home:
+            out["home_starters"] = len(starters)
+            out["home_formation"] = r.get("formation")
+            if names:
+                out["home_key_players"] = names
+        else:
+            out["away_starters"] = len(starters)
+            out["away_formation"] = r.get("formation")
+            if names:
+                out["away_key_players"] = names
+    out["confirmed"] = out["home_starters"] >= 9 and out["away_starters"] >= 9
+    return out
+
+
 def http_get_json(url: str, headers: Dict[str, str], timeout: int = 20) -> Tuple[Dict[str, Any], Dict[str, str]]:
     req = urllib.request.Request(url, headers=headers, method="GET")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -804,10 +953,12 @@ class ApiFootballProvider(BaseFootballProvider):
                 stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
                 corners = parse_stat_num(stat_map.get("wonCorners"))
                 yellows = parse_stat_num(stat_map.get("yellowCards"))
-                if corners is not None or yellows is not None:
+                sot = parse_stat_num(stat_map.get("shotsOnTarget"))
+                if corners is not None or yellows is not None or sot is not None:
                     parsed[tid] = {
                         "corners": corners if corners is not None else -1.0,
                         "yellows": yellows if yellows is not None else -1.0,
+                        "sot": sot if sot is not None else -1.0,
                     }
         except Exception:
             pass
@@ -847,6 +998,8 @@ class ApiFootballProvider(BaseFootballProvider):
             ca: List[float] = []
             yf: List[float] = []
             ya: List[float] = []
+            sf: List[float] = []
+            sa: List[float] = []
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -859,11 +1012,15 @@ class ApiFootballProvider(BaseFootballProvider):
                         cf.append(own["corners"])
                     if own["yellows"] >= 0:
                         yf.append(own["yellows"])
+                    if own.get("sot", -1.0) >= 0:
+                        sf.append(own["sot"])
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
                     if opp["yellows"] >= 0:
                         ya.append(opp["yellows"])
+                    if opp.get("sot", -1.0) >= 0:
+                        sa.append(opp["sot"])
             return {
                 "corners_sample": len(cf),
                 "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
@@ -871,6 +1028,9 @@ class ApiFootballProvider(BaseFootballProvider):
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+                "sot_sample": len(sf),
+                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -973,6 +1133,11 @@ class ApiFootballProvider(BaseFootballProvider):
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
             model_m["stats"]["cards"] = cards_block
+            model_m["stats"]["shots_on_target"] = {
+                "available": hs["sot_for"] is not None and as_["sot_for"] is not None,
+                "home": hs["sot_for"],
+                "away": as_["sot_for"],
+            }
             model_m["special_markets"] = special_markets
 
     def fetch_team_recent_matches(
@@ -1130,10 +1295,12 @@ class FootballDataOrgProvider(BaseFootballProvider):
                 stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
                 corners = parse_stat_num(stat_map.get("wonCorners"))
                 yellows = parse_stat_num(stat_map.get("yellowCards"))
-                if corners is not None or yellows is not None:
+                sot = parse_stat_num(stat_map.get("shotsOnTarget"))
+                if corners is not None or yellows is not None or sot is not None:
                     parsed[tid] = {
                         "corners": corners if corners is not None else -1.0,
                         "yellows": yellows if yellows is not None else -1.0,
+                        "sot": sot if sot is not None else -1.0,
                     }
         except Exception:
             pass
@@ -1174,6 +1341,8 @@ class FootballDataOrgProvider(BaseFootballProvider):
             ca: List[float] = []
             yf: List[float] = []
             ya: List[float] = []
+            sf: List[float] = []
+            sa: List[float] = []
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -1186,11 +1355,15 @@ class FootballDataOrgProvider(BaseFootballProvider):
                         cf.append(own["corners"])
                     if own["yellows"] >= 0:
                         yf.append(own["yellows"])
+                    if own.get("sot", -1.0) >= 0:
+                        sf.append(own["sot"])
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
                     if opp["yellows"] >= 0:
                         ya.append(opp["yellows"])
+                    if opp.get("sot", -1.0) >= 0:
+                        sa.append(opp["sot"])
             return {
                 "corners_sample": len(cf),
                 "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
@@ -1198,6 +1371,9 @@ class FootballDataOrgProvider(BaseFootballProvider):
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+                "sot_sample": len(sf),
+                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -1300,6 +1476,11 @@ class FootballDataOrgProvider(BaseFootballProvider):
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
             model_m["stats"]["cards"] = cards_block
+            model_m["stats"]["shots_on_target"] = {
+                "available": hs["sot_for"] is not None and as_["sot_for"] is not None,
+                "home": hs["sot_for"],
+                "away": as_["sot_for"],
+            }
             model_m["special_markets"] = special_markets
 
 
@@ -1589,10 +1770,12 @@ class EspnSoccerProvider(BaseFootballProvider):
                 stat_map = {s.get("name"): s.get("displayValue") for s in (t_entry.get("statistics") or [])}
                 corners = parse_stat_num(stat_map.get("wonCorners"))
                 yellows = parse_stat_num(stat_map.get("yellowCards"))
-                if corners is not None or yellows is not None:
+                sot = parse_stat_num(stat_map.get("shotsOnTarget"))
+                if corners is not None or yellows is not None or sot is not None:
                     parsed[tid] = {
                         "corners": corners if corners is not None else -1.0,
                         "yellows": yellows if yellows is not None else -1.0,
+                        "sot": sot if sot is not None else -1.0,
                     }
         except Exception:
             pass
@@ -1736,6 +1919,8 @@ class EspnSoccerProvider(BaseFootballProvider):
             ca: List[float] = []
             yf: List[float] = []
             ya: List[float] = []
+            sf: List[float] = []
+            sa: List[float] = []
             for m in recent_list[:sample_per_team]:
                 eid = str(m.get("espn_event_id") or "")
                 bx = self._boxscore_cache.get(eid) or {}
@@ -1748,11 +1933,15 @@ class EspnSoccerProvider(BaseFootballProvider):
                         cf.append(own["corners"])
                     if own["yellows"] >= 0:
                         yf.append(own["yellows"])
+                    if own.get("sot", -1.0) >= 0:
+                        sf.append(own["sot"])
                 if opp:
                     if opp["corners"] >= 0:
                         ca.append(opp["corners"])
                     if opp["yellows"] >= 0:
                         ya.append(opp["yellows"])
+                    if opp.get("sot", -1.0) >= 0:
+                        sa.append(opp["sot"])
             return {
                 "corners_sample": len(cf),
                 "corners_for": round(sum(cf) / len(cf), 1) if cf else None,
@@ -1760,6 +1949,9 @@ class EspnSoccerProvider(BaseFootballProvider):
                 "yellows_sample": len(yf),
                 "yellows_for": round(sum(yf) / len(yf), 1) if yf else None,
                 "yellows_against": round(sum(ya) / len(ya), 1) if ya else None,
+                "sot_sample": len(sf),
+                "sot_for": round(sum(sf) / len(sf), 1) if sf else None,
+                "sot_against": round(sum(sa) / len(sa), 1) if sa else None,
             }
 
         for fx, h_rec, a_rec in match_items:
@@ -1862,6 +2054,11 @@ class EspnSoccerProvider(BaseFootballProvider):
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
             model_m["stats"]["cards"] = cards_block
+            model_m["stats"]["shots_on_target"] = {
+                "available": hs["sot_for"] is not None and as_["sot_for"] is not None,
+                "home": hs["sot_for"],
+                "away": as_["sot_for"],
+            }
             model_m["special_markets"] = special_markets
 
 
@@ -2153,12 +2350,15 @@ def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
         "min_samples_for_calibration": MIN_SAMPLES_FOR_CALIBRATION,
         "max_adjustment": MAX_CALIBRATION_ADJ,
         "total_graded": 0,
+        "brier_score": None,
         "markets": {
             k: {
                 "label_ar": MARKET_META[k]["short_ar"],
                 "count": 0,
                 "hits": 0,
                 "sum_predicted": 0.0,
+                "brier_sum": 0.0,
+                "brier_score": 0.0,
                 "avg_predicted": 0.0,
                 "actual_rate": 0.0,
                 "bias": 0.0,
@@ -2197,27 +2397,36 @@ def load_learning_state(path: Path = LEARNING_FILE) -> Dict[str, Any]:
 
 
 def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
-    """Recompute avg_predicted, actual_rate, bias, and damped ±6% calibration offsets."""
+    """Recompute avg_predicted, actual_rate, bias, Brier score, and damped ±6% calibration offsets."""
     total_graded = 0
+    brier_sum_all = 0.0
+    brier_n_all = 0
     for k, m in state.get("markets", {}).items():
         cnt = int(m.get("count", 0))
         hits = int(m.get("hits", 0))
         s_pred = float(m.get("sum_predicted", 0.0))
+        b_sum = float(m.get("brier_sum", 0.0))
         if cnt > 0:
             avg_p = round(s_pred / cnt, 1)
             act_r = round((hits / cnt) * 100.0, 1)
             bias = round(act_r - avg_p, 1)
+            brier = round(b_sum / cnt, 4) if b_sum > 0 else round(((avg_p / 100.0) - (act_r / 100.0)) ** 2, 4)
         else:
-            avg_p = act_r = bias = 0.0
+            avg_p = act_r = bias = brier = 0.0
         active = cnt >= MIN_SAMPLES_FOR_CALIBRATION
         adj = int(round(clamp(bias * CALIBRATION_DAMPING, -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))) if active else 0
         m["avg_predicted"] = avg_p
         m["actual_rate"] = act_r
         m["bias"] = bias
+        m["brier_score"] = brier
         m["calibration_active"] = active
         m["calibration_adjustment"] = adj
         total_graded += cnt
+        if cnt > 0 and b_sum > 0:
+            brier_sum_all += b_sum
+            brier_n_all += cnt
     state["total_graded"] = total_graded
+    state["brier_score"] = round(brier_sum_all / brier_n_all, 4) if brier_n_all > 0 else None
     return state
 
 
@@ -2249,7 +2458,10 @@ def update_learning_state(
             bucket["count"] = int(bucket.get("count", 0)) + 1
             if hit:
                 bucket["hits"] = int(bucket.get("hits", 0)) + 1
+            prob_dec = clamp(float(p.get("probability", 0)) / 100.0, 0.01, 0.99)
+            outcome = 1.0 if hit else 0.0
             bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + float(p.get("probability", 0)), 2)
+            bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + (prob_dec - outcome) ** 2, 4)
             state["evaluated_pick_ids"].append(eid)
             seen.add(eid)
             graded_now += 1
@@ -2284,6 +2496,7 @@ def build_learning_summary(state: Dict[str, Any]) -> Dict[str, Any]:
                 "avg_predicted": float(m.get("avg_predicted", 0.0)),
                 "actual_rate": float(m.get("actual_rate", 0.0)),
                 "bias": float(m.get("bias", 0.0)),
+                "brier_score": float(m.get("brier_score", 0.0)),
                 "calibration_adjustment": int(m.get("calibration_adjustment", 0)),
                 "calibration_active": bool(m.get("calibration_active", False)),
             }
@@ -2294,11 +2507,25 @@ def build_learning_summary(state: Dict[str, Any]) -> Dict[str, Any]:
     active_count = sum(1 for x in items if x["calibration_active"])
     items.sort(key=lambda x: (x["count"], abs(x["bias"])), reverse=True)
 
+    brier = state.get("brier_score")
+    if brier is None:
+        cal_grade = "قيد التجميع"
+    elif brier <= 0.16:
+        cal_grade = "ممتاز"
+    elif brier <= 0.21:
+        cal_grade = "جيد جداً"
+    elif brier <= 0.25:
+        cal_grade = "جيد"
+    else:
+        cal_grade = "يحتاج معايرة"
+
     return {
         "total_graded": int(state.get("total_graded", 0)),
         "min_samples": MIN_SAMPLES_FOR_CALIBRATION,
         "max_adjustment": MAX_CALIBRATION_ADJ,
         "active_markets": active_count,
+        "brier_score": brier,
+        "calibration_grade": cal_grade,
         "strongest_market": strongest,
         "weakest_market": weakest,
         "markets": items,
@@ -2313,6 +2540,10 @@ def calculate_match_model(
     away_recent: List[Dict[str, Any]],
     h2h_raw: List[Dict[str, Any]],
     calibration_offsets: Optional[Dict[str, int]] = None,
+    market_consensus: Optional[Dict[str, Any]] = None,
+    standings: Optional[Dict[str, Any]] = None,
+    lineups: Optional[Dict[str, Any]] = None,
+    sot_avg: Optional[Tuple[Optional[float], Optional[float]]] = None,
 ) -> Dict[str, Any]:
     """Compute weighted form, home/away splits, H2H, congestion alerts, and ranked probabilities."""
     ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
@@ -2343,12 +2574,30 @@ def calculate_match_model(
         a_att = away_overall["weighted_gf"]
         a_def = away_overall["weighted_ga"]
 
-    # Expected goals (Poisson lambdas) with mild home advantage & gentle congestion fatigue
+    # Expected goals (Dixon-Coles lambdas) with softened home advantage (1.05 / 0.96),
+    # league scoring pace prior, standings strength differential, SOT momentum & fatigue.
     h_fatigue = 0.96 if home_congestion["alert"] else 1.0
     a_fatigue = 0.96 if away_congestion["alert"] else 1.0
+    lg_slug = str((fixture.get("league") or {}).get("id") or "")
+    lg_factor = LEAGUE_GOAL_FACTOR.get(lg_slug, 1.0)
 
-    lam_home = ((h_att + a_def) / 2.0) * 1.08 * h_fatigue
-    lam_away = ((a_att + h_def) / 2.0) * 0.94 * a_fatigue
+    # Standings strength adjustment based on Points Per Game gap
+    h_str, a_str = 1.0, 1.0
+    if standings and standings.get("available"):
+        h_ppg = float((standings.get("home") or {}).get("ppg", 1.3))
+        a_ppg = float((standings.get("away") or {}).get("ppg", 1.3))
+        ppg_diff = clamp(h_ppg - a_ppg, -1.6, 1.6)
+        h_str = clamp(1.0 + ppg_diff * 0.08, 0.86, 1.16)
+        a_str = clamp(1.0 - ppg_diff * 0.08, 0.86, 1.16)
+
+    # Gentle Shots-on-Target momentum adjustment when available
+    h_sot_mult, a_sot_mult = 1.0, 1.0
+    if sot_avg and sot_avg[0] is not None and sot_avg[1] is not None:
+        h_sot_mult = clamp(0.94 + (sot_avg[0] / 4.5) * 0.08, 0.93, 1.08)
+        a_sot_mult = clamp(0.94 + (sot_avg[1] / 4.5) * 0.08, 0.93, 1.08)
+
+    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sot_mult * h_fatigue
+    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sot_mult * a_fatigue
 
     # Gentle H2H total-goals anchor (15% if fresh, 5% if old)
     if h2h["count"] >= 2:
@@ -2362,8 +2611,14 @@ def calculate_match_model(
     lam_home = clamp(lam_home, 0.25, 3.80)
     lam_away = clamp(lam_away, 0.25, 3.60)
 
-    # Exact Poisson 7x7 scoreline matrix (renormalized)
-    matrix = [[poisson_pmf(lam_home, i) * poisson_pmf(lam_away, j) for j in range(MAX_GOALS_MATRIX)] for i in range(MAX_GOALS_MATRIX)]
+    # Dixon-Coles bivariate 7x7 scoreline matrix (low-score correlation correction)
+    matrix = [
+        [
+            poisson_pmf(lam_home, i) * poisson_pmf(lam_away, j) * dixon_coles_tau(i, j, lam_home, lam_away)
+            for j in range(MAX_GOALS_MATRIX)
+        ]
+        for i in range(MAX_GOALS_MATRIX)
+    ]
     total_mass = sum(sum(row) for row in matrix) or 1.0
 
     p_home = p_draw = p_away = 0.0
@@ -2396,6 +2651,31 @@ def calculate_match_model(
         emp_over15 = 0.7 * emp_over15 + 0.3 * (h2h["over_15_rate"] / 100.0)
         emp_btts = 0.7 * emp_btts + 0.3 * (h2h["btts_rate"] / 100.0)
 
+    # Blend with vig-free Market Consensus (75% Dixon-Coles model + 25% market) when available
+    mc = market_consensus if (market_consensus and market_consensus.get("available")) else None
+    market_refs: Dict[str, Optional[float]] = {}
+    if mc:
+        mh = mc.get("home_pct")
+        md = mc.get("draw_pct")
+        ma = mc.get("away_pct")
+        if mh is not None and md is not None and ma is not None:
+            p_home_m, p_draw_m, p_away_m = mh / 100.0, md / 100.0, ma / 100.0
+            market_refs["home_win"] = mh
+            market_refs["draw"] = md
+            market_refs["away_win"] = ma
+            market_refs["double_chance_1x"] = round(mh + md, 1)
+            market_refs["double_chance_x2"] = round(md + ma, 1)
+            p_home = 0.75 * p_home + 0.25 * p_home_m
+            p_draw = 0.75 * p_draw + 0.25 * p_draw_m
+            p_away = 0.75 * p_away + 0.25 * p_away_m
+        ou_line = mc.get("over_under_line")
+        if ou_line == 2.5 and mc.get("over_pct") is not None:
+            market_refs["over_25"] = mc["over_pct"]
+            p_over25 = 0.75 * p_over25 + 0.25 * (mc["over_pct"] / 100.0)
+        elif ou_line == 3.5 and mc.get("under_pct") is not None:
+            market_refs["under_35"] = mc["under_pct"]
+            p_under35 = 0.75 * p_under35 + 0.25 * (mc["under_pct"] / 100.0)
+
     raw_probs: Dict[str, Tuple[float, float]] = {
         "double_chance_1x": (p_home + p_draw, p_home + p_draw),
         "double_chance_x2": (p_draw + p_away, p_draw + p_away),
@@ -2419,6 +2699,8 @@ def calculate_match_model(
         base_pct = int(round(clamp(val * 100.0, 8.0, 94.0)))
         cal_adj = int(clamp(offsets.get(key, 0), -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))
         pct = int(clamp(base_pct + cal_adj, 8.0, 94.0))
+        mkt_ref = market_refs.get(key)
+        value_edge = round(pct - mkt_ref, 1) if mkt_ref is not None else None
         gap = abs(val - emp_ref)
         conf = determine_confidence(pct, sample_ok, h2h["age_warning"], has_congestion, gap)
         meta = MARKET_META[key]
@@ -2441,6 +2723,8 @@ def calculate_match_model(
                 "probability": pct,
                 "base_probability": base_pct,
                 "calibration_offset": cal_adj,
+                "market_implied_pct": mkt_ref,
+                "value_edge": value_edge,
                 "confidence": conf,
                 "confidence_ar": confidence_label_ar(conf),
                 "reason_ar": reason,
@@ -2455,6 +2739,7 @@ def calculate_match_model(
             "xg_home": round(lam_home, 2),
             "xg_away": round(lam_away, 2),
             "xg_total": xg_total,
+            "model_engine": "dixon_coles_v2",
             "home_form": home_overall,
             "home_split": home_split,
             "away_form": away_overall,
@@ -2465,6 +2750,9 @@ def calculate_match_model(
                 "away": away_congestion,
                 "any": has_congestion,
             },
+            "standings": standings or {"available": False},
+            "market_consensus": mc or {"available": False},
+            "lineups": lineups or {"confirmed": False},
         },
         "probabilities": probabilities,
         "top_pick": probabilities[0],
@@ -2850,8 +3138,11 @@ def _finalize_coupon(
     }
 
 
-def build_default_coupons(matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Deterministic fallback coupon builder prioritizing upcoming/live matches and minimizing overlap."""
+def build_default_coupons(
+    matches: List[Dict[str, Any]],
+    learning_summary: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
+    """Deterministic fallback coupon builder with Safe Coupon Variance Filter (avoids stale H2H, congestion & negative-bias markets)."""
     if len(matches) < 3:
         return []
 
@@ -2860,26 +3151,55 @@ def build_default_coupons(matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     used_ids: set[str] = set()
     coupons: List[Dict[str, Any]] = []
 
-    # 1) SAFE COUPON (3 distinct matches, highest probability & high confidence)
+    bias_map: Dict[str, float] = {}
+    if learning_summary:
+        for mk_obj in (learning_summary.get("markets") or []):
+            bias_map[mk_obj["market_key"]] = float(mk_obj.get("bias", 0.0))
+
+    # 1) SAFE COUPON (3 distinct matches, highest probability + Variance Filter:
+    #    prefer fresh H2H, no congestion, non-negative historical bias, distinct leagues)
     safe_cands = []
     for m in pool:
         probs = m.get("probabilities") or []
         if not probs:
             continue
         top = probs[0]
-        score = (1 if top.get("confidence") == "high" else 0, top.get("probability", 0), -(m.get("league", {}).get("priority", 50)))
+        h2h_ok = not bool((m.get("stats") or {}).get("h2h", {}).get("age_warning"))
+        rest_ok = not bool((m.get("stats") or {}).get("congestion", {}).get("any"))
+        bias_ok = bias_map.get(top.get("market_key", ""), 0.0) >= -2.0
+        score = (
+            1 if (h2h_ok and rest_ok) else 0,
+            1 if top.get("confidence") == "high" else 0,
+            1 if bias_ok else 0,
+            top.get("probability", 0),
+            -(m.get("league", {}).get("priority", 50)),
+        )
         safe_cands.append((score, m, top))
     safe_cands.sort(key=lambda x: x[0], reverse=True)
     safe_picks: List[Dict[str, Any]] = []
     safe_seen: set[str] = set()
+    safe_leagues: set[str] = set()
+    # Pass 1: distinct leagues when enough candidates exist
     for _, m, p in safe_cands:
-        if m["id"] in safe_seen:
+        lg = (m.get("league") or {}).get("name_ar", "")
+        if m["id"] in safe_seen or (lg and lg in safe_leagues and len(safe_cands) >= 5):
             continue
         safe_picks.append(_format_coupon_pick(m, p))
         safe_seen.add(m["id"])
         used_ids.add(m["id"])
+        if lg:
+            safe_leagues.add(lg)
         if len(safe_picks) >= 3:
             break
+    if len(safe_picks) < 3:
+        for _, m, p in safe_cands:
+            if m["id"] in safe_seen:
+                continue
+            safe_picks.append(_format_coupon_pick(m, p))
+            safe_seen.add(m["id"])
+            used_ids.add(m["id"])
+            if len(safe_picks) >= 3:
+                break
     if len(safe_picks) >= 3:
         coupons.append(_finalize_coupon("safe", safe_picks, COUPON_META["safe"]["default_summary_ar"], False))
 
@@ -2959,9 +3279,10 @@ def build_default_coupons(matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]
 def build_and_validate_coupons(
     matches: List[Dict[str, Any]],
     ai_coupons_raw: Optional[List[Dict[str, Any]]] = None,
+    learning_summary: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Build the 3 daily coupons, adopting valid Gemini selections & Arabic rationales while recalculating all math in Python."""
-    defaults = build_default_coupons(matches)
+    defaults = build_default_coupons(matches, learning_summary=learning_summary)
     if not defaults:
         return []
     if not ai_coupons_raw:
@@ -4073,6 +4394,9 @@ def run_heavy_mode(
             break
         try:
             fx_season = fx.get("season")
+            market_consensus = None
+            standings_snap = None
+            lineups_snap = None
             if isinstance(provider, EspnSoccerProvider):
                 home_recent = provider.fetch_team_recent_matches(
                     fx["home"]["id"],
@@ -4086,11 +4410,21 @@ def run_heavy_mode(
                     fixture_id=fx["fixture_id_num"],
                     slug=fx.get("espn_slug"),
                 )
+                summ_obj = provider._get_summary(fx.get("espn_slug") or "eng.1", str(fx["fixture_id_num"]))
+                market_consensus = extract_market_consensus(summ_obj)
+                standings_snap = extract_standings_snapshot(summ_obj, fx["home"]["name"], fx["away"]["name"])
+                lineups_snap = extract_lineups_snapshot(summ_obj, fx["home"]["id"], fx["away"]["id"])
             else:
                 home_recent = provider.fetch_team_recent_matches(fx["home"]["id"], limit=10, season=fx_season)
                 away_recent = provider.fetch_team_recent_matches(fx["away"]["id"], limit=10, season=fx_season)
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
-            model_match = calculate_match_model(fx, home_recent, away_recent, h2h_raw, calibration_offsets=calibration_offsets)
+            model_match = calculate_match_model(
+                fx, home_recent, away_recent, h2h_raw,
+                calibration_offsets=calibration_offsets,
+                market_consensus=market_consensus,
+                standings=standings_snap,
+                lineups=lineups_snap,
+            )
             if isinstance(provider, EspnSoccerProvider):
                 fx_ref = dict(fx)
                 fx_ref["_model_ref"] = model_match
@@ -4129,7 +4463,7 @@ def run_heavy_mode(
     learning_state, _ = update_learning_state(learning_state, processed_matches, now_iso)
     atomic_write_json(LEARNING_FILE, learning_state)
     learning_summary = build_learning_summary(learning_state)
-    coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw)
+    coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw, learning_summary=learning_summary)
 
     free_tier_note = (
         f" (ملاحظة: استخدمت الخطة المجانية موسم {provider.fallback_season_used} لمتوسطات الأداء مع مواجهات H2H محدثة)."
@@ -4217,10 +4551,28 @@ def run_light_mode(
             updated_count += 1
         merged.append(m)
 
-    # Fetch ALL live/final boxscore stats (corners, yellow/red cards, shots on target, possession)
+    # Refresh live/final boxscores (corners, cards, shots, possession) + lineups (~1h before kickoff)
     stats_updated = 0
     if isinstance(provider, EspnSoccerProvider):
         stats_updated = provider.enrich_actual_match_stats(merged)
+        # Also check confirmed lineups for upcoming matches starting within ~2h
+        for m in merged:
+            if m.get("status") != "upcoming":
+                continue
+            k_dt = parse_iso(m.get("kickoff"))
+            if not k_dt or abs((k_dt - utc_now()).total_seconds()) > 7200:
+                continue
+            slug = (m.get("league") or {}).get("id") or "eng.1"
+            eid = str(m.get("id") or "").replace("espn-", "")
+            if not eid.isdigit():
+                continue
+            summ = provider._get_summary(slug, eid)
+            lu = extract_lineups_snapshot(summ, (m.get("home") or {}).get("id", 0), (m.get("away") or {}).get("id", 0))
+            if lu.get("confirmed"):
+                m.setdefault("stats", {})["lineups"] = lu
+            mc = extract_market_consensus(summ)
+            if mc.get("available"):
+                m.setdefault("stats", {})["market_consensus"] = mc
 
     coupons = refresh_coupon_statuses(prev_data.get("coupons") or [], merged)
     if not coupons and len(merged) >= 3:
