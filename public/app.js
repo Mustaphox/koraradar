@@ -18,6 +18,7 @@
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
+  const STANDINGS_URLS = ["./data/standings.json", "../data/standings.json"];
 
   const PAGES = {
     matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
@@ -25,6 +26,7 @@
     coupons: { title: "الكوبونات الذكية", sub: "3 كوبونات يومية محسوبة بدقة رياضية ومُراجَعة بالذكاء الاصطناعي" },
     "my-picks": { title: "سجلّي والتعلم الذاتي", sub: "تتبع توقعاتك الشخصية وتقييمها تلقائياً مع معايرة النظام" },
     stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
+    standings: { title: "ترتيب الدوريات", sub: "جداول الترتيب الكاملة لأهم الدوريات العربية والأوروبية" },
     track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
     favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك وكوبوناتك المحفوظة تلقائياً في متصفحك" },
   };
@@ -77,6 +79,9 @@
     myPicksFilter: "all",
     customCoupons: readJson(STORE.customCoupons, []),
     couponDraft: readJson(STORE.couponDraft, []),
+    standingsData: null,
+    standingsLeague: "eng.1",
+    standingsSearch: "",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1504,10 +1509,82 @@
     } catch { /* ignore schema errors */ }
   }
 
+  async function loadStandings() {
+    if (state.standingsData) return state.standingsData;
+    for (const url of STANDINGS_URLS) {
+      try {
+        const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) continue;
+        const j = await res.json();
+        if (j && Array.isArray(j.leagues) && j.leagues.length) {
+          state.standingsData = j;
+          return j;
+        }
+      } catch { /* try next URL */ }
+    }
+    return null;
+  }
+
+  async function renderStandings() {
+    const data = await loadStandings();
+    const leagues = data?.leagues || [];
+    $("sideCountStandings").textContent = String(leagues.length || 0);
+    if (!leagues.length) {
+      $("standingsEmpty").hidden = false;
+      $("standingsTableBody").innerHTML = "";
+      $("standingsUpdatedText").textContent = "غير متاح";
+      return;
+    }
+    $("standingsEmpty").hidden = true;
+    if (!leagues.some((l) => l.id === state.standingsLeague)) {
+      state.standingsLeague = leagues[0].id;
+    }
+    $("standingsUpdatedText").textContent = `آخر تحديث: ${fmtUpd(data.meta?.last_updated)}`;
+    $("standingsLeaguePills").innerHTML = leagues.map((l) =>
+      `<button class="pill ${l.id === state.standingsLeague ? "active" : ""}" data-st-league="${esc(l.id)}" type="button">${esc(l.name_ar)}</button>`
+    ).join("");
+
+    const activeLg = leagues.find((l) => l.id === state.standingsLeague) || leagues[0];
+    $("standingsTableTitle").textContent = `${activeLg.name_ar} · متوسط الأهداف ${Number(activeLg.avg_gf || 0).toFixed(2)}/فريق`;
+    const q = (state.standingsSearch || "").trim().toLowerCase();
+    const rows = (activeLg.teams || []).filter((t) =>
+      !q || (t.name_ar || "").toLowerCase().includes(q) || (t.name || "").toLowerCase().includes(q)
+    );
+    const totalTeams = (activeLg.teams || []).length;
+    $("standingsTableBody").innerHTML = rows.map((t) => {
+      const rank = Number(t.rank || 0);
+      const zoneCls = rank >= 1 && rank <= 4 ? "zone-top" : (totalTeams >= 12 && rank > totalTeams - 3 ? "zone-rel" : "");
+      const gd = Number(t.gd || 0);
+      const gdCls = gd > 0 ? "c-emerald" : gd < 0 ? "c-rose" : "";
+      const chg = Number(t.rank_change || 0);
+      const chgHtml = chg > 0 ? `<small class="st-chg up">▲${chg}</small>` : chg < 0 ? `<small class="st-chg dn">▼${Math.abs(chg)}</small>` : "";
+      return `
+        <tr class="${zoneCls}">
+          <td class="st-sticky-rank"><span class="st-rank-badge ${zoneCls}">${rank}</span>${chgHtml}</td>
+          <td class="st-sticky-team">
+            <div class="st-team-cell">
+              ${miniCrest({ name: t.name, name_ar: t.name_ar, logo: t.logo })}
+              <div><strong>${esc(t.name_ar || t.name)}</strong>${t.name && t.name_ar && t.name !== t.name_ar ? `<small>${esc(t.name)}</small>` : ""}</div>
+            </div>
+          </td>
+          <td>${t.gp}</td>
+          <td>${t.wins}</td>
+          <td>${t.draws}</td>
+          <td>${t.losses}</td>
+          <td>${t.gf}</td>
+          <td>${t.ga}</td>
+          <td class="${gdCls}">${gd > 0 ? "+" : ""}${gd}</td>
+          <td class="st-ppg">${Number(t.ppg || 0).toFixed(2)}</td>
+          <td><strong class="st-pts">${t.points}</strong></td>
+        </tr>`;
+    }).join("");
+  }
+
   function switchView(v, updateHash = true) {
     state.view = v;
-    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", "my-picks": "viewMyPicks", stats: "viewStats", track: "viewTrack", favorites: "viewFavorites" };
+    const map = { matches: "viewMatches", "top-picks": "viewTopPicks", coupons: "viewCoupons", "my-picks": "viewMyPicks", stats: "viewStats", standings: "viewStandings", track: "viewTrack", favorites: "viewFavorites" };
     Object.entries(map).forEach(([k, id]) => { $(id).hidden = k !== v; });
+    if (v === "standings") renderStandings();
     $("heroBento").hidden = v !== "matches";
     const info = PAGES[v] || PAGES.matches;
     $("activePageTitle").textContent = info.title;
@@ -1603,6 +1680,16 @@
       state.statsSort = b.dataset.statsSort;
       document.querySelectorAll("#statsSortGroup .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
       renderStats();
+    });
+
+    $("standingsLeaguePills").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-st-league]"); if (!b) return;
+      state.standingsLeague = b.dataset.stLeague;
+      renderStandings();
+    });
+    $("standingsSearchInput").addEventListener("input", (e) => {
+      state.standingsSearch = e.target.value;
+      renderStandings();
     });
 
     document.querySelectorAll("[data-fav-tab]").forEach((b) => b.addEventListener("click", () => {

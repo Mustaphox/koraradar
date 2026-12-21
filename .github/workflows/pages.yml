@@ -7,6 +7,7 @@ on:
     paths:
       - "public/**"
       - "data/today_matches.json"
+      - "data/standings.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
   workflow_call:
@@ -46,6 +47,7 @@ jobs:
           mkdir -p _site/data
           cp -r public/. _site/
           cp data/today_matches.json _site/data/today_matches.json
+          if [ -f data/standings.json ]; then cp data/standings.json _site/data/standings.json; fi
           # Auto cache-bust CSS, JS & favicon using commit SHA so browsers never mix stale assets
           SHORT_SHA="${GITHUB_SHA::8}"
           TODAY_UTC="$(date -u +%Y-%m-%d)"

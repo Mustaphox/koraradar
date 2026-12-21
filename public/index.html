@@ -225,6 +225,19 @@
             <span class="nav-pill amber hide-collapsed" id="sideCountStats">0</span>
           </button>
 
+          <button class="nav-link" data-view="standings" type="button" title="ترتيب الدوريات">
+            <span class="nav-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+                <circle cx="8" cy="6" r="1.4" fill="currentColor" />
+                <circle cx="14" cy="12" r="1.4" fill="currentColor" />
+                <circle cx="10" cy="18" r="1.4" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="nav-text hide-collapsed">ترتيب الدوريات</span>
+            <span class="nav-pill hide-collapsed" id="sideCountStandings">10</span>
+          </button>
+
           <button class="nav-link" data-view="track" type="button" title="سجل المصداقية">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -711,6 +724,54 @@
           <div class="empty-card glass-surface" id="statsEmpty" hidden>
             <h3>لا توجد بيانات ركنيات أو بطاقات متاحة حالياً</h3>
             <p>ستظهر الإحصاءات تلقائياً عند توفر بيانات المباريات السابقة.</p>
+          </div>
+        </section>
+
+        <!-- PAGE 6: League Standings (ترتيب الدوريات) -->
+        <section class="view-section" id="viewStandings" hidden>
+          <div class="filter-bar glass-surface">
+            <div class="league-scroll">
+              <div class="league-pills" id="standingsLeaguePills" role="tablist" aria-label="اختيار الدوري"></div>
+            </div>
+            <div class="filter-top-row" style="margin-top:8px">
+              <input type="search" class="st-search-input" id="standingsSearchInput" placeholder="ابحث عن فريق داخل الجدول..." autocomplete="off" />
+              <span class="filter-meta-count" id="standingsUpdatedText">جاري التحميل...</span>
+            </div>
+          </div>
+
+          <div class="panel-block glass-surface standings-panel">
+            <div class="panel-head">
+              <h3 id="standingsTableTitle">جدول الترتيب</h3>
+              <div class="st-legend">
+                <span><i class="dot-ucl"></i>مقاعد القارية / الصدارة</span>
+                <span><i class="dot-rel"></i>منطقة الهبوط</span>
+              </div>
+            </div>
+            <div class="st-table-wrap">
+              <table class="st-table" aria-label="جدول ترتيب الدوري">
+                <thead>
+                  <tr>
+                    <th class="st-sticky-rank">#</th>
+                    <th class="st-sticky-team">الفريق</th>
+                    <th>لعب</th>
+                    <th>ف</th>
+                    <th>ت</th>
+                    <th>خ</th>
+                    <th>له</th>
+                    <th>عليه</th>
+                    <th>+/-</th>
+                    <th>PPG</th>
+                    <th>نقاط</th>
+                  </tr>
+                </thead>
+                <tbody id="standingsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-card glass-surface" id="standingsEmpty" hidden>
+            <h3>لا توجد بيانات ترتيب متاحة حالياً</h3>
+            <p>سيتم تحديث جداول الدوريات تلقائياً مع التحديث القادم.</p>
           </div>
         </section>
 

@@ -46,7 +46,21 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 OUTPUT_FILE = DATA_DIR / "today_matches.json"
 LEARNING_FILE = DATA_DIR / "learning_state.json"
+STANDINGS_FILE = DATA_DIR / "standings.json"
 ENV_FILE = ROOT_DIR / ".env"
+
+STANDINGS_LEAGUES: List[Tuple[str, str]] = [
+    ("eng.1", "الدوري الإنجليزي الممتاز"),
+    ("esp.1", "الدوري الإسباني"),
+    ("ksa.1", "دوري روشن السعودي"),
+    ("ita.1", "الدوري الإيطالي"),
+    ("ger.1", "الدوري الألماني"),
+    ("fra.1", "الدوري الفرنسي"),
+    ("ned.1", "الدوري الهولندي"),
+    ("bel.1", "الدوري البلجيكي"),
+    ("por.1", "الدوري البرتغالي"),
+    ("tur.1", "الدوري التركي"),
+]
 
 MIN_SAMPLES_FOR_CALIBRATION = 20
 MAX_CALIBRATION_ADJ = 6  # Gentle cap: max ±6% offset once a market has >=20 graded matches
@@ -1793,6 +1807,8 @@ class EspnSoccerProvider(BaseFootballProvider):
                 t_raw = e.get("team")
                 tid = int(t_raw.get("id") or 0) if isinstance(t_raw, dict) else 0
                 t_name = (t_raw.get("displayName") or "") if isinstance(t_raw, dict) else str(t_raw or "")
+                t_logos = (t_raw.get("logos") or []) if isinstance(t_raw, dict) else []
+                t_logo = (t_logos[0].get("href") or "") if t_logos else ""
                 st = {x.get("name"): x.get("value") for x in (e.get("stats") or []) if x.get("name")}
                 gp = int(st.get("gamesPlayed") or 0)
                 pts = int(st.get("points") or 0)
@@ -1804,10 +1820,14 @@ class EspnSoccerProvider(BaseFootballProvider):
                 rec = {
                     "id": tid,
                     "name": t_name,
+                    "name_ar": translate_team(t_name),
+                    "logo": t_logo,
                     "rank": int(st.get("rank") or 0),
                     "rank_change": int(st.get("rankChange") or 0),
                     "points": pts,
                     "gp": gp,
+                    "gf": int(round(gf)),
+                    "ga": int(round(ga)),
                     "gd": int(st.get("pointDifferential") or 0),
                     "ppg": ppg,
                     "gf_pg": gf_pg,
@@ -4995,6 +5015,10 @@ def run_heavy_mode(
     learning_summary = build_learning_summary(learning_state)
     coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw, learning_summary=learning_summary)
 
+    # Also persist full standings tables for the standalone Standings page (reuses cached ESPN v2 tables)
+    if isinstance(provider, EspnSoccerProvider):
+        export_all_league_standings(provider, now_iso)
+
     free_tier_note = (
         f" (ملاحظة: استخدمت الخطة المجانية موسم {provider.fallback_season_used} لمتوسطات الأداء مع مواجهات H2H محدثة)."
         if provider.fallback_season_used
@@ -5054,6 +5078,49 @@ def grade_special_markets_on_match(m: Dict[str, Any]) -> None:
             p["hit"] = y_tot >= 4
         elif mk == "cards_over_45" and y_tot is not None:
             p["hit"] = y_tot >= 5
+
+
+def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) -> Dict[str, Any]:
+    """Export all major domestic league tables into data/standings.json (reusing cache + parallel fetch)."""
+    missing = [slug for slug, _ in STANDINGS_LEAGUES if slug not in provider._league_table_cache]
+    if missing:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futs = [pool.submit(provider.fetch_league_table, sl) for sl in missing]
+            for fut in as_completed(futs):
+                try:
+                    fut.result()
+                except Exception:
+                    pass
+    leagues_out: List[Dict[str, Any]] = []
+    for slug, name_ar in STANDINGS_LEAGUES:
+        tbl = provider._league_table_cache.get(slug) or {}
+        if not tbl.get("available"):
+            continue
+        teams = list((tbl.get("by_id") or {}).values())
+        if not teams:
+            teams = list((tbl.get("by_name") or {}).values())
+        teams.sort(key=lambda r: (r.get("rank") or 999, -(r.get("points") or 0), -(r.get("gd") or 0)))
+        leagues_out.append(
+            {
+                "id": slug,
+                "name_ar": name_ar,
+                "avg_ppg": tbl.get("avg_ppg", 1.35),
+                "avg_gf": tbl.get("avg_gf", 1.35),
+                "teams": teams,
+            }
+        )
+    payload = {
+        "meta": {
+            "last_updated": now_iso,
+            "leagues_count": len(leagues_out),
+            "source": "espn_v2_standings",
+        },
+        "leagues": leagues_out,
+    }
+    if leagues_out:
+        atomic_write_json(STANDINGS_FILE, payload)
+        print(f"[info] Saved {len(leagues_out)} league standings tables -> {STANDINGS_FILE}")
+    return payload
 
 
 def run_light_mode(
