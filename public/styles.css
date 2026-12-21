@@ -1867,6 +1867,160 @@ a { color: inherit; text-decoration: none; }
   padding: 2px 7px;
   border-radius: 7px;
 }
+/* Custom Coupon Builder & Saved Custom Coupons */
+.meta-strip-pill.accent {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+  color: var(--emerald);
+  font-weight: 800;
+}
+.meta-strip-pill.accent:hover {
+  background: var(--emerald);
+  color: #0b111c;
+}
+.custom-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-color: var(--emerald-line);
+}
+.cb-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: end;
+}
+@media (min-width: 820px) {
+  .cb-controls { grid-template-columns: 1fr 1.4fr 1.3fr auto; }
+}
+.cb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.cb-field input,
+.cb-field select {
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elev);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+.cb-field input:focus,
+.cb-field select:focus {
+  border-color: var(--emerald-line);
+}
+.cb-add-btn { height: 38px; white-space: nowrap; }
+
+.cb-draft {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cb-draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.cb-draft-stats { display: inline-flex; gap: 12px; color: var(--ink-3); font-size: 0.76rem; }
+.cb-draft-list { display: flex; flex-direction: column; gap: 6px; }
+.cb-draft-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.cb-draft-info { display: flex; flex-direction: column; gap: 1px; font-size: 0.78rem; }
+.cb-draft-info span { font-size: 0.7rem; color: var(--ink-3); }
+.cb-draft-right { display: inline-flex; align-items: center; gap: 6px; }
+.cb-rem-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--rose);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cb-rem-btn:hover { background: var(--rose-soft); border-color: var(--rose-line); }
+.cb-draft-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.custom-coupons-section { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.custom-sec-head { flex-wrap: wrap; gap: 10px; }
+.cb-kpi-mini {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.coupon-type-badge.custom {
+  color: var(--sky);
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-line);
+}
+.coupon-card.type-custom { border-color: var(--sky-line); }
+.coupon-hit-mark.wait { color: var(--ink-3); }
+.custom-leg-row { cursor: default; }
+.cc-leg-manual { display: inline-flex; gap: 3px; }
+.cc-manual-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-3);
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.cc-manual-btn.hit, .cc-manual-btn[data-cc-val="true"]:hover {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+  color: var(--emerald);
+}
+.cc-manual-btn.miss, .cc-manual-btn[data-cc-val="false"]:hover {
+  background: var(--rose-soft);
+  border-color: var(--rose-line);
+  color: var(--rose);
+}
+.coupon-action-btn.danger-btn:hover {
+  background: var(--rose-soft);
+  border-color: var(--rose-line);
+  color: var(--rose);
+}
+.coupon-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .brier-chip { font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.02em; }
 
 .toast {

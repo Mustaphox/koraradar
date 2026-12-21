@@ -551,7 +551,48 @@
             <span class="meta-strip-dot"></span>
             <span class="meta-strip-tag">الكوبونات الذكية</span>
             <span class="meta-strip-text">النسبة المجمّعة هي حاصل الضرب الإحصائي الحقيقي للاحتمالات (وليست متوسطاً) — قراءات تاريخية وليست ضمانات.</span>
+            <button class="meta-strip-pill accent" id="toggleCustomBuilderBtn" type="button">+ إنشاء كوبون خاص</button>
             <button class="meta-strip-pill" id="couponsTrackPill" type="button" title="عرض سجل نجاح الكوبونات">سجل الكوبونات ←</button>
+          </div>
+
+          <!-- Custom Coupon Builder Drawer -->
+          <div class="panel-block glass-surface custom-builder" id="customCouponBuilder" hidden>
+            <div class="panel-head">
+              <h3>أنشئ كوبونك الخاص</h3>
+              <button class="btn-soft" id="closeCustomBuilderBtn" type="button">إغلاق</button>
+            </div>
+            <p class="track-desc">اختر مجموعة من التوقعات من مباريات مختلفة واحفظها في كوبون واحد لمتابعة نتيجتها تلقائياً بعد انتهاء المباريات (يُحفظ في متصفحك).</p>
+
+            <div class="cb-controls">
+              <label class="cb-field">
+                <span>اسم الكوبون</span>
+                <input type="text" id="cbTitleInput" maxlength="48" placeholder="مثال: كوبون السهرة" />
+              </label>
+              <label class="cb-field">
+                <span>اختر المباراة</span>
+                <select id="cbMatchSelect" aria-label="اختر المباراة"></select>
+              </label>
+              <label class="cb-field">
+                <span>اختر السوق والتوقع</span>
+                <select id="cbMarketSelect" aria-label="اختر السوق والتوقع"></select>
+              </label>
+              <button class="coupon-action-btn primary cb-add-btn" id="cbAddLegBtn" type="button">+ إضافة للكوبون</button>
+            </div>
+
+            <div class="cb-draft" id="cbDraftWrap">
+              <div class="cb-draft-head">
+                <strong id="cbDraftCount">المسودة فارغة (0 مباريات)</strong>
+                <div class="cb-draft-stats">
+                  <span>المتوسط: <b class="c-sky" id="cbDraftAvg">—</b></span>
+                  <span>المجمّعة: <b class="c-emerald" id="cbDraftCombined">—</b></span>
+                </div>
+              </div>
+              <div class="cb-draft-list" id="cbDraftList"></div>
+              <div class="cb-draft-actions">
+                <button class="coupon-action-btn primary" id="cbSaveBtn" type="button" disabled>حفظ الكوبون ومتابعة النتيجة</button>
+                <button class="btn-soft" id="cbClearDraftBtn" type="button">مسح المسودة</button>
+              </div>
+            </div>
           </div>
 
           <div class="coupons-grid" id="couponsGrid"></div>
@@ -564,6 +605,27 @@
             </div>
             <h3>لا تتوفر مباريات كافية لتكوين كوبونات اليوم</h3>
             <p>يتطلب إنشاء الكوبونات الذكية وجود 3 مباريات مختلفة على الأقل في جدول اليوم.</p>
+          </div>
+
+          <!-- Saved Custom Coupons Section -->
+          <div class="custom-coupons-section" id="customCouponsSection">
+            <div class="panel-head custom-sec-head">
+              <div>
+                <h3>كوبوناتي الخاصة</h3>
+                <p class="track-desc" style="margin:2px 0 0">تُقيَّم تلقائياً مع تحديث نتائج المباريات (أهداف، نتائج، ركنيات وبطاقات) مع إمكانية التحديث اليدوي للمباريات القديمة.</p>
+              </div>
+              <div class="cb-kpi-mini" id="customCouponsKpis" hidden>
+                <span>الإجمالي: <b id="ccTotal">0</b></span>
+                <span class="c-emerald">ناجح: <b id="ccWon">0</b></span>
+                <span class="c-rose">لم يتحقق: <b id="ccLost">0</b></span>
+                <span class="c-sky">النسبة: <b id="ccRate">—</b></span>
+              </div>
+            </div>
+            <div class="coupons-grid" id="customCouponsGrid"></div>
+            <div class="empty-card glass-surface" id="customCouponsEmpty">
+              <h3>لا توجد كوبونات خاصة محفوظة بعد</h3>
+              <p>اضغط على «+ إنشاء كوبون خاص» بالأعلى أو استخدم زر «+ كوبون» داخل تفاصيل أي مباراة لتجميع توقعاتك.</p>
+            </div>
           </div>
         </section>
 
