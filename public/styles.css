@@ -2125,6 +2125,58 @@ a { color: inherit; text-decoration: none; }
   font-weight: 900;
 }
 
+/* Manual Refresh Button & Scheduler Modal */
+.hdr-sync-chip { cursor: pointer; font-family: inherit; }
+.hdr-sync-chip:hover { background: var(--tint-strong); border-color: var(--line-strong); color: var(--ink); }
+.sched-dot {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 2px var(--surface-header);
+}
+@keyframes koraSpin { to { transform: rotate(360deg); } }
+.is-spinning .refresh-ico { animation: koraSpin 0.8s linear infinite; }
+
+.refresh-sheet { max-width: 480px; }
+.refresh-modal-head { padding: 4px 0 12px; border-bottom: 1px solid var(--line); }
+.refresh-modal-head h3 { margin: 0 0 3px; font-size: 1.05rem; font-weight: 800; }
+.refresh-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.refresh-block:last-child { border-bottom: none; padding-bottom: 2px; }
+.refresh-block-title { font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+.refresh-now-btn { width: 100%; justify-content: center; gap: 7px; height: 42px; font-size: 0.88rem; }
+.refresh-status-note { margin: 0; font-size: 0.73rem; color: var(--ink-3); line-height: 1.45; }
+.refresh-time-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.refresh-time-input {
+  flex: 1 1 120px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elev);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.btn-soft.primary-soft {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+  color: var(--emerald);
+  font-weight: 800;
+}
+.server-block { gap: 9px; }
+.server-trigger-link { width: 100%; justify-content: center; text-decoration: none; }
+
 .brier-chip { font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.02em; }
 
 .toast {

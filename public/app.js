@@ -15,6 +15,8 @@
     myPicks: "kora_radar_my_picks",
     customCoupons: "kora_radar_custom_coupons",
     couponDraft: "kora_radar_coupon_draft",
+    scheduledRefresh: "kora_radar_scheduled_refresh",
+    pollMinutes: "kora_radar_poll_min",
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
@@ -82,6 +84,9 @@
     standingsData: null,
     standingsLeague: "eng.1",
     standingsSearch: "",
+    scheduledRefresh: readJson(STORE.scheduledRefresh, null),
+    pollMinutes: Number(readJson(STORE.pollMinutes, 5)),
+    refreshBusy: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1878,6 +1883,39 @@
 
     $("closeModalBtn").addEventListener("click", closeModal);
     $("matchModalBackdrop").addEventListener("click", (e) => { if (e.target === $("matchModalBackdrop")) closeModal(); });
+
+    // Manual Refresh & Schedule Control Modal
+    $("refreshBtn").addEventListener("click", openRefreshModal);
+    $("lastUpdatedBadge").addEventListener("click", openRefreshModal);
+    $("closeRefreshModalBtn").addEventListener("click", closeRefreshModal);
+    $("refreshModalBackdrop").addEventListener("click", (e) => { if (e.target === $("refreshModalBackdrop")) closeRefreshModal(); });
+    $("doManualRefreshBtn").addEventListener("click", () => performRefresh({ manual: true }));
+    $("setScheduledRefreshBtn").addEventListener("click", () => {
+      const val = ($("scheduledRefreshTime").value || "").trim();
+      if (!val || !/^\d{2}:\d{2}$/.test(val)) { toast("اختر ساعة تحديث صحيحة"); return; }
+      const [hh, mm] = val.split(":").map(Number);
+      const target = new Date();
+      target.setHours(hh, mm, 0, 0);
+      if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
+      state.scheduledRefresh = { time: val, target_ts: target.getTime(), fired: false };
+      writeJson(STORE.scheduledRefresh, state.scheduledRefresh);
+      renderRefreshModalState();
+      toast(`تم جدولة التحديث عند الساعة ${val}`);
+    });
+    $("clearScheduledRefreshBtn").addEventListener("click", () => {
+      state.scheduledRefresh = null;
+      writeJson(STORE.scheduledRefresh, null);
+      renderRefreshModalState();
+      toast("تم إلغاء التحديث المجدول");
+    });
+    $("pollIntervalGroup").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-poll-min]"); if (!b) return;
+      state.pollMinutes = Number(b.dataset.pollMin);
+      writeJson(STORE.pollMinutes, state.pollMinutes);
+      restartPollTimer();
+      renderRefreshModalState();
+      toast(state.pollMinutes > 0 ? `تم ضبط التحديث التلقائي كل ${state.pollMinutes} دقائق` : "تم إيقاف التحديث التلقائي");
+    });
     $("matchModalBody").addEventListener("click", (e) => {
       const dr = e.target.closest("[data-draft-match]");
       if (dr) { toggleDraftLeg(dr.dataset.draftMatch, dr.dataset.draftKey); return; }
@@ -1893,28 +1931,124 @@
       if (e.key === "/" && document.activeElement.tagName !== "INPUT" && isDesktop()) {
         e.preventDefault(); $("globalSearchInput").focus();
       } else if (e.key === "Escape") {
-        if (!$("matchModalBackdrop").hidden) closeModal();
+        if (!$("refreshModalBackdrop").hidden) closeRefreshModal();
+        else if (!$("matchModalBackdrop").hidden) closeModal();
         else if ($("sidebar").classList.contains("mobile-open")) closeMobileSidebar();
       }
     });
   }
 
-  async function refreshLiveDataSilently() {
-    if (document.hidden || !state.data) return;
+  let pollTimerId = null;
+
+  function renderRefreshModalState() {
+    const upd = state.data?.meta?.last_updated;
+    $("refreshModalMeta").textContent = upd
+      ? `آخر تحديث من الخادم: ${fmtFull(upd)} · (${state.data?.matches?.length || 0} مباراة)`
+      : "آخر تحديث من الخادم: —";
+
+    document.querySelectorAll("#pollIntervalGroup .seg-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.pollMin) === Number(state.pollMinutes));
+    });
+
+    const sr = state.scheduledRefresh;
+    const dot = $("refreshSchedDot");
+    if (sr && sr.time && !sr.fired) {
+      const diffMin = Math.max(0, Math.round((sr.target_ts - Date.now()) / 60000));
+      $("scheduledRefreshTime").value = sr.time;
+      $("clearScheduledRefreshBtn").hidden = false;
+      $("scheduledRefreshStatus").textContent = diffMin > 0
+        ? `مجدول تلقائياً عند الساعة ${sr.time} (بعد نحو ${diffMin} دقيقة).`
+        : `جاري انتظار موعد التحديث (${sr.time})...`;
+      dot.hidden = false;
+    } else {
+      $("clearScheduledRefreshBtn").hidden = true;
+      $("scheduledRefreshStatus").textContent = "لا يوجد تحديث مجدول حالياً (التوقيت المحلي لجهازك).";
+      dot.hidden = true;
+    }
+  }
+
+  function openRefreshModal() {
+    renderRefreshModalState();
+    $("refreshModalBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRefreshModal() {
+    $("refreshModalBackdrop").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function setRefreshSpin(busy) {
+    state.refreshBusy = busy;
+    $("refreshBtn").classList.toggle("is-spinning", busy);
+    $("doManualRefreshBtn").classList.toggle("is-spinning", busy);
+    $("doManualRefreshBtn").disabled = busy;
+  }
+
+  async function performRefresh({ manual = false, scheduledLabel = null } = {}) {
+    if (state.refreshBusy) return;
+    if (!manual && (document.hidden || !state.data)) return;
+    setRefreshSpin(true);
     try {
+      const prevTs = state.data?.meta?.last_updated;
       const fresh = await loadData();
-      const prevTs = state.data.meta?.last_updated;
       const nextTs = fresh.meta?.last_updated;
-      if (nextTs && nextTs !== prevTs) {
+      const hasNew = Boolean(nextTs && nextTs !== prevTs);
+
+      // Always refresh standings too when user asks manually or already visited standings
+      if (manual || state.standingsData) {
+        state.standingsData = null;
+        if (state.view === "standings") await renderStandings();
+      }
+
+      if (hasNew || manual) {
         state.data = fresh;
         autoGradeMyPicks();
         autoGradeCustomCoupons();
         renderMeta(); renderLeagueFilters(); renderMatches(); renderTopPicks(); renderCoupons(); renderMyPicks(); renderStats(); renderTrack(); renderFavorites();
         injectSportsEventsSchema(state.data.matches);
         if (state.selectedId) renderModal(state.selectedId);
+      }
+
+      if (manual || scheduledLabel) {
+        const msg = hasNew
+          ? `تم جلب تحديث جديد (${fmtTime(nextTs)})`
+          : `البيانات محدّثة بالفعل — آخر نسخة من الخادم: ${fmtTime(nextTs)}`;
+        $("refreshFeedbackText").textContent = msg;
+        toast(scheduledLabel ? `تحديث مجدول (${scheduledLabel}): ${msg}` : msg);
+      } else if (hasNew) {
         toast("تم تحديث النتائج تلقائياً");
       }
-    } catch { /* stay quiet on transient background errors */ }
+    } catch {
+      if (manual || scheduledLabel) {
+        $("refreshFeedbackText").textContent = "تعذر الاتصال لجلب التحديث الآن؛ حاول مرة أخرى بعد لحظات.";
+        toast("تعذر تحديث البيانات حالياً");
+      }
+    } finally {
+      setRefreshSpin(false);
+      if (!$("refreshModalBackdrop").hidden) renderRefreshModalState();
+    }
+  }
+
+  function restartPollTimer() {
+    if (pollTimerId) { clearInterval(pollTimerId); pollTimerId = null; }
+    if (Number(state.pollMinutes) > 0) {
+      pollTimerId = setInterval(() => performRefresh({ manual: false }), Number(state.pollMinutes) * 60 * 1000);
+    }
+  }
+
+  function checkScheduledRefresh() {
+    const sr = state.scheduledRefresh;
+    if (!sr || sr.fired || !sr.target_ts) return;
+    if (Date.now() >= sr.target_ts) {
+      const label = sr.time;
+      state.scheduledRefresh = null;
+      writeJson(STORE.scheduledRefresh, null);
+      renderRefreshModalState();
+      performRefresh({ manual: true, scheduledLabel: label });
+    } else if (!$("refreshModalBackdrop").hidden) {
+      renderRefreshModalState();
+    }
   }
 
   async function init() {
@@ -1931,9 +2065,11 @@
       injectSportsEventsSchema(state.data.matches);
       const initialHash = (window.location.hash || "").replace("#", "");
       if (PAGES[initialHash] && initialHash !== "matches") switchView(initialHash, false);
-      // Silently check for fresh hourly updates every 5 min & when returning to the tab
-      setInterval(refreshLiveDataSilently, 5 * 60 * 1000);
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLiveDataSilently(); });
+      // Start customizable browser poll & exact-time scheduled refresh checker
+      renderRefreshModalState();
+      restartPollTimer();
+      setInterval(checkScheduledRefresh, 15 * 1000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkScheduledRefresh(); performRefresh({ manual: false }); } });
     } catch (e) {
       console.error(e);
       $("heroBento").hidden = true; $("viewMatches").hidden = true; $("loadErrorState").hidden = false;

@@ -360,13 +360,21 @@
               <span id="hdrLiveText">0 مباشر</span>
             </div>
 
-            <div class="hdr-sync-chip" id="lastUpdatedBadge" title="توقيت آخر تحديث للبيانات">
+            <button class="hdr-sync-chip" id="lastUpdatedBadge" type="button" title="اضغط لفتح خيارات تحديث البيانات وجدولة وقت التحديث">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <circle cx="12" cy="12" r="8.5" />
                 <path d="M12 7.5v4.8l3.2 1.8" />
               </svg>
               <span id="lastUpdatedText">جاري التحميل...</span>
-            </div>
+            </button>
+
+            <button class="hdr-icon-btn has-badge" id="refreshBtn" type="button" aria-label="تحديث البيانات" title="تحديث البيانات أو جدولة وقت التحديث">
+              <svg class="refresh-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 12a9 9 0 11-2.64-6.36" stroke-linecap="round" />
+                <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="sched-dot" id="refreshSchedDot" hidden></span>
+            </button>
 
             <button class="hdr-icon-btn has-badge" id="topbarFavBtn" type="button" aria-label="المفضلة" title="المفضلة">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
@@ -887,6 +895,62 @@
         </svg>
       </button>
       <div id="matchModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Data Refresh & Schedule Control Modal -->
+  <div class="modal-backdrop" id="refreshModalBackdrop" hidden>
+    <div class="modal-sheet refresh-sheet" role="dialog" aria-modal="true" aria-label="تحديث البيانات">
+      <div class="modal-grabber" aria-hidden="true"></div>
+      <button class="modal-close" id="closeRefreshModalBtn" type="button" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="refresh-modal-head">
+        <h3>تحديث البيانات</h3>
+        <p class="track-desc" id="refreshModalMeta">آخر تحديث من الخادم: —</p>
+      </div>
+
+      <div class="refresh-block">
+        <button class="coupon-action-btn primary refresh-now-btn" id="doManualRefreshBtn" type="button">
+          <svg class="refresh-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 11-2.64-6.36" stroke-linecap="round" />
+            <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          تحديث البيانات الآن
+        </button>
+        <p class="refresh-status-note" id="refreshFeedbackText">يسحب أحدث نسخة من المباريات والترتيب والركنيات والبطاقات مباشرة دون إعادة تحميل الصفحة.</p>
+      </div>
+
+      <div class="refresh-block">
+        <div class="refresh-block-title">جدولة تحديث عند وقت محدد</div>
+        <div class="refresh-time-row">
+          <input type="time" class="refresh-time-input" id="scheduledRefreshTime" aria-label="اختر وقت التحديث" />
+          <button class="btn-soft primary-soft" id="setScheduledRefreshBtn" type="button">تفعيل الجدولة</button>
+          <button class="btn-soft" id="clearScheduledRefreshBtn" type="button" hidden>إلغاء</button>
+        </div>
+        <p class="refresh-status-note" id="scheduledRefreshStatus">لا يوجد تحديث مجدول حالياً (التوقيت المحلي لجهازك).</p>
+      </div>
+
+      <div class="refresh-block">
+        <div class="refresh-block-title">التحديث التلقائي في المتصفح</div>
+        <div class="segmented-control" id="pollIntervalGroup" role="group" aria-label="فترة التحديث التلقائي">
+          <button class="seg-btn" data-poll-min="5" type="button">كل 5 د</button>
+          <button class="seg-btn" data-poll-min="15" type="button">كل 15 د</button>
+          <button class="seg-btn" data-poll-min="30" type="button">كل 30 د</button>
+          <button class="seg-btn" data-poll-min="0" type="button">إيقاف</button>
+        </div>
+      </div>
+
+      <div class="refresh-block server-block">
+        <div class="refresh-block-title">تحديث فوري من المصدر (للمالك)</div>
+        <p class="track-desc" style="margin:0">يُحدّث الخادم النتائج والركنيات والبطاقات كل ساعة تلقائياً (الدقيقة :17). لطلب سحب جديد من ESPN في أي لحظة، شغّل سير العمل من GitHub Actions (تبقى المفاتيح محمية هناك ولا تُوضع في المتصفح):</p>
+        <a class="coupon-action-btn server-trigger-link" href="https://github.com/Mustaphox/koraradar/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">
+          تشغيل تحديث جديد عبر GitHub Actions ↗
+        </a>
+      </div>
     </div>
   </div>
 
