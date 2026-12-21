@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-21",
-    "last_updated": "2026-12-21T22:50:45Z",
+    "last_updated": "2026-12-21T23:00:24Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,12 +9,12 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (7 مباراة) وإحصاءات الركنيات والبطاقات (7 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (7 مباراة).",
     "quota": {
       "date": "2026-12-21",
       "daily_budget": 95,
-      "requests_used_today": 365,
-      "requests_used_last_run": 26,
+      "requests_used_today": 384,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -171,7 +171,7 @@
         }
       ],
       "reflection_ar": "تعلم النظام أهمية تعديل احتمالات أسواق الأهداف بناءً على الانحياز التاريخي الملحوظ في البيانات، وسيراقب لاحقاً مدى دقة هذه التعديلات في الأسواق ذات الانحياز السالب.",
-      "last_updated": "2026-12-21T22:50:45Z"
+      "last_updated": "2026-12-21T23:00:24Z"
     }
   },
   "track_record": {
@@ -181,7 +181,7 @@
     "medium_65_total": 87,
     "medium_65_hits": 66,
     "hit_rate_65": 75.9,
-    "last_evaluated": "2026-12-21T22:50:45Z",
+    "last_evaluated": "2026-12-21T23:00:24Z",
     "recent_results": [
       {
         "match_id": "espn-401885362",
