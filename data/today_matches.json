@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-22",
-    "last_updated": "2026-12-22T19:19:30Z",
+    "last_updated": "2026-12-22T23:54:16Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,180 +9,196 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (2 مباراة) وإحصاءات الركنيات والبطاقات (1 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (2 مباراة) وإحصاءات الركنيات والبطاقات (2 مباراة).",
     "quota": {
       "date": "2026-12-22",
       "daily_budget": 95,
-      "requests_used_today": 99,
+      "requests_used_today": 120,
       "requests_used_last_run": 21,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 390,
+      "total_graded": 410,
       "min_samples": 20,
       "max_adjustment": 6,
       "active_markets": 10,
-      "brier_score": 0.0325,
+      "brier_score": 0.0365,
       "calibration_grade": "ممتاز",
       "strongest_market": {
         "market_key": "over_25",
         "label_ar": "أكثر من 2.5 هدف",
-        "count": 39,
-        "hits": 26,
-        "avg_predicted": 58.9,
-        "actual_rate": 66.7,
-        "bias": 7.8,
-        "brier_score": 0.0352,
+        "count": 41,
+        "hits": 28,
+        "avg_predicted": 59.7,
+        "actual_rate": 68.3,
+        "bias": 8.6,
+        "brier_score": 0.0371,
         "calibration_adjustment": 5,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "under_35",
         "label_ar": "أقل من 3.5 هدف",
-        "count": 39,
+        "count": 41,
         "hits": 21,
-        "avg_predicted": 62.2,
-        "actual_rate": 53.8,
-        "bias": -8.4,
-        "brier_score": 0.0452,
-        "calibration_adjustment": -5,
+        "avg_predicted": 61.5,
+        "actual_rate": 51.2,
+        "bias": -10.3,
+        "brier_score": 0.0543,
+        "calibration_adjustment": -6,
         "calibration_active": true
       },
       "markets": [
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف",
-          "count": 39,
+          "count": 41,
           "hits": 21,
-          "avg_predicted": 62.2,
-          "actual_rate": 53.8,
-          "bias": -8.4,
-          "brier_score": 0.0452,
-          "calibration_adjustment": -5,
+          "avg_predicted": 61.5,
+          "actual_rate": 51.2,
+          "bias": -10.3,
+          "brier_score": 0.0543,
+          "calibration_adjustment": -6,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 39,
-          "hits": 26,
-          "avg_predicted": 58.9,
-          "actual_rate": 66.7,
-          "bias": 7.8,
-          "brier_score": 0.0352,
+          "count": 41,
+          "hits": 28,
+          "avg_predicted": 59.7,
+          "actual_rate": 68.3,
+          "bias": 8.6,
+          "brier_score": 0.0371,
           "calibration_adjustment": 5,
           "calibration_active": true
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
-          "count": 39,
+          "count": 41,
           "hits": 16,
-          "avg_predicted": 33.8,
-          "actual_rate": 41.0,
-          "bias": 7.2,
-          "brier_score": 0.0347,
-          "calibration_adjustment": 4,
+          "avg_predicted": 33.3,
+          "actual_rate": 39.0,
+          "bias": 5.7,
+          "brier_score": 0.0359,
+          "calibration_adjustment": 3,
           "calibration_active": true
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "1X فرصة مزدوجة",
-          "count": 39,
-          "hits": 23,
-          "avg_predicted": 66.0,
-          "actual_rate": 59.0,
-          "bias": -7.0,
-          "brier_score": 0.0338,
-          "calibration_adjustment": -4,
+          "count": 41,
+          "hits": 25,
+          "avg_predicted": 66.5,
+          "actual_rate": 61.0,
+          "bias": -5.5,
+          "brier_score": 0.0351,
+          "calibration_adjustment": -3,
           "calibration_active": true
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
-          "count": 39,
+          "count": 41,
           "hits": 7,
-          "avg_predicted": 22.4,
-          "actual_rate": 17.9,
-          "bias": -4.5,
-          "brier_score": 0.0208,
+          "avg_predicted": 21.9,
+          "actual_rate": 17.1,
+          "bias": -4.8,
+          "brier_score": 0.0207,
           "calibration_adjustment": -3,
-          "calibration_active": true
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "X2 فرصة مزدوجة",
-          "count": 39,
-          "hits": 23,
-          "avg_predicted": 56.2,
-          "actual_rate": 59.0,
-          "bias": 2.8,
-          "brier_score": 0.026,
-          "calibration_adjustment": 2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "home_win",
-          "label_ar": "فوز المضيف (1)",
-          "count": 39,
-          "hits": 16,
-          "avg_predicted": 43.7,
-          "actual_rate": 41.0,
-          "bias": -2.7,
-          "brier_score": 0.0261,
-          "calibration_adjustment": -2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "over_15",
-          "label_ar": "أكثر من 1.5 هدف",
-          "count": 39,
-          "hits": 32,
-          "avg_predicted": 80.0,
-          "actual_rate": 82.1,
-          "bias": 2.1,
-          "brier_score": 0.0168,
-          "calibration_adjustment": 1,
-          "calibration_active": true
-        },
-        {
-          "market_key": "btts_yes",
-          "label_ar": "كلاهما يسجل (نعم)",
-          "count": 39,
-          "hits": 23,
-          "avg_predicted": 57.3,
-          "actual_rate": 59.0,
-          "bias": 1.7,
-          "brier_score": 0.0435,
-          "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلاهما يسجل (لا)",
-          "count": 39,
+          "count": 41,
           "hits": 16,
-          "avg_predicted": 42.7,
-          "actual_rate": 41.0,
-          "bias": -1.7,
-          "brier_score": 0.0427,
-          "calibration_adjustment": -1,
+          "avg_predicted": 42.8,
+          "actual_rate": 39.0,
+          "bias": -3.8,
+          "brier_score": 0.0499,
+          "calibration_adjustment": -2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلاهما يسجل (نعم)",
+          "count": 41,
+          "hits": 25,
+          "avg_predicted": 57.3,
+          "actual_rate": 61.0,
+          "bias": 3.7,
+          "brier_score": 0.0506,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف",
+          "count": 41,
+          "hits": 34,
+          "avg_predicted": 80.2,
+          "actual_rate": 82.9,
+          "bias": 2.7,
+          "brier_score": 0.017,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "X2 فرصة مزدوجة",
+          "count": 41,
+          "hits": 23,
+          "avg_predicted": 55.2,
+          "actual_rate": 56.1,
+          "bias": 0.9,
+          "brier_score": 0.0322,
+          "calibration_adjustment": 1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز المضيف (1)",
+          "count": 41,
+          "hits": 18,
+          "avg_predicted": 44.6,
+          "actual_rate": 43.9,
+          "bias": -0.7,
+          "brier_score": 0.0323,
+          "calibration_adjustment": 0,
           "calibration_active": true
         }
       ],
       "reflection_ar": "يتعلم النظام بانتظام من الانحيازات التاريخية للأسواق عبر تطبيق معاملات تصحيحية دقيقة لرفع دقة التوقعات المستقبلية.",
-      "last_updated": "2026-12-22T19:19:30Z"
+      "last_updated": "2026-12-22T23:54:16Z"
     }
   },
   "track_record": {
-    "high_80_total": 51,
-    "high_80_hits": 43,
-    "hit_rate_80": 84.3,
-    "medium_65_total": 87,
-    "medium_65_hits": 66,
-    "hit_rate_65": 75.9,
-    "last_evaluated": "2026-12-22T19:19:30Z",
+    "high_80_total": 53,
+    "high_80_hits": 45,
+    "hit_rate_80": 84.9,
+    "medium_65_total": 89,
+    "medium_65_hits": 68,
+    "hit_rate_65": 76.4,
+    "last_evaluated": "2026-12-22T23:54:16Z",
     "recent_results": [
+      {
+        "match_id": "espn-401885358",
+        "match_label": "سبورتينغ لشبونة 3-1 Estoril",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 87,
+        "hit": true,
+        "date": "2026-12-22"
+      },
+      {
+        "match_id": "espn-401885363",
+        "match_label": "Braga 3-2 Académico de Viseu",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 84,
+        "hit": true,
+        "date": "2026-12-22"
+      },
       {
         "match_id": "espn-401885362",
         "match_label": "FC Famalicao 3-4 بورتو",
@@ -326,25 +342,11 @@
         "probability": 84,
         "hit": true,
         "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401879204",
-        "match_label": "أرسنال 3-2 مانشستر يونايتد",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 87,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401932097",
-        "match_label": "ريال باماكو 1-3 بلاك بولز",
-        "pick_ar": "أقل من 3.5 هدف",
-        "probability": 76,
-        "hit": false,
-        "date": "2026-12-20"
       }
     ],
     "evaluated_ids": [
+      "espn-401885358:over_15",
+      "espn-401885363:over_15",
       "espn-401885362:double_chance_x2",
       "espn-401882765:over_15",
       "espn-401879202:over_15",
@@ -647,9 +649,9 @@
     {
       "id": "espn-401885363",
       "kickoff": "2026-12-22T18:45:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 36,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "por.1",
         "name": "por.1",
@@ -671,8 +673,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png"
       },
       "score": {
-        "home": 0,
-        "away": 0
+        "home": 3,
+        "away": 2
       },
       "stats": {
         "xg_home": 1.84,
@@ -1376,7 +1378,8 @@
           "probability": 87,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -1386,7 +1389,8 @@
           "probability": 78,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "cards_over_25",
@@ -1396,7 +1400,8 @@
           "probability": 77,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة).",
+          "hit": false
         },
         {
           "market_key": "corners_over_95",
@@ -1406,7 +1411,8 @@
           "probability": 67,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.1 ركنية (Braga 7.8 • Académico de Viseu 5.5 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "cards_over_35",
@@ -1416,7 +1422,8 @@
           "probability": 58,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة).",
+          "hit": false
         },
         {
           "market_key": "cards_over_45",
@@ -1426,31 +1433,32 @@
           "probability": 38,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 3,
-        "corners_away": 0,
-        "corners_total": 3,
-        "yellow_home": 0,
-        "yellow_away": 0,
-        "yellow_total": 0,
+        "is_final": true,
+        "corners_home": 10,
+        "corners_away": 5,
+        "corners_total": 15,
+        "yellow_home": 1,
+        "yellow_away": 1,
+        "yellow_total": 2,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 2,
-        "shots_on_target_away": 0,
-        "possession_home": 63.4,
-        "possession_away": 36.6
+        "shots_on_target_home": 8,
+        "shots_on_target_away": 3,
+        "possession_home": 55.5,
+        "possession_away": 44.5
       }
     },
     {
       "id": "espn-401885358",
       "kickoff": "2026-12-22T20:45:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "por.1",
         "name": "por.1",
@@ -1472,8 +1480,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 3,
+        "away": 1
       },
       "stats": {
         "xg_home": 2.89,
@@ -2218,7 +2226,8 @@
           "probability": 79,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "cards_over_25",
@@ -2228,7 +2237,8 @@
           "probability": 75,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -2238,7 +2248,8 @@
           "probability": 69,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_95",
@@ -2248,7 +2259,8 @@
           "probability": 56,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.2 ركنية (سبورتينغ لشبونة 5.6 • Estoril 4.8 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "cards_over_35",
@@ -2258,7 +2270,8 @@
           "probability": 55,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة).",
+          "hit": true
         },
         {
           "market_key": "cards_over_45",
@@ -2268,9 +2281,25 @@
           "probability": 35,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.9 بطاقة صفراء (سبورتينغ لشبونة 2.0 • Estoril 1.4 بطاقة/مباراة).",
+          "hit": true
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": true,
+        "corners_home": 6,
+        "corners_away": 5,
+        "corners_total": 11,
+        "yellow_home": 2,
+        "yellow_away": 5,
+        "yellow_total": 7,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 7,
+        "shots_on_target_away": 4,
+        "possession_home": 70.3,
+        "possession_away": 29.7
+      }
     }
   ]
 }
