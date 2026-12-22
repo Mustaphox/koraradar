@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-22",
-    "last_updated": "2026-12-22T11:36:19Z",
+    "last_updated": "2026-12-22T19:19:30Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,12 +9,12 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (2 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (2 مباراة) وإحصاءات الركنيات والبطاقات (1 مباراة).",
     "quota": {
       "date": "2026-12-22",
       "daily_budget": 95,
-      "requests_used_today": 78,
-      "requests_used_last_run": 19,
+      "requests_used_today": 99,
+      "requests_used_last_run": 21,
       "api_remaining": null
     },
     "learning_summary": {
@@ -171,7 +171,7 @@
         }
       ],
       "reflection_ar": "يتعلم النظام بانتظام من الانحيازات التاريخية للأسواق عبر تطبيق معاملات تصحيحية دقيقة لرفع دقة التوقعات المستقبلية.",
-      "last_updated": "2026-12-22T11:36:19Z"
+      "last_updated": "2026-12-22T19:19:30Z"
     }
   },
   "track_record": {
@@ -181,7 +181,7 @@
     "medium_65_total": 87,
     "medium_65_hits": 66,
     "hit_rate_65": 75.9,
-    "last_evaluated": "2026-12-22T11:36:19Z",
+    "last_evaluated": "2026-12-22T19:19:30Z",
     "recent_results": [
       {
         "match_id": "espn-401885362",
@@ -647,9 +647,9 @@
     {
       "id": "espn-401885363",
       "kickoff": "2026-12-22T18:45:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 36,
       "league": {
         "id": "por.1",
         "name": "por.1",
@@ -671,8 +671,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.84,
@@ -1428,7 +1428,22 @@
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "المعدل الانضباطي المتوقع 4.0 بطاقة صفراء (Braga 1.7 • Académico de Viseu 2.8 بطاقة/مباراة)."
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": false,
+        "corners_home": 3,
+        "corners_away": 0,
+        "corners_total": 3,
+        "yellow_home": 0,
+        "yellow_away": 0,
+        "yellow_total": 0,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 2,
+        "shots_on_target_away": 0,
+        "possession_home": 63.4,
+        "possession_away": 36.6
+      }
     },
     {
       "id": "espn-401885358",
@@ -1934,22 +1949,22 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 80.2,
-          "draw_pct": 11.9,
-          "away_pct": 7.9,
+          "home_pct": 80.9,
+          "draw_pct": 11.8,
+          "away_pct": 7.3,
           "over_under_line": 3.5,
-          "over_pct": 49.0,
-          "under_pct": 51.0,
+          "over_pct": 52.0,
+          "under_pct": 48.0,
           "opening_home_pct": 80.2,
-          "move_home_pct": 0.0,
+          "move_home_pct": 0.7,
           "opening_draw_pct": 11.9,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": -0.1,
           "opening_away_pct": 7.9,
-          "move_away_pct": 0.0,
+          "move_away_pct": -0.6,
           "opening_over_pct": 49.0,
-          "move_over_pct": 0.0,
+          "move_over_pct": 3.0,
           "movement_signal_ar": null,
-          "has_movement": false
+          "has_movement": true
         },
         "lineups": {
           "confirmed": false,
