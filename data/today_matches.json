@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-23",
-    "last_updated": "2026-12-23T00:29:28Z",
+    "last_updated": "2026-12-23T07:15:02Z",
     "timezone": "UTC",
     "mode": "heavy",
     "is_sample_data": false,
@@ -13,7 +13,7 @@
     "quota": {
       "date": "2026-12-23",
       "daily_budget": 95,
-      "requests_used_today": 19,
+      "requests_used_today": 38,
       "requests_used_last_run": 19,
       "api_remaining": null
     }
@@ -25,7 +25,7 @@
     "medium_65_total": 89,
     "medium_65_hits": 68,
     "hit_rate_65": 76.4,
-    "last_evaluated": "2026-12-23T00:29:28Z",
+    "last_evaluated": "2026-12-23T07:15:02Z",
     "recent_results": [
       {
         "match_id": "espn-401885358",
