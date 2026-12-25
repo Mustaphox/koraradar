@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-25",
-    "last_updated": "2026-12-25T22:53:37Z",
+    "last_updated": "2026-12-25T23:39:21Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -13,7 +13,7 @@
     "quota": {
       "date": "2026-12-25",
       "daily_budget": 95,
-      "requests_used_today": 182,
+      "requests_used_today": 201,
       "requests_used_last_run": 19,
       "api_remaining": null
     },
@@ -265,7 +265,7 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة الالتزام بتطبيق تعديلات سلبية على أسواق مثل تحت 35 لتفادي الانحياز التاريخي الإيجابي.",
-      "last_updated": "2026-12-25T22:53:37Z"
+      "last_updated": "2026-12-25T23:39:21Z"
     }
   },
   "track_record": {
@@ -275,7 +275,7 @@
     "medium_65_total": 93,
     "medium_65_hits": 72,
     "hit_rate_65": 77.4,
-    "last_evaluated": "2026-12-25T22:53:37Z",
+    "last_evaluated": "2026-12-25T23:39:21Z",
     "recent_results": [
       {
         "match_id": "s365-4922879",
