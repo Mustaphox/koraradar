@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-25",
-    "last_updated": "2026-12-25T19:08:23Z",
+    "last_updated": "2026-12-25T22:53:37Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (4 مباراة) وإحصاءات الركنيات والبطاقات (4 مباراة).",
     "quota": {
       "date": "2026-12-25",
       "daily_budget": 95,
-      "requests_used_today": 163,
-      "requests_used_last_run": 29,
+      "requests_used_today": 182,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -265,7 +265,7 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة الالتزام بتطبيق تعديلات سلبية على أسواق مثل تحت 35 لتفادي الانحياز التاريخي الإيجابي.",
-      "last_updated": "2026-12-25T19:08:23Z"
+      "last_updated": "2026-12-25T22:53:37Z"
     }
   },
   "track_record": {
@@ -275,7 +275,7 @@
     "medium_65_total": 93,
     "medium_65_hits": 72,
     "hit_rate_65": 77.4,
-    "last_evaluated": "2026-12-25T19:08:23Z",
+    "last_evaluated": "2026-12-25T22:53:37Z",
     "recent_results": [
       {
         "match_id": "s365-4922879",
@@ -3688,8 +3688,8 @@
         "corners_home": 3,
         "corners_away": 3,
         "corners_total": 6,
-        "yellow_home": 4,
-        "yellow_away": 3,
+        "yellow_home": 5,
+        "yellow_away": 2,
         "yellow_total": 7,
         "red_home": 0,
         "red_away": 1,
