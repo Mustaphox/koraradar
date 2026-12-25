@@ -53,6 +53,7 @@ STANDINGS_LEAGUES: List[Tuple[str, str]] = [
     ("eng.1", "الدوري الإنجليزي الممتاز"),
     ("esp.1", "الدوري الإسباني"),
     ("ksa.1", "دوري روشن السعودي"),
+    ("alg.1", "الدوري الجزائري"),
     ("ita.1", "الدوري الإيطالي"),
     ("ger.1", "الدوري الألماني"),
     ("fra.1", "الدوري الفرنسي"),
@@ -84,6 +85,7 @@ LEAGUE_GOAL_FACTOR: Dict[str, float] = {
     "ita.1": 0.95,
     "caf.confed": 0.88,
     "caf.champions": 0.86,
+    "alg.1": 0.87,
 }
 
 DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutoff, no rate-limit cap
@@ -4880,8 +4882,19 @@ def run_heavy_mode(
     now_iso = iso_utc()
     print(f"[info] Running HEAVY FETCH mode via {provider.name} for {date_str} (max {max_matches} matches)...")
     fixtures = provider.fetch_fixtures_by_date(date_str)
-    if not fixtures:
-        print("[warn] No fixtures returned from provider for today.")
+    alg_client: Optional[Scores365AlgeriaClient] = None
+    alg_fixtures: List[Dict[str, Any]] = []
+    if isinstance(provider, EspnSoccerProvider):
+        try:
+            alg_client = Scores365AlgeriaClient()
+            alg_fixtures = alg_client.fetch_fixtures_by_date(date_str)
+        except Exception as exc:
+            print(f"[warn] Algerian Ligue 1 fixture fetch skipped: {exc}", file=sys.stderr)
+    if not fixtures and not alg_fixtures:
+        print("[warn] No fixtures returned from providers for today.")
+        if isinstance(provider, EspnSoccerProvider):
+            export_all_league_standings(provider, now_iso)
+        ls = load_learning_state(LEARNING_FILE)
         return {
             "meta": {
                 "date": date_str,
@@ -4895,8 +4908,10 @@ def run_heavy_mode(
                 "gemini_status": "no_matches",
                 "note_ar": "لا توجد مباريات مجدولة لليوم وفق استجابة مزود البيانات.",
                 "quota": provider.quota.to_dict(),
+                "learning_summary": build_learning_summary(ls),
             },
             "track_record": update_track_record(prev_data, [], now_iso),
+            "coupons": [],
             "matches": [],
         }
 
@@ -4998,7 +5013,43 @@ def run_heavy_mode(
     for m in processed_matches:
         m.pop("espn_event_id", None)
         m.pop("espn_slug", None)
+        m.pop("s365_id", None)
         m.pop("season", None)
+
+    # Also enrich Algerian Ligue 1 (alg.1) via 365Scores free live Arabic API
+    if alg_client is not None and alg_fixtures:
+        try:
+            print(f"[info] Found {len(alg_fixtures)} Algerian Ligue 1 (alg.1) matches for {date_str}.")
+            alg_tbl = alg_client.fetch_standings()
+            alg_items = []
+            for fx in alg_fixtures:
+                if fx["status"] == "postponed":
+                    continue
+                h_id, a_id = fx["home"]["id"], fx["away"]["id"]
+                h_rec = alg_client.get_team_recent(h_id, limit=15)
+                a_rec = alg_client.get_team_recent(a_id, limit=15)
+                h2h_raw = alg_client.get_h2h(h_id, a_id, limit=5)
+                st_snap = alg_client.lookup_standings(h_id, a_id, alg_tbl)
+                h_sos = compute_team_sos(h_rec, h_id, alg_tbl, limit=6)
+                a_sos = compute_team_sos(a_rec, a_id, alg_tbl, limit=6)
+                meta_info = alg_client.fetch_game_meta(fx["s365_id"], h_id, a_id)
+                model_m = calculate_match_model(
+                    fx, h_rec, a_rec, h2h_raw,
+                    calibration_offsets=calibration_offsets,
+                    standings=st_snap,
+                    lineups=meta_info.get("lineups"),
+                    injuries=meta_info.get("injuries"),
+                    home_sos=h_sos,
+                    away_sos=a_sos,
+                )
+                fx_ref = dict(fx)
+                fx_ref["_model_ref"] = model_m
+                alg_items.append((fx_ref, h_rec, a_rec))
+                processed_matches.append(model_m)
+            alg_client.enrich_discipline_stats(alg_items, sample_per_team=5)
+            alg_client.enrich_actual_stats(processed_matches)
+        except Exception as exc:
+            print(f"[warn] Algerian Ligue 1 (365Scores) enrichment skipped: {exc}", file=sys.stderr)
 
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
@@ -5080,9 +5131,380 @@ def grade_special_markets_on_match(m: Dict[str, Any]) -> None:
             p["hit"] = y_tot >= 5
 
 
+class Scores365AlgeriaClient:
+    """Zero-key free public client for Algerian Ligue 1 (alg.1, competitionId=560) with native Arabic names."""
+
+    BASE_URL = "https://webws.365scores.com/web"
+    COMP_ID = 560
+    HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Accept": "application/json"}
+
+    def __init__(self) -> None:
+        self._table_cache: Optional[Dict[str, Any]] = None
+        self._past_cache: Optional[List[Dict[str, Any]]] = None
+        self._stats_cache: Dict[str, Dict[int, Dict[str, float]]] = {}
+
+    @staticmethod
+    def _logo_url(comp: Dict[str, Any]) -> str:
+        cid = comp.get("id")
+        if not cid:
+            return ""
+        img_v = comp.get("imageVersion") or 1
+        return f"https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v{img_v}/Competitors/{cid}"
+
+    @staticmethod
+    def _normalize_status(status_group: int, status_text: str = "") -> Tuple[str, str]:
+        if status_group == 3:
+            return "live", ("HT" if "استراحة" in status_text or "HT" in status_text.upper() else "LIVE")
+        if status_group == 4:
+            if any(k in (status_text or "") for k in ("مؤجل", "ألغي", "ملغ")):
+                return "postponed", "PST"
+            return "finished", "FT"
+        if any(k in (status_text or "") for k in ("مؤجل", "ألغي", "ملغ")):
+            return "postponed", "PST"
+        return "upcoming", "NS"
+
+    def _normalize_game(self, gm: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if gm.get("competitionId") != self.COMP_ID:
+            return None
+        gid = gm.get("id")
+        hc = gm.get("homeCompetitor") or {}
+        ac = gm.get("awayCompetitor") or {}
+        if not gid or not hc.get("id") or not ac.get("id"):
+            return None
+        grp = int(gm.get("statusGroup") or 2)
+        st_txt = str(gm.get("statusText") or "")
+        st, st_short = self._normalize_status(grp, st_txt)
+        gt = gm.get("gameTime")
+        minute = 90 if st == "finished" else (int(gt) if st == "live" and gt is not None and gt >= 0 else None)
+        hs = hc.get("score")
+        as_ = ac.get("score")
+        h_score = int(round(float(hs))) if hs is not None and float(hs) >= 0 and st != "upcoming" else None
+        a_score = int(round(float(as_))) if as_ is not None and float(as_) >= 0 and st != "upcoming" else None
+        return {
+            "id": f"s365-{gid}",
+            "s365_id": str(gid),
+            "fixture_id_num": int(gid),
+            "kickoff": normalize_utc_iso(gm.get("startTime")),
+            "status": st,
+            "status_short": st_short,
+            "minute": minute,
+            "league": {
+                "id": "alg.1",
+                "name": "Algerian Ligue 1",
+                "name_ar": "الدوري الجزائري",
+                "country": "Algeria",
+                "logo": "",
+                "priority": 10,
+            },
+            "home": {"id": int(hc["id"]), "name": hc.get("name") or "Home", "name_ar": hc.get("name") or "Home", "logo": self._logo_url(hc)},
+            "away": {"id": int(ac["id"]), "name": ac.get("name") or "Away", "name_ar": ac.get("name") or "Away", "logo": self._logo_url(ac)},
+            "score": {"home": h_score, "away": a_score},
+        }
+
+    def fetch_fixtures_by_date(self, date_str: str) -> List[Dict[str, Any]]:
+        dt_obj = dt.datetime.strptime(date_str, "%Y-%m-%d")
+        dmy = dt_obj.strftime("%d/%m/%Y")
+        url = f"{self.BASE_URL}/games/allscores/?appTypeId=5&langId=27&startDate={dmy}&endDate={dmy}&sports=1"
+        body, _ = http_get_json(url, self.HEADERS, timeout=15)
+        out: List[Dict[str, Any]] = []
+        for gm in (body.get("games") or []):
+            norm = self._normalize_game(gm)
+            if norm:
+                out.append(norm)
+        return out
+
+    def fetch_standings(self) -> Dict[str, Any]:
+        if self._table_cache is not None:
+            return self._table_cache
+        url = f"{self.BASE_URL}/standings/?appTypeId=5&langId=27&competitions={self.COMP_ID}"
+        table: Dict[str, Any] = {"available": False, "by_id": {}, "by_name": {}, "avg_ppg": 1.35, "avg_gf": 1.1}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=15)
+            tbls = body.get("standings") or []
+            rows = (tbls[0].get("rows") or []) if tbls else []
+            ppgs: List[float] = []
+            gfs: List[float] = []
+            for r in rows:
+                c = r.get("competitor") or {}
+                tid = int(c.get("id") or 0)
+                nm = str(c.get("name") or "").strip()
+                gp = int(r.get("gamePlayed") or 0)
+                pts = int(round(float(r.get("points") or 0)))
+                gf = int(round(float(r.get("for") or 0)))
+                ga = int(round(float(r.get("against") or 0)))
+                gd = int(round(float(r.get("ratio") if r.get("ratio") is not None else (gf - ga))))
+                ppg = round(pts / gp, 2) if gp > 0 else 0.0
+                gf_pg = round(gf / gp, 2) if gp > 0 else 0.0
+                ga_pg = round(ga / gp, 2) if gp > 0 else 0.0
+                rec = {
+                    "id": tid,
+                    "name": nm,
+                    "name_ar": nm,
+                    "logo": self._logo_url(c),
+                    "rank": int(r.get("position") or 0),
+                    "rank_change": int(r.get("positionChange") or 0),
+                    "points": pts,
+                    "gp": gp,
+                    "gf": gf,
+                    "ga": ga,
+                    "gd": gd,
+                    "ppg": ppg,
+                    "gf_pg": gf_pg,
+                    "ga_pg": ga_pg,
+                    "wins": int(r.get("gamesWon") or 0),
+                    "draws": int(r.get("gamesEven") or 0),
+                    "losses": int(r.get("gamesLost") or 0),
+                }
+                if tid:
+                    table["by_id"][tid] = rec
+                if nm:
+                    table["by_name"][nm.lower()] = rec
+                if gp >= 3:
+                    ppgs.append(ppg)
+                    gfs.append(gf_pg)
+            if table["by_id"]:
+                table["available"] = True
+                if ppgs:
+                    table["avg_ppg"] = round(sum(ppgs) / len(ppgs), 2)
+                if gfs:
+                    table["avg_gf"] = round(sum(gfs) / len(gfs), 2)
+        except Exception as exc:
+            print(f"[warn] 365Scores Algeria standings skipped: {exc}", file=sys.stderr)
+        self._table_cache = table
+        return table
+
+    def lookup_standings(self, home_id: int, away_id: int, tbl: Dict[str, Any]) -> Dict[str, Any]:
+        if tbl.get("available"):
+            h = tbl["by_id"].get(int(home_id))
+            a = tbl["by_id"].get(int(away_id))
+            if h and a:
+                return {"available": True, "home": h, "away": a}
+        return {"available": False}
+
+    def fetch_past_results(self) -> List[Dict[str, Any]]:
+        if self._past_cache is not None:
+            return self._past_cache
+        url = f"{self.BASE_URL}/games/results/?appTypeId=5&langId=27&competitions={self.COMP_ID}&onlyMajorGames=false"
+        out: List[Dict[str, Any]] = []
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=15)
+            for gm in (body.get("games") or []):
+                norm = self._normalize_game(gm)
+                if norm and norm["status"] == "finished" and norm["score"]["home"] is not None:
+                    out.append(norm)
+            out.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+        except Exception as exc:
+            print(f"[warn] 365Scores Algeria past results skipped: {exc}", file=sys.stderr)
+        self._past_cache = out
+        return out
+
+    def get_team_recent(self, team_id: int, limit: int = 15) -> List[Dict[str, Any]]:
+        past = self.fetch_past_results()
+        return [m for m in past if m["home"]["id"] == team_id or m["away"]["id"] == team_id][:limit]
+
+    def get_h2h(self, home_id: int, away_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+        pair = {int(home_id), int(away_id)}
+        return [m for m in self.fetch_past_results() if {m["home"]["id"], m["away"]["id"]} == pair][:limit]
+
+    def fetch_game_stats(self, game_id: str) -> Tuple[str, Dict[int, Dict[str, float]]]:
+        gid = str(game_id).replace("s365-", "").strip()
+        if gid in self._stats_cache:
+            return gid, self._stats_cache[gid]
+        url = f"{self.BASE_URL}/game/stats/?appTypeId=5&langId=1&games={gid}"
+        parsed: Dict[int, Dict[str, float]] = {}
+        try:
+            body, _ = http_get_json(url, self.HEADERS, timeout=14)
+            for s in (body.get("statistics") or []):
+                cid = int(s.get("competitorId") or 0)
+                if not cid:
+                    continue
+                nm = str(s.get("name") or "").strip().lower()
+                val = parse_stat_num(str(s.get("value") or "").replace("%", ""))
+                if val is None:
+                    continue
+                bucket = parsed.setdefault(cid, {"corners": -1.0, "yellows": -1.0, "reds": -1.0, "sot": -1.0, "total_shots": -1.0, "poss": -1.0})
+                if nm == "corners":
+                    bucket["corners"] = val
+                elif nm == "yellow cards":
+                    bucket["yellows"] = val
+                elif nm == "red cards":
+                    bucket["reds"] = val
+                elif nm == "shots on target":
+                    bucket["sot"] = val
+                elif nm == "total shots":
+                    bucket["total_shots"] = val
+                elif nm == "possession":
+                    bucket["poss"] = val
+        except Exception:
+            pass
+        self._stats_cache[gid] = parsed
+        return gid, parsed
+
+    def fetch_game_meta(self, game_id: str, home_id: int, away_id: int) -> Dict[str, Any]:
+        gid = str(game_id).replace("s365-", "").strip()
+        out: Dict[str, Any] = {"lineups": {"confirmed": False}, "injuries": {"available": False, "home": [], "away": [], "referee": None, "venue": None}}
+        try:
+            url = f"{self.BASE_URL}/game/?appTypeId=5&langId=27&gameId={gid}"
+            body, _ = http_get_json(url, self.HEADERS, timeout=12)
+            gm = body.get("game") or {}
+            venue = ((gm.get("venue") or {}).get("name") or "").strip() or None
+            out["injuries"]["venue"] = venue
+            for side, comp in [("home", gm.get("homeCompetitor") or {}), ("away", gm.get("awayCompetitor") or {})]:
+                lu = comp.get("lineups") or {}
+                members = [m for m in (lu.get("members") or []) if m.get("status") == 1]
+                if len(members) >= 9:
+                    out["lineups"][f"{side}_starters"] = len(members)
+                    out["lineups"][f"{side}_formation"] = lu.get("formation")
+                    out["lineups"][f"{side}_key_players"] = [m.get("name") for m in members[:5] if m.get("name")]
+            out["lineups"]["confirmed"] = int(out["lineups"].get("home_starters") or 0) >= 9 and int(out["lineups"].get("away_starters") or 0) >= 9
+        except Exception:
+            pass
+        return out
+
+    def enrich_discipline_stats(self, items: List[Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]], sample_per_team: int = 5) -> None:
+        gids: set[str] = set()
+        for _, hr, ar in items:
+            for rec in (hr[:sample_per_team], ar[:sample_per_team]):
+                for m in rec:
+                    if m.get("s365_id"):
+                        gids.add(str(m["s365_id"]))
+        if gids:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                futs = [pool.submit(self.fetch_game_stats, gid) for gid in gids]
+                for fut in as_completed(futs):
+                    try:
+                        fut.result()
+                    except Exception:
+                        pass
+
+        def summ(tid: int, rec: List[Dict[str, Any]]) -> Dict[str, Any]:
+            cf, ca, yf, ya, sf, tsf, psf = [], [], [], [], [], [], []
+            for m in rec[:sample_per_team]:
+                bx = self._stats_cache.get(str(m.get("s365_id") or "")) or {}
+                if not bx:
+                    continue
+                own = bx.get(tid)
+                opp = next((v for k, v in bx.items() if k != tid), None)
+                if own:
+                    if own["corners"] >= 0: cf.append(own["corners"])
+                    if own["yellows"] >= 0: yf.append(own["yellows"])
+                    if own["sot"] >= 0: sf.append(own["sot"])
+                    if own["total_shots"] >= 0: tsf.append(own["total_shots"])
+                    if own["poss"] >= 0: psf.append(own["poss"])
+                if opp:
+                    if opp["corners"] >= 0: ca.append(opp["corners"])
+                    if opp["yellows"] >= 0: ya.append(opp["yellows"])
+            avg_sot = round(sum(sf) / len(sf), 1) if sf else None
+            avg_ts = round(sum(tsf) / len(tsf), 1) if tsf else None
+            avg_cf = round(sum(cf) / len(cf), 1) if cf else None
+            pxg = round(clamp(0.055 * (avg_ts or ((avg_sot or 3.5) * 2.5)) + 0.21 * (avg_sot or 3.5) + 0.015 * (avg_cf or 4.0), 0.3, 3.2), 2) if avg_sot is not None else None
+            return {
+                "c_n": len(cf), "cf": avg_cf, "ca": round(sum(ca) / len(ca), 1) if ca else None,
+                "y_n": len(yf), "yf": round(sum(yf) / len(yf), 1) if yf else None, "ya": round(sum(ya) / len(ya), 1) if ya else None,
+                "s_n": len(sf), "sot": avg_sot, "ts": avg_ts, "poss": round(sum(psf) / len(psf), 1) if psf else None, "pxg": pxg,
+            }
+
+        for fx, hr, ar in items:
+            mm = fx.get("_model_ref")
+            if not mm:
+                continue
+            hs, as_ = summ(fx["home"]["id"], hr), summ(fx["away"]["id"], ar)
+            specials: List[Dict[str, Any]] = []
+            c_blk: Dict[str, Any] = {"available": False}
+            if hs["cf"] is not None and as_["cf"] is not None:
+                hc = ((hs["cf"] + (as_["ca"] if as_["ca"] is not None else hs["cf"])) / 2.0) * 1.04
+                ac = ((as_["cf"] + (hs["ca"] if hs["ca"] is not None else as_["cf"])) / 2.0) * 0.96
+                tc = clamp(hc + ac, 4.5, 15.0)
+                c_ok = hs["c_n"] >= 3 and as_["c_n"] >= 3
+                c_blk = {
+                    "available": True, "expected_home": round(hc, 1), "expected_away": round(ac, 1), "expected_total": round(tc, 1),
+                    "home": {"sample": hs["c_n"], "avg_for": hs["cf"], "avg_against": hs["ca"]},
+                    "away": {"sample": as_["c_n"], "avg_for": as_["cf"], "avg_against": as_["ca"]},
+                }
+                for key, line in [("corners_over_75", 7.5), ("corners_over_85", 8.5), ("corners_over_95", 9.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(tc, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and c_ok) else ("medium" if pct >= 58 else "low")
+                    specials.append({
+                        "market_key": key, "label_ar": MARKET_META[key]["label_ar"], "short_ar": MARKET_META[key]["short_ar"],
+                        "category": MARKET_META[key]["category"], "probability": pct, "confidence": conf, "confidence_ar": confidence_label_ar(conf),
+                        "reason_ar": f"المتوسط المتوقع {tc:.1f} ركنية ({fx['home']['name_ar']} {hs['cf']} • {fx['away']['name_ar']} {as_['cf']}).",
+                    })
+            y_blk: Dict[str, Any] = {"available": False}
+            if hs["yf"] is not None and as_["yf"] is not None:
+                hy = (hs["yf"] + (as_["ya"] if as_["ya"] is not None else hs["yf"])) / 2.0
+                ay = (as_["yf"] + (hs["ya"] if hs["ya"] is not None else as_["yf"])) / 2.0
+                ty = clamp(hy + ay, 1.5, 8.5)
+                y_ok = hs["y_n"] >= 3 and as_["y_n"] >= 3
+                y_blk = {
+                    "available": True, "expected_home": round(hy, 1), "expected_away": round(ay, 1), "expected_total": round(ty, 1),
+                    "home": {"sample": hs["y_n"], "avg_for": hs["yf"], "avg_against": hs["ya"]},
+                    "away": {"sample": as_["y_n"], "avg_for": as_["yf"], "avg_against": as_["ya"]},
+                }
+                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
+                    pct = int(round(clamp(poisson_sf_ge(ty, line) * 100.0, 10.0, 93.0)))
+                    conf = "high" if (pct >= 76 and y_ok) else ("medium" if pct >= 58 else "low")
+                    specials.append({
+                        "market_key": key, "label_ar": MARKET_META[key]["label_ar"], "short_ar": MARKET_META[key]["short_ar"],
+                        "category": MARKET_META[key]["category"], "probability": pct, "confidence": conf, "confidence_ar": confidence_label_ar(conf),
+                        "reason_ar": f"المعدل الانضباطي المتوقع {ty:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yf']} • {fx['away']['name_ar']} {as_['yf']}).",
+                    })
+            specials.sort(key=lambda x: x["probability"], reverse=True)
+            mm["stats"]["corners"] = c_blk
+            mm["stats"]["cards"] = y_blk
+            mm["stats"]["shots_on_target"] = {"available": hs["sot"] is not None and as_["sot"] is not None, "home": hs["sot"], "away": as_["sot"]}
+            mm["stats"]["advanced_metrics"] = {
+                "available": any(v is not None for v in (hs["pxg"], hs["poss"], hs["ts"])),
+                "sample_size": max(hs["s_n"], as_["s_n"]),
+                "home": {"proxy_xg": hs["pxg"], "total_shots": hs["ts"], "sot": hs["sot"], "possession_pct": hs["poss"]},
+                "away": {"proxy_xg": as_["pxg"], "total_shots": as_["ts"], "sot": as_["sot"], "possession_pct": as_["poss"]},
+            }
+            mm["special_markets"] = specials
+
+    def enrich_actual_stats(self, matches: List[Dict[str, Any]]) -> int:
+        updated = 0
+        for m in matches:
+            mid = str(m.get("id") or "")
+            if not mid.startswith("s365-") or m.get("status") not in ("live", "finished"):
+                continue
+            gid = mid.replace("s365-", "")
+            hid = int((m.get("home") or {}).get("id") or 0)
+            aid = int((m.get("away") or {}).get("id") or 0)
+            _, parsed = self.fetch_game_stats(gid)
+            hs = parsed.get(hid) or {}
+            as_ = parsed.get(aid) or {}
+            if not hs and not as_:
+                continue
+            def iv(d: Dict[str, float], k: str) -> Optional[int]:
+                v = d.get(k, -1.0)
+                return int(round(v)) if v is not None and v >= 0 else None
+            def fv(d: Dict[str, float], k: str) -> Optional[float]:
+                v = d.get(k, -1.0)
+                return round(v, 1) if v is not None and v >= 0 else None
+            ch, ca = iv(hs, "corners"), iv(as_, "corners")
+            yh, ya = iv(hs, "yellows"), iv(as_, "yellows")
+            rh, ra = iv(hs, "reds"), iv(as_, "reds")
+            soth, sota = iv(hs, "sot"), iv(as_, "sot")
+            posh, posa = fv(hs, "poss"), fv(as_, "poss")
+            if all(v is None for v in (ch, ca, yh, ya, soth, sota, posh, posa)):
+                continue
+            m["actual_stats"] = {
+                "is_final": m.get("status") == "finished",
+                "corners_home": ch, "corners_away": ca,
+                "corners_total": (ch + ca) if (ch is not None and ca is not None) else None,
+                "yellow_home": yh, "yellow_away": ya,
+                "yellow_total": (yh + ya) if (yh is not None and ya is not None) else None,
+                "red_home": rh, "red_away": ra,
+                "shots_on_target_home": soth, "shots_on_target_away": sota,
+                "possession_home": posh, "possession_away": posa,
+            }
+            grade_special_markets_on_match(m)
+            updated += 1
+        return updated
+
+
 def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) -> Dict[str, Any]:
-    """Export all major domestic league tables into data/standings.json (reusing cache + parallel fetch)."""
-    missing = [slug for slug, _ in STANDINGS_LEAGUES if slug not in provider._league_table_cache]
+    """Export all major domestic league tables into data/standings.json (reusing cache + parallel fetch + Algeria 365Scores)."""
+    missing = [slug for slug, _ in STANDINGS_LEAGUES if slug != "alg.1" and slug not in provider._league_table_cache]
     if missing:
         with ThreadPoolExecutor(max_workers=6) as pool:
             futs = [pool.submit(provider.fetch_league_table, sl) for sl in missing]
@@ -5091,9 +5513,14 @@ def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) ->
                     fut.result()
                 except Exception:
                     pass
+    alg_tbl: Dict[str, Any] = {}
+    try:
+        alg_tbl = Scores365AlgeriaClient().fetch_standings()
+    except Exception as exc:
+        print(f"[warn] Could not export Algerian standings: {exc}", file=sys.stderr)
     leagues_out: List[Dict[str, Any]] = []
     for slug, name_ar in STANDINGS_LEAGUES:
-        tbl = provider._league_table_cache.get(slug) or {}
+        tbl = alg_tbl if slug == "alg.1" else (provider._league_table_cache.get(slug) or {})
         if not tbl.get("available"):
             continue
         teams = list((tbl.get("by_id") or {}).values())
@@ -5113,7 +5540,7 @@ def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) ->
         "meta": {
             "last_updated": now_iso,
             "leagues_count": len(leagues_out),
-            "source": "espn_v2_standings",
+            "source": "espn_v2_and_365scores",
         },
         "leagues": leagues_out,
     }
@@ -5132,6 +5559,14 @@ def run_light_mode(
     print(f"[info] Running HOURLY FULL-STATS UPDATE mode via {provider.name} (scores + goals + corners + cards)...")
     fixtures = provider.fetch_fixtures_by_date(date_str)
     by_id = {f["id"]: f for f in fixtures}
+    alg_client: Optional[Scores365AlgeriaClient] = None
+    if any(str(m.get("id") or "").startswith("s365-") for m in prev_data.get("matches", [])):
+        try:
+            alg_client = Scores365AlgeriaClient()
+            for afx in alg_client.fetch_fixtures_by_date(date_str):
+                by_id[afx["id"]] = afx
+        except Exception as exc:
+            print(f"[warn] Hourly Algerian Ligue 1 refresh skipped: {exc}", file=sys.stderr)
 
     merged: List[Dict[str, Any]] = []
     updated_count = 0
@@ -5152,6 +5587,8 @@ def run_light_mode(
     stats_updated = 0
     if isinstance(provider, EspnSoccerProvider):
         stats_updated = provider.enrich_actual_match_stats(merged)
+    if alg_client is not None:
+        stats_updated += alg_client.enrich_actual_stats(merged)
         # Also check confirmed lineups for upcoming matches starting within ~2h
         for m in merged:
             if m.get("status") != "upcoming":
