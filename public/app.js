@@ -557,6 +557,7 @@
       const cLbl = act?.corners_total != null ? "ركنيات فعلي" : "ركنيات";
       const yLbl = act?.yellow_total != null ? "صفراء فعلي" : "بطاقات";
       const flags = [];
+      if (m.stats?.no_bet?.flagged) flags.push(`<span class="micro-flag nobet">حذر عالٍ</span>`);
       if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
       if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
       if (m.stats?.lineups?.confirmed) flags.push(`<span class="micro-flag ok">تشكيلة مؤكدة</span>`);
@@ -1050,6 +1051,11 @@
       const bCls = ls.brier_score <= 0.21 ? "pos" : ls.brier_score <= 0.25 ? "" : "neg";
       hiParts.push(`<div class="learn-hi-box"><div><small>جودة المعايرة (Brier Score)</small><strong>${esc(ls.calibration_grade || "—")}</strong></div><span class="lm-offset brier-chip ${bCls}">${bVal}</span></div>`);
     }
+    if (ls.ensemble) {
+      const mw = Math.round(Number(ls.ensemble.model_weight || 0.75) * 100);
+      const kw = Math.round(Number(ls.ensemble.market_weight || 0.25) * 100);
+      hiParts.push(`<div class="learn-hi-box"><div><small>أوزان الدمج التكيّفي</small><strong>نموذجنا ${mw}% · السوق ${kw}%</strong></div><span class="lm-offset">${Number(ls.ensemble.pair_count || 0)} مقارنة</span></div>`);
+    }
     if (ls.strongest_market) {
       const s = ls.strongest_market;
       hiParts.push(`<div class="learn-hi-box"><div><small>أقوى سوق حالياً</small><strong>${esc(s.label_ar)}</strong></div><span class="lm-offset pos">${s.actual_rate}% (${s.bias >= 0 ? "+" : ""}${s.bias})</span></div>`);
@@ -1322,16 +1328,19 @@
     const sosA = s.sos?.away?.available ? s.sos.away : null;
     const sb = s.season_baseline?.available ? s.season_baseline : null;
     const inj = s.injuries && (s.injuries.available || s.injuries.referee) ? s.injuries : null;
+    const elo = s.elo && s.elo.home != null && s.elo.away != null ? s.elo : null;
+    const nb = s.no_bet?.flagged ? s.no_bet : null;
     const alerts = [];
+    if (nb && (nb.reasons_ar || []).length) alerts.push(`تحذير تذبذب عالٍ: ${nb.reasons_ar.join(" · ")}.`);
     if (s.congestion?.home?.alert) alerts.push(`إجهاد: ${m.home.name_ar} لعب قبل ${s.congestion.home.days_rest} أيام فقط.`);
     if (s.congestion?.away?.alert) alerts.push(`إجهاد: ${m.away.name_ar} لعب قبل ${s.congestion.away.days_rest} أيام فقط.`);
 
     $("matchModalBody").innerHTML = `
       <div class="modal-hero">
-        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v3" ? " · Dixon-Coles v3" : s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}${inj?.venue ? ` · ${esc(inj.venue)}` : ""}</div>
+        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v4" ? " · Dixon-Coles v4" : s.model_engine === "dixon_coles_v3" ? " · Dixon-Coles v3" : s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}${inj?.venue ? ` · ${esc(inj.venue)}` : ""}</div>
         <div class="modal-teams">
           <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${hRankBadge}${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
-          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small>${sot ? `<small class="track-desc">تسديدات/مرمى ${sot.home} - ${sot.away}</small>` : ""}</div>
+          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small>${elo ? `<small class="track-desc">Elo ${elo.home} - ${elo.away}</small>` : ""}${sot ? `<small class="track-desc">تسديدات/مرمى ${sot.home} - ${sot.away}</small>` : ""}</div>
           <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span>${aRankBadge}${m.away.name !== m.away.name_ar ? `<span class="mc-team-en">${esc(m.away.name)}</span>` : ""}</div>
         </div>
         ${m.ai_summary_ar ? `<div class="modal-ai">${esc(m.ai_summary_ar)}</div>` : ""}

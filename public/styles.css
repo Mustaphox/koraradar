@@ -1811,6 +1811,11 @@ a { color: inherit; text-decoration: none; }
   background: var(--emerald-soft);
   border-color: var(--emerald-line);
 }
+.micro-flag.nobet {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+}
 .value-pill {
   display: inline-flex;
   align-items: center;

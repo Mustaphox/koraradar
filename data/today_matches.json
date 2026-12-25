@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-25",
-    "last_updated": "2026-12-25T18:54:13Z",
+    "last_updated": "2026-12-25T19:08:23Z",
     "timezone": "UTC",
     "mode": "heavy",
     "is_sample_data": false,
@@ -13,176 +13,302 @@
     "quota": {
       "date": "2026-12-25",
       "daily_budget": 95,
-      "requests_used_today": 134,
+      "requests_used_today": 163,
       "requests_used_last_run": 29,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 410,
+      "total_graded": 474,
       "min_samples": 20,
       "max_adjustment": 6,
       "active_markets": 10,
-      "brier_score": 0.0365,
+      "active_league_markets": 0,
+      "brier_score": 0.0513,
       "calibration_grade": "ممتاز",
+      "ensemble": {
+        "model_weight": 0.75,
+        "market_weight": 0.25,
+        "pair_count": 0,
+        "model_brier_sum": 0.0,
+        "market_brier_sum": 0.0,
+        "model_brier": null,
+        "market_brier": null
+      },
       "strongest_market": {
         "market_key": "over_25",
         "label_ar": "أكثر من 2.5 هدف",
-        "count": 41,
+        "count": 45,
         "hits": 28,
-        "avg_predicted": 59.7,
-        "actual_rate": 68.3,
-        "bias": 8.6,
-        "brier_score": 0.0371,
-        "calibration_adjustment": 5,
+        "avg_predicted": 56.3,
+        "actual_rate": 62.2,
+        "bias": 5.9,
+        "brier_score": 0.0383,
+        "calibration_adjustment": 4,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "under_35",
         "label_ar": "أقل من 3.5 هدف",
-        "count": 41,
-        "hits": 21,
-        "avg_predicted": 61.5,
-        "actual_rate": 51.2,
-        "bias": -10.3,
-        "brier_score": 0.0543,
-        "calibration_adjustment": -6,
+        "count": 45,
+        "hits": 25,
+        "avg_predicted": 63.6,
+        "actual_rate": 55.6,
+        "bias": -8.0,
+        "brier_score": 0.0516,
+        "calibration_adjustment": -5,
         "calibration_active": true
       },
       "markets": [
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف",
-          "count": 41,
-          "hits": 21,
-          "avg_predicted": 61.5,
-          "actual_rate": 51.2,
-          "bias": -10.3,
-          "brier_score": 0.0543,
-          "calibration_adjustment": -6,
+          "count": 45,
+          "hits": 25,
+          "avg_predicted": 63.6,
+          "actual_rate": 55.6,
+          "bias": -8.0,
+          "brier_score": 0.0516,
+          "calibration_adjustment": -5,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 41,
+          "count": 45,
           "hits": 28,
-          "avg_predicted": 59.7,
-          "actual_rate": 68.3,
-          "bias": 8.6,
-          "brier_score": 0.0371,
-          "calibration_adjustment": 5,
-          "calibration_active": true
-        },
-        {
-          "market_key": "away_win",
-          "label_ar": "فوز الضيف (2)",
-          "count": 41,
-          "hits": 16,
-          "avg_predicted": 33.3,
-          "actual_rate": 39.0,
-          "bias": 5.7,
-          "brier_score": 0.0359,
-          "calibration_adjustment": 3,
-          "calibration_active": true
-        },
-        {
-          "market_key": "double_chance_1x",
-          "label_ar": "1X فرصة مزدوجة",
-          "count": 41,
-          "hits": 25,
-          "avg_predicted": 66.5,
-          "actual_rate": 61.0,
-          "bias": -5.5,
-          "brier_score": 0.0351,
-          "calibration_adjustment": -3,
+          "avg_predicted": 56.3,
+          "actual_rate": 62.2,
+          "bias": 5.9,
+          "brier_score": 0.0383,
+          "calibration_adjustment": 4,
           "calibration_active": true
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
-          "count": 41,
-          "hits": 7,
-          "avg_predicted": 21.9,
-          "actual_rate": 17.1,
-          "bias": -4.8,
-          "brier_score": 0.0207,
-          "calibration_adjustment": -3,
+          "count": 45,
+          "hits": 9,
+          "avg_predicted": 23.4,
+          "actual_rate": 20.0,
+          "bias": -3.4,
+          "brier_score": 0.0369,
+          "calibration_adjustment": -2,
           "calibration_active": true
         },
         {
-          "market_key": "btts_no",
-          "label_ar": "كلاهما يسجل (لا)",
-          "count": 41,
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "count": 45,
           "hits": 16,
-          "avg_predicted": 42.8,
-          "actual_rate": 39.0,
-          "bias": -3.8,
-          "brier_score": 0.0499,
+          "avg_predicted": 32.2,
+          "actual_rate": 35.6,
+          "bias": 3.4,
+          "brier_score": 0.0367,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "1X فرصة مزدوجة",
+          "count": 45,
+          "hits": 29,
+          "avg_predicted": 67.6,
+          "actual_rate": 64.4,
+          "bias": -3.2,
+          "brier_score": 0.0359,
           "calibration_adjustment": -2,
           "calibration_active": true
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلاهما يسجل (نعم)",
-          "count": 41,
+          "count": 45,
           "hits": 25,
-          "avg_predicted": 57.3,
-          "actual_rate": 61.0,
-          "bias": 3.7,
-          "brier_score": 0.0506,
-          "calibration_adjustment": 2,
+          "avg_predicted": 54.5,
+          "actual_rate": 55.6,
+          "bias": 1.1,
+          "brier_score": 0.0525,
+          "calibration_adjustment": 1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلاهما يسجل (لا)",
+          "count": 45,
+          "hits": 20,
+          "avg_predicted": 45.5,
+          "actual_rate": 44.4,
+          "bias": -1.1,
+          "brier_score": 0.0521,
+          "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف",
-          "count": 41,
-          "hits": 34,
-          "avg_predicted": 80.2,
-          "actual_rate": 82.9,
-          "bias": 2.7,
-          "brier_score": 0.017,
-          "calibration_adjustment": 2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "X2 فرصة مزدوجة",
-          "count": 41,
-          "hits": 23,
-          "avg_predicted": 55.2,
-          "actual_rate": 56.1,
+          "count": 45,
+          "hits": 35,
+          "avg_predicted": 76.9,
+          "actual_rate": 77.8,
           "bias": 0.9,
-          "brier_score": 0.0322,
+          "brier_score": 0.03,
           "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز المضيف (1)",
-          "count": 41,
-          "hits": 18,
-          "avg_predicted": 44.6,
-          "actual_rate": 43.9,
-          "bias": -0.7,
-          "brier_score": 0.0323,
+          "count": 45,
+          "hits": 20,
+          "avg_predicted": 44.3,
+          "actual_rate": 44.4,
+          "bias": 0.1,
+          "brier_score": 0.0452,
           "calibration_adjustment": 0,
           "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "X2 فرصة مزدوجة",
+          "count": 45,
+          "hits": 25,
+          "avg_predicted": 55.6,
+          "actual_rate": 55.6,
+          "bias": 0.0,
+          "brier_score": 0.0453,
+          "calibration_adjustment": 0,
+          "calibration_active": true
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "+9.5 ركنية",
+          "count": 4,
+          "hits": 3,
+          "avg_predicted": 54.2,
+          "actual_rate": 75.0,
+          "bias": 20.8,
+          "brier_score": 0.298,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "cards_over_25",
+          "label_ar": "+2.5 بطاقة",
+          "count": 4,
+          "hits": 4,
+          "avg_predicted": 80.5,
+          "actual_rate": 100.0,
+          "bias": 19.5,
+          "brier_score": 0.0505,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "cards_over_35",
+          "label_ar": "+3.5 بطاقة",
+          "count": 4,
+          "hits": 3,
+          "avg_predicted": 64.2,
+          "actual_rate": 75.0,
+          "bias": 10.8,
+          "brier_score": 0.1923,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "+8.5 ركنية",
+          "count": 4,
+          "hits": 3,
+          "avg_predicted": 66.2,
+          "actual_rate": 75.0,
+          "bias": 8.8,
+          "brier_score": 0.2507,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "+4.5 بطاقة",
+          "count": 4,
+          "hits": 2,
+          "avg_predicted": 46.8,
+          "actual_rate": 50.0,
+          "bias": 3.2,
+          "brier_score": 0.2873,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "+7.5 ركنية",
+          "count": 4,
+          "hits": 3,
+          "avg_predicted": 77.5,
+          "actual_rate": 75.0,
+          "bias": -2.5,
+          "brier_score": 0.2296,
+          "calibration_adjustment": 0,
+          "calibration_active": false
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف شوط أول",
+          "count": 0,
+          "hits": 0,
+          "avg_predicted": 0.0,
+          "actual_rate": 0.0,
+          "bias": 0.0,
+          "brier_score": 0.0,
+          "calibration_adjustment": 0,
+          "calibration_active": false
         }
       ],
-      "reflection_ar": "يستمر النظام في مراقبة الانحيازات التاريخية لأسواق الأهداف والنتيجة المزدوجة لتحسين دقة التوقعات المستقبلية.",
-      "last_updated": "2026-12-25T18:54:13Z"
+      "reflection_ar": "تعلّم النظام ضرورة الالتزام بتطبيق تعديلات سلبية على أسواق مثل تحت 35 لتفادي الانحياز التاريخي الإيجابي.",
+      "last_updated": "2026-12-25T19:08:23Z"
     }
   },
   "track_record": {
-    "high_80_total": 53,
-    "high_80_hits": 45,
-    "hit_rate_80": 84.9,
-    "medium_65_total": 89,
-    "medium_65_hits": 68,
-    "hit_rate_65": 76.4,
-    "last_evaluated": "2026-12-25T18:54:13Z",
+    "high_80_total": 57,
+    "high_80_hits": 49,
+    "hit_rate_80": 86.0,
+    "medium_65_total": 93,
+    "medium_65_hits": 72,
+    "hit_rate_65": 77.4,
+    "last_evaluated": "2026-12-25T19:08:23Z",
     "recent_results": [
+      {
+        "match_id": "s365-4922879",
+        "match_label": "الكوكب المراكشي 0-0 الفتح الرباطي",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-25"
+      },
+      {
+        "match_id": "s365-4800268",
+        "match_label": "البنزرتي 0-0 التقدم الرياضي بساقية الداير",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-25"
+      },
+      {
+        "match_id": "s365-4800267",
+        "match_label": "الملعب التونسي 1-0 الشبيبة الرياضية بالعمران",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 86,
+        "hit": true,
+        "date": "2026-12-25"
+      },
+      {
+        "match_id": "s365-4803179",
+        "match_label": "اتحاد العاصمة 2-0 مولودية الجزائر",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 82,
+        "hit": true,
+        "date": "2026-12-25"
+      },
       {
         "match_id": "espn-401885358",
         "match_label": "سبورتينغ لشبونة 3-1 Estoril",
@@ -310,41 +436,13 @@
         "probability": 86,
         "hit": true,
         "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401882761",
-        "match_label": "خيتافي 1-0 ليفانتي",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 81,
-        "hit": false,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401882766",
-        "match_label": "ألافيس 2-0 إلتشي",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 85,
-        "hit": true,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401875045",
-        "match_label": "جنوى 0-2 أودينيزي",
-        "pick_ar": "1X فرصة مزدوجة",
-        "probability": 77,
-        "hit": false,
-        "date": "2026-12-20"
-      },
-      {
-        "match_id": "espn-401884694",
-        "match_label": "1. FC Union Berlin 1-5 هوفنهايم",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 84,
-        "hit": true,
-        "date": "2026-12-20"
       }
     ],
     "evaluated_ids": [
+      "s365-4922879:under_35",
+      "s365-4800268:under_35",
+      "s365-4800267:double_chance_1x",
+      "s365-4803179:under_35",
       "espn-401885358:over_15",
       "espn-401885363:over_15",
       "espn-401885362:double_chance_x2",
@@ -389,27 +487,132 @@
       "mock-1004:over_15",
       "mock-1008:over_15"
     ],
-    "coupons_total": 6,
-    "coupons_hits": 3,
-    "coupons_hit_rate": 50.0,
+    "coupons_total": 9,
+    "coupons_hits": 6,
+    "coupons_hit_rate": 66.7,
     "coupons_by_type": {
       "safe": {
-        "total": 2,
-        "hits": 2,
+        "total": 3,
+        "hits": 3,
         "hit_rate": 100.0
       },
       "goals": {
-        "total": 2,
-        "hits": 0,
-        "hit_rate": 0.0
+        "total": 3,
+        "hits": 1,
+        "hit_rate": 33.3
       },
       "balanced": {
-        "total": 2,
-        "hits": 1,
-        "hit_rate": 50.0
+        "total": 3,
+        "hits": 2,
+        "hit_rate": 66.7
       }
     },
     "recent_coupons": [
+      {
+        "key": "2026-12-25:balanced",
+        "date": "2026-12-25",
+        "id": "balanced",
+        "title_ar": "الكوبون المتوازن",
+        "badge_ar": "متوازن",
+        "match_count": 3,
+        "hits_count": 3,
+        "won": true,
+        "average_probability": 83.0,
+        "combined_probability": 56.9,
+        "picks": [
+          {
+            "match_label": "الملعب التونسي × الشبيبة الرياضية بالعمران",
+            "score": "1-0",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 86,
+            "hit": true
+          },
+          {
+            "match_label": "البنزرتي × التقدم الرياضي بساقية الداير",
+            "score": "0-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 86,
+            "hit": true
+          },
+          {
+            "match_label": "اتحاد العاصمة × مولودية الجزائر",
+            "score": "2-0",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 77,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "key": "2026-12-25:goals",
+        "date": "2026-12-25",
+        "id": "goals",
+        "title_ar": "كوبون الأهداف",
+        "badge_ar": "أهداف",
+        "match_count": 3,
+        "hits_count": 3,
+        "won": true,
+        "average_probability": 83.3,
+        "combined_probability": 57.9,
+        "picks": [
+          {
+            "match_label": "الملعب التونسي × الشبيبة الرياضية بالعمران",
+            "score": "1-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 85,
+            "hit": true
+          },
+          {
+            "match_label": "البنزرتي × التقدم الرياضي بساقية الداير",
+            "score": "0-0",
+            "market_short_ar": "كلاهما يسجل (لا)",
+            "probability": 83,
+            "hit": true
+          },
+          {
+            "match_label": "اتحاد العاصمة × مولودية الجزائر",
+            "score": "2-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 82,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "key": "2026-12-25:safe",
+        "date": "2026-12-25",
+        "id": "safe",
+        "title_ar": "الكوبون الآمن",
+        "badge_ar": "آمن",
+        "match_count": 3,
+        "hits_count": 3,
+        "won": true,
+        "average_probability": 85.7,
+        "combined_probability": 62.9,
+        "picks": [
+          {
+            "match_label": "الملعب التونسي × الشبيبة الرياضية بالعمران",
+            "score": "1-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 85,
+            "hit": true
+          },
+          {
+            "match_label": "البنزرتي × التقدم الرياضي بساقية الداير",
+            "score": "0-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 86,
+            "hit": true
+          },
+          {
+            "match_label": "الكوكب المراكشي × الفتح الرباطي",
+            "score": "0-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 86,
+            "hit": true
+          }
+        ]
+      },
       {
         "key": "2026-12-21:balanced",
         "date": "2026-12-21",
@@ -636,6 +839,9 @@
       }
     ],
     "evaluated_coupon_ids": [
+      "2026-12-25:balanced",
+      "2026-12-25:goals",
+      "2026-12-25:safe",
       "2026-12-21:balanced",
       "2026-12-21:goals",
       "2026-12-21:safe",
@@ -644,15 +850,2125 @@
       "2026-12-20:safe"
     ]
   },
-  "coupons": [],
+  "coupons": [
+    {
+      "id": "safe",
+      "title_ar": "الكوبون الآمن",
+      "badge_ar": "آمن",
+      "summary_ar": "كوبون يرتكز على خيارات أقل مخاطرة وتجنب الخسارة بأعلى احتمالية متاحة.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 85.7,
+      "combined_probability": 62.9,
+      "confidence": "high",
+      "confidence_ar": "ثقة عالية",
+      "status": "won",
+      "picks": [
+        {
+          "match_id": "s365-4800267",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "الملعب التونسي",
+          "away_name_ar": "الشبيبة الرياضية بالعمران",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8233",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v6/Competitors/72896",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 85,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4800268",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "البنزرتي",
+          "away_name_ar": "التقدم الرياضي بساقية الداير",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8231",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/46043",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4922879",
+          "kickoff": "2026-12-25T16:00:00Z",
+          "league_ar": "الدوري المغربي",
+          "home_name_ar": "الكوكب المراكشي",
+          "away_name_ar": "الفتح الرباطي",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/8209",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8206",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title_ar": "كوبون الأهداف",
+      "badge_ar": "أهداف",
+      "summary_ar": "كوبون مخصص لأسواق الأهداف المنخفضة مستفيداً من الضعف التهديفى العام.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 83.3,
+      "combined_probability": 57.9,
+      "confidence": "medium",
+      "confidence_ar": "ثقة متوسطة",
+      "status": "won",
+      "picks": [
+        {
+          "match_id": "s365-4800267",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "الملعب التونسي",
+          "away_name_ar": "الشبيبة الرياضية بالعمران",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8233",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v6/Competitors/72896",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 85,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4800268",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "البنزرتي",
+          "away_name_ar": "التقدم الرياضي بساقية الداير",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8231",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/46043",
+          "market_key": "btts_no",
+          "market_label_ar": "كلا الفريقين يسجل: لا",
+          "market_short_ar": "كلاهما يسجل (لا)",
+          "probability": 83,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4803179",
+          "kickoff": "2026-12-25T17:00:00Z",
+          "league_ar": "الدوري الجزائري",
+          "home_name_ar": "اتحاد العاصمة",
+          "away_name_ar": "مولودية الجزائر",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v5/Competitors/8220",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/8218",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 82,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title_ar": "الكوبون المتوازن",
+      "badge_ar": "متوازن",
+      "summary_ar": "كوبون منوع يجمع بين أسواق الأهداف وفرص عدم الخسارة المزدوجة.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 83.0,
+      "combined_probability": 56.9,
+      "confidence": "medium",
+      "confidence_ar": "ثقة متوسطة",
+      "status": "won",
+      "picks": [
+        {
+          "match_id": "s365-4800267",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "الملعب التونسي",
+          "away_name_ar": "الشبيبة الرياضية بالعمران",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8233",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v6/Competitors/72896",
+          "market_key": "double_chance_1x",
+          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "market_short_ar": "1X فرصة مزدوجة",
+          "probability": 86,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4800268",
+          "kickoff": "2026-12-25T13:00:00Z",
+          "league_ar": "الرابطة التونسية المحترفة الأولى",
+          "home_name_ar": "البنزرتي",
+          "away_name_ar": "التقدم الرياضي بساقية الداير",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8231",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/46043",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "hit": true
+        },
+        {
+          "match_id": "s365-4803179",
+          "kickoff": "2026-12-25T17:00:00Z",
+          "league_ar": "الدوري الجزائري",
+          "home_name_ar": "اتحاد العاصمة",
+          "away_name_ar": "مولودية الجزائر",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v5/Competitors/8220",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/8218",
+          "market_key": "double_chance_1x",
+          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "market_short_ar": "1X فرصة مزدوجة",
+          "probability": 77,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "hit": true
+        }
+      ]
+    }
+  ],
   "matches": [
+    {
+      "id": "s365-4800267",
+      "s365_id": "4800267",
+      "kickoff": "2026-12-25T13:00:00Z",
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
+      "league": {
+        "id": "tun.1",
+        "name": "Tunisian Ligue 1",
+        "name_ar": "الرابطة التونسية المحترفة الأولى",
+        "country": "Tunisia",
+        "logo": "",
+        "priority": 11
+      },
+      "home": {
+        "id": 8233,
+        "name": "الملعب التونسي",
+        "name_ar": "الملعب التونسي",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8233"
+      },
+      "away": {
+        "id": 72896,
+        "name": "الشبيبة الرياضية بالعمران",
+        "name_ar": "الشبيبة الرياضية بالعمران",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v6/Competitors/72896"
+      },
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "stats": {
+        "xg_home": 1.15,
+        "xg_away": 0.37,
+        "xg_total": 1.53,
+        "model_engine": "dixon_coles_v4",
+        "ensemble_model_weight": 0.75,
+        "elo": {
+          "home": 1500,
+          "away": 1500,
+          "diff": 0
+        },
+        "no_bet": {
+          "flagged": true,
+          "reasons_ar": [
+            "كلا الفريقين يعاني من ضغط مباريات حاد"
+          ],
+          "max_market_gap": 0.0
+        },
+        "home_form": {
+          "sample_size": 3,
+          "pills": [
+            "W",
+            "D",
+            "D"
+          ],
+          "weighted_gf": 1.0,
+          "weighted_ga": 0.62,
+          "avg_gf": 1.0,
+          "avg_ga": 0.67,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.667,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الشبيبة الرياضية بالعمران",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-20",
+              "opponent": "النجم الساحلي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "الترجي",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 2,
+          "pills": [
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.0,
+          "weighted_ga": 0.46,
+          "avg_gf": 1.0,
+          "avg_ga": 0.5,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.5,
+          "points": 4,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الشبيبة الرياضية بالعمران",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "الترجي",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 3,
+          "pills": [
+            "L",
+            "W",
+            "L"
+          ],
+          "weighted_gf": 0.67,
+          "weighted_ga": 1.28,
+          "avg_gf": 0.67,
+          "avg_ga": 1.33,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.333,
+          "points": 3,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الملعب التونسي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-20",
+              "opponent": "الأمل الرياضي بحمام سوسة",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "النادي الأفريقي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 2,
+          "pills": [
+            "L",
+            "L"
+          ],
+          "weighted_gf": 0.0,
+          "weighted_ga": 1.46,
+          "avg_gf": 0.0,
+          "avg_ga": 1.5,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.0,
+          "points": 0,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الملعب التونسي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "النادي الأفريقي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "h2h": {
+          "count": 1,
+          "home_wins": 1,
+          "draws": 0,
+          "away_wins": 0,
+          "avg_goals": 1.0,
+          "btts_rate": 0,
+          "over_15_rate": 0,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2026,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-12-25",
+              "home_name": "الملعب التونسي",
+              "away_name": "الشبيبة الرياضية بالعمران",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "away": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "any": true
+        },
+        "standings": {
+          "available": true,
+          "home": {
+            "id": 8233,
+            "name": "الملعب التونسي",
+            "name_ar": "الملعب التونسي",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8233",
+            "rank": 3,
+            "rank_change": 0,
+            "points": 24,
+            "gp": 12,
+            "gf": 15,
+            "ga": 9,
+            "gd": 6,
+            "ppg": 2.0,
+            "gf_pg": 1.25,
+            "ga_pg": 0.75,
+            "wins": 7,
+            "draws": 3,
+            "losses": 2
+          },
+          "away": {
+            "id": 72896,
+            "name": "الشبيبة الرياضية بالعمران",
+            "name_ar": "الشبيبة الرياضية بالعمران",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v6/Competitors/72896",
+            "rank": 10,
+            "rank_change": 0,
+            "points": 13,
+            "gp": 12,
+            "gf": 9,
+            "ga": 13,
+            "gd": -4,
+            "ppg": 1.08,
+            "gf_pg": 0.75,
+            "ga_pg": 1.08,
+            "wins": 3,
+            "draws": 4,
+            "losses": 5
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 12,
+            "gf_pg": 1.25,
+            "ga_pg": 0.75,
+            "ppg": 2.0
+          },
+          "away": {
+            "gp": 12,
+            "gf_pg": 0.75,
+            "ga_pg": 1.08,
+            "ppg": 1.08
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 3,
+            "avg_opp_ppg": 1.52,
+            "league_avg_ppg": 1.34,
+            "multiplier": 1.02,
+            "label_ar": "جدول صعب"
+          },
+          "away": {
+            "available": true,
+            "sample": 3,
+            "avg_opp_ppg": 1.36,
+            "league_avg_ppg": 1.34,
+            "multiplier": 1.003,
+            "label_ar": "جدول متوازن"
+          }
+        },
+        "market_consensus": {
+          "available": false
+        },
+        "lineups": {
+          "confirmed": true,
+          "home_starters": 11,
+          "home_formation": "",
+          "home_key_players": [],
+          "away_starters": 11,
+          "away_formation": "",
+          "away_key_players": []
+        },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Stade Hédi-Enneifer"
+        },
+        "corners": {
+          "available": true,
+          "expected_home": 4.0,
+          "expected_away": 5.6,
+          "expected_total": 9.6,
+          "home": {
+            "sample": 3,
+            "avg_for": 3.0,
+            "avg_against": 8.0
+          },
+          "away": {
+            "sample": 3,
+            "avg_for": 3.7,
+            "avg_against": 4.7
+          }
+        },
+        "cards": {
+          "available": true,
+          "expected_home": 2.4,
+          "expected_away": 2.7,
+          "expected_total": 5.1,
+          "home": {
+            "sample": 3,
+            "avg_for": 2.0,
+            "avg_against": 2.7
+          },
+          "away": {
+            "sample": 3,
+            "avg_for": 2.7,
+            "avg_against": 2.7
+          }
+        },
+        "shots_on_target": {
+          "available": true,
+          "home": 2.3,
+          "away": 4.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 3,
+          "home": {
+            "proxy_xg": 0.84,
+            "total_shots": 5.7,
+            "sot": 2.3,
+            "possession_pct": 50.7
+          },
+          "away": {
+            "proxy_xg": 1.28,
+            "total_shots": 7.0,
+            "sot": 4.0,
+            "possession_pct": 45.0
+          }
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 86,
+          "base_probability": 89,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية واضحة للملعب التونسي في تجنب الهزيمة."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 85,
+          "base_probability": 93,
+          "calibration_offset": -6,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "احتمالية عالية لتسجيل أهداف قليلة بناءً على الأرقام الهجومية الضعيفة."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 70,
+          "base_probability": 72,
+          "calibration_offset": -2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 55,
+          "base_probability": 55,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الملعب التونسي يتفوق هجومياً على ملعبه (1.0) مقابل استقبال الشبيبة الرياضية بالعمران (1.5) خارج أرضه."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 52,
+          "base_probability": 50,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط التهديفي المتوقع (1.5 هدف) مدعوم بإحصاءات الفريقين بمعدل 1.0 هدف في آخر 1 مواجهات مباشرة."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 46,
+          "base_probability": 45,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ثبات أداء الشبيبة الرياضية بالعمران خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام الملعب التونسي."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 31,
+          "base_probability": 34,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.5 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 30,
+          "base_probability": 28,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 25,
+          "base_probability": 20,
+          "calibration_offset": 5,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "القوة الهجومية لـالملعب التونسي (1.0) والشبيبة الرياضية بالعمران (0.0) ترفع احتمالية تجاوز هدفين."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 14,
+          "base_probability": 11,
+          "calibration_offset": 3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الشبيبة الرياضية بالعمران يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـالملعب التونسي."
+        }
+      ],
+      "top_pick": {
+        "market_key": "double_chance_1x",
+        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+        "short_ar": "1X فرصة مزدوجة",
+        "category": "double_chance",
+        "probability": 86,
+        "base_probability": 89,
+        "calibration_offset": -3,
+        "market_implied_pct": null,
+        "value_edge": null,
+        "confidence": "medium",
+        "confidence_ar": "ثقة متوسطة",
+        "reason_ar": "أفضلية واضحة للملعب التونسي في تجنب الهزيمة."
+      },
+      "ai_summary_ar": "المباراة تميل بحذر نحو الحذر الدفاعي مع أفضلية طفيفة لأصحاب الأرض.",
+      "ai_validated": true,
+      "special_markets": [
+        {
+          "market_key": "cards_over_25",
+          "label_ar": "أكثر من 2.5 بطاقة صفراء",
+          "short_ar": "+2.5 بطاقة",
+          "category": "cards",
+          "probability": 88,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.1 بطاقة صفراء (الملعب التونسي 2.0 • الشبيبة الرياضية بالعمران 2.7).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
+          "category": "corners",
+          "probability": 74,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.6 ركنية (الملعب التونسي 3.0 • الشبيبة الرياضية بالعمران 3.7).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_35",
+          "label_ar": "أكثر من 3.5 بطاقة صفراء",
+          "short_ar": "+3.5 بطاقة",
+          "category": "cards",
+          "probability": 74,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.1 بطاقة صفراء (الملعب التونسي 2.0 • الشبيبة الرياضية بالعمران 2.7).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "أكثر من 8.5 ركنية",
+          "short_ar": "+8.5 ركنية",
+          "category": "corners",
+          "probability": 62,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.6 ركنية (الملعب التونسي 3.0 • الشبيبة الرياضية بالعمران 3.7).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "أكثر من 4.5 بطاقة صفراء",
+          "short_ar": "+4.5 بطاقة",
+          "category": "cards",
+          "probability": 57,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.1 بطاقة صفراء (الملعب التونسي 2.0 • الشبيبة الرياضية بالعمران 2.7).",
+          "hit": false
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 51,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.53)."
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
+          "probability": 49,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 9.6 ركنية (الملعب التونسي 3.0 • الشبيبة الرياضية بالعمران 3.7).",
+          "hit": true
+        }
+      ],
+      "actual_stats": {
+        "is_final": true,
+        "corners_home": 3,
+        "corners_away": 7,
+        "corners_total": 10,
+        "yellow_home": 2,
+        "yellow_away": 2,
+        "yellow_total": 4,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 3,
+        "shots_on_target_away": 4,
+        "possession_home": 65.0,
+        "possession_away": 35.0
+      }
+    },
+    {
+      "id": "s365-4800268",
+      "s365_id": "4800268",
+      "kickoff": "2026-12-25T13:00:00Z",
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
+      "league": {
+        "id": "tun.1",
+        "name": "Tunisian Ligue 1",
+        "name_ar": "الرابطة التونسية المحترفة الأولى",
+        "country": "Tunisia",
+        "logo": "",
+        "priority": 11
+      },
+      "home": {
+        "id": 8231,
+        "name": "البنزرتي",
+        "name_ar": "البنزرتي",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8231"
+      },
+      "away": {
+        "id": 46043,
+        "name": "التقدم الرياضي بساقية الداير",
+        "name_ar": "التقدم الرياضي بساقية الداير",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/46043"
+      },
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "stats": {
+        "xg_home": 0.48,
+        "xg_away": 0.3,
+        "xg_total": 0.79,
+        "model_engine": "dixon_coles_v4",
+        "ensemble_model_weight": 0.75,
+        "elo": {
+          "home": 1500,
+          "away": 1500,
+          "diff": 0
+        },
+        "no_bet": {
+          "flagged": true,
+          "reasons_ar": [
+            "حجم عينة المباريات الأخيرة صغير جداً",
+            "كلا الفريقين يعاني من ضغط مباريات حاد"
+          ],
+          "max_market_gap": 0.0
+        },
+        "home_form": {
+          "sample_size": 2,
+          "pills": [
+            "D",
+            "W"
+          ],
+          "weighted_gf": 0.46,
+          "weighted_ga": 0.0,
+          "avg_gf": 0.5,
+          "avg_ga": 0.0,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 4,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "التقدم الرياضي بساقية الداير",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-19",
+              "opponent": "النجم الرياضي بالمتلوي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 1,
+          "pills": [
+            "D"
+          ],
+          "weighted_gf": 0.0,
+          "weighted_ga": 0.0,
+          "avg_gf": 0.0,
+          "avg_ga": 0.0,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 1,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "التقدم الرياضي بساقية الداير",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 2,
+          "pills": [
+            "D",
+            "D"
+          ],
+          "weighted_gf": 0.46,
+          "weighted_ga": 0.46,
+          "avg_gf": 0.5,
+          "avg_ga": 0.5,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.5,
+          "points": 2,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "البنزرتي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-20",
+              "opponent": "اتحاد بن قردان",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 1,
+          "pills": [
+            "D"
+          ],
+          "weighted_gf": 0.0,
+          "weighted_ga": 0.0,
+          "avg_gf": 0.0,
+          "avg_ga": 0.0,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 1,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "البنزرتي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "h2h": {
+          "count": 1,
+          "home_wins": 0,
+          "draws": 1,
+          "away_wins": 0,
+          "avg_goals": 0.0,
+          "btts_rate": 0,
+          "over_15_rate": 0,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2026,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-12-25",
+              "home_name": "البنزرتي",
+              "away_name": "التقدم الرياضي بساقية الداير",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "away": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "any": true
+        },
+        "standings": {
+          "available": true,
+          "home": {
+            "id": 8231,
+            "name": "البنزرتي",
+            "name_ar": "البنزرتي",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8231",
+            "rank": 7,
+            "rank_change": 0,
+            "points": 19,
+            "gp": 12,
+            "gf": 12,
+            "ga": 10,
+            "gd": 2,
+            "ppg": 1.58,
+            "gf_pg": 1.0,
+            "ga_pg": 0.83,
+            "wins": 5,
+            "draws": 4,
+            "losses": 3
+          },
+          "away": {
+            "id": 46043,
+            "name": "التقدم الرياضي بساقية الداير",
+            "name_ar": "التقدم الرياضي بساقية الداير",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/46043",
+            "rank": 8,
+            "rank_change": 0,
+            "points": 15,
+            "gp": 12,
+            "gf": 6,
+            "ga": 5,
+            "gd": 1,
+            "ppg": 1.25,
+            "gf_pg": 0.5,
+            "ga_pg": 0.42,
+            "wins": 3,
+            "draws": 6,
+            "losses": 3
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 12,
+            "gf_pg": 1.0,
+            "ga_pg": 0.83,
+            "ppg": 1.58
+          },
+          "away": {
+            "gp": 12,
+            "gf_pg": 0.5,
+            "ga_pg": 0.42,
+            "ppg": 1.25
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 2,
+            "avg_opp_ppg": 1.08,
+            "league_avg_ppg": 1.34,
+            "multiplier": 0.971,
+            "label_ar": "جدول أسهل نسبياً"
+          },
+          "away": {
+            "available": true,
+            "sample": 2,
+            "avg_opp_ppg": 1.88,
+            "league_avg_ppg": 1.34,
+            "multiplier": 1.059,
+            "label_ar": "جدول صعب"
+          }
+        },
+        "market_consensus": {
+          "available": false
+        },
+        "lineups": {
+          "confirmed": true,
+          "home_starters": 11,
+          "home_formation": "",
+          "home_key_players": [],
+          "away_starters": 11,
+          "away_formation": "",
+          "away_key_players": []
+        },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "ملعب 15 أكتوبر"
+        },
+        "corners": {
+          "available": true,
+          "expected_home": 4.9,
+          "expected_away": 5.5,
+          "expected_total": 10.5,
+          "home": {
+            "sample": 2,
+            "avg_for": 6.0,
+            "avg_against": 3.5
+          },
+          "away": {
+            "sample": 2,
+            "avg_for": 8.0,
+            "avg_against": 3.5
+          }
+        },
+        "cards": {
+          "available": true,
+          "expected_home": 1.8,
+          "expected_away": 4.0,
+          "expected_total": 5.8,
+          "home": {
+            "sample": 2,
+            "avg_for": 2.0,
+            "avg_against": 3.5
+          },
+          "away": {
+            "sample": 2,
+            "avg_for": 4.5,
+            "avg_against": 1.5
+          }
+        },
+        "shots_on_target": {
+          "available": true,
+          "home": 3.0,
+          "away": 4.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 2,
+          "home": {
+            "proxy_xg": 1.19,
+            "total_shots": 8.5,
+            "sot": 3.0,
+            "possession_pct": 59.5
+          },
+          "away": {
+            "proxy_xg": 1.35,
+            "total_shots": 7.0,
+            "sot": 4.0,
+            "possession_pct": 47.0
+          }
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 86,
+          "base_probability": 94,
+          "calibration_offset": -6,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "مؤشرات قوية تؤكد انخفاض معدل الأهداف المتوقعة."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 83,
+          "base_probability": 86,
+          "calibration_offset": -2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "صعوبة تسجيل الفريقين في ظل الضعف الهجومي."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 80,
+          "base_probability": 83,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية الأرض لـالبنزرتي (0.5 هدف/مباراة) تقلل فرص خسارته أمام التقدم الرياضي بساقية الداير."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 71,
+          "base_probability": 70,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "ثبات أداء التقدم الرياضي بساقية الداير خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام البنزرتي."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 51,
+          "base_probability": 54,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (0.8 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 30,
+          "base_probability": 30,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "البنزرتي يتفوق هجومياً على ملعبه (0.5) مقابل استقبال التقدم الرياضي بساقية الداير (0.5) خارج أرضه."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 23,
+          "base_probability": 21,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط التهديفي المتوقع (0.8 هدف) مدعوم بإحصاءات الفريقين بمعدل 0.0 هدف في آخر 1 مواجهات مباشرة."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 20,
+          "base_probability": 17,
+          "calibration_offset": 3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التقدم الرياضي بساقية الداير يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـالبنزرتي."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 16,
+          "base_probability": 14,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 13,
+          "base_probability": 8,
+          "calibration_offset": 5,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "القوة الهجومية لـالبنزرتي (0.5) والتقدم الرياضي بساقية الداير (0.5) ترفع احتمالية تجاوز هدفين."
+        }
+      ],
+      "top_pick": {
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 86,
+        "base_probability": 94,
+        "calibration_offset": -6,
+        "market_implied_pct": null,
+        "value_edge": null,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "مؤشرات قوية تؤكد انخفاض معدل الأهداف المتوقعة."
+      },
+      "ai_summary_ar": "مباراة شحيحة بالأهداف وتتسم بحذر دفاعي كبير من الطرفين.",
+      "ai_validated": true,
+      "special_markets": [
+        {
+          "market_key": "cards_over_25",
+          "label_ar": "أكثر من 2.5 بطاقة صفراء",
+          "short_ar": "+2.5 بطاقة",
+          "category": "cards",
+          "probability": 93,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (البنزرتي 2.0 • التقدم الرياضي بساقية الداير 4.5).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_35",
+          "label_ar": "أكثر من 3.5 بطاقة صفراء",
+          "short_ar": "+3.5 بطاقة",
+          "category": "cards",
+          "probability": 83,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (البنزرتي 2.0 • التقدم الرياضي بساقية الداير 4.5).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
+          "category": "corners",
+          "probability": 82,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 10.5 ركنية (البنزرتي 6.0 • التقدم الرياضي بساقية الداير 8.0).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "أكثر من 8.5 ركنية",
+          "short_ar": "+8.5 ركنية",
+          "category": "corners",
+          "probability": 72,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 10.5 ركنية (البنزرتي 6.0 • التقدم الرياضي بساقية الداير 8.0).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "أكثر من 4.5 بطاقة صفراء",
+          "short_ar": "+4.5 بطاقة",
+          "category": "cards",
+          "probability": 68,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 5.8 بطاقة صفراء (البنزرتي 2.0 • التقدم الرياضي بساقية الداير 4.5).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
+          "probability": 60,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 10.5 ركنية (البنزرتي 6.0 • التقدم الرياضي بساقية الداير 8.0).",
+          "hit": true
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 30,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (0.79)."
+        }
+      ],
+      "actual_stats": {
+        "is_final": true,
+        "corners_home": 5,
+        "corners_away": 5,
+        "corners_total": 10,
+        "yellow_home": 2,
+        "yellow_away": 6,
+        "yellow_total": 8,
+        "red_home": 1,
+        "red_away": 1,
+        "shots_on_target_home": 3,
+        "shots_on_target_away": 1,
+        "possession_home": 59.0,
+        "possession_away": 41.0
+      }
+    },
+    {
+      "id": "s365-4922879",
+      "s365_id": "4922879",
+      "kickoff": "2026-12-25T16:00:00Z",
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
+      "league": {
+        "id": "mar.1",
+        "name": "Botola Pro",
+        "name_ar": "الدوري المغربي",
+        "country": "Morocco",
+        "logo": "",
+        "priority": 11
+      },
+      "home": {
+        "id": 8209,
+        "name": "الكوكب المراكشي",
+        "name_ar": "الكوكب المراكشي",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/8209"
+      },
+      "away": {
+        "id": 8206,
+        "name": "الفتح الرباطي",
+        "name_ar": "الفتح الرباطي",
+        "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8206"
+      },
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "stats": {
+        "xg_home": 0.72,
+        "xg_away": 0.55,
+        "xg_total": 1.28,
+        "model_engine": "dixon_coles_v4",
+        "ensemble_model_weight": 0.75,
+        "elo": {
+          "home": 1500,
+          "away": 1500,
+          "diff": 0
+        },
+        "no_bet": {
+          "flagged": true,
+          "reasons_ar": [
+            "كلا الفريقين يعاني من ضغط مباريات حاد"
+          ],
+          "max_market_gap": 0.0
+        },
+        "home_form": {
+          "sample_size": 3,
+          "pills": [
+            "D",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 0.28,
+          "weighted_ga": 0.0,
+          "avg_gf": 0.33,
+          "avg_ga": 0.0,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الفتح الرباطي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-20",
+              "opponent": "نهضة الزمامرة",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "المغرب التطواني",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 2,
+          "pills": [
+            "D",
+            "W"
+          ],
+          "weighted_gf": 0.46,
+          "weighted_ga": 0.0,
+          "avg_gf": 0.5,
+          "avg_ga": 0.0,
+          "over_15_rate": 0.0,
+          "btts_rate": 0.0,
+          "points": 4,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الفتح الرباطي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "المغرب التطواني",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 3,
+          "pills": [
+            "D",
+            "W",
+            "D"
+          ],
+          "weighted_gf": 1.51,
+          "weighted_ga": 0.85,
+          "avg_gf": 1.67,
+          "avg_ga": 1.0,
+          "over_15_rate": 0.667,
+          "btts_rate": 0.333,
+          "points": 5,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الكوكب المراكشي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-18",
+              "opponent": "الدفاع الحسني الجديدي",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "الوداد الرياضي تمارة",
+              "venue": "A",
+              "gf": 3,
+              "ga": 3,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 2,
+          "pills": [
+            "D",
+            "D"
+          ],
+          "weighted_gf": 1.39,
+          "weighted_ga": 1.39,
+          "avg_gf": 1.5,
+          "avg_ga": 1.5,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.5,
+          "points": 2,
+          "recent_matches": [
+            {
+              "date": "2026-12-25",
+              "opponent": "الكوكب المراكشي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "الوداد الرياضي تمارة",
+              "venue": "A",
+              "gf": 3,
+              "ga": 3,
+              "result": "D",
+              "comp_weight": 1.0
+            }
+          ]
+        },
+        "h2h": {
+          "count": 1,
+          "home_wins": 0,
+          "draws": 1,
+          "away_wins": 0,
+          "avg_goals": 0.0,
+          "btts_rate": 0,
+          "over_15_rate": 0,
+          "age_warning": false,
+          "stale_count": 0,
+          "oldest_year": 2026,
+          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "matches": [
+            {
+              "date": "2026-12-25",
+              "home_name": "الكوكب المراكشي",
+              "away_name": "الفتح الرباطي",
+              "home_goals": 0,
+              "away_goals": 0,
+              "is_old": false
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "away": {
+            "alert": true,
+            "days_rest": 0
+          },
+          "any": true
+        },
+        "standings": {
+          "available": true,
+          "home": {
+            "id": 8209,
+            "name": "الكوكب المراكشي",
+            "name_ar": "الكوكب المراكشي",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/8209",
+            "rank": 1,
+            "rank_change": 0,
+            "points": 21,
+            "gp": 11,
+            "gf": 11,
+            "ga": 8,
+            "gd": 3,
+            "ppg": 1.91,
+            "gf_pg": 1.0,
+            "ga_pg": 0.73,
+            "wins": 6,
+            "draws": 3,
+            "losses": 2
+          },
+          "away": {
+            "id": 8206,
+            "name": "الفتح الرباطي",
+            "name_ar": "الفتح الرباطي",
+            "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8206",
+            "rank": 10,
+            "rank_change": 0,
+            "points": 14,
+            "gp": 11,
+            "gf": 9,
+            "ga": 8,
+            "gd": 1,
+            "ppg": 1.27,
+            "gf_pg": 0.82,
+            "ga_pg": 0.73,
+            "wins": 3,
+            "draws": 5,
+            "losses": 3
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 11,
+            "gf_pg": 1.0,
+            "ga_pg": 0.73,
+            "ppg": 1.91
+          },
+          "away": {
+            "gp": 11,
+            "gf_pg": 0.82,
+            "ga_pg": 0.73,
+            "ppg": 1.27
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 3,
+            "avg_opp_ppg": 0.76,
+            "league_avg_ppg": 1.34,
+            "multiplier": 0.936,
+            "label_ar": "جدول أسهل نسبياً"
+          },
+          "away": {
+            "available": true,
+            "sample": 3,
+            "avg_opp_ppg": 1.31,
+            "league_avg_ppg": 1.34,
+            "multiplier": 0.997,
+            "label_ar": "جدول متوازن"
+          }
+        },
+        "market_consensus": {
+          "available": false
+        },
+        "lineups": {
+          "confirmed": true,
+          "home_starters": 11,
+          "home_formation": "4-3-3",
+          "home_key_players": [],
+          "away_starters": 11,
+          "away_formation": "3-2-4-1",
+          "away_key_players": []
+        },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "ملعب الحارثي"
+        },
+        "corners": {
+          "available": true,
+          "expected_home": 5.7,
+          "expected_away": 3.4,
+          "expected_total": 9.1,
+          "home": {
+            "sample": 3,
+            "avg_for": 5.7,
+            "avg_against": 3.3
+          },
+          "away": {
+            "sample": 3,
+            "avg_for": 3.7,
+            "avg_against": 5.3
+          }
+        },
+        "cards": {
+          "available": true,
+          "expected_home": 2.2,
+          "expected_away": 1.9,
+          "expected_total": 4.1,
+          "home": {
+            "sample": 3,
+            "avg_for": 1.7,
+            "avg_against": 1.0
+          },
+          "away": {
+            "sample": 3,
+            "avg_for": 2.7,
+            "avg_against": 2.7
+          }
+        },
+        "shots_on_target": {
+          "available": true,
+          "home": 3.7,
+          "away": 4.0
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 3,
+          "home": {
+            "proxy_xg": 1.58,
+            "total_shots": 13.0,
+            "sot": 3.7,
+            "possession_pct": 53.0
+          },
+          "away": {
+            "proxy_xg": 1.3,
+            "total_shots": 7.3,
+            "sot": 4.0,
+            "possession_pct": 47.0
+          }
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 86,
+          "base_probability": 94,
+          "calibration_offset": -6,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "توقعات كبيرة بعدم تجاوز سقف الأهداف الثلاثة."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 75,
+          "base_probability": 78,
+          "calibration_offset": -2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "احتمالية خروج أحد الفريقين بشباك نظيفة."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 74,
+          "base_probability": 77,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية الأرض لـالكوكب المراكشي (0.5 هدف/مباراة) تقلل فرص خسارته أمام الفتح الرباطي."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 67,
+          "base_probability": 66,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ثبات أداء الفتح الرباطي خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام الكوكب المراكشي."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 39,
+          "base_probability": 37,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط التهديفي المتوقع (1.3 هدف) مدعوم بإحصاءات الفريقين بمعدل 0.0 هدف في آخر 1 مواجهات مباشرة."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 39,
+          "base_probability": 42,
+          "calibration_offset": -3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.3 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 34,
+          "base_probability": 34,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الكوكب المراكشي يتفوق هجومياً على ملعبه (0.5) مقابل استقبال الفتح الرباطي (1.4) خارج أرضه."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 26,
+          "base_probability": 23,
+          "calibration_offset": 3,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الفتح الرباطي يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـالكوكب المراكشي."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 24,
+          "base_probability": 22,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 19,
+          "base_probability": 14,
+          "calibration_offset": 5,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "القوة الهجومية لـالكوكب المراكشي (0.5) والفتح الرباطي (1.4) ترفع احتمالية تجاوز هدفين."
+        }
+      ],
+      "top_pick": {
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 86,
+        "base_probability": 94,
+        "calibration_offset": -6,
+        "market_implied_pct": null,
+        "value_edge": null,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "توقعات كبيرة بعدم تجاوز سقف الأهداف الثلاثة."
+      },
+      "ai_summary_ar": "مواجهة متوازنة تميل للصلابة الدفاعية وغياب الفعالية الهجومية العالية.",
+      "ai_validated": true,
+      "special_markets": [
+        {
+          "market_key": "cards_over_25",
+          "label_ar": "أكثر من 2.5 بطاقة صفراء",
+          "short_ar": "+2.5 بطاقة",
+          "category": "cards",
+          "probability": 77,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.1 بطاقة صفراء (الكوكب المراكشي 1.7 • الفتح الرباطي 2.7).",
+          "hit": true
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
+          "category": "corners",
+          "probability": 69,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.1 ركنية (الكوكب المراكشي 5.7 • الفتح الرباطي 3.7).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_35",
+          "label_ar": "أكثر من 3.5 بطاقة صفراء",
+          "short_ar": "+3.5 بطاقة",
+          "category": "cards",
+          "probability": 58,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.1 بطاقة صفراء (الكوكب المراكشي 1.7 • الفتح الرباطي 2.7).",
+          "hit": false
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "أكثر من 8.5 ركنية",
+          "short_ar": "+8.5 ركنية",
+          "category": "corners",
+          "probability": 55,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 9.1 ركنية (الكوكب المراكشي 5.7 • الفتح الرباطي 3.7).",
+          "hit": true
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 45,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.28)."
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
+          "probability": 42,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 9.1 ركنية (الكوكب المراكشي 5.7 • الفتح الرباطي 3.7).",
+          "hit": true
+        },
+        {
+          "market_key": "cards_over_45",
+          "label_ar": "أكثر من 4.5 بطاقة صفراء",
+          "short_ar": "+4.5 بطاقة",
+          "category": "cards",
+          "probability": 38,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المعدل الانضباطي المتوقع 4.1 بطاقة صفراء (الكوكب المراكشي 1.7 • الفتح الرباطي 2.7).",
+          "hit": false
+        }
+      ],
+      "actual_stats": {
+        "is_final": true,
+        "corners_home": 5,
+        "corners_away": 6,
+        "corners_total": 11,
+        "yellow_home": 1,
+        "yellow_away": 2,
+        "yellow_total": 3,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 1,
+        "shots_on_target_away": 3,
+        "possession_home": 50.0,
+        "possession_away": 50.0
+      }
+    },
     {
       "id": "s365-4803179",
       "s365_id": "4803179",
       "kickoff": "2026-12-25T17:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 87,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "alg.1",
         "name": "Algerian Ligue 1",
@@ -678,10 +2994,21 @@
         "away": 0
       },
       "stats": {
-        "xg_home": 1.07,
-        "xg_away": 0.66,
-        "xg_total": 1.73,
-        "model_engine": "dixon_coles_v3",
+        "xg_home": 1.1,
+        "xg_away": 0.65,
+        "xg_total": 1.74,
+        "model_engine": "dixon_coles_v4",
+        "ensemble_model_weight": 0.75,
+        "elo": {
+          "home": 1500,
+          "away": 1500,
+          "diff": 0
+        },
+        "no_bet": {
+          "flagged": false,
+          "reasons_ar": [],
+          "max_market_gap": 0.0
+        },
         "home_form": {
           "sample_size": 6,
           "pills": [
@@ -706,7 +3033,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 2,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-12-11",
@@ -714,7 +3042,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-23",
@@ -722,7 +3051,8 @@
               "venue": "A",
               "gf": 1,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-19",
@@ -730,7 +3060,8 @@
               "venue": "A",
               "gf": 0,
               "ga": 2,
-              "result": "L"
+              "result": "L",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-31",
@@ -738,7 +3069,8 @@
               "venue": "A",
               "gf": 2,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-24",
@@ -746,7 +3078,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 2,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             }
           ]
         },
@@ -771,7 +3104,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 2,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-12-11",
@@ -779,7 +3113,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-24",
@@ -787,7 +3122,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 2,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             }
           ]
         },
@@ -817,7 +3153,8 @@
               "venue": "A",
               "gf": 0,
               "ga": 0,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-12-10",
@@ -825,7 +3162,8 @@
               "venue": "H",
               "gf": 1,
               "ga": 1,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-23",
@@ -833,7 +3171,8 @@
               "venue": "A",
               "gf": 1,
               "ga": 1,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-19",
@@ -841,7 +3180,8 @@
               "venue": "H",
               "gf": 0,
               "ga": 1,
-              "result": "L"
+              "result": "L",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-08",
@@ -849,7 +3189,8 @@
               "venue": "A",
               "gf": 0,
               "ga": 1,
-              "result": "L"
+              "result": "L",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-04",
@@ -857,7 +3198,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-31",
@@ -865,7 +3207,8 @@
               "venue": "H",
               "gf": 2,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-27",
@@ -873,7 +3216,8 @@
               "venue": "A",
               "gf": 1,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             }
           ]
         },
@@ -899,7 +3243,8 @@
               "venue": "A",
               "gf": 0,
               "ga": 0,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-23",
@@ -907,7 +3252,8 @@
               "venue": "A",
               "gf": 1,
               "ga": 1,
-              "result": "D"
+              "result": "D",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-11-08",
@@ -915,7 +3261,8 @@
               "venue": "A",
               "gf": 0,
               "ga": 1,
-              "result": "L"
+              "result": "L",
+              "comp_weight": 1.0
             },
             {
               "date": "2026-10-27",
@@ -923,7 +3270,8 @@
               "venue": "A",
               "gf": 1,
               "ga": 0,
-              "result": "W"
+              "result": "W",
+              "comp_weight": 1.0
             }
           ]
         },
@@ -1105,140 +3453,140 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 80,
+          "probability": 82,
           "base_probability": 90,
           "calibration_offset": -6,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الاحصائيات التاريخية ترجح بقاء المباراة تحت سقف 3.5 أهداف رغم الانحياز الطفيف."
+          "reason_ar": "التحفظ التكتيكي المتوقع يقلل من فرص مهرجان الأهداف."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 73,
-          "base_probability": 79,
+          "probability": 77,
+          "base_probability": 80,
           "calibration_offset": -3,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "أفضلية الأرض والجمهور تمنح اتحاد العاصمة فرصة لتجنب الخسارة."
+          "reason_ar": "اتحاد العاصمة يمتلك مقومات تجنب الهزيمة على أرضه."
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 64,
+          "probability": 66,
           "base_probability": 68,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "ضعف المعدلات الهجومية للضيف يعزز احتمالية خروج أحد الفريقين بشباك نظيفة."
+          "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 60,
+          "probability": 58,
           "base_probability": 56,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "احتمالية تجاوز هدف واحد في اللقاء تبقى مقبولة وفقاً لقراءات الأداء."
+          "reason_ar": "المتوسط التهديفي المتوقع (1.7 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 58,
-          "base_probability": 56,
+          "probability": 56,
+          "base_probability": 55,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "قدرة مولودية الجزائر على الخروج بنتيجة إيجابية واردة بناء على نتائجهم الأخيرة."
+          "reason_ar": "ثبات أداء مولودية الجزائر خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام اتحاد العاصمة."
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 44,
-          "base_probability": 44,
+          "probability": 45,
+          "base_probability": 45,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "فوز صاحب الأرض يظل خياراً محفوفاً بالمخاطر نظراً لتقارب المستويات."
+          "reason_ar": "اتحاد العاصمة يتفوق هجومياً على ملعبه (2.0) مقابل استقبال مولودية الجزائر (0.5) خارج أرضه."
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 36,
+          "probability": 34,
           "base_probability": 32,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "التسجيل من الطرفين يمتلك نسبة حدوث منخفضة نسبياً في هذا الديربي."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 34,
-          "base_probability": 25,
-          "calibration_offset": 5,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تجاوز ثلاثة أهداف يعتبر أمراً مستبعداً بمعطيات الأداء الحالية."
+          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 29,
+          "probability": 32,
           "base_probability": 35,
           "calibration_offset": -3,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "نتيجة التعادل السلبي أو الإيجابي تبقى واردة ولكن باحتمالية ضعيفة."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.7 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 30,
+          "base_probability": 25,
+          "calibration_offset": 5,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "القوة الهجومية لـاتحاد العاصمة (2.0) ومولودية الجزائر (0.5) ترفع احتمالية تجاوز هدفين."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 27,
-          "base_probability": 21,
+          "probability": 23,
+          "base_probability": 20,
           "calibration_offset": 3,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "فوز الضيف خارج قواعده يحتاج لمغامرة حسابية عالية."
+          "reason_ar": "مولودية الجزائر يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـاتحاد العاصمة."
         }
       ],
       "top_pick": {
@@ -1246,16 +3594,16 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 80,
+        "probability": 82,
         "base_probability": 90,
         "calibration_offset": -6,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الاحصائيات التاريخية ترجح بقاء المباراة تحت سقف 3.5 أهداف رغم الانحياز الطفيف."
+        "reason_ar": "التحفظ التكتيكي المتوقع يقلل من فرص مهرجان الأهداف."
       },
-      "ai_summary_ar": "مباراة متقاربة المستوى بين اتحاد العاصمة ومولودية الجزائر مع توقعات بنسق تهديفي منخفض.",
+      "ai_summary_ar": "قمة مغاربية مرتقبة تتسم بالتكافؤ والحرص التام على عدم تلقي الخسارة.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -1266,7 +3614,8 @@
           "probability": 85,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6)."
+          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6).",
+          "hit": false
         },
         {
           "market_key": "corners_over_85",
@@ -1276,7 +3625,8 @@
           "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6)."
+          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6).",
+          "hit": false
         },
         {
           "market_key": "corners_over_95",
@@ -1286,7 +3636,8 @@
           "probability": 66,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6)."
+          "reason_ar": "المتوسط المتوقع 11.0 ركنية (اتحاد العاصمة 6.0 • مولودية الجزائر 7.6).",
+          "hit": false
         },
         {
           "market_key": "cards_over_25",
@@ -1296,7 +3647,18 @@
           "probability": 64,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2).",
+          "hit": true
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 55,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.74)."
         },
         {
           "market_key": "cards_over_35",
@@ -1306,7 +3668,8 @@
           "probability": 42,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2).",
+          "hit": true
         },
         {
           "market_key": "cards_over_45",
@@ -1316,11 +3679,12 @@
           "probability": 24,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2)."
+          "reason_ar": "المعدل الانضباطي المتوقع 3.3 بطاقة صفراء (اتحاد العاصمة 1.2 • مولودية الجزائر 2.2).",
+          "hit": true
         }
       ],
       "actual_stats": {
-        "is_final": false,
+        "is_final": true,
         "corners_home": 3,
         "corners_away": 3,
         "corners_total": 6,
@@ -1331,8 +3695,8 @@
         "red_away": 1,
         "shots_on_target_home": 4,
         "shots_on_target_away": 2,
-        "possession_home": 52.0,
-        "possession_away": 48.0
+        "possession_home": 49.0,
+        "possession_away": 51.0
       }
     }
   ]

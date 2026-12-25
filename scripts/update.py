@@ -47,6 +47,7 @@ DATA_DIR = ROOT_DIR / "data"
 OUTPUT_FILE = DATA_DIR / "today_matches.json"
 LEARNING_FILE = DATA_DIR / "learning_state.json"
 STANDINGS_FILE = DATA_DIR / "standings.json"
+ELO_FILE = DATA_DIR / "elo_ratings.json"
 ENV_FILE = ROOT_DIR / ".env"
 
 STANDINGS_LEAGUES: List[Tuple[str, str]] = [
@@ -54,6 +55,9 @@ STANDINGS_LEAGUES: List[Tuple[str, str]] = [
     ("esp.1", "الدوري الإسباني"),
     ("ksa.1", "دوري روشن السعودي"),
     ("alg.1", "الدوري الجزائري"),
+    ("mar.1", "الدوري المغربي"),
+    ("tun.1", "الرابطة التونسية المحترفة الأولى"),
+    ("egy.1", "الدوري المصري"),
     ("ita.1", "الدوري الإيطالي"),
     ("ger.1", "الدوري الألماني"),
     ("fra.1", "الدوري الفرنسي"),
@@ -62,6 +66,16 @@ STANDINGS_LEAGUES: List[Tuple[str, str]] = [
     ("por.1", "الدوري البرتغالي"),
     ("tur.1", "الدوري التركي"),
 ]
+
+# Verified 365Scores free public Arab leagues (native Arabic names, full tables, live stats)
+ARAB_365_LEAGUES: List[Dict[str, Any]] = [
+    {"slug": "alg.1", "comp_id": 560, "name_ar": "الدوري الجزائري", "name_en": "Algerian Ligue 1", "country": "Algeria", "priority": 10, "goal_factor": 0.87},
+    {"slug": "mar.1", "comp_id": 557, "name_ar": "الدوري المغربي", "name_en": "Botola Pro", "country": "Morocco", "priority": 11, "goal_factor": 0.88},
+    {"slug": "tun.1", "comp_id": 554, "name_ar": "الرابطة التونسية المحترفة الأولى", "name_en": "Tunisian Ligue 1", "country": "Tunisia", "priority": 11, "goal_factor": 0.86},
+    {"slug": "egy.1", "comp_id": 552, "name_ar": "الدوري المصري", "name_en": "Egyptian Premier League", "country": "Egypt", "priority": 10, "goal_factor": 0.91},
+]
+ARAB_365_BY_COMP = {x["comp_id"]: x for x in ARAB_365_LEAGUES}
+ARAB_365_BY_SLUG = {x["slug"]: x for x in ARAB_365_LEAGUES}
 
 MIN_SAMPLES_FOR_CALIBRATION = 20
 MAX_CALIBRATION_ADJ = 6  # Gentle cap: max ±6% offset once a market has >=20 graded matches
@@ -86,6 +100,9 @@ LEAGUE_GOAL_FACTOR: Dict[str, float] = {
     "caf.confed": 0.88,
     "caf.champions": 0.86,
     "alg.1": 0.87,
+    "mar.1": 0.88,
+    "tun.1": 0.86,
+    "egy.1": 0.91,
 }
 
 DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutoff, no rate-limit cap
@@ -478,6 +495,11 @@ MARKET_META: Dict[str, Dict[str, str]] = {
         "label_ar": "أكثر من 4.5 بطاقة صفراء",
         "short_ar": "+4.5 بطاقة",
         "category": "cards",
+    },
+    "ht_over_05": {
+        "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+        "short_ar": "هدف شوط أول",
+        "category": "goals",
     },
 }
 
@@ -1344,6 +1366,8 @@ class ApiFootballProvider(BaseFootballProvider):
                     "scored_first_rate": as_.get("scored_first_rate"),
                 },
             }
+            special_markets.append(compute_ht_over_05_pick(float(model_m["stats"].get("xg_total") or 2.4), model_m["stats"]["advanced_metrics"]))
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["special_markets"] = special_markets
 
     def fetch_team_recent_matches(
@@ -1763,6 +1787,8 @@ class FootballDataOrgProvider(BaseFootballProvider):
                     "scored_first_rate": as_.get("scored_first_rate"),
                 },
             }
+            special_markets.append(compute_ht_over_05_pick(float(model_m["stats"].get("xg_total") or 2.4), model_m["stats"]["advanced_metrics"]))
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["special_markets"] = special_markets
 
 
@@ -2543,6 +2569,8 @@ class EspnSoccerProvider(BaseFootballProvider):
                     "scored_first_rate": as_.get("scored_first_rate"),
                 },
             }
+            special_markets.append(compute_ht_over_05_pick(float(model_m["stats"].get("xg_total") or 2.4), model_m["stats"]["advanced_metrics"]))
+            special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["special_markets"] = special_markets
 
 
@@ -2563,8 +2591,9 @@ def extract_team_form(
     matches: List[Dict[str, Any]],
     venue_filter: Optional[str] = None,  # "home", "away", or None
     limit: int = 5,
+    target_league_id: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Build weighted form pills and goal averages for a team."""
+    """Build recency- & competition-weighted form pills and goal averages for a team."""
     filtered: List[Dict[str, Any]] = []
     for m in matches:
         is_home = m["home"]["id"] == team_id
@@ -2581,6 +2610,8 @@ def extract_team_form(
         ga = ag if is_home else hg
         opp_name = m["away"]["name_ar"] if is_home else m["home"]["name_ar"]
         result = "W" if gf > ga else ("D" if gf == ga else "L")
+        m_lg = str((m.get("league") or {}).get("id") or "")
+        is_same_lg = (not target_league_id) or (not m_lg) or (m_lg == str(target_league_id))
         filtered.append(
             {
                 "date": (m.get("kickoff") or "")[:10],
@@ -2589,6 +2620,7 @@ def extract_team_form(
                 "gf": gf,
                 "ga": ga,
                 "result": result,
+                "comp_weight": 1.0 if is_same_lg else 0.68,
             }
         )
         if len(filtered) >= limit:
@@ -2608,8 +2640,10 @@ def extract_team_form(
             "recent_matches": [],
         }
 
-    weights = RECENCY_WEIGHTS[: len(filtered)]
-    w_sum = sum(weights)
+    # Combine recency decay with competition weight (league=1.0, cup/other=0.68)
+    raw_weights = RECENCY_WEIGHTS[: len(filtered)]
+    weights = [rw * x["comp_weight"] for rw, x in zip(raw_weights, filtered)]
+    w_sum = sum(weights) or 1.0
     w_gf = sum(x["gf"] * w for x, w in zip(filtered, weights)) / w_sum
     w_ga = sum(x["ga"] * w for x, w in zip(filtered, weights)) / w_sum
     avg_gf = sum(x["gf"] for x in filtered) / len(filtered)
@@ -2820,6 +2854,104 @@ def confidence_label_ar(level: str) -> str:
     }.get(level, "ثقة متوسطة")
 
 
+# ---------------------------------------------------------------------------
+# Dynamic Club Elo Rating Engine (persisted across runs in data/elo_ratings.json)
+# ---------------------------------------------------------------------------
+ELO_DEFAULT = 1500.0
+ELO_HOME_ADV = 55.0
+ELO_K_LEAGUE = 24.0
+
+
+def elo_team_key(league_id: str, team_id: int) -> str:
+    prefix = "s365" if league_id in ARAB_365_BY_SLUG else "club"
+    return f"{prefix}:{team_id}"
+
+
+def load_elo_state(path: Path = ELO_FILE) -> Dict[str, Any]:
+    base: Dict[str, Any] = {"version": 1, "last_updated": iso_utc(), "ratings": {}, "evaluated_match_ids": []}
+    if not path.exists():
+        return base
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            base["ratings"] = {str(k): float(v) for k, v in (loaded.get("ratings") or {}).items()}
+            base["evaluated_match_ids"] = list(loaded.get("evaluated_match_ids") or [])[-1000:]
+            base["last_updated"] = loaded.get("last_updated") or base["last_updated"]
+    except Exception:
+        pass
+    return base
+
+
+def get_elo_rating(elo_state: Optional[Dict[str, Any]], league_id: str, team_id: int) -> float:
+    if not elo_state:
+        return ELO_DEFAULT
+    return float((elo_state.get("ratings") or {}).get(elo_team_key(league_id, team_id), ELO_DEFAULT))
+
+
+def update_elo_ratings(elo_state: Dict[str, Any], matches: List[Dict[str, Any]], now_iso: str) -> int:
+    """Update club Elo ratings idempotently from newly finished matches."""
+    seen = set(elo_state.get("evaluated_match_ids") or [])
+    ratings = elo_state.setdefault("ratings", {})
+    updated = 0
+    for m in matches:
+        if m.get("status") != "finished":
+            continue
+        mid = str(m.get("id") or "")
+        if not mid or mid in seen:
+            continue
+        sc = m.get("score") or {}
+        if sc.get("home") is None or sc.get("away") is None:
+            continue
+        hg, ag = int(sc["home"]), int(sc["away"])
+        lg_id = str((m.get("league") or {}).get("id") or "")
+        hk = elo_team_key(lg_id, int((m.get("home") or {}).get("id") or 0))
+        ak = elo_team_key(lg_id, int((m.get("away") or {}).get("id") or 0))
+        rh = float(ratings.get(hk, ELO_DEFAULT))
+        ra = float(ratings.get(ak, ELO_DEFAULT))
+        exp_h = 1.0 / (1.0 + 10.0 ** (((ra - (rh + ELO_HOME_ADV)) / 400.0)))
+        res_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
+        gd = abs(hg - ag)
+        margin_mult = clamp(1.0 + 0.45 * math.log(1.0 + gd), 1.0, 1.75)
+        delta = ELO_K_LEAGUE * margin_mult * (res_h - exp_h)
+        ratings[hk] = round(rh + delta, 1)
+        ratings[ak] = round(ra - delta, 1)
+        elo_state.setdefault("evaluated_match_ids", []).append(mid)
+        seen.add(mid)
+        updated += 1
+    if updated > 0:
+        elo_state["evaluated_match_ids"] = elo_state["evaluated_match_ids"][-1000:]
+        elo_state["last_updated"] = now_iso
+    return updated
+
+
+def compute_ht_over_05_pick(xg_total: float, adv_metrics: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Compute 1st-half over 0.5 goals probability blending Poisson 1H lambda + real keyEvents 1H goal rate."""
+    p_pois = 1.0 - math.exp(-max(0.25, xg_total * 0.46))
+    h_r = ((adv_metrics or {}).get("home") or {}).get("first_half_goal_rate")
+    a_r = ((adv_metrics or {}).get("away") or {}).get("first_half_goal_rate")
+    emp_parts = [float(x) / 100.0 for x in (h_r, a_r) if x is not None]
+    if emp_parts:
+        p_emp = 1.0 - math.prod(max(0.05, 1.0 - r) for r in emp_parts)
+        val = 0.65 * p_pois + 0.35 * p_emp
+        note = f"دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر ({int(round(p_emp * 100))}%)."
+    else:
+        val = p_pois
+        note = f"حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة ({xg_total:.2f})."
+    pct = int(round(clamp(val * 100.0, 28.0, 93.0)))
+    conf = "high" if pct >= 76 else ("medium" if pct >= 58 else "low")
+    meta = MARKET_META["ht_over_05"]
+    return {
+        "market_key": "ht_over_05",
+        "label_ar": meta["label_ar"],
+        "short_ar": meta["short_ar"],
+        "category": meta["category"],
+        "probability": pct,
+        "confidence": conf,
+        "confidence_ar": confidence_label_ar(conf),
+        "reason_ar": note,
+    }
+
+
 def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
     ts = now_iso or iso_utc()
     core_keys = [
@@ -2827,33 +2959,45 @@ def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
         "btts_yes", "btts_no",
         "double_chance_1x", "double_chance_x2",
         "home_win", "draw", "away_win",
+        "corners_over_75", "corners_over_85", "corners_over_95",
+        "cards_over_25", "cards_over_35", "cards_over_45",
+        "ht_over_05",
     ]
+    def _mk_bucket(lbl: str) -> Dict[str, Any]:
+        return {
+            "label_ar": lbl,
+            "count": 0,
+            "hits": 0,
+            "sum_predicted": 0.0,
+            "brier_sum": 0.0,
+            "brier_score": 0.0,
+            "avg_predicted": 0.0,
+            "actual_rate": 0.0,
+            "bias": 0.0,
+            "calibration_adjustment": 0,
+            "calibration_active": False,
+        }
     return {
-        "version": 1,
+        "version": 2,
         "last_updated": ts,
         "min_samples_for_calibration": MIN_SAMPLES_FOR_CALIBRATION,
         "max_adjustment": MAX_CALIBRATION_ADJ,
         "total_graded": 0,
         "brier_score": None,
-        "markets": {
-            k: {
-                "label_ar": MARKET_META[k]["short_ar"],
-                "count": 0,
-                "hits": 0,
-                "sum_predicted": 0.0,
-                "brier_sum": 0.0,
-                "brier_score": 0.0,
-                "avg_predicted": 0.0,
-                "actual_rate": 0.0,
-                "bias": 0.0,
-                "calibration_adjustment": 0,
-                "calibration_active": False,
-            }
-            for k in core_keys
+        "ensemble": {
+            "model_weight": 0.75,
+            "market_weight": 0.25,
+            "pair_count": 0,
+            "model_brier_sum": 0.0,
+            "market_brier_sum": 0.0,
+            "model_brier": None,
+            "market_brier": None,
         },
+        "markets": {k: _mk_bucket(MARKET_META[k]["short_ar"]) for k in core_keys},
+        "by_league": {},
         "evaluated_pick_ids": [],
         "last_reflection_ar": (
-            "النظام في مرحلة جمع البيانات الأولية؛ تبدأ المعايرة التلقائية لكل سوق فور اكتمال 20 مباراة مقيّمة (بحد أقصى ±6%)."
+            "النظام في مرحلة جمع البيانات الأولية؛ تبدأ المعايرة التلقائية لكل سوق ودوري فور اكتمال 20 مباراة مقيّمة (بحد أقصى ±6%)."
         ),
     }
 
@@ -2869,6 +3013,10 @@ def load_learning_state(path: Path = LEARNING_FILE) -> Dict[str, Any]:
         for k, v in (loaded.get("markets") or {}).items():
             if k in base["markets"] and isinstance(v, dict):
                 base["markets"][k].update(v)
+        if isinstance(loaded.get("by_league"), dict):
+            base["by_league"] = loaded["by_league"]
+        if isinstance(loaded.get("ensemble"), dict):
+            base["ensemble"].update(loaded["ensemble"])
         base["evaluated_pick_ids"] = list(loaded.get("evaluated_pick_ids") or [])[-MAX_LEARNING_IDS:]
         base["total_graded"] = int(loaded.get("total_graded", 0))
         base["last_updated"] = loaded.get("last_updated") or base["last_updated"]
@@ -2911,6 +3059,33 @@ def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
             brier_n_all += cnt
     state["total_graded"] = total_graded
     state["brier_score"] = round(brier_sum_all / brier_n_all, 4) if brier_n_all > 0 else None
+
+    for lg_id, m_map in (state.get("by_league") or {}).items():
+        if not isinstance(m_map, dict):
+            continue
+        for mk, mb in m_map.items():
+            cnt = int(mb.get("count", 0))
+            hits = int(mb.get("hits", 0))
+            if cnt > 0:
+                avg_p = float(mb.get("sum_predicted", 0.0)) / cnt
+                act_r = (hits / cnt) * 100.0
+                bias = round(act_r - avg_p, 1)
+                mb["bias"] = bias
+                mb["calibration_active"] = cnt >= 15
+                mb["calibration_adjustment"] = int(round(clamp(bias * CALIBRATION_DAMPING, -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))) if cnt >= 15 else 0
+
+    ens = state.setdefault("ensemble", {"model_weight": 0.75, "market_weight": 0.25, "pair_count": 0, "model_brier_sum": 0.0, "market_brier_sum": 0.0})
+    pc = int(ens.get("pair_count", 0))
+    if pc > 0:
+        mb = float(ens.get("model_brier_sum", 0.0)) / pc
+        kb = float(ens.get("market_brier_sum", 0.0)) / pc
+        ens["model_brier"] = round(mb, 4)
+        ens["market_brier"] = round(kb, 4)
+        if pc >= 15:
+            diff = kb - mb
+            mw = round(clamp(0.70 + diff * 3.0, 0.55, 0.85), 2)
+            ens["model_weight"] = mw
+            ens["market_weight"] = round(1.0 - mw, 2)
     return state
 
 
@@ -2919,8 +3094,10 @@ def update_learning_state(
     matches_to_grade: List[Dict[str, Any]],
     now_iso: str,
 ) -> Tuple[Dict[str, Any], int]:
-    """Grade newly finished matches per core market without double-counting."""
+    """Grade newly finished matches (core, corners, yellow cards, per-league & ensemble Brier)."""
     seen = set(state.get("evaluated_pick_ids") or [])
+    by_league = state.setdefault("by_league", {})
+    ens = state.setdefault("ensemble", {"model_weight": 0.75, "market_weight": 0.25, "pair_count": 0, "model_brier_sum": 0.0, "market_brier_sum": 0.0})
     graded_now = 0
     for m in matches_to_grade:
         if m.get("status") != "finished":
@@ -2930,6 +3107,9 @@ def update_learning_state(
             continue
         hg, ag = int(score["home"]), int(score["away"])
         mid = str(m.get("id") or "")
+        lg_id = str((m.get("league") or {}).get("id") or "other")
+        act = m.get("actual_stats") or {}
+
         for p in m.get("probabilities") or []:
             mk = p.get("market_key")
             if mk not in state["markets"]:
@@ -2938,13 +3118,62 @@ def update_learning_state(
             if eid in seen:
                 continue
             hit = evaluate_market_outcome(mk, hg, ag)
+            prob_val = float(p.get("probability", 0))
+            prob_dec = clamp(prob_val / 100.0, 0.01, 0.99)
+            outcome = 1.0 if hit else 0.0
+            brier_pt = (prob_dec - outcome) ** 2
+
             bucket = state["markets"][mk]
             bucket["count"] = int(bucket.get("count", 0)) + 1
             if hit:
                 bucket["hits"] = int(bucket.get("hits", 0)) + 1
-            prob_dec = clamp(float(p.get("probability", 0)) / 100.0, 0.01, 0.99)
-            outcome = 1.0 if hit else 0.0
-            bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + float(p.get("probability", 0)), 2)
+            bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + prob_val, 2)
+            bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + brier_pt, 4)
+
+            lg_b = by_league.setdefault(lg_id, {}).setdefault(mk, {"count": 0, "hits": 0, "sum_predicted": 0.0, "bias": 0.0, "calibration_adjustment": 0, "calibration_active": False})
+            lg_b["count"] = int(lg_b.get("count", 0)) + 1
+            if hit:
+                lg_b["hits"] = int(lg_b.get("hits", 0)) + 1
+            lg_b["sum_predicted"] = round(float(lg_b.get("sum_predicted", 0.0)) + prob_val, 2)
+
+            mkt_ref = p.get("market_implied_pct")
+            if mkt_ref is not None and p.get("base_probability") is not None:
+                m_dec = clamp(float(p["base_probability"]) / 100.0, 0.01, 0.99)
+                k_dec = clamp(float(mkt_ref) / 100.0, 0.01, 0.99)
+                ens["pair_count"] = int(ens.get("pair_count", 0)) + 1
+                ens["model_brier_sum"] = round(float(ens.get("model_brier_sum", 0.0)) + (m_dec - outcome) ** 2, 4)
+                ens["market_brier_sum"] = round(float(ens.get("market_brier_sum", 0.0)) + (k_dec - outcome) ** 2, 4)
+
+            state["evaluated_pick_ids"].append(eid)
+            seen.add(eid)
+            graded_now += 1
+
+        c_tot = act.get("corners_total")
+        y_tot = act.get("yellow_total")
+        for p in m.get("special_markets") or []:
+            mk = p.get("market_key")
+            if mk not in state["markets"]:
+                continue
+            eid = f"{mid}:{mk}"
+            if eid in seen:
+                continue
+            hit_opt: Optional[bool] = None
+            if mk == "corners_over_75" and c_tot is not None: hit_opt = c_tot >= 8
+            elif mk == "corners_over_85" and c_tot is not None: hit_opt = c_tot >= 9
+            elif mk == "corners_over_95" and c_tot is not None: hit_opt = c_tot >= 10
+            elif mk == "cards_over_25" and y_tot is not None: hit_opt = y_tot >= 3
+            elif mk == "cards_over_35" and y_tot is not None: hit_opt = y_tot >= 4
+            elif mk == "cards_over_45" and y_tot is not None: hit_opt = y_tot >= 5
+            if hit_opt is None:
+                continue
+            prob_val = float(p.get("probability", 0))
+            prob_dec = clamp(prob_val / 100.0, 0.01, 0.99)
+            outcome = 1.0 if hit_opt else 0.0
+            bucket = state["markets"][mk]
+            bucket["count"] = int(bucket.get("count", 0)) + 1
+            if hit_opt:
+                bucket["hits"] = int(bucket.get("hits", 0)) + 1
+            bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + prob_val, 2)
             bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + (prob_dec - outcome) ** 2, 4)
             state["evaluated_pick_ids"].append(eid)
             seen.add(eid)
@@ -2956,13 +3185,18 @@ def update_learning_state(
     return state, graded_now
 
 
-def get_calibration_offsets(state: Optional[Dict[str, Any]]) -> Dict[str, int]:
+def get_calibration_offsets(state: Optional[Dict[str, Any]], league_id: Optional[str] = None) -> Dict[str, int]:
     if not state:
         return {}
     out: Dict[str, int] = {}
     for mk, m in (state.get("markets") or {}).items():
         if m.get("calibration_active") and int(m.get("count", 0)) >= MIN_SAMPLES_FOR_CALIBRATION:
             out[mk] = int(clamp(int(m.get("calibration_adjustment", 0)), -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))
+    if league_id:
+        lg_map = (state.get("by_league") or {}).get(str(league_id)) or {}
+        for mk, lm in lg_map.items():
+            if lm.get("calibration_active") and int(lm.get("count", 0)) >= 15:
+                out[mk] = int(clamp(int(lm.get("calibration_adjustment", 0)), -MAX_CALIBRATION_ADJ, MAX_CALIBRATION_ADJ))
     return out
 
 
@@ -3008,8 +3242,13 @@ def build_learning_summary(state: Dict[str, Any]) -> Dict[str, Any]:
         "min_samples": MIN_SAMPLES_FOR_CALIBRATION,
         "max_adjustment": MAX_CALIBRATION_ADJ,
         "active_markets": active_count,
+        "active_league_markets": sum(
+            1 for m_map in (state.get("by_league") or {}).values() if isinstance(m_map, dict)
+            for mb in m_map.values() if isinstance(mb, dict) and mb.get("calibration_active")
+        ),
         "brier_score": brier,
         "calibration_grade": cal_grade,
+        "ensemble": state.get("ensemble") or {"model_weight": 0.75, "market_weight": 0.25, "pair_count": 0},
         "strongest_market": strongest,
         "weakest_market": weakest,
         "markets": items,
@@ -3031,17 +3270,20 @@ def calculate_match_model(
     injuries: Optional[Dict[str, Any]] = None,
     home_sos: Optional[Dict[str, Any]] = None,
     away_sos: Optional[Dict[str, Any]] = None,
+    elo_ratings: Optional[Tuple[float, float]] = None,
+    ensemble_model_weight: float = 0.75,
 ) -> Dict[str, Any]:
-    """Compute weighted form, deeper home/away splits, season baseline, SoS, H2H, congestion & Dixon-Coles v3 probabilities."""
+    """Compute weighted form, competition weighting, Elo, SoS, season baseline, adaptive ensemble & No-Bet flags (dixon_coles_v4)."""
     ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
     home_id = fixture["home"]["id"]
     away_id = fixture["away"]["id"]
+    lg_slug = str((fixture.get("league") or {}).get("id") or "")
 
-    # Deeper sample from full 2026-27 league schedule (up to 8 matches overall & split)
-    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=8)
-    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=8)
-    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=8)
-    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=8)
+    # Deeper sample from full 2026-27 league schedule (competition-weighted: league=1.0, cup=0.68)
+    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=8, target_league_id=lg_slug)
+    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=8, target_league_id=lg_slug)
+    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=8, target_league_id=lg_slug)
+    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=8, target_league_id=lg_slug)
 
     h2h = analyze_h2h(home_id, h2h_raw, ref_date)
     home_congestion = compute_congestion_alert(home_recent, fixture.get("kickoff"))
@@ -3104,8 +3346,19 @@ def calculate_match_model(
         h_sot_mult = clamp(0.94 + (sot_avg[0] / 4.5) * 0.08, 0.93, 1.08)
         a_sot_mult = clamp(0.94 + (sot_avg[1] / 4.5) * 0.08, 0.93, 1.08)
 
-    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sos_m * h_sot_mult * h_fatigue
-    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sos_m * a_sot_mult * a_fatigue
+    # Dynamic Club Elo rating multiplier (captures true multi-match strength across leagues & cups)
+    h_elo_val = float(elo_ratings[0]) if elo_ratings else ELO_DEFAULT
+    a_elo_val = float(elo_ratings[1]) if elo_ratings else ELO_DEFAULT
+    elo_diff = (h_elo_val + ELO_HOME_ADV) - a_elo_val
+    h_elo_mult = clamp(1.0 + elo_diff / 2200.0, 0.90, 1.12)
+    a_elo_mult = clamp(1.0 - elo_diff / 2200.0, 0.90, 1.12)
+
+    # Lineup rotation cohesion adjustment if major rotation (>=3 changes) flagged
+    h_rot = 0.94 if (lineups and lineups.get("home_rotation_alert")) else 1.0
+    a_rot = 0.94 if (lineups and lineups.get("away_rotation_alert")) else 1.0
+
+    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sos_m * h_sot_mult * h_elo_mult * h_fatigue * h_rot
+    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sos_m * a_sot_mult * a_elo_mult * a_fatigue * a_rot
 
     # Gentle H2H total-goals anchor (15% if fresh, 5% if old)
     if h2h["count"] >= 2:
@@ -3159,7 +3412,9 @@ def calculate_match_model(
         emp_over15 = 0.7 * emp_over15 + 0.3 * (h2h["over_15_rate"] / 100.0)
         emp_btts = 0.7 * emp_btts + 0.3 * (h2h["btts_rate"] / 100.0)
 
-    # Blend with vig-free Market Consensus (75% Dixon-Coles model + 25% market) when available
+    # Blend with vig-free Market Consensus using Adaptive Ensemble weights (default 75% model / 25% market)
+    w_model = clamp(float(ensemble_model_weight or 0.75), 0.55, 0.85)
+    w_market = round(1.0 - w_model, 2)
     mc = market_consensus if (market_consensus and market_consensus.get("available")) else None
     market_refs: Dict[str, Optional[float]] = {}
     if mc:
@@ -3173,16 +3428,16 @@ def calculate_match_model(
             market_refs["away_win"] = ma
             market_refs["double_chance_1x"] = round(mh + md, 1)
             market_refs["double_chance_x2"] = round(md + ma, 1)
-            p_home = 0.75 * p_home + 0.25 * p_home_m
-            p_draw = 0.75 * p_draw + 0.25 * p_draw_m
-            p_away = 0.75 * p_away + 0.25 * p_away_m
+            p_home = w_model * p_home + w_market * p_home_m
+            p_draw = w_model * p_draw + w_market * p_draw_m
+            p_away = w_model * p_away + w_market * p_away_m
         ou_line = mc.get("over_under_line")
         if ou_line == 2.5 and mc.get("over_pct") is not None:
             market_refs["over_25"] = mc["over_pct"]
-            p_over25 = 0.75 * p_over25 + 0.25 * (mc["over_pct"] / 100.0)
+            p_over25 = w_model * p_over25 + w_market * (mc["over_pct"] / 100.0)
         elif ou_line == 3.5 and mc.get("under_pct") is not None:
             market_refs["under_35"] = mc["under_pct"]
-            p_under35 = 0.75 * p_under35 + 0.25 * (mc["under_pct"] / 100.0)
+            p_under35 = w_model * p_under35 + w_market * (mc["under_pct"] / 100.0)
 
     raw_probs: Dict[str, Tuple[float, float]] = {
         "double_chance_1x": (p_home + p_draw, p_home + p_draw),
@@ -3241,13 +3496,35 @@ def calculate_match_model(
 
     probabilities.sort(key=lambda p: p["probability"], reverse=True)
 
+    # High-Variance / No-Bet Filter (protects Safe Coupon & warns users)
+    nb_reasons: List[str] = []
+    if home_overall["sample_size"] < 3 or away_overall["sample_size"] < 3:
+        nb_reasons.append("حجم عينة المباريات الأخيرة صغير جداً")
+    if home_congestion["alert"] and away_congestion["alert"]:
+        nb_reasons.append("كلا الفريقين يعاني من ضغط مباريات حاد")
+    if lineups and (lineups.get("home_rotation_alert") or lineups.get("away_rotation_alert")):
+        nb_reasons.append("تدوير كبير في التشكيلة الأساسية")
+    max_mkt_gap = max(
+        [abs(p["value_edge"]) for p in probabilities if p["market_key"] in ("home_win", "away_win") and p.get("value_edge") is not None] or [0.0]
+    )
+    if max_mkt_gap >= 16.0:
+        nb_reasons.append(f"تباين مرتفع بين النموذج والسوق ({max_mkt_gap:.1f}%)")
+    no_bet_block = {"flagged": len(nb_reasons) > 0, "reasons_ar": nb_reasons, "max_market_gap": round(max_mkt_gap, 1)}
+
     return {
         **{k: v for k, v in fixture.items() if k != "fixture_id_num"},
         "stats": {
             "xg_home": round(lam_home, 2),
             "xg_away": round(lam_away, 2),
             "xg_total": xg_total,
-            "model_engine": "dixon_coles_v3",
+            "model_engine": "dixon_coles_v4",
+            "ensemble_model_weight": round(w_model, 2),
+            "elo": {
+                "home": int(round(h_elo_val)),
+                "away": int(round(a_elo_val)),
+                "diff": int(round(h_elo_val - a_elo_val)),
+            },
+            "no_bet": no_bet_block,
             "home_form": home_overall,
             "home_split": home_split,
             "away_form": away_overall,
@@ -3705,8 +3982,10 @@ def build_default_coupons(
         top = probs[0]
         h2h_ok = not bool((m.get("stats") or {}).get("h2h", {}).get("age_warning"))
         rest_ok = not bool((m.get("stats") or {}).get("congestion", {}).get("any"))
+        nb_ok = not bool((m.get("stats") or {}).get("no_bet", {}).get("flagged"))
         bias_ok = bias_map.get(top.get("market_key", ""), 0.0) >= -2.0
         score = (
+            1 if nb_ok else 0,
             1 if (h2h_ok and rest_ok) else 0,
             1 if top.get("confidence") == "high" else 0,
             1 if bias_ok else 0,
@@ -4928,10 +5207,13 @@ def run_heavy_mode(
     eligible = [f for f in fixtures if f["status"] != "postponed"]
     selected = eligible[:max_matches]
 
-    # Grade any finished matches from previous snapshot before calibrating today's matches
+    # Grade any finished matches from previous snapshot & update Elo ratings before calibrating today's matches
     learning_state = load_learning_state(LEARNING_FILE)
+    elo_state = load_elo_state(ELO_FILE)
     if prev_data and prev_data.get("matches"):
         learning_state, _ = update_learning_state(learning_state, prev_data.get("matches") or [], now_iso)
+        update_elo_ratings(elo_state, prev_data.get("matches") or [], now_iso)
+    ens_model_w = float((learning_state.get("ensemble") or {}).get("model_weight") or 0.75)
     calibration_offsets = get_calibration_offsets(learning_state)
 
     processed_matches: List[Dict[str, Any]] = []
@@ -4980,15 +5262,20 @@ def run_heavy_mode(
                 h_sos = None
                 a_sos = None
             h2h_raw = provider.fetch_h2h(fx["home"]["id"], fx["away"]["id"], fx["fixture_id_num"], limit=5)
+            fx_lg_id = str((fx.get("league") or {}).get("id") or "")
+            fx_offsets = get_calibration_offsets(learning_state, league_id=fx_lg_id)
+            fx_elo = (get_elo_rating(elo_state, fx_lg_id, fx["home"]["id"]), get_elo_rating(elo_state, fx_lg_id, fx["away"]["id"]))
             model_match = calculate_match_model(
                 fx, home_recent, away_recent, h2h_raw,
-                calibration_offsets=calibration_offsets,
+                calibration_offsets=fx_offsets,
                 market_consensus=market_consensus,
                 standings=standings_snap,
                 lineups=lineups_snap,
                 injuries=inj_snap,
                 home_sos=h_sos,
                 away_sos=a_sos,
+                elo_ratings=fx_elo,
+                ensemble_model_weight=ens_model_w,
             )
             if isinstance(provider, EspnSoccerProvider):
                 fx_ref = dict(fx)
@@ -5016,31 +5303,37 @@ def run_heavy_mode(
         m.pop("s365_id", None)
         m.pop("season", None)
 
-    # Also enrich Algerian Ligue 1 (alg.1) via 365Scores free live Arabic API
+    # Also enrich Arab leagues (Algeria, Morocco, Tunisia, Egypt) via 365Scores free live Arabic API
     if alg_client is not None and alg_fixtures:
         try:
-            print(f"[info] Found {len(alg_fixtures)} Algerian Ligue 1 (alg.1) matches for {date_str}.")
-            alg_tbl = alg_client.fetch_standings()
+            print(f"[info] Found {len(alg_fixtures)} Arab league (365Scores) matches for {date_str}.")
             alg_items = []
             for fx in alg_fixtures:
                 if fx["status"] == "postponed":
                     continue
+                fx_slug = str((fx.get("league") or {}).get("id") or "alg.1")
+                comp_id = ARAB_365_BY_SLUG.get(fx_slug, {}).get("comp_id", 560)
+                alg_tbl = alg_client.fetch_standings(comp_id)
                 h_id, a_id = fx["home"]["id"], fx["away"]["id"]
-                h_rec = alg_client.get_team_recent(h_id, limit=15)
-                a_rec = alg_client.get_team_recent(a_id, limit=15)
-                h2h_raw = alg_client.get_h2h(h_id, a_id, limit=5)
+                h_rec = alg_client.get_team_recent(h_id, comp_id=comp_id, limit=15)
+                a_rec = alg_client.get_team_recent(a_id, comp_id=comp_id, limit=15)
+                h2h_raw = alg_client.get_h2h(h_id, a_id, comp_id=comp_id, limit=5)
                 st_snap = alg_client.lookup_standings(h_id, a_id, alg_tbl)
                 h_sos = compute_team_sos(h_rec, h_id, alg_tbl, limit=6)
                 a_sos = compute_team_sos(a_rec, a_id, alg_tbl, limit=6)
                 meta_info = alg_client.fetch_game_meta(fx["s365_id"], h_id, a_id)
+                fx_offsets = get_calibration_offsets(learning_state, league_id=fx_slug)
+                fx_elo = (get_elo_rating(elo_state, fx_slug, h_id), get_elo_rating(elo_state, fx_slug, a_id))
                 model_m = calculate_match_model(
                     fx, h_rec, a_rec, h2h_raw,
-                    calibration_offsets=calibration_offsets,
+                    calibration_offsets=fx_offsets,
                     standings=st_snap,
                     lineups=meta_info.get("lineups"),
                     injuries=meta_info.get("injuries"),
                     home_sos=h_sos,
                     away_sos=a_sos,
+                    elo_ratings=fx_elo,
+                    ensemble_model_weight=ens_model_w,
                 )
                 fx_ref = dict(fx)
                 fx_ref["_model_ref"] = model_m
@@ -5049,7 +5342,7 @@ def run_heavy_mode(
             alg_client.enrich_discipline_stats(alg_items, sample_per_team=5)
             alg_client.enrich_actual_stats(processed_matches)
         except Exception as exc:
-            print(f"[warn] Algerian Ligue 1 (365Scores) enrichment skipped: {exc}", file=sys.stderr)
+            print(f"[warn] Arab leagues (365Scores) enrichment skipped: {exc}", file=sys.stderr)
 
     # Sort matches by kickoff time for display
     processed_matches.sort(key=lambda m: m.get("kickoff") or "")
@@ -5063,6 +5356,8 @@ def run_heavy_mode(
         learning_state["last_reflection_ar"] = reflection_ar
     learning_state, _ = update_learning_state(learning_state, processed_matches, now_iso)
     atomic_write_json(LEARNING_FILE, learning_state)
+    update_elo_ratings(elo_state, processed_matches, now_iso)
+    atomic_write_json(ELO_FILE, elo_state)
     learning_summary = build_learning_summary(learning_state)
     coupons = build_and_validate_coupons(processed_matches, ai_coupons_raw, learning_summary=learning_summary)
 
@@ -5132,15 +5427,14 @@ def grade_special_markets_on_match(m: Dict[str, Any]) -> None:
 
 
 class Scores365AlgeriaClient:
-    """Zero-key free public client for Algerian Ligue 1 (alg.1, competitionId=560) with native Arabic names."""
+    """Zero-key free public client for Arab leagues via 365Scores (Algeria, Morocco, Tunisia, Egypt) with native Arabic names."""
 
     BASE_URL = "https://webws.365scores.com/web"
-    COMP_ID = 560
     HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Accept": "application/json"}
 
     def __init__(self) -> None:
-        self._table_cache: Optional[Dict[str, Any]] = None
-        self._past_cache: Optional[List[Dict[str, Any]]] = None
+        self._table_cache: Dict[int, Dict[str, Any]] = {}
+        self._past_cache: Dict[int, List[Dict[str, Any]]] = {}
         self._stats_cache: Dict[str, Dict[int, Dict[str, float]]] = {}
 
     @staticmethod
@@ -5164,7 +5458,8 @@ class Scores365AlgeriaClient:
         return "upcoming", "NS"
 
     def _normalize_game(self, gm: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        if gm.get("competitionId") != self.COMP_ID:
+        lg_info = ARAB_365_BY_COMP.get(gm.get("competitionId"))
+        if not lg_info:
             return None
         gid = gm.get("id")
         hc = gm.get("homeCompetitor") or {}
@@ -5189,12 +5484,12 @@ class Scores365AlgeriaClient:
             "status_short": st_short,
             "minute": minute,
             "league": {
-                "id": "alg.1",
-                "name": "Algerian Ligue 1",
-                "name_ar": "الدوري الجزائري",
-                "country": "Algeria",
+                "id": lg_info["slug"],
+                "name": lg_info["name_en"],
+                "name_ar": lg_info["name_ar"],
+                "country": lg_info["country"],
                 "logo": "",
-                "priority": 10,
+                "priority": lg_info["priority"],
             },
             "home": {"id": int(hc["id"]), "name": hc.get("name") or "Home", "name_ar": hc.get("name") or "Home", "logo": self._logo_url(hc)},
             "away": {"id": int(ac["id"]), "name": ac.get("name") or "Away", "name_ar": ac.get("name") or "Away", "logo": self._logo_url(ac)},
@@ -5213,10 +5508,10 @@ class Scores365AlgeriaClient:
                 out.append(norm)
         return out
 
-    def fetch_standings(self) -> Dict[str, Any]:
-        if self._table_cache is not None:
-            return self._table_cache
-        url = f"{self.BASE_URL}/standings/?appTypeId=5&langId=27&competitions={self.COMP_ID}"
+    def fetch_standings(self, comp_id: int = 560) -> Dict[str, Any]:
+        if comp_id in self._table_cache:
+            return self._table_cache[comp_id]
+        url = f"{self.BASE_URL}/standings/?appTypeId=5&langId=27&competitions={comp_id}"
         table: Dict[str, Any] = {"available": False, "by_id": {}, "by_name": {}, "avg_ppg": 1.35, "avg_gf": 1.1}
         try:
             body, _ = http_get_json(url, self.HEADERS, timeout=15)
@@ -5269,8 +5564,8 @@ class Scores365AlgeriaClient:
                 if gfs:
                     table["avg_gf"] = round(sum(gfs) / len(gfs), 2)
         except Exception as exc:
-            print(f"[warn] 365Scores Algeria standings skipped: {exc}", file=sys.stderr)
-        self._table_cache = table
+            print(f"[warn] 365Scores standings skipped for comp {comp_id}: {exc}", file=sys.stderr)
+        self._table_cache[comp_id] = table
         return table
 
     def lookup_standings(self, home_id: int, away_id: int, tbl: Dict[str, Any]) -> Dict[str, Any]:
@@ -5281,30 +5576,32 @@ class Scores365AlgeriaClient:
                 return {"available": True, "home": h, "away": a}
         return {"available": False}
 
-    def fetch_past_results(self) -> List[Dict[str, Any]]:
-        if self._past_cache is not None:
-            return self._past_cache
-        url = f"{self.BASE_URL}/games/results/?appTypeId=5&langId=27&competitions={self.COMP_ID}&onlyMajorGames=false"
+    def fetch_past_results(self, comp_id: int = 560) -> List[Dict[str, Any]]:
+        if comp_id in self._past_cache:
+            return self._past_cache[comp_id]
+        url = f"{self.BASE_URL}/games/results/?appTypeId=5&langId=27&competitions={comp_id}&onlyMajorGames=false"
         out: List[Dict[str, Any]] = []
         try:
             body, _ = http_get_json(url, self.HEADERS, timeout=15)
             for gm in (body.get("games") or []):
+                if gm.get("competitionId") != comp_id:
+                    continue
                 norm = self._normalize_game(gm)
                 if norm and norm["status"] == "finished" and norm["score"]["home"] is not None:
                     out.append(norm)
             out.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
         except Exception as exc:
-            print(f"[warn] 365Scores Algeria past results skipped: {exc}", file=sys.stderr)
-        self._past_cache = out
+            print(f"[warn] 365Scores past results skipped for comp {comp_id}: {exc}", file=sys.stderr)
+        self._past_cache[comp_id] = out
         return out
 
-    def get_team_recent(self, team_id: int, limit: int = 15) -> List[Dict[str, Any]]:
-        past = self.fetch_past_results()
+    def get_team_recent(self, team_id: int, comp_id: int = 560, limit: int = 15) -> List[Dict[str, Any]]:
+        past = self.fetch_past_results(comp_id)
         return [m for m in past if m["home"]["id"] == team_id or m["away"]["id"] == team_id][:limit]
 
-    def get_h2h(self, home_id: int, away_id: int, limit: int = 5) -> List[Dict[str, Any]]:
+    def get_h2h(self, home_id: int, away_id: int, comp_id: int = 560, limit: int = 5) -> List[Dict[str, Any]]:
         pair = {int(home_id), int(away_id)}
-        return [m for m in self.fetch_past_results() if {m["home"]["id"], m["away"]["id"]} == pair][:limit]
+        return [m for m in self.fetch_past_results(comp_id) if {m["home"]["id"], m["away"]["id"]} == pair][:limit]
 
     def fetch_game_stats(self, game_id: str) -> Tuple[str, Dict[int, Dict[str, float]]]:
         gid = str(game_id).replace("s365-", "").strip()
@@ -5458,6 +5755,8 @@ class Scores365AlgeriaClient:
                 "home": {"proxy_xg": hs["pxg"], "total_shots": hs["ts"], "sot": hs["sot"], "possession_pct": hs["poss"]},
                 "away": {"proxy_xg": as_["pxg"], "total_shots": as_["ts"], "sot": as_["sot"], "possession_pct": as_["poss"]},
             }
+            specials.append(compute_ht_over_05_pick(float(mm["stats"].get("xg_total") or 2.0), mm["stats"]["advanced_metrics"]))
+            specials.sort(key=lambda x: x["probability"], reverse=True)
             mm["special_markets"] = specials
 
     def enrich_actual_stats(self, matches: List[Dict[str, Any]]) -> int:
@@ -5503,8 +5802,8 @@ class Scores365AlgeriaClient:
 
 
 def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) -> Dict[str, Any]:
-    """Export all major domestic league tables into data/standings.json (reusing cache + parallel fetch + Algeria 365Scores)."""
-    missing = [slug for slug, _ in STANDINGS_LEAGUES if slug != "alg.1" and slug not in provider._league_table_cache]
+    """Export all 14 major domestic league tables into data/standings.json (ESPN v2 + 4 Arab leagues on 365Scores)."""
+    missing = [slug for slug, _ in STANDINGS_LEAGUES if slug not in ARAB_365_BY_SLUG and slug not in provider._league_table_cache]
     if missing:
         with ThreadPoolExecutor(max_workers=6) as pool:
             futs = [pool.submit(provider.fetch_league_table, sl) for sl in missing]
@@ -5513,15 +5812,17 @@ def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) ->
                     fut.result()
                 except Exception:
                     pass
-    alg_tbl: Dict[str, Any] = {}
-    try:
-        alg_tbl = Scores365AlgeriaClient().fetch_standings()
-    except Exception as exc:
-        print(f"[warn] Could not export Algerian standings: {exc}", file=sys.stderr)
+    arab_client = Scores365AlgeriaClient()
+    arab_tables: Dict[str, Dict[str, Any]] = {}
+    for info in ARAB_365_LEAGUES:
+        try:
+            arab_tables[info["slug"]] = arab_client.fetch_standings(info["comp_id"])
+        except Exception as exc:
+            print(f"[warn] Could not export {info['slug']} standings: {exc}", file=sys.stderr)
     leagues_out: List[Dict[str, Any]] = []
     for slug, name_ar in STANDINGS_LEAGUES:
-        tbl = alg_tbl if slug == "alg.1" else (provider._league_table_cache.get(slug) or {})
-        if not tbl.get("available"):
+        tbl = arab_tables.get(slug) if slug in ARAB_365_BY_SLUG else (provider._league_table_cache.get(slug) or {})
+        if not tbl or not tbl.get("available"):
             continue
         teams = list((tbl.get("by_id") or {}).values())
         if not teams:
@@ -5621,6 +5922,10 @@ def run_light_mode(
     if graded_now > 0 or not LEARNING_FILE.exists():
         atomic_write_json(LEARNING_FILE, learning_state)
         print(f"[info] Learning state updated: graded {graded_now} new market outcomes (total {learning_state['total_graded']}).")
+    elo_state = load_elo_state(ELO_FILE)
+    elo_upd = update_elo_ratings(elo_state, merged, now_iso)
+    if elo_upd > 0 or not ELO_FILE.exists():
+        atomic_write_json(ELO_FILE, elo_state)
     learning_summary = build_learning_summary(learning_state)
 
     track_record = update_track_record(prev_data, merged, now_iso, coupons=coupons, date_str=date_str)
