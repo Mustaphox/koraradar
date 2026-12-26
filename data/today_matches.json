@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-26",
-    "last_updated": "2026-12-26T02:59:16Z",
+    "last_updated": "2026-12-26T09:56:52Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (18 مباراة).",
     "quota": {
       "date": "2026-12-26",
       "daily_budget": 95,
-      "requests_used_today": 173,
-      "requests_used_last_run": 173,
+      "requests_used_today": 192,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -265,7 +265,7 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي السالب لأسواق الأقل (under) وتطبيق التعديلات بدقة لتحسين دقة التوقعات المستقبلية.",
-      "last_updated": "2026-12-26T02:59:16Z"
+      "last_updated": "2026-12-26T09:56:52Z"
     }
   },
   "track_record": {
@@ -275,7 +275,7 @@
     "medium_65_total": 93,
     "medium_65_hits": 72,
     "hit_rate_65": 77.4,
-    "last_evaluated": "2026-12-26T02:59:16Z",
+    "last_evaluated": "2026-12-26T09:56:52Z",
     "recent_results": [
       {
         "match_id": "s365-4922879",
