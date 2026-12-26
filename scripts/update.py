@@ -78,10 +78,10 @@ ARAB_365_BY_COMP = {x["comp_id"]: x for x in ARAB_365_LEAGUES}
 ARAB_365_BY_SLUG = {x["slug"]: x for x in ARAB_365_LEAGUES}
 
 MIN_SAMPLES_FOR_CALIBRATION = 20
-MAX_CALIBRATION_ADJ = 6  # Gentle cap: max ±6% offset once a market has >=20 graded matches
-CALIBRATION_DAMPING = 0.6  # Damp raw bias so noise never swings probabilities wildly
+MAX_CALIBRATION_ADJ = 4  # Tighter gentle cap: max ±4% offset prevents lucky-day swings
+CALIBRATION_DAMPING = 0.5  # Stronger damping against noise
 MAX_LEARNING_IDS = 1200
-DIXON_COLES_RHO = -0.10  # Low-score correlation correction for 0-0, 1-0, 0-1, 1-1
+DIXON_COLES_RHO = -0.14  # Stronger low-score correlation correction for realistic 0-0 / 1-0 / 0-1 mass
 
 # League-specific scoring pace multipliers (grounded in multi-season averages)
 LEAGUE_GOAL_FACTOR: Dict[str, float] = {
@@ -1281,47 +1281,7 @@ class ApiFootballProvider(BaseFootballProvider):
                     )
 
             # Yellow cards expected totals & Poisson probabilities
-            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
-            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
-                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
-                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
-                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
-                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
-                cards_block = {
-                    "available": True,
-                    "expected_home": round(hy_exp, 1),
-                    "expected_away": round(ay_exp, 1),
-                    "expected_total": round(tot_y, 1),
-                    "home": {
-                        "sample": hs["yellows_sample"],
-                        "avg_for": hs["yellows_for"],
-                        "avg_against": hs["yellows_against"],
-                    },
-                    "away": {
-                        "sample": as_["yellows_sample"],
-                        "avg_for": as_["yellows_for"],
-                        "avg_against": as_["yellows_against"],
-                    },
-                }
-                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
-                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
-                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
-                    meta = MARKET_META[key]
-                    special_markets.append(
-                        {
-                            "market_key": key,
-                            "label_ar": meta["label_ar"],
-                            "short_ar": meta["short_ar"],
-                            "category": meta["category"],
-                            "probability": pct,
-                            "confidence": conf,
-                            "confidence_ar": confidence_label_ar(conf),
-                            "reason_ar": (
-                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
-                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
-                            ),
-                        }
-                    )
+            cards_block: Dict[str, Any] = {"available": False}
 
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
@@ -1702,47 +1662,7 @@ class FootballDataOrgProvider(BaseFootballProvider):
                     )
 
             # Yellow cards expected totals & Poisson probabilities
-            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
-            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
-                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
-                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
-                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
-                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
-                cards_block = {
-                    "available": True,
-                    "expected_home": round(hy_exp, 1),
-                    "expected_away": round(ay_exp, 1),
-                    "expected_total": round(tot_y, 1),
-                    "home": {
-                        "sample": hs["yellows_sample"],
-                        "avg_for": hs["yellows_for"],
-                        "avg_against": hs["yellows_against"],
-                    },
-                    "away": {
-                        "sample": as_["yellows_sample"],
-                        "avg_for": as_["yellows_for"],
-                        "avg_against": as_["yellows_against"],
-                    },
-                }
-                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
-                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
-                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
-                    meta = MARKET_META[key]
-                    special_markets.append(
-                        {
-                            "market_key": key,
-                            "label_ar": meta["label_ar"],
-                            "short_ar": meta["short_ar"],
-                            "category": meta["category"],
-                            "probability": pct,
-                            "confidence": conf,
-                            "confidence_ar": confidence_label_ar(conf),
-                            "reason_ar": (
-                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
-                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
-                            ),
-                        }
-                    )
+            cards_block: Dict[str, Any] = {"available": False}
 
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
@@ -2484,47 +2404,7 @@ class EspnSoccerProvider(BaseFootballProvider):
                     )
 
             # Yellow cards expected totals & Poisson probabilities
-            cards_block: Dict[str, Any] = {"available": False, "home": hs, "away": as_}
-            if hs["yellows_for"] is not None and as_["yellows_for"] is not None:
-                hy_exp = (hs["yellows_for"] + (as_["yellows_against"] if as_["yellows_against"] is not None else hs["yellows_for"])) / 2.0
-                ay_exp = (as_["yellows_for"] + (hs["yellows_against"] if hs["yellows_against"] is not None else as_["yellows_for"])) / 2.0
-                tot_y = clamp(hy_exp + ay_exp, 1.5, 8.5)
-                y_sample_ok = hs["yellows_sample"] >= 3 and as_["yellows_sample"] >= 3
-                cards_block = {
-                    "available": True,
-                    "expected_home": round(hy_exp, 1),
-                    "expected_away": round(ay_exp, 1),
-                    "expected_total": round(tot_y, 1),
-                    "home": {
-                        "sample": hs["yellows_sample"],
-                        "avg_for": hs["yellows_for"],
-                        "avg_against": hs["yellows_against"],
-                    },
-                    "away": {
-                        "sample": as_["yellows_sample"],
-                        "avg_for": as_["yellows_for"],
-                        "avg_against": as_["yellows_against"],
-                    },
-                }
-                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
-                    pct = int(round(clamp(poisson_sf_ge(tot_y, line) * 100.0, 10.0, 93.0)))
-                    conf = "high" if (pct >= 76 and y_sample_ok) else ("medium" if pct >= 58 else "low")
-                    meta = MARKET_META[key]
-                    special_markets.append(
-                        {
-                            "market_key": key,
-                            "label_ar": meta["label_ar"],
-                            "short_ar": meta["short_ar"],
-                            "category": meta["category"],
-                            "probability": pct,
-                            "confidence": conf,
-                            "confidence_ar": confidence_label_ar(conf),
-                            "reason_ar": (
-                                f"المعدل الانضباطي المتوقع {tot_y:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yellows_for']} • "
-                                f"{fx['away']['name_ar']} {as_['yellows_for']} بطاقة/مباراة)."
-                            ),
-                        }
-                    )
+            cards_block: Dict[str, Any] = {"available": False}
 
             special_markets.sort(key=lambda x: x["probability"], reverse=True)
             model_m["stats"]["corners"] = corners_block
@@ -2960,7 +2840,6 @@ def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
         "double_chance_1x", "double_chance_x2",
         "home_win", "draw", "away_win",
         "corners_over_75", "corners_over_85", "corners_over_95",
-        "cards_over_25", "cards_over_35", "cards_over_45",
         "ht_over_05",
     ]
     def _mk_bucket(lbl: str) -> Dict[str, Any]:
@@ -2970,6 +2849,7 @@ def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
             "hits": 0,
             "sum_predicted": 0.0,
             "brier_sum": 0.0,
+            "brier_count": 0,
             "brier_score": 0.0,
             "avg_predicted": 0.0,
             "actual_rate": 0.0,
@@ -3038,11 +2918,15 @@ def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
         hits = int(m.get("hits", 0))
         s_pred = float(m.get("sum_predicted", 0.0))
         b_sum = float(m.get("brier_sum", 0.0))
+        b_cnt = int(m.get("brier_count", 0))
         if cnt > 0:
             avg_p = round(s_pred / cnt, 1)
             act_r = round((hits / cnt) * 100.0, 1)
             bias = round(act_r - avg_p, 1)
-            brier = round(b_sum / cnt, 4) if b_sum > 0 else round(((avg_p / 100.0) - (act_r / 100.0)) ** 2, 4)
+            if b_cnt > 0:
+                brier = round(b_sum / b_cnt, 4)
+            else:
+                brier = round(((avg_p / 100.0) - (act_r / 100.0)) ** 2, 4)
         else:
             avg_p = act_r = bias = brier = 0.0
         active = cnt >= MIN_SAMPLES_FOR_CALIBRATION
@@ -3054,9 +2938,9 @@ def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
         m["calibration_active"] = active
         m["calibration_adjustment"] = adj
         total_graded += cnt
-        if cnt > 0 and b_sum > 0:
+        if b_cnt > 0 and b_sum > 0:
             brier_sum_all += b_sum
-            brier_n_all += cnt
+            brier_n_all += b_cnt
     state["total_graded"] = total_graded
     state["brier_score"] = round(brier_sum_all / brier_n_all, 4) if brier_n_all > 0 else None
 
@@ -3129,6 +3013,7 @@ def update_learning_state(
                 bucket["hits"] = int(bucket.get("hits", 0)) + 1
             bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + prob_val, 2)
             bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + brier_pt, 4)
+            bucket["brier_count"] = int(bucket.get("brier_count", 0)) + 1
 
             lg_b = by_league.setdefault(lg_id, {}).setdefault(mk, {"count": 0, "hits": 0, "sum_predicted": 0.0, "bias": 0.0, "calibration_adjustment": 0, "calibration_active": False})
             lg_b["count"] = int(lg_b.get("count", 0)) + 1
@@ -3161,9 +3046,6 @@ def update_learning_state(
             if mk == "corners_over_75" and c_tot is not None: hit_opt = c_tot >= 8
             elif mk == "corners_over_85" and c_tot is not None: hit_opt = c_tot >= 9
             elif mk == "corners_over_95" and c_tot is not None: hit_opt = c_tot >= 10
-            elif mk == "cards_over_25" and y_tot is not None: hit_opt = y_tot >= 3
-            elif mk == "cards_over_35" and y_tot is not None: hit_opt = y_tot >= 4
-            elif mk == "cards_over_45" and y_tot is not None: hit_opt = y_tot >= 5
             if hit_opt is None:
                 continue
             prob_val = float(p.get("probability", 0))
@@ -3175,6 +3057,7 @@ def update_learning_state(
                 bucket["hits"] = int(bucket.get("hits", 0)) + 1
             bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + prob_val, 2)
             bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + (prob_dec - outcome) ** 2, 4)
+            bucket["brier_count"] = int(bucket.get("brier_count", 0)) + 1
             state["evaluated_pick_ids"].append(eid)
             seen.add(eid)
             graded_now += 1
@@ -3322,43 +3205,55 @@ def calculate_match_model(
 
     # Expected goals (Dixon-Coles v3 lambdas) with softened home advantage (1.05 / 0.96),
     # league scoring pace prior, standings strength gap, Strength of Schedule (SoS), SOT & fatigue.
+    # Expected goals (dixon_coles_v5):
+    # - STOP double-counting LEAGUE_GOAL_FACTOR (team form & season_baseline already come from that exact league!)
+    # - Combine standings PPG gap (45%) + SoS (30%) + Elo (25%) into ONE balanced composite strength factor
+    #   so correlated factors never stack and produce wild mismatches like Hull > Liverpool.
+    # - Apply gentle Empirical Bayes regression (15%) toward the real league mean scoring rate.
     h_fatigue = 0.96 if home_congestion["alert"] else 1.0
     a_fatigue = 0.96 if away_congestion["alert"] else 1.0
     lg_slug = str((fixture.get("league") or {}).get("id") or "")
-    lg_factor = LEAGUE_GOAL_FACTOR.get(lg_slug, 1.0)
 
-    # Standings strength adjustment based on Points Per Game gap
-    h_str, a_str = 1.0, 1.0
+    h_str_delta = 0.0
+    a_str_delta = 0.0
     if standings and standings.get("available"):
         h_ppg = float((standings.get("home") or {}).get("ppg", 1.3))
         a_ppg = float((standings.get("away") or {}).get("ppg", 1.3))
         ppg_diff = clamp(h_ppg - a_ppg, -1.6, 1.6)
-        h_str = clamp(1.0 + ppg_diff * 0.08, 0.86, 1.16)
-        a_str = clamp(1.0 - ppg_diff * 0.08, 0.86, 1.16)
+        h_str_delta = clamp(ppg_diff * 0.08, -0.14, 0.14)
+        a_str_delta = -h_str_delta
 
-    # Strength-of-Schedule adjustment (recent form earned vs stronger opponents carries slightly more weight)
-    h_sos_m = float((home_sos or {}).get("multiplier") or 1.0)
-    a_sos_m = float((away_sos or {}).get("multiplier") or 1.0)
+    h_sos_delta = float((home_sos or {}).get("multiplier") or 1.0) - 1.0
+    a_sos_delta = float((away_sos or {}).get("multiplier") or 1.0) - 1.0
+
+    # Dynamic Club Elo rating signal
+    h_elo_val = float(elo_ratings[0]) if elo_ratings else ELO_DEFAULT
+    a_elo_val = float(elo_ratings[1]) if elo_ratings else ELO_DEFAULT
+    elo_diff = (h_elo_val + ELO_HOME_ADV) - a_elo_val
+    h_elo_delta = clamp(elo_diff / 2000.0, -0.12, 0.12)
+    a_elo_delta = -h_elo_delta
+
+    # Unified non-stacking composite strength multiplier
+    h_comp = clamp(1.0 + 0.45 * h_str_delta + 0.30 * h_sos_delta + 0.25 * h_elo_delta, 0.85, 1.17)
+    a_comp = clamp(1.0 + 0.45 * a_str_delta + 0.30 * a_sos_delta + 0.25 * a_elo_delta, 0.85, 1.17)
 
     # Gentle Shots-on-Target momentum adjustment when available
     h_sot_mult, a_sot_mult = 1.0, 1.0
     if sot_avg and sot_avg[0] is not None and sot_avg[1] is not None:
-        h_sot_mult = clamp(0.94 + (sot_avg[0] / 4.5) * 0.08, 0.93, 1.08)
-        a_sot_mult = clamp(0.94 + (sot_avg[1] / 4.5) * 0.08, 0.93, 1.08)
-
-    # Dynamic Club Elo rating multiplier (captures true multi-match strength across leagues & cups)
-    h_elo_val = float(elo_ratings[0]) if elo_ratings else ELO_DEFAULT
-    a_elo_val = float(elo_ratings[1]) if elo_ratings else ELO_DEFAULT
-    elo_diff = (h_elo_val + ELO_HOME_ADV) - a_elo_val
-    h_elo_mult = clamp(1.0 + elo_diff / 2200.0, 0.90, 1.12)
-    a_elo_mult = clamp(1.0 - elo_diff / 2200.0, 0.90, 1.12)
+        h_sot_mult = clamp(0.95 + (sot_avg[0] / 4.5) * 0.06, 0.94, 1.06)
+        a_sot_mult = clamp(0.95 + (sot_avg[1] / 4.5) * 0.06, 0.94, 1.06)
 
     # Lineup rotation cohesion adjustment if major rotation (>=3 changes) flagged
     h_rot = 0.94 if (lineups and lineups.get("home_rotation_alert")) else 1.0
     a_rot = 0.94 if (lineups and lineups.get("away_rotation_alert")) else 1.0
 
-    lam_home = ((h_att + a_def) / 2.0) * 1.05 * lg_factor * h_str * h_sos_m * h_sot_mult * h_elo_mult * h_fatigue * h_rot
-    lam_away = ((a_att + h_def) / 2.0) * 0.96 * lg_factor * a_str * a_sos_m * a_sot_mult * a_elo_mult * a_fatigue * a_rot
+    lam_home = ((h_att + a_def) / 2.0) * 1.05 * h_comp * h_sot_mult * h_fatigue * h_rot
+    lam_away = ((a_att + h_def) / 2.0) * 0.96 * a_comp * a_sot_mult * a_fatigue * a_rot
+
+    # Empirical Bayes regression (15%) toward league scoring prior to tame noisy streaks
+    prior_team_g = 1.32 * LEAGUE_GOAL_FACTOR.get(lg_slug, 1.0)
+    lam_home = 0.85 * lam_home + 0.15 * prior_team_g
+    lam_away = 0.85 * lam_away + 0.15 * (prior_team_g * 0.92)
 
     # Gentle H2H total-goals anchor (15% if fresh, 5% if old)
     if h2h["count"] >= 2:
@@ -3432,21 +3327,39 @@ def calculate_match_model(
             p_draw = w_model * p_draw + w_market * p_draw_m
             p_away = w_model * p_away + w_market * p_away_m
         ou_line = mc.get("over_under_line")
-        if ou_line == 2.5 and mc.get("over_pct") is not None:
-            market_refs["over_25"] = mc["over_pct"]
-            p_over25 = w_model * p_over25 + w_market * (mc["over_pct"] / 100.0)
-        elif ou_line == 3.5 and mc.get("under_pct") is not None:
-            market_refs["under_35"] = mc["under_pct"]
-            p_under35 = w_model * p_under35 + w_market * (mc["under_pct"] / 100.0)
+        if ou_line in (2.5, 3.5) and mc.get("over_pct") is not None:
+            # Fit a total-goals Poisson lambda to DraftKings O/U line to infer fair market over_15/over_25/under_35
+            target_over = clamp(float(mc["over_pct"]) / 100.0, 0.08, 0.92)
+            lo, hi = 0.6, 5.2
+            for _ in range(18):
+                mid = (lo + hi) / 2.0
+                if poisson_sf_ge(mid, float(ou_line)) < target_over:
+                    lo = mid
+                else:
+                    hi = mid
+            mkt_lam = (lo + hi) / 2.0
+            m_over15 = poisson_sf_ge(mkt_lam, 1.5)
+            m_over25 = poisson_sf_ge(mkt_lam, 2.5)
+            m_under35 = max(0.05, 1.0 - poisson_sf_ge(mkt_lam, 3.5))
+            market_refs["over_15"] = round(m_over15 * 100.0, 1)
+            market_refs["over_25"] = round(m_over25 * 100.0, 1)
+            market_refs["under_35"] = round(m_under35 * 100.0, 1)
+            p_over15 = w_model * p_over15 + w_market * m_over15
+            p_over25 = w_model * p_over25 + w_market * m_over25
+            p_under35 = w_model * p_under35 + w_market * m_under35
+
+    # Gentle overdispersion damping addressing measured -4.1% over_15 & -5.7% btts_yes bias
+    o15_raw = (0.80 * p_over15 + 0.20 * emp_over15) * (0.97 if (lam_home + lam_away) < 2.95 else 1.0)
+    btts_raw = (0.80 * p_btts_yes + 0.20 * emp_btts) * (0.94 if (lam_home + lam_away) < 2.95 else 1.0)
 
     raw_probs: Dict[str, Tuple[float, float]] = {
         "double_chance_1x": (p_home + p_draw, p_home + p_draw),
         "double_chance_x2": (p_draw + p_away, p_draw + p_away),
-        "over_15": (0.80 * p_over15 + 0.20 * emp_over15, emp_over15),
+        "over_15": (o15_raw, emp_over15),
         "over_25": (p_over25, p_over25),
         "under_35": (p_under35, p_under35),
-        "btts_yes": (0.80 * p_btts_yes + 0.20 * emp_btts, emp_btts),
-        "btts_no": (1.0 - (0.80 * p_btts_yes + 0.20 * emp_btts), 1.0 - emp_btts),
+        "btts_yes": (btts_raw, emp_btts),
+        "btts_no": (1.0 - btts_raw, 1.0 - emp_btts),
         "home_win": (p_home, p_home),
         "draw": (p_draw, p_draw),
         "away_win": (p_away, p_away),
@@ -3517,7 +3430,7 @@ def calculate_match_model(
             "xg_home": round(lam_home, 2),
             "xg_away": round(lam_away, 2),
             "xg_total": xg_total,
-            "model_engine": "dixon_coles_v4",
+            "model_engine": "dixon_coles_v5",
             "ensemble_model_weight": round(w_model, 2),
             "elo": {
                 "home": int(round(h_elo_val)),
@@ -5727,24 +5640,6 @@ class Scores365AlgeriaClient:
                         "reason_ar": f"المتوسط المتوقع {tc:.1f} ركنية ({fx['home']['name_ar']} {hs['cf']} • {fx['away']['name_ar']} {as_['cf']}).",
                     })
             y_blk: Dict[str, Any] = {"available": False}
-            if hs["yf"] is not None and as_["yf"] is not None:
-                hy = (hs["yf"] + (as_["ya"] if as_["ya"] is not None else hs["yf"])) / 2.0
-                ay = (as_["yf"] + (hs["ya"] if hs["ya"] is not None else as_["yf"])) / 2.0
-                ty = clamp(hy + ay, 1.5, 8.5)
-                y_ok = hs["y_n"] >= 3 and as_["y_n"] >= 3
-                y_blk = {
-                    "available": True, "expected_home": round(hy, 1), "expected_away": round(ay, 1), "expected_total": round(ty, 1),
-                    "home": {"sample": hs["y_n"], "avg_for": hs["yf"], "avg_against": hs["ya"]},
-                    "away": {"sample": as_["y_n"], "avg_for": as_["yf"], "avg_against": as_["ya"]},
-                }
-                for key, line in [("cards_over_25", 2.5), ("cards_over_35", 3.5), ("cards_over_45", 4.5)]:
-                    pct = int(round(clamp(poisson_sf_ge(ty, line) * 100.0, 10.0, 93.0)))
-                    conf = "high" if (pct >= 76 and y_ok) else ("medium" if pct >= 58 else "low")
-                    specials.append({
-                        "market_key": key, "label_ar": MARKET_META[key]["label_ar"], "short_ar": MARKET_META[key]["short_ar"],
-                        "category": MARKET_META[key]["category"], "probability": pct, "confidence": conf, "confidence_ar": confidence_label_ar(conf),
-                        "reason_ar": f"المعدل الانضباطي المتوقع {ty:.1f} بطاقة صفراء ({fx['home']['name_ar']} {hs['yf']} • {fx['away']['name_ar']} {as_['yf']}).",
-                    })
             specials.sort(key=lambda x: x["probability"], reverse=True)
             mm["stats"]["corners"] = c_blk
             mm["stats"]["cards"] = y_blk
@@ -5940,7 +5835,7 @@ def run_light_mode(
             "provider": provider.name,
             "note_ar": (
                 f"تحديث ساعي شامل: النتائج والأهداف ({updated_count} مباراة)"
-                + (f" وإحصاءات الركنيات والبطاقات ({stats_updated} مباراة)." if stats_updated else ".")
+                + (f" وإحصاءات الركنيات ({stats_updated} مباراة)." if stats_updated else ".")
             ),
             "quota": provider.quota.to_dict(),
             "learning_summary": learning_summary,

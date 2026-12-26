@@ -12,8 +12,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="رادار الكرة" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="keywords" content="احتمالات مباريات اليوم, توقعات كرة القدم, إحصاءات الركنيات, البطاقات الصفراء, كوبونات ذكية, تحليل المباريات, الدوري الإنجليزي, الدوري الإسباني, الدوري الإيطالي, دوري روشن السعودي, كأس الكونفيدرالية الأفريقية, الدوري الهولندي, الدوري البلجيكي" />
-  <meta name="description" content="رادار الكرة منصة عربية إحصائية مجانية لعرض احتمالات مباريات اليوم، تحليل الأداء الأخير والمواجهات المباشرة، توقعات الركنيات والبطاقات الصفراء، والكوبونات الذكية بتحديث آلي." />
+  <meta name="keywords" content="احتمالات مباريات اليوم, توقعات كرة القدم, إحصاءات الركنيات, كوبونات ذكية, ترتيب الدوريات, الدوري الجزائري, دوري روشن السعودي, الدوري الإنجليزي, الدوري الإسباني" />
+  <meta name="description" content="رادار الكرة منصة عربية إحصائية مجانية لعرض احتمالات مباريات اليوم، تحليل الأداء الأخير والمواجهات المباشرة، توقعات الركنيات، والكوبونات الذكية بتحديث آلي." />
   <title>رادار الكرة | احتمالات مباريات اليوم والركنيات والكوبونات</title>
   <link rel="canonical" href="https://mustaphox.github.io/koraradar/" />
   <link rel="alternate" hreflang="ar" href="https://mustaphox.github.io/koraradar/" />
@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://mustaphox.github.io/koraradar/" />
   <meta property="og:site_name" content="رادار الكرة" />
   <meta property="og:title" content="رادار الكرة | احتمالات مباريات اليوم والركنيات والكوبونات الذكية" />
-  <meta property="og:description" content="تحليل إحصائي هادئ وموثوق لمباريات اليوم باستخدام نموذج بواسون والذكاء الاصطناعي: أهداف، فرصة مزدوجة، ركنيات، بطاقات صفراء، وكوبونات يومية." />
+  <meta property="og:description" content="تحليل إحصائي هادئ وموثوق لمباريات اليوم باستخدام نموذج Dixon-Coles والذكاء الاصطناعي: أهداف، فرصة مزدوجة، ركنيات، وترتيب الدوريات." />
   <meta property="og:image" content="https://mustaphox.github.io/koraradar/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://mustaphox.github.io/koraradar/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -36,7 +36,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="رادار الكرة | احتمالات مباريات اليوم والركنيات والكوبونات" />
-  <meta name="twitter:description" content="منصة عربية إحصائية لعرض احتمالات مباريات اليوم، الركنيات، البطاقات الصفراء، والكوبونات الذكية بتحديث آلي." />
+  <meta name="twitter:description" content="منصة عربية إحصائية لعرض احتمالات مباريات اليوم، الركنيات، الكوبونات الذكية، وترتيب الدوريات بتحديث آلي." />
   <meta name="twitter:image" content="https://mustaphox.github.io/koraradar/og-image.jpg" />
   <meta name="twitter:image:alt" content="رادار الكرة — لوحة تحليل مباريات كرة القدم" />
 
@@ -66,7 +66,7 @@
         "url": "https://mustaphox.github.io/koraradar/",
         "name": "رادار الكرة",
         "alternateName": "Kora Radar",
-        "description": "منصة عربية إحصائية لتحليل احتمالات مباريات كرة القدم، الركنيات، البطاقات الصفراء، والكوبونات الذكية.",
+        "description": "منصة عربية إحصائية لتحليل احتمالات مباريات كرة القدم، الركنيات، الكوبونات الذكية، وترتيب الدوريات.",
         "inLanguage": "ar"
       },
       {
@@ -100,10 +100,10 @@
           },
           {
             "@type": "Question",
-            "name": "هل يعرض الموقع توقعات الركنيات والبطاقات الصفراء؟",
+            "name": "هل يعرض الموقع توقعات الركنيات وهدف الشوط الأول؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "نعم، يوفر رادار الكرة صفحة مخصصة لإحصاءات الركنيات والبطاقات الصفراء المتوقعة بناءً على متوسط آخر 4 مباريات فعلية لكل فريق."
+              "text": "نعم، يوفر رادار الكرة صفحة مخصصة لإحصاءات الركنيات المتوقعة واحتمال هدف الشوط الأول بناءً على متوسط آخر 6 مباريات فعلية لكل فريق."
             }
           },
           {
@@ -214,14 +214,14 @@
             <span class="nav-pill hide-collapsed" id="sideCountMyPicks">0</span>
           </button>
 
-          <button class="nav-link" data-view="stats" type="button" title="الركنيات والبطاقات">
+          <button class="nav-link" data-view="stats" type="button" title="الركنيات وهدف الشوط الأول">
             <span class="nav-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M5 20V5l7 2.8L5 10.6" />
-                <rect x="13.5" y="4.5" width="6.5" height="10.5" rx="1.6" />
+                <path d="M13 19h7M13 14h5M13 9h3" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="nav-text hide-collapsed">الركنيات والبطاقات</span>
+            <span class="nav-text hide-collapsed">الركنيات</span>
             <span class="nav-pill amber hide-collapsed" id="sideCountStats">0</span>
           </button>
 
@@ -282,8 +282,8 @@
             <strong class="c-sky" id="sideStatCorners">—</strong>
           </div>
           <div class="tel-row">
-            <span>متوسط البطاقات</span>
-            <strong class="c-amber" id="sideStatCards">—</strong>
+            <span>متوسط الأهداف (xG)</span>
+            <strong class="c-emerald" id="sideStatXg">—</strong>
           </div>
         </div>
       </div>
@@ -327,7 +327,7 @@
                 <h1 id="activePageTitle">مباريات اليوم</h1>
                 <span class="hdr-date-chip" id="hdrDateChip">—</span>
               </div>
-              <p class="hdr-subtitle" id="activePageSubtitle">تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء</p>
+              <p class="hdr-subtitle" id="activePageSubtitle">تحليل إحصائي شامل للأهداف والركنيات وترتيب الدوريات</p>
             </div>
           </div>
 
@@ -466,9 +466,9 @@
                 </svg>
               </div>
               <div class="tile-data">
-                <span class="tile-label">معدل البطاقات</span>
-                <strong class="tile-num c-amber" id="kpiAvgCards">—</strong>
-                <span class="tile-sub">صفراء متوقعة / مباراة</span>
+                <span class="tile-label">متوسط الأهداف (xG)</span>
+                <strong class="tile-num c-emerald" id="kpiAvgXg">—</strong>
+                <span class="tile-sub">متوقع / مباراة</span>
               </div>
             </div>
           </div>
@@ -540,7 +540,6 @@
                   <button class="pill" data-market="double_chance" type="button">فرصة مزدوجة</button>
                   <button class="pill" data-market="btts" type="button">كلا الفريقين يسجل</button>
                   <button class="pill" data-market="corners" type="button">الركنيات</button>
-                  <button class="pill" data-market="cards" type="button">البطاقات الصفراء</button>
                 </div>
               </div>
 
@@ -633,7 +632,7 @@
             <div class="panel-head custom-sec-head">
               <div>
                 <h3>كوبوناتي الخاصة</h3>
-                <p class="track-desc" style="margin:2px 0 0">تُقيَّم تلقائياً مع تحديث نتائج المباريات (أهداف، نتائج، ركنيات وبطاقات) مع إمكانية التحديث اليدوي للمباريات القديمة.</p>
+                <p class="track-desc" style="margin:2px 0 0">تُقيَّم تلقائياً مع تحديث نتائج المباريات (أهداف، نتائج، وركنيات) مع إمكانية التحديث اليدوي للمباريات القديمة.</p>
               </div>
               <div class="cb-kpi-mini" id="customCouponsKpis" hidden>
                 <span>الإجمالي: <b id="ccTotal">0</b></span>
@@ -718,9 +717,9 @@
         <section class="view-section" id="viewStats" hidden>
           <div class="filter-bar glass-surface">
             <div class="filter-top-row">
-              <div class="segmented-control" id="statsSortGroup" role="group" aria-label="ترتيب الركنيات والبطاقات">
+              <div class="segmented-control" id="statsSortGroup" role="group" aria-label="ترتيب الركنيات">
                 <button class="seg-btn active" data-stats-sort="corners" type="button">الأعلى ركنيات</button>
-                <button class="seg-btn" data-stats-sort="cards" type="button">الأعلى بطاقات</button>
+                <button class="seg-btn" data-stats-sort="ht" type="button">الأعلى هدف شوط أول</button>
                 <button class="seg-btn" data-stats-sort="kickoff" type="button">وقت البداية</button>
               </div>
               <span class="filter-meta-count" id="statsCoverageText">—</span>
@@ -730,7 +729,7 @@
           <div class="stats-grid" id="statsCardsGrid"></div>
 
           <div class="empty-card glass-surface" id="statsEmpty" hidden>
-            <h3>لا توجد بيانات ركنيات أو بطاقات متاحة حالياً</h3>
+            <h3>لا توجد بيانات ركنيات متاحة حالياً</h3>
             <p>ستظهر الإحصاءات تلقائياً عند توفر بيانات المباريات السابقة.</p>
           </div>
         </section>
@@ -846,8 +845,8 @@
                 <p>آخر 5 مباريات فعلية في الموسم الحالي عبر جميع البطولات بأوزان أعلى للأحدث.</p>
               </div>
               <div class="method-card">
-                <strong>الركنيات والبطاقات الصفراء</strong>
-                <p>معدلات مستخرجة مباشرة من إحصاءات Boxscore لآخر 4 مباريات لكل فريق.</p>
+                <strong>الركنيات وهدف الشوط الأول</strong>
+                <p>معدلات مستخرجة مباشرة من إحصاءات Boxscore لأحدث 6 مباريات لكل فريق.</p>
               </div>
               <div class="method-card">
                 <strong>مراجعة Gemini الذكية</strong>
@@ -921,7 +920,7 @@
           </svg>
           تحديث البيانات الآن
         </button>
-        <p class="refresh-status-note" id="refreshFeedbackText">يسحب أحدث نسخة من المباريات والترتيب والركنيات والبطاقات مباشرة دون إعادة تحميل الصفحة.</p>
+        <p class="refresh-status-note" id="refreshFeedbackText">يسحب أحدث نسخة من المباريات والترتيب والركنيات مباشرة دون إعادة تحميل الصفحة.</p>
       </div>
 
       <div class="refresh-block">
@@ -945,10 +944,31 @@
       </div>
 
       <div class="refresh-block server-block">
-        <div class="refresh-block-title">تحديث فوري من المصدر (للمالك)</div>
-        <p class="track-desc" style="margin:0">يُحدّث الخادم النتائج والركنيات والبطاقات كل ساعة تلقائياً (الدقيقة :17). لطلب سحب جديد من ESPN في أي لحظة، شغّل سير العمل من GitHub Actions (تبقى المفاتيح محمية هناك ولا تُوضع في المتصفح):</p>
+        <div class="refresh-block-title">تحديث بيانات GitHub مباشرة من الموقع</div>
+        <p class="track-desc" style="margin:0">شغّل تحديثاً فورياً على خوادم GitHub Actions واسحب النتائج الجديدة تلقائياً فور اكتماله (يُحفظ المفتاح في متصفحك فقط ولا يُرسل إلا إلى GitHub).</p>
+
+        <div class="gh-token-row">
+          <input type="password" class="refresh-time-input" id="ghTokenInput" placeholder="GitHub Token (Fine-grained: Actions write)" autocomplete="off" />
+          <button class="btn-soft primary-soft" id="saveGhTokenBtn" type="button">حفظ</button>
+          <button class="btn-soft" id="clearGhTokenBtn" type="button" hidden>مسح</button>
+        </div>
+
+        <div class="gh-dispatch-btns">
+          <button class="coupon-action-btn primary" id="triggerGhLightBtn" type="button">تحديث سريع (light)</button>
+          <button class="coupon-action-btn" id="triggerGhHeavyBtn" type="button">تحديث كامل + Gemini (heavy)</button>
+        </div>
+        <p class="refresh-status-note" id="ghDispatchStatus">أدخل GitHub Token مرة واحدة لتفعيل التحديث المباشر من داخل الموقع، أو استخدم الرابط بالأسفل.</p>
+
+        <details class="gh-help-details">
+          <summary>كيف أنشئ Token آمن لهذا الزر؟ (خطوتان)</summary>
+          <ol>
+            <li>افتح GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
+            <li>اختر مستودع <code>koraradar</code> فقط، وامنحه صلاحية <strong>Actions: Read and write</strong> فقط.</li>
+          </ol>
+        </details>
+
         <a class="coupon-action-btn server-trigger-link" href="https://github.com/Mustaphox/koraradar/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">
-          تشغيل تحديث جديد عبر GitHub Actions ↗
+          أو افتح GitHub Actions يدوياً ↗
         </a>
       </div>
     </div>
@@ -960,7 +980,7 @@
   <noscript>
     <div style="padding:24px;text-align:center;color:#eef2f7;background:#0b111c;font-family:Cairo,sans-serif">
       <h1>رادار الكرة — احتمالات مباريات اليوم</h1>
-      <p>يرجى تفعيل JavaScript لعرض المباريات المباشرة، إحصاءات الركنيات والبطاقات الصفراء، والكوبونات الذكية.</p>
+      <p>يرجى تفعيل JavaScript لعرض المباريات المباشرة، إحصاءات الركنيات، والكوبونات الذكية.</p>
     </div>
   </noscript>
 </body>

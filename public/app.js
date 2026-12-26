@@ -17,17 +17,18 @@
     couponDraft: "kora_radar_coupon_draft",
     scheduledRefresh: "kora_radar_scheduled_refresh",
     pollMinutes: "kora_radar_poll_min",
+    ghToken: "kora_radar_gh_token",
   };
 
   const DATA_URLS = ["./data/today_matches.json", "../data/today_matches.json"];
   const STANDINGS_URLS = ["./data/standings.json", "../data/standings.json"];
 
   const PAGES = {
-    matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات والبطاقات الصفراء" },
+    matches: { title: "مباريات اليوم", sub: "تحليل إحصائي شامل للأهداف والركنيات وترتيب الدوريات" },
     "top-picks": { title: "أقوى الاحتمالات", sub: "تصفية تفاعلية عبر جميع الأسواق والمباريات" },
     coupons: { title: "الكوبونات الذكية", sub: "3 كوبونات يومية محسوبة بدقة رياضية ومُراجَعة بالذكاء الاصطناعي" },
     "my-picks": { title: "سجلّي والتعلم الذاتي", sub: "تتبع توقعاتك الشخصية وتقييمها تلقائياً مع معايرة النظام" },
-    stats: { title: "الركنيات والبطاقات", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
+    stats: { title: "الركنيات وهدف الشوط الأول", sub: "متوسطات حقيقية مستخرجة من أحدث مباريات الموسم" },
     standings: { title: "ترتيب الدوريات", sub: "جداول الترتيب الكاملة لأهم الدوريات العربية والأوروبية" },
     track: { title: "سجل المصداقية", sub: "تتبع شفاف لمعدلات التحقق التاريخية ومنهجية الحساب" },
     favorites: { title: "المفضلة", sub: "مبارياتك واحتمالاتك وكوبوناتك المحفوظة تلقائياً في متصفحك" },
@@ -290,7 +291,7 @@
     if (state.selectedId === mid) renderModal(mid);
   }
 
-  const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || [])];
+  const allMarkets = (m) => [...(m.probabilities || []), ...(m.special_markets || []).filter((x) => x.category !== "cards")];
 
   // Exact market evaluator matching backend Python rules (goals, results, corners & yellow cards)
   function evalMarketOutcome(marketKey, hg, ag, actualStats = null) {
@@ -309,9 +310,6 @@
       case "corners_over_75": return actualStats?.corners_total != null ? actualStats.corners_total >= 8 : null;
       case "corners_over_85": return actualStats?.corners_total != null ? actualStats.corners_total >= 9 : null;
       case "corners_over_95": return actualStats?.corners_total != null ? actualStats.corners_total >= 10 : null;
-      case "cards_over_25": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 3 : null;
-      case "cards_over_35": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 4 : null;
-      case "cards_over_45": return actualStats?.yellow_total != null ? actualStats.yellow_total >= 5 : null;
       default: return null;
     }
   }
@@ -440,7 +438,7 @@
       <div class="spot-footer">
         <div>
           <div class="spot-pick-label">${esc(top ? top.label_ar : "تحليل المباراة")}</div>
-          <div class="spot-pick-sub">xG ${Number(m.stats?.xg_total || 0).toFixed(1)} · ركنيات ${cTot} · بطاقات ${yTot}</div>
+          <div class="spot-pick-sub">xG ${Number(m.stats?.xg_total || 0).toFixed(1)} · ركنيات ${cTot}</div>
         </div>
         ${top ? `<div class="spot-ring-wrap">${ringSvg(top.probability)}</div>` : ""}
       </div>`;
@@ -460,9 +458,9 @@
     const liveN = matches.filter((m) => effStatus(m) === "live").length;
     const highN = matches.reduce((a, m) => a + allMarkets(m).filter((p) => p.probability >= 80).length, 0);
     const cArr = matches.map((m) => m.stats?.corners?.expected_total).filter((v) => typeof v === "number");
-    const yArr = matches.map((m) => m.stats?.cards?.expected_total).filter((v) => typeof v === "number");
+    const xgArr = matches.map((m) => m.stats?.xg_total).filter((v) => typeof v === "number");
     const avgC = cArr.length ? (cArr.reduce((a, b) => a + b, 0) / cArr.length).toFixed(1) : "—";
-    const avgY = yArr.length ? (yArr.reduce((a, b) => a + b, 0) / yArr.length).toFixed(1) : "—";
+    const avgXg = xgArr.length ? (xgArr.reduce((a, b) => a + b, 0) / xgArr.length).toFixed(2) : "—";
     const tr = state.data.track_record || {};
     const r80 = Number(tr.high_80_total || 0) > 0 ? `${Number(tr.hit_rate_80).toFixed(0)}%` : "—";
 
@@ -472,9 +470,9 @@
     $("kpiTotalMatches").textContent = String(matches.length);
     $("kpiLeaguesSub").textContent = `عبر ${leagues} بطولات`;
     $("kpiHighPicks").textContent = String(highN);
-    $("kpiSourceSub").textContent = meta.provider === "espn" ? "بيانات الموسم الحالي 2026-27" : "محرك بواسون + Gemini";
+    $("kpiSourceSub").textContent = meta.provider === "espn" ? "بيانات الموسم الحالي 2026-27" : "محرك Dixon-Coles + Gemini";
     $("kpiAvgCorners").textContent = avgC;
-    $("kpiAvgCards").textContent = avgY;
+    $("kpiAvgXg").textContent = avgXg;
 
     $("sideCountMatches").textContent = String(matches.length);
     $("sideCountCoupons").textContent = String((state.data.coupons || []).length);
@@ -484,7 +482,7 @@
     $("sideStatLive").textContent = String(liveN);
     $("sideStatHigh").textContent = String(highN);
     $("sideStatCorners").textContent = avgC;
-    $("sideStatCards").textContent = avgY;
+    $("sideStatXg").textContent = avgXg;
 
     const nb = $("noticeBanner");
     if (meta.is_sample_data || meta.note_ar) {
@@ -573,11 +571,10 @@
     const xg = m.stats?.xg_total;
     const act = m.actual_stats || null;
     const cTot = act?.corners_total != null ? act.corners_total : (m.stats?.corners?.available ? m.stats.corners.expected_total : null);
-    const yTot = act?.yellow_total != null ? act.yellow_total : (m.stats?.cards?.available ? m.stats.cards.expected_total : null);
     const cDisp = act?.corners_home != null && act?.corners_away != null ? `${act.corners_home}-${act.corners_away}` : (cTot != null ? Number(cTot).toFixed(1) : "—");
-    const yDisp = act?.yellow_home != null && act?.yellow_away != null ? `${act.yellow_home}-${act.yellow_away}` : (yTot != null ? Number(yTot).toFixed(1) : "—");
     const cLbl = act?.corners_total != null ? "ركنيات فعلي" : "ركنيات";
-    const yLbl = act?.yellow_total != null ? "صفراء فعلي" : "بطاقات";
+    const htPick = (m.special_markets || []).find((x) => x.market_key === "ht_over_05");
+    const htDisp = htPick ? `${htPick.probability}%` : "—";
     const flags = [];
     if (m.stats?.no_bet?.flagged) flags.push(`<span class="micro-flag nobet">حذر عالٍ</span>`);
     if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
@@ -606,7 +603,7 @@
         <div class="mc-metrics-row">
           <span class="mc-metric">${ICO.target} xG <strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></span>
           <span class="mc-metric c-sky">${ICO.flag} ${cLbl} <strong>${cDisp}</strong></span>
-          <span class="mc-metric c-amber">${ICO.card} ${yLbl} <strong>${yDisp}</strong></span>
+          <span class="mc-metric c-emerald">${ICO.clock} هدف ش1 <strong>${htDisp}</strong></span>
         </div>
 
         ${flags.length ? `<div class="mc-flags">${flags.join("")}</div>` : ""}
@@ -700,7 +697,7 @@
     $("topPicksGrid").innerHTML = list.map(({ m, p }) => {
       const st = stLabel(m);
       const t = tier(p.probability);
-      const cat = p.category === "corners" ? "الركنيات · " : p.category === "cards" ? "البطاقات · " : "";
+      const cat = p.category === "corners" ? "الركنيات · " : "";
       return `
         <article class="pick-card">
           <div class="pair-head">
@@ -850,7 +847,7 @@
     const opt = (p) => `<option value="${esc(p.market_key)}">${esc(p.short_ar || p.label_ar)} (${p.probability}%)</option>`;
     sel.innerHTML =
       (probs.length ? `<optgroup label="الأهداف والنتائج">${probs.map(opt).join("")}</optgroup>` : "") +
-      (specs.length ? `<optgroup label="الركنيات والبطاقات">${specs.map(opt).join("")}</optgroup>` : "");
+      (specs.length ? `<optgroup label="الركنيات وهدف الشوط الأول">${specs.filter((x) => x.category !== "cards").map(opt).join("")}</optgroup>` : "");
   }
 
   function renderCustomCouponBuilder() {
@@ -1219,15 +1216,19 @@
     $("statsEmpty").hidden = true;
 
     const sorted = [...items].sort((a, b) => {
-      if (state.statsSort === "cards") return (b.stats?.cards?.expected_total || 0) - (a.stats?.cards?.expected_total || 0);
+      if (state.statsSort === "ht") {
+        const ah = (a.special_markets || []).find((x) => x.market_key === "ht_over_05")?.probability || 0;
+        const bh = (b.special_markets || []).find((x) => x.market_key === "ht_over_05")?.probability || 0;
+        return bh - ah;
+      }
       if (state.statsSort === "kickoff") return (a.kickoff || "").localeCompare(b.kickoff || "");
       return (b.stats?.corners?.expected_total || 0) - (a.stats?.corners?.expected_total || 0);
     });
 
     $("statsCardsGrid").innerHTML = sorted.map((m) => {
-      const st = stLabel(m), c = m.stats?.corners || {}, y = m.stats?.cards || {}, act = m.actual_stats || null;
+      const st = stLabel(m), c = m.stats?.corners || {}, act = m.actual_stats || null;
       const cL = (m.special_markets || []).filter((x) => x.category === "corners").sort((a, b) => a.market_key.localeCompare(b.market_key));
-      const yL = (m.special_markets || []).filter((x) => x.category === "cards").sort((a, b) => a.market_key.localeCompare(b.market_key));
+      const htP = (m.special_markets || []).find((x) => x.market_key === "ht_over_05");
       const hitMark = (x) => x.hit === true ? " ✓" : x.hit === false ? " ✗" : "";
       return `
         <article class="stat-card">
@@ -1248,9 +1249,9 @@
               <div class="disc-lines">${cL.map((l) => `<span class="line-tag ${l.hit === true ? "prob-high" : l.hit === false ? "prob-danger" : `prob-${tier(l.probability)}`}">${esc(l.short_ar)} · ${l.probability}%${hitMark(l)}</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
             </div>
             <div class="disc-box">
-              <div class="disc-top"><span>${act?.yellow_total != null ? "الصفراء (فعلي)" : "البطاقات الصفراء"}</span><strong class="c-amber">${act?.yellow_total != null ? `${act.yellow_total} (${act.yellow_home}-${act.yellow_away})` : (y.available ? y.expected_total : "—")}</strong></div>
-              ${y.available ? `<div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div>
-              <div class="disc-lines">${yL.map((l) => `<span class="line-tag ${l.hit === true ? "prob-high" : l.hit === false ? "prob-danger" : `prob-${tier(l.probability)}`}">${esc(l.short_ar)} · ${l.probability}%${hitMark(l)}</span>`).join("")}</div>` : `<small class="track-desc">غير متاحة</small>`}
+              <div class="disc-top"><span>هدف الشوط الأول (+0.5 HT)</span><strong class="c-emerald">${htP ? `${htP.probability}%` : "—"}</strong></div>
+              <div class="disc-split"><span>xG متوقع: <b>${Number(m.stats?.xg_total || 0).toFixed(2)}</b></span><span>${htP ? esc(htP.confidence_ar) : "—"}</span></div>
+              ${htP ? `<p class="track-desc" style="margin:6px 0 0;font-size:.7rem">${esc(htP.reason_ar)}</p>` : ""}
             </div>
           </div>
         </article>`;
@@ -1504,22 +1505,17 @@
           <div class="modal-sec-head"><h3>إحصاءات المباراة الفعلية</h3><span class="chip-muted">${a.is_final ? "نهائي" : "مباشر"}</span></div>
           <div class="goals-card">
             ${bar("الركنيات", a.corners_home, a.corners_away, "b-fill-em")}
-            ${bar("البطاقات الصفراء", a.yellow_home, a.yellow_away, "b-fill-am")}
-            ${(a.red_home || a.red_away) ? bar("البطاقات الحمراء", a.red_home, a.red_away, "b-fill-am") : ""}
             ${bar("التسديدات على المرمى", a.shots_on_target_home, a.shots_on_target_away, "b-fill-em")}
             ${a.possession_home != null ? bar("الاستحواذ %", a.possession_home, a.possession_away, "b-fill-em") : ""}
           </div>
         </div>`;
       })() : ""}
 
-      ${(c.available || y.available) ? `
+      ${(c.available || specials.some((x) => x.category !== "cards")) ? `
         <div class="modal-sec">
-          <div class="modal-sec-head"><h3>الركنيات والبطاقات الصفراء</h3><span class="chip-muted">متوسط آخر 4 مباريات</span></div>
-          <div class="dual-stat-boxes">
-            ${c.available ? `<div class="disc-box"><div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, c.home.avg_for * 10)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, c.away.avg_for * 10)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div></div>` : ""}
-            ${y.available ? `<div class="disc-box"><div class="disc-top"><span>البطاقات الصفراء</span><strong class="c-amber">${y.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-am" style="width:${Math.min(100, y.home.avg_for * 20)}%"></div></div><div class="b-track"><div class="b-fill-am" style="width:${Math.min(100, y.away.avg_for * 20)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${y.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${y.away.avg_for}</b></span></div></div>` : ""}
-          </div>
-          ${specials.length ? `<div class="prob-stack" style="margin-top:9px">${specials.map((p) => { const t = tier(p.probability); const inDr = isLegInCouponDraft(m.id, p.market_key); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${inDr ? "added" : ""}" data-draft-match="${esc(m.id)}" data-draft-key="${esc(p.market_key)}" type="button" title="إضافة لمسودة كوبونك الخاص">${inDr ? "✓ بالكوبون" : "+ كوبون"}</button><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓" : "+ أضف"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
+          <div class="modal-sec-head"><h3>الركنيات وهدف الشوط الأول</h3><span class="chip-muted">متوسط آخر 6 مباريات</span></div>
+          ${c.available ? `<div class="disc-box" style="margin-bottom:9px"><div class="disc-top"><span>الركنيات المتوقعة</span><strong class="c-sky">${c.expected_total}</strong></div><div class="dual-bar"><div class="b-track rtl-end"><div class="b-fill-em" style="width:${Math.min(100, c.home.avg_for * 10)}%"></div></div><div class="b-track"><div class="b-fill-sk" style="width:${Math.min(100, c.away.avg_for * 10)}%"></div></div></div><div class="disc-split"><span>${esc(m.home.name_ar)}: <b>${c.home.avg_for}</b></span><span>${esc(m.away.name_ar)}: <b>${c.away.avg_for}</b></span></div></div>` : ""}
+          ${specials.filter((x) => x.category !== "cards").length ? `<div class="prob-stack">${specials.filter((x) => x.category !== "cards").map((p) => { const t = tier(p.probability); const inDr = isLegInCouponDraft(m.id, p.market_key); return `<div class="prob-item"><div class="prob-top"><div class="prob-name"><span>${esc(p.label_ar)}</span><span class="conf-tag conf-${esc(p.confidence)}">${esc(p.confidence_ar)}</span></div><div class="prob-end"><button class="track-pick-btn ${inDr ? "added" : ""}" data-draft-match="${esc(m.id)}" data-draft-key="${esc(p.market_key)}" type="button" title="إضافة لمسودة كوبونك الخاص">${inDr ? "✓ بالكوبون" : "+ كوبون"}</button><button class="track-pick-btn ${isInMyPicks(m.id, p.market_key) ? "added" : ""}" data-track-match="${esc(m.id)}" data-track-key="${esc(p.market_key)}" type="button">${isInMyPicks(m.id, p.market_key) ? "✓" : "+ أضف"}</button><span class="prob-chip prob-${t}">${p.probability}%</span><button class="star-btn ${isFavPick(m.id, p.market_key) ? "active" : ""}" data-fav-pick-match="${esc(m.id)}" data-fav-pick-key="${esc(p.market_key)}" type="button">${ICO.star}</button></div></div><div class="meter-track"><div class="meter-fill ${t}" style="width:${p.probability}%"></div></div><p class="prob-why">${esc(p.reason_ar)}</p></div>`; }).join("")}</div>` : ""}
         </div>` : ""}
 
       <div class="modal-sec">
@@ -1996,6 +1992,23 @@
       renderRefreshModalState();
       toast(state.pollMinutes > 0 ? `تم ضبط التحديث التلقائي كل ${state.pollMinutes} دقائق` : "تم إيقاف التحديث التلقائي");
     });
+
+    // Direct GitHub Actions workflow_dispatch trigger (owner PAT stored strictly in browser localStorage)
+    $("saveGhTokenBtn").addEventListener("click", () => {
+      const tok = ($("ghTokenInput").value || "").trim();
+      if (!tok || tok.length < 15) { toast("أدخل GitHub Token صحيحاً"); return; }
+      try { localStorage.setItem(STORE.ghToken, tok); } catch { /* ignore */ }
+      $("ghTokenInput").value = "";
+      renderRefreshModalState();
+      toast("تم حفظ المفتاح في متصفحك فقط");
+    });
+    $("clearGhTokenBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORE.ghToken); } catch { /* ignore */ }
+      renderRefreshModalState();
+      toast("تم مسح المفتاح من المتصفح");
+    });
+    $("triggerGhLightBtn").addEventListener("click", () => triggerGitHubUpdate("light"));
+    $("triggerGhHeavyBtn").addEventListener("click", () => triggerGitHubUpdate("heavy"));
     $("matchModalBody").addEventListener("click", (e) => {
       const dr = e.target.closest("[data-draft-match]");
       if (dr) { toggleDraftLeg(dr.dataset.draftMatch, dr.dataset.draftKey); return; }
@@ -2044,6 +2057,84 @@
       $("clearScheduledRefreshBtn").hidden = true;
       $("scheduledRefreshStatus").textContent = "لا يوجد تحديث مجدول حالياً (التوقيت المحلي لجهازك).";
       dot.hidden = true;
+    }
+
+    let hasTok = false;
+    try { hasTok = Boolean(localStorage.getItem(STORE.ghToken)); } catch { hasTok = false; }
+    $("clearGhTokenBtn").hidden = !hasTok;
+    $("triggerGhLightBtn").disabled = !hasTok;
+    $("triggerGhHeavyBtn").disabled = !hasTok;
+    if (hasTok && !ghPollingActive) {
+      $("ghDispatchStatus").textContent = "المفتاح محفوظ في متصفحك — جاهز لتشغيل تحديث فوري على GitHub.";
+    } else if (!hasTok) {
+      $("ghDispatchStatus").textContent = "أدخل GitHub Token مرة واحدة لتفعيل التحديث المباشر من داخل الموقع، أو استخدم الرابط بالأسفل.";
+    }
+  }
+
+  let ghPollingActive = false;
+
+  async function triggerGitHubUpdate(mode) {
+    let tok = "";
+    try { tok = localStorage.getItem(STORE.ghToken) || ""; } catch { tok = ""; }
+    if (!tok) { toast("احفظ GitHub Token أولاً"); return; }
+    if (ghPollingActive) { toast("هناك تحديث قيد التشغيل بالفعل"); return; }
+
+    ghPollingActive = true;
+    $("triggerGhLightBtn").disabled = true;
+    $("triggerGhHeavyBtn").disabled = true;
+    const statusEl = $("ghDispatchStatus");
+    const repo = "Mustaphox/koraradar";
+    const hdrs = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${tok}`,
+      "Content-Type": "application/json",
+    };
+
+    try {
+      statusEl.textContent = `جاري إرسال طلب تحديث (${mode}) إلى GitHub Actions...`;
+      const startTime = Date.now() - 5000;
+      const disp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/update.yml/dispatches`, {
+        method: "POST",
+        headers: hdrs,
+        body: JSON.stringify({ ref: "main", inputs: { mode } }),
+      });
+      if (disp.status !== 204) {
+        throw new Error(disp.status === 401 || disp.status === 403 ? "المفتاح غير صالح أو لا يملك صلاحية Actions: write" : `خطأ HTTP ${disp.status}`);
+      }
+      toast("بدأ التحديث على GitHub Actions...");
+      statusEl.textContent = "تم بدء التشغيل على GitHub — بانتظار اكتمال سحب البيانات (نحو 30–60 ثانية)...";
+
+      let done = false;
+      for (let i = 0; i < 24; i++) {
+        await new Promise((r) => setTimeout(r, 7000));
+        const rRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=3`, { headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${tok}` } });
+        if (!rRes.ok) continue;
+        const rJson = await rRes.json();
+        const run = (rJson.workflow_runs || []).find((x) => x.name === "Update Football Probabilities Data" && new Date(x.created_at).getTime() >= startTime);
+        if (!run) continue;
+        if (run.status === "completed") {
+          done = true;
+          if (run.conclusion === "success") {
+            statusEl.textContent = "اكتمل تحديث GitHub بنجاح! جارٍ سحب أحدث البيانات الآن...";
+            await new Promise((r) => setTimeout(r, 3000));
+            await performRefresh({ manual: true });
+            statusEl.textContent = "تم تحديث GitHub وتحميل أحدث المستجدات في الموقع بنجاح.";
+            toast("تم التحديث المباشر من GitHub بنجاح");
+          } else {
+            statusEl.textContent = `انتهى التشغيل بحالة: ${run.conclusion}. راجع سجل GitHub Actions.`;
+          }
+          break;
+        }
+        statusEl.textContent = `التحديث قيد التنفيذ على GitHub (${run.status})...`;
+      }
+      if (!done) statusEl.textContent = "ما زال التشغيل قيد الإنجاز على GitHub — اضغط «تحديث البيانات الآن» بعد دقيقة.";
+    } catch (err) {
+      statusEl.textContent = `تعذر تشغيل التحديث: ${err.message || "خطأ اتصال"}`;
+      toast("تعذر تشغيل تحديث GitHub");
+    } finally {
+      ghPollingActive = false;
+      $("triggerGhLightBtn").disabled = !tok;
+      $("triggerGhHeavyBtn").disabled = !tok;
     }
   }
 

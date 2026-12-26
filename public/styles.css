@@ -2180,6 +2180,15 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
 }
 .server-block { gap: 9px; }
+.gh-token-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gh-token-row .refresh-time-input { font-size: 0.78rem; font-weight: 500; min-width: 170px; }
+.gh-dispatch-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+@media (max-width: 480px) { .gh-dispatch-btns { grid-template-columns: 1fr; } }
+.gh-dispatch-btns .coupon-action-btn { justify-content: center; font-size: 0.78rem; min-height: 38px; }
+.gh-dispatch-btns .coupon-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.gh-help-details { font-size: 0.71rem; color: var(--ink-3); background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.gh-help-details summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
+.gh-help-details ol { margin: 6px 0 0; padding-inline-start: 18px; line-height: 1.5; }
 .server-trigger-link { width: 100%; justify-content: center; text-decoration: none; }
 
 /* League Grouped Match Sections (Major European -> Other European -> Arab/African) */
