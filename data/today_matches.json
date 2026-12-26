@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-26",
-    "last_updated": "2026-12-26T20:38:04Z",
+    "last_updated": "2026-12-26T20:53:36Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,12 +9,12 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (18 مباراة) وإحصاءات الركنيات والبطاقات (11 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (18 مباراة) وإحصاءات الركنيات والبطاقات (9 مباراة).",
     "quota": {
       "date": "2026-12-26",
       "daily_budget": 95,
-      "requests_used_today": 372,
-      "requests_used_last_run": 24,
+      "requests_used_today": 394,
+      "requests_used_last_run": 22,
       "api_remaining": null
     },
     "learning_summary": {
@@ -265,7 +265,7 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي السالب لأسواق الأقل (under) وتطبيق التعديلات بدقة لتحسين دقة التوقعات المستقبلية.",
-      "last_updated": "2026-12-26T20:38:04Z"
+      "last_updated": "2026-12-26T20:53:36Z"
     }
   },
   "track_record": {
@@ -275,7 +275,7 @@
     "medium_65_total": 107,
     "medium_65_hits": 82,
     "hit_rate_65": 76.6,
-    "last_evaluated": "2026-12-26T20:38:04Z",
+    "last_evaluated": "2026-12-26T20:53:36Z",
     "recent_results": [
       {
         "match_id": "s365-4922881",
@@ -915,8 +915,8 @@
           "confidence_ar": "ثقة عالية",
           "status": "live",
           "score": {
-            "home": 0,
-            "away": 1
+            "home": 1,
+            "away": 2
           },
           "hit": null
         },
@@ -12263,8 +12263,8 @@
       "id": "espn-401878899",
       "kickoff": "2026-12-26T19:45:00Z",
       "status": "live",
-      "status_short": "HT",
-      "minute": 45,
+      "status_short": "LIVE",
+      "minute": 52,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -13107,16 +13107,16 @@
         "red_away": 0,
         "shots_on_target_home": 1,
         "shots_on_target_away": 2,
-        "possession_home": 34.4,
-        "possession_away": 65.6
+        "possession_home": 36.8,
+        "possession_away": 63.2
       }
     },
     {
       "id": "espn-401878898",
       "kickoff": "2026-12-26T19:45:00Z",
       "status": "live",
-      "status_short": "HT",
-      "minute": 45,
+      "status_short": "LIVE",
+      "minute": 51,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -13990,9 +13990,9 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 0,
+        "corners_home": 1,
         "corners_away": 6,
-        "corners_total": 6,
+        "corners_total": 7,
         "yellow_home": 0,
         "yellow_away": 0,
         "yellow_total": 0,
@@ -14000,16 +14000,16 @@
         "red_away": 0,
         "shots_on_target_home": 0,
         "shots_on_target_away": 2,
-        "possession_home": 35.8,
-        "possession_away": 64.2
+        "possession_home": 36.6,
+        "possession_away": 63.4
       }
     },
     {
       "id": "espn-401878732",
       "kickoff": "2026-12-26T20:00:00Z",
       "status": "live",
-      "status_short": "LIVE",
-      "minute": 38,
+      "status_short": "HT",
+      "minute": 45,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -14031,8 +14031,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
       },
       "score": {
-        "home": 0,
-        "away": 1
+        "home": 1,
+        "away": 2
       },
       "stats": {
         "xg_home": 1.63,
@@ -14883,18 +14883,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 1,
+        "corners_home": 3,
         "corners_away": 1,
-        "corners_total": 2,
+        "corners_total": 4,
         "yellow_home": 0,
         "yellow_away": 0,
         "yellow_total": 0,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 1,
-        "shots_on_target_away": 3,
-        "possession_home": 44.2,
-        "possession_away": 55.8
+        "shots_on_target_home": 3,
+        "shots_on_target_away": 4,
+        "possession_home": 46.8,
+        "possession_away": 53.2
       }
     },
     {
@@ -14903,7 +14903,7 @@
       "kickoff": "2026-12-26T20:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 36,
+      "minute": 45,
       "league": {
         "id": "mar.1",
         "name": "Botola Pro",
@@ -15460,18 +15460,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 0,
+        "corners_home": 1,
         "corners_away": 0,
-        "corners_total": 0,
+        "corners_total": 1,
         "yellow_home": 2,
-        "yellow_away": 0,
-        "yellow_total": 2,
+        "yellow_away": 1,
+        "yellow_total": 3,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 0,
+        "shots_on_target_home": 1,
         "shots_on_target_away": 0,
-        "possession_home": 48.0,
-        "possession_away": 52.0
+        "possession_home": 50.0,
+        "possession_away": 50.0
       }
     }
   ]
