@@ -500,15 +500,51 @@
     renderSpotlight();
   }
 
+  // Strict display ordering: Major Leagues first -> Other European -> Arab & African Leagues below
+  const LEAGUE_DISPLAY_ORDER = {
+    "uefa.champions": { rank: 1, tier: "major", label: "بطولات كبرى" },
+    "uefa.europa": { rank: 2, tier: "major", label: "بطولات كبرى" },
+    "uefa.europa.conf": { rank: 3, tier: "major", label: "بطولات كبرى" },
+    "eng.1": { rank: 4, tier: "major", label: "بطولات كبرى" },
+    "esp.1": { rank: 5, tier: "major", label: "بطولات كبرى" },
+    "ita.1": { rank: 6, tier: "major", label: "بطولات كبرى" },
+    "ger.1": { rank: 7, tier: "major", label: "بطولات كبرى" },
+    "fra.1": { rank: 8, tier: "major", label: "بطولات كبرى" },
+    "ned.1": { rank: 21, tier: "euro", label: "دوريات أوروبية" },
+    "bel.1": { rank: 22, tier: "euro", label: "دوريات أوروبية" },
+    "por.1": { rank: 23, tier: "euro", label: "دوريات أوروبية" },
+    "tur.1": { rank: 24, tier: "euro", label: "دوريات أوروبية" },
+    "eng.fa": { rank: 25, tier: "euro", label: "دوريات أوروبية" },
+    "esp.copa_del_rey": { rank: 26, tier: "euro", label: "دوريات أوروبية" },
+    "ita.coppa_italia": { rank: 27, tier: "euro", label: "دوريات أوروبية" },
+    "ksa.1": { rank: 41, tier: "arab", label: "الدوريات العربية" },
+    "alg.1": { rank: 42, tier: "arab", label: "الدوريات العربية" },
+    "mar.1": { rank: 43, tier: "arab", label: "الدوريات العربية" },
+    "tun.1": { rank: 44, tier: "arab", label: "الدوريات العربية" },
+    "egy.1": { rank: 45, tier: "arab", label: "الدوريات العربية" },
+    "caf.champions": { rank: 46, tier: "arab", label: "بطولات أفريقيا" },
+    "caf.confed": { rank: 47, tier: "arab", label: "بطولات أفريقيا" },
+    "afc.champions": { rank: 48, tier: "arab", label: "بطولات آسيا" },
+  };
+  function leagueMeta(lg) {
+    const id = String(lg?.id || "");
+    if (LEAGUE_DISPLAY_ORDER[id]) return LEAGUE_DISPLAY_ORDER[id];
+    const name = String(lg?.name_ar || "");
+    if (/السعود|الجزائر|المغرب|تونس|مصر|أفريقيا|الكونفيدرالية/.test(name)) {
+      return { rank: 55, tier: "arab", label: "الدوريات العربية" };
+    }
+    return { rank: 30 + Number(lg?.priority || 20), tier: "euro", label: "بطولات أخرى" };
+  }
+
   function renderLeagueFilters() {
     const matches = state.data.matches || [];
-    const prio = new Map(), cnt = new Map();
+    const metaMap = new Map(), cnt = new Map();
     matches.forEach((m) => {
       const n = m.league?.name_ar; if (!n) return;
-      if (!prio.has(n)) prio.set(n, m.league.priority || 50);
+      if (!metaMap.has(n)) metaMap.set(n, leagueMeta(m.league));
       cnt.set(n, (cnt.get(n) || 0) + 1);
     });
-    const sorted = [...prio.entries()].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    const sorted = [...metaMap.entries()].sort((a, b) => a[1].rank - b[1].rank).map((x) => x[0]);
     $("leagueFilterGroup").innerHTML = [
       `<button class="pill ${state.league === "all" ? "active" : ""}" data-league="all" type="button">الكل <span class="pill-n">${matches.length}</span></button>`,
       ...sorted.map((lg) => `<button class="pill ${state.league === lg ? "active" : ""}" data-league="${esc(lg)}" type="button">${esc(lg)} <span class="pill-n">${cnt.get(lg)}</span></button>`),
@@ -528,6 +564,67 @@
     });
   }
 
+  function matchCardHtml(m) {
+    const st = stLabel(m);
+    const eff = effStatus(m);
+    const top = m.top_pick || (m.probabilities && m.probabilities[0]);
+    const t = top ? tier(top.probability) : "low";
+    const hasScore = m.score && m.score.home != null && m.score.away != null;
+    const xg = m.stats?.xg_total;
+    const act = m.actual_stats || null;
+    const cTot = act?.corners_total != null ? act.corners_total : (m.stats?.corners?.available ? m.stats.corners.expected_total : null);
+    const yTot = act?.yellow_total != null ? act.yellow_total : (m.stats?.cards?.available ? m.stats.cards.expected_total : null);
+    const cDisp = act?.corners_home != null && act?.corners_away != null ? `${act.corners_home}-${act.corners_away}` : (cTot != null ? Number(cTot).toFixed(1) : "—");
+    const yDisp = act?.yellow_home != null && act?.yellow_away != null ? `${act.yellow_home}-${act.yellow_away}` : (yTot != null ? Number(yTot).toFixed(1) : "—");
+    const cLbl = act?.corners_total != null ? "ركنيات فعلي" : "ركنيات";
+    const yLbl = act?.yellow_total != null ? "صفراء فعلي" : "بطاقات";
+    const flags = [];
+    if (m.stats?.no_bet?.flagged) flags.push(`<span class="micro-flag nobet">حذر عالٍ</span>`);
+    if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
+    if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
+    if (m.stats?.lineups?.confirmed) flags.push(`<span class="micro-flag ok">تشكيلة مؤكدة</span>`);
+    const stnd = m.stats?.standings?.available ? m.stats.standings : null;
+    const hRank = stnd?.home?.rank ? `<span class="rank-pill">#${stnd.home.rank}</span>` : "";
+    const aRank = stnd?.away?.rank ? `<span class="rank-pill">#${stnd.away.rank}</span>` : "";
+
+    return `
+      <article class="match-card" data-match-id="${esc(m.id)}" tabindex="0" role="button">
+        <div class="mc-head">
+          <span class="mc-league">${esc(m.league?.name_ar || "")}</span>
+          <div class="mc-head-end">
+            <span class="status-tag ${st.cls}" title="${esc(fmtFull(m.kickoff))}">${eff === "live" ? '<span class="live-beacon sm"></span>' : ""}${esc(st.text)}</span>
+            <button class="star-btn ${isFavMatch(m.id) ? "active" : ""}" data-fav-match="${esc(m.id)}" type="button" aria-label="المفضلة">${ICO.star}</button>
+          </div>
+        </div>
+
+        <div class="mc-stage">
+          <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)} ${hRank}</span></div>
+          <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}</div>
+          <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)} ${aRank}</span></div>
+        </div>
+
+        <div class="mc-metrics-row">
+          <span class="mc-metric">${ICO.target} xG <strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></span>
+          <span class="mc-metric c-sky">${ICO.flag} ${cLbl} <strong>${cDisp}</strong></span>
+          <span class="mc-metric c-amber">${ICO.card} ${yLbl} <strong>${yDisp}</strong></span>
+        </div>
+
+        ${flags.length ? `<div class="mc-flags">${flags.join("")}</div>` : ""}
+
+        ${top ? `
+          <div class="mc-pick">
+            <div class="mc-pick-top">
+              <div class="mc-pick-info">
+                <div class="mc-pick-kicker">أعلى احتمال <span class="conf-tag conf-${esc(top.confidence)}">${esc(top.confidence_ar)}</span></div>
+                <div class="mc-pick-label">${esc(top.short_ar)}</div>
+              </div>
+              <span class="prob-chip prob-${t}">${top.probability}%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill ${t}" style="width:${top.probability}%"></div></div>
+          </div>` : ""}
+      </article>`;
+  }
+
   function renderMatches() {
     const all = state.data.matches || [];
     const list = matchList();
@@ -542,65 +639,39 @@
     }
     $("matchesEmpty").hidden = true;
 
-    $("matchesGrid").innerHTML = list.map((m) => {
-      const st = stLabel(m);
-      const eff = effStatus(m);
-      const top = m.top_pick || (m.probabilities && m.probabilities[0]);
-      const t = top ? tier(top.probability) : "low";
-      const hasScore = m.score && m.score.home != null && m.score.away != null;
-      const xg = m.stats?.xg_total;
-      const act = m.actual_stats || null;
-      const cTot = act?.corners_total != null ? act.corners_total : (m.stats?.corners?.available ? m.stats.corners.expected_total : null);
-      const yTot = act?.yellow_total != null ? act.yellow_total : (m.stats?.cards?.available ? m.stats.cards.expected_total : null);
-      const cDisp = act?.corners_home != null && act?.corners_away != null ? `${act.corners_home}-${act.corners_away}` : (cTot != null ? Number(cTot).toFixed(1) : "—");
-      const yDisp = act?.yellow_home != null && act?.yellow_away != null ? `${act.yellow_home}-${act.yellow_away}` : (yTot != null ? Number(yTot).toFixed(1) : "—");
-      const cLbl = act?.corners_total != null ? "ركنيات فعلي" : "ركنيات";
-      const yLbl = act?.yellow_total != null ? "صفراء فعلي" : "بطاقات";
-      const flags = [];
-      if (m.stats?.no_bet?.flagged) flags.push(`<span class="micro-flag nobet">حذر عالٍ</span>`);
-      if (m.stats?.congestion?.any) flags.push(`<span class="micro-flag alert">${ICO.bolt} ضغط مباريات</span>`);
-      if (m.stats?.h2h?.age_warning) flags.push(`<span class="micro-flag">${ICO.clock} مواجهات قديمة</span>`);
-      if (m.stats?.lineups?.confirmed) flags.push(`<span class="micro-flag ok">تشكيلة مؤكدة</span>`);
-      const stnd = m.stats?.standings?.available ? m.stats.standings : null;
-      const hRank = stnd?.home?.rank ? `<span class="rank-pill">#${stnd.home.rank}</span>` : "";
-      const aRank = stnd?.away?.rank ? `<span class="rank-pill">#${stnd.away.rank}</span>` : "";
+    // Group strictly by league: Major Leagues -> Other European -> Arab/African Leagues
+    const stOrd = { live: 0, upcoming: 1, finished: 2, postponed: 3 };
+    const groups = new Map();
+    for (const m of list) {
+      const name = m.league?.name_ar || "بطولات أخرى";
+      if (!groups.has(name)) {
+        groups.set(name, { name, meta: leagueMeta(m.league), matches: [] });
+      }
+      groups.get(name).matches.push(m);
+    }
+    const orderedGroups = [...groups.values()].sort((a, b) => a.meta.rank - b.meta.rank || a.name.localeCompare(b.name, "ar"));
 
+    $("matchesGrid").innerHTML = orderedGroups.map((g) => {
+      g.matches.sort((a, b) => (stOrd[effStatus(a)] ?? 4) - (stOrd[effStatus(b)] ?? 4) || (a.kickoff || "").localeCompare(b.kickoff || ""));
+      const liveCnt = g.matches.filter((m) => effStatus(m) === "live").length;
+      const cntLbl = g.matches.length === 1 ? "مباراة واحدة" : g.matches.length === 2 ? "مباراتان" : `${g.matches.length} مباريات`;
       return `
-        <article class="match-card" data-match-id="${esc(m.id)}" tabindex="0" role="button">
-          <div class="mc-head">
-            <span class="mc-league">${esc(m.league?.name_ar || "")}</span>
-            <div class="mc-head-end">
-              <span class="status-tag ${st.cls}" title="${esc(fmtFull(m.kickoff))}">${eff === "live" ? '<span class="live-beacon sm"></span>' : ""}${esc(st.text)}</span>
-              <button class="star-btn ${isFavMatch(m.id) ? "active" : ""}" data-fav-match="${esc(m.id)}" type="button" aria-label="المفضلة">${ICO.star}</button>
+        <div class="league-group">
+          <div class="league-group-head tier-${g.meta.tier}">
+            <div class="lg-head-start">
+              <span class="lg-tier-dot ${g.meta.tier}"></span>
+              <h2 class="lg-group-title">${esc(g.name)}</h2>
+              <span class="lg-tier-badge ${g.meta.tier}">${esc(g.meta.label)}</span>
+            </div>
+            <div class="lg-head-end">
+              ${liveCnt > 0 ? `<span class="lg-live-chip"><span class="live-beacon sm"></span>${liveCnt} مباشر</span>` : ""}
+              <span class="lg-count-chip">${cntLbl}</span>
             </div>
           </div>
-
-          <div class="mc-stage">
-            <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)} ${hRank}</span></div>
-            <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}</div>
-            <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)} ${aRank}</span></div>
+          <div class="matches-grid">
+            ${g.matches.map(matchCardHtml).join("")}
           </div>
-
-          <div class="mc-metrics-row">
-            <span class="mc-metric">${ICO.target} xG <strong>${xg != null ? Number(xg).toFixed(1) : "—"}</strong></span>
-            <span class="mc-metric c-sky">${ICO.flag} ${cLbl} <strong>${cDisp}</strong></span>
-            <span class="mc-metric c-amber">${ICO.card} ${yLbl} <strong>${yDisp}</strong></span>
-          </div>
-
-          ${flags.length ? `<div class="mc-flags">${flags.join("")}</div>` : ""}
-
-          ${top ? `
-            <div class="mc-pick">
-              <div class="mc-pick-top">
-                <div class="mc-pick-info">
-                  <div class="mc-pick-kicker">أعلى احتمال <span class="conf-tag conf-${esc(top.confidence)}">${esc(top.confidence_ar)}</span></div>
-                  <div class="mc-pick-label">${esc(top.short_ar)}</div>
-                </div>
-                <span class="prob-chip prob-${t}">${top.probability}%</span>
-              </div>
-              <div class="meter-track"><div class="meter-fill ${t}" style="width:${top.probability}%"></div></div>
-            </div>` : ""}
-        </article>`;
+        </div>`;
     }).join("");
   }
 
