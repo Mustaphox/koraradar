@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "last_updated": "2026-12-26T22:47:08Z",
+  "last_updated": "2026-12-26T23:05:00Z",
   "min_samples_for_calibration": 20,
   "max_adjustment": 4,
   "total_graded": 696,
   "brier_score": 0.194,
+  "log_loss": null,
+  "logit_temp": 1.06,
+  "logloss_sum": 0.0,
+  "logloss_count": 0,
   "ensemble": {
     "model_weight": 0.7,
     "market_weight": 0.3,
@@ -1376,5 +1380,5 @@
     "s365-4922882:corners_over_85",
     "s365-4922882:corners_over_95"
   ],
-  "last_reflection_ar": "يراقب النظام بدقة الانحيازات التاريخية لأسواق الأهداف والفرص المزدوجة لتحسين دقة توقعات الثقة مستقبلاً."
+  "last_reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي السالب لأسواق الأهداف مثل btts_yes وتعديل نسب الثقة تبعاً لذلك."
 }

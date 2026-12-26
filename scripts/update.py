@@ -109,8 +109,10 @@ DEFAULT_PROVIDER = "espn"  # Live current-season (2026-27) data, zero 2024 cutof
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # Fast (3.8s) active free-tier model supporting responseSchema
 GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite"  # Backup model when primary hits transient 503/429
 API_FOOTBALL_MIN_INTERVAL = 6.5  # Free plan limit is 10 req/min; 6.5s spacing keeps runs at ~9 req/min
-RECENCY_WEIGHTS = [1.5, 1.3, 1.1, 0.9, 0.7]  # Most recent -> oldest
-MAX_GOALS_MATRIX = 7  # 0..6 goals inclusive for Poisson score grid
+RECENCY_WEIGHTS = [1.5, 1.3, 1.1, 0.9, 0.7]  # Fallback when kickoff timestamp missing
+MAX_GOALS_MATRIX = 9  # 0..8 goals inclusive for 9x9 Gamma-Poisson + Dixon-Coles matrix
+TIME_DECAY_XI = 0.0085  # Dixon-Coles exponential time decay (~81-day half-life)
+DEFAULT_LOGIT_TEMP = 1.06  # Mild Platt-style temperature scaling preventing overconfident tails
 QUIET_HOURS_UTC = set(range(2, 8))  # 02:00..07:59 UTC
 H2H_STALE_DAYS = 730  # 2 years
 CONGESTION_DAYS = 3  # < 3 days since last match triggers alert
@@ -616,6 +618,116 @@ def american_odds_to_implied(odds: Any) -> Optional[float]:
     if val > 0:
         return 100.0 / (val + 100.0)
     return abs(val) / (abs(val) + 100.0)
+
+
+def logit_prob(p: float) -> float:
+    pc = clamp(p, 0.015, 0.985)
+    return math.log(pc / (1.0 - pc))
+
+
+def sigmoid(z: float) -> float:
+    zc = clamp(z, -12.0, 12.0)
+    return 1.0 / (1.0 + math.exp(-zc))
+
+
+def log_odds_pool(p_model: float, p_market: float, w_model: float) -> float:
+    """Ranjan & Gneiting (2010) log-odds opinion pool: outperforms linear blending in Brier & Log-Loss."""
+    w_m = clamp(w_model, 0.50, 0.88)
+    return sigmoid(w_m * logit_prob(p_model) + (1.0 - w_m) * logit_prob(p_market))
+
+
+def apply_temperature_scaling(p: float, temperature: float = DEFAULT_LOGIT_TEMP) -> float:
+    """Platt-style temperature scaling in logit space to optimize Log-Loss calibration."""
+    t = clamp(float(temperature or 1.0), 0.85, 1.35)
+    return sigmoid(logit_prob(p) / t)
+
+
+def build_gamma_poisson_dc_matrix(
+    lam_home: float,
+    lam_away: float,
+    rho: float = DIXON_COLES_RHO,
+    max_g: int = MAX_GOALS_MATRIX,
+) -> List[List[float]]:
+    """9x9 Negative-Binomial-like Gamma-Poisson mixture with Dixon-Coles low-score correlation."""
+    quad = [(0.82, 0.22), (1.00, 0.56), (1.18, 0.22)]
+    mat = [[0.0] * max_g for _ in range(max_g)]
+    for mult, wt in quad:
+        lh = lam_home * mult
+        la = lam_away * mult
+        p_h = [poisson_pmf(lh, i) for i in range(max_g)]
+        p_a = [poisson_pmf(la, j) for j in range(max_g)]
+        for i in range(max_g):
+            for j in range(max_g):
+                mat[i][j] += wt * p_h[i] * p_a[j] * dixon_coles_tau(i, j, lh, la, rho)
+    mass = sum(sum(r) for r in mat) or 1.0
+    return [[v / mass for v in r] for r in mat]
+
+
+def fit_league_dc_mle(
+    completed_matches: List[Dict[str, Any]],
+    ref_date: dt.datetime,
+    xi: float = TIME_DECAY_XI,
+    l2: float = 6.0,
+    iters: int = 24,
+) -> Optional[Dict[str, Any]]:
+    """Ridge-regularized Maher/Dixon-Coles Poisson GLM solver across a league's completed matches."""
+    parsed = []
+    for m in completed_matches:
+        sc = m.get("score") or {}
+        if sc.get("home") is None or sc.get("away") is None:
+            continue
+        kdt = parse_iso(m.get("kickoff")) or ref_date
+        age_days = max(0.0, (ref_date - kdt).total_seconds() / 86400.0)
+        w = math.exp(-xi * age_days)
+        parsed.append((int(m["home"]["id"]), int(m["away"]["id"]), int(sc["home"]), int(sc["away"]), w))
+    teams = sorted({x[0] for x in parsed} | {x[1] for x in parsed})
+    if len(teams) < 4 or len(parsed) < 16:
+        return None
+    total_g = sum(x[2] + x[3] for x in parsed)
+    mu = math.log(max(0.45, total_g / (2.0 * len(parsed))))
+    att = {t: 0.0 for t in teams}
+    defn = {t: 0.0 for t in teams}
+    h_adv = 0.14
+    for _ in range(iters):
+        for t in teams:
+            num, den = l2, l2
+            for hid, aid, hg, ag, w in parsed:
+                if hid == t:
+                    num += w * hg
+                    den += w * math.exp(clamp(mu + h_adv + att[t] + defn[aid], -2.0, 2.0))
+                elif aid == t:
+                    num += w * ag
+                    den += w * math.exp(clamp(mu + att[t] + defn[hid], -2.0, 2.0))
+            att[t] = clamp(0.5 * math.log(max(num, 1e-4) / max(den, 1e-4)) + 0.5 * att[t], -0.9, 0.9)
+        for t in teams:
+            num, den = l2, l2
+            for hid, aid, hg, ag, w in parsed:
+                if hid == t:
+                    num += w * ag
+                    den += w * math.exp(clamp(mu + att[aid] + defn[t], -2.0, 2.0))
+                elif aid == t:
+                    num += w * hg
+                    den += w * math.exp(clamp(mu + h_adv + att[hid] + defn[t], -2.0, 2.0))
+            defn[t] = clamp(0.5 * math.log(max(num, 1e-4) / max(den, 1e-4)) + 0.5 * defn[t], -0.9, 0.9)
+        ma = sum(att.values()) / len(teams)
+        md = sum(defn.values()) / len(teams)
+        att = {t: v - ma for t, v in att.items()}
+        defn = {t: v - md for t, v in defn.items()}
+        num_h = sum(w * hg for _, _, hg, _, w in parsed)
+        den_h = sum(w * math.exp(clamp(mu + att[hid] + defn[aid], -2.0, 2.0)) for hid, aid, _, _, w in parsed)
+        if den_h > 0:
+            h_adv = clamp(0.5 * math.log(max(num_h, 1e-4) / max(den_h, 1e-4)) + 0.5 * h_adv, 0.02, 0.36)
+    best_rho, best_ll = DIXON_COLES_RHO, -1e18
+    for r_i in range(-18, 4, 2):
+        rho = r_i / 100.0
+        ll = 0.0
+        for hid, aid, hg, ag, w in parsed:
+            lh = math.exp(clamp(mu + h_adv + att[hid] + defn[aid], -2.0, 1.6))
+            la = math.exp(clamp(mu + att[aid] + defn[hid], -2.0, 1.6))
+            ll += w * math.log(max(1e-6, dixon_coles_tau(hg, ag, lh, la, rho)))
+        if ll > best_ll:
+            best_ll, best_rho = ll, rho
+    return {"mu": mu, "h_adv": h_adv, "att": att, "def": defn, "rho": best_rho, "sample": len(parsed)}
 
 
 def dixon_coles_tau(i: int, j: int, lam_h: float, lam_a: float, rho: float = DIXON_COLES_RHO) -> float:
@@ -2472,8 +2584,10 @@ def extract_team_form(
     venue_filter: Optional[str] = None,  # "home", "away", or None
     limit: int = 5,
     target_league_id: Optional[str] = None,
+    ref_date: Optional[dt.datetime] = None,
 ) -> Dict[str, Any]:
-    """Build recency- & competition-weighted form pills and goal averages for a team."""
+    """Build exponential time-decay & competition-weighted form pills and goal averages."""
+    now_ref = ref_date or utc_now()
     filtered: List[Dict[str, Any]] = []
     for m in matches:
         is_home = m["home"]["id"] == team_id
@@ -2492,6 +2606,8 @@ def extract_team_form(
         result = "W" if gf > ga else ("D" if gf == ga else "L")
         m_lg = str((m.get("league") or {}).get("id") or "")
         is_same_lg = (not target_league_id) or (not m_lg) or (m_lg == str(target_league_id))
+        kdt = parse_iso(m.get("kickoff"))
+        age_days = max(0.0, (now_ref - kdt).total_seconds() / 86400.0) if kdt else (len(filtered) * 7.0)
         filtered.append(
             {
                 "date": (m.get("kickoff") or "")[:10],
@@ -2501,6 +2617,7 @@ def extract_team_form(
                 "ga": ga,
                 "result": result,
                 "comp_weight": 1.0 if is_same_lg else 0.68,
+                "time_weight": math.exp(-TIME_DECAY_XI * age_days),
             }
         )
         if len(filtered) >= limit:
@@ -2520,9 +2637,8 @@ def extract_team_form(
             "recent_matches": [],
         }
 
-    # Combine recency decay with competition weight (league=1.0, cup/other=0.68)
-    raw_weights = RECENCY_WEIGHTS[: len(filtered)]
-    weights = [rw * x["comp_weight"] for rw, x in zip(raw_weights, filtered)]
+    # Combine Dixon-Coles exponential time decay with competition weight (league=1.0, cup/other=0.68)
+    weights = [x["time_weight"] * x["comp_weight"] for x in filtered]
     w_sum = sum(weights) or 1.0
     w_gf = sum(x["gf"] * w for x, w in zip(filtered, weights)) / w_sum
     w_ga = sum(x["ga"] * w for x, w in zip(filtered, weights)) / w_sum
@@ -2864,6 +2980,10 @@ def default_learning_state(now_iso: Optional[str] = None) -> Dict[str, Any]:
         "max_adjustment": MAX_CALIBRATION_ADJ,
         "total_graded": 0,
         "brier_score": None,
+        "log_loss": None,
+        "logit_temp": DEFAULT_LOGIT_TEMP,
+        "logloss_sum": 0.0,
+        "logloss_count": 0,
         "ensemble": {
             "model_weight": 0.75,
             "market_weight": 0.25,
@@ -2943,6 +3063,9 @@ def recompute_learning_metrics(state: Dict[str, Any]) -> Dict[str, Any]:
             brier_n_all += b_cnt
     state["total_graded"] = total_graded
     state["brier_score"] = round(brier_sum_all / brier_n_all, 4) if brier_n_all > 0 else None
+    ll_n = int(state.get("logloss_count", 0))
+    state["log_loss"] = round(float(state.get("logloss_sum", 0.0)) / ll_n, 4) if ll_n > 0 else None
+    state["logit_temp"] = float(state.get("logit_temp", DEFAULT_LOGIT_TEMP))
 
     for lg_id, m_map in (state.get("by_league") or {}).items():
         if not isinstance(m_map, dict):
@@ -3014,6 +3137,9 @@ def update_learning_state(
             bucket["sum_predicted"] = round(float(bucket.get("sum_predicted", 0.0)) + prob_val, 2)
             bucket["brier_sum"] = round(float(bucket.get("brier_sum", 0.0)) + brier_pt, 4)
             bucket["brier_count"] = int(bucket.get("brier_count", 0)) + 1
+            ll_pt = -(outcome * math.log(prob_dec) + (1.0 - outcome) * math.log(1.0 - prob_dec))
+            state["logloss_sum"] = round(float(state.get("logloss_sum", 0.0)) + ll_pt, 4)
+            state["logloss_count"] = int(state.get("logloss_count", 0)) + 1
 
             lg_b = by_league.setdefault(lg_id, {}).setdefault(mk, {"count": 0, "hits": 0, "sum_predicted": 0.0, "bias": 0.0, "calibration_adjustment": 0, "calibration_active": False})
             lg_b["count"] = int(lg_b.get("count", 0)) + 1
@@ -3130,6 +3256,8 @@ def build_learning_summary(state: Dict[str, Any]) -> Dict[str, Any]:
             for mb in m_map.values() if isinstance(mb, dict) and mb.get("calibration_active")
         ),
         "brier_score": brier,
+        "log_loss": state.get("log_loss"),
+        "logit_temp": float(state.get("logit_temp", DEFAULT_LOGIT_TEMP)),
         "calibration_grade": cal_grade,
         "ensemble": state.get("ensemble") or {"model_weight": 0.75, "market_weight": 0.25, "pair_count": 0},
         "strongest_market": strongest,
@@ -3155,18 +3283,20 @@ def calculate_match_model(
     away_sos: Optional[Dict[str, Any]] = None,
     elo_ratings: Optional[Tuple[float, float]] = None,
     ensemble_model_weight: float = 0.75,
+    league_mle: Optional[Dict[str, Any]] = None,
+    logit_temp: float = DEFAULT_LOGIT_TEMP,
 ) -> Dict[str, Any]:
-    """Compute weighted form, competition weighting, Elo, SoS, season baseline, adaptive ensemble & No-Bet flags (dixon_coles_v4)."""
+    """ML Ensemble v6: Dixon-Coles MLE + Exponential Time Decay + 9x9 Gamma-Poisson + Log-Odds Pool + Temp Scaling."""
     ref_date = parse_iso(fixture.get("kickoff")) or utc_now()
     home_id = fixture["home"]["id"]
     away_id = fixture["away"]["id"]
     lg_slug = str((fixture.get("league") or {}).get("id") or "")
 
-    # Deeper sample from full 2026-27 league schedule (competition-weighted: league=1.0, cup=0.68)
-    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=8, target_league_id=lg_slug)
-    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=8, target_league_id=lg_slug)
-    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=8, target_league_id=lg_slug)
-    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=8, target_league_id=lg_slug)
+    # Deeper sample from full 2026-27 league schedule (exponential time decay & competition weight)
+    home_overall = extract_team_form(home_id, home_recent, venue_filter=None, limit=8, target_league_id=lg_slug, ref_date=ref_date)
+    home_split = extract_team_form(home_id, home_recent, venue_filter="home", limit=8, target_league_id=lg_slug, ref_date=ref_date)
+    away_overall = extract_team_form(away_id, away_recent, venue_filter=None, limit=8, target_league_id=lg_slug, ref_date=ref_date)
+    away_split = extract_team_form(away_id, away_recent, venue_filter="away", limit=8, target_league_id=lg_slug, ref_date=ref_date)
 
     h2h = analyze_h2h(home_id, h2h_raw, ref_date)
     home_congestion = compute_congestion_alert(home_recent, fixture.get("kickoff"))
@@ -3267,23 +3397,30 @@ def calculate_match_model(
     lam_home = clamp(lam_home, 0.25, 3.80)
     lam_away = clamp(lam_away, 0.25, 3.60)
 
-    # Dixon-Coles bivariate 7x7 scoreline matrix (low-score correlation correction)
-    matrix = [
-        [
-            poisson_pmf(lam_home, i) * poisson_pmf(lam_away, j) * dixon_coles_tau(i, j, lam_home, lam_away)
-            for j in range(MAX_GOALS_MATRIX)
-        ]
-        for i in range(MAX_GOALS_MATRIX)
-    ]
-    total_mass = sum(sum(row) for row in matrix) or 1.0
+    # Blend 35% Ridge-regularized Maher/Dixon-Coles MLE latent strength when available for this league
+    mle_active = False
+    dc_rho = DIXON_COLES_RHO
+    if league_mle and home_id in (league_mle.get("att") or {}) and away_id in (league_mle.get("att") or {}):
+        mle_lh = clamp(math.exp(league_mle["mu"] + league_mle["h_adv"] + league_mle["att"][home_id] + league_mle["def"][away_id]), 0.25, 3.60)
+        mle_la = clamp(math.exp(league_mle["mu"] + league_mle["att"][away_id] + league_mle["def"][home_id]), 0.25, 3.30)
+        lam_home = 0.65 * lam_home + 0.35 * mle_lh
+        lam_away = 0.65 * lam_away + 0.35 * mle_la
+        dc_rho = float(league_mle.get("rho", DIXON_COLES_RHO))
+        mle_active = True
+
+    # 9x9 Gamma-Poisson overdispersion mixture + Dixon-Coles low-score correlation
+    norm_matrix = build_gamma_poisson_dc_matrix(lam_home, lam_away, rho=dc_rho, max_g=MAX_GOALS_MATRIX)
 
     p_home = p_draw = p_away = 0.0
     p_over15 = p_over25 = p_under35 = 0.0
     p_btts_yes = 0.0
+    flat_scores: List[Tuple[float, str]] = []
 
     for i in range(MAX_GOALS_MATRIX):
         for j in range(MAX_GOALS_MATRIX):
-            p = matrix[i][j] / total_mass
+            p = norm_matrix[i][j]
+            if i <= 5 and j <= 5:
+                flat_scores.append((p, f"{i}-{j}"))
             if i > j:
                 p_home += p
             elif i == j:
@@ -3299,6 +3436,9 @@ def calculate_match_model(
                 p_under35 += p
             if i > 0 and j > 0:
                 p_btts_yes += p
+
+    flat_scores.sort(key=lambda x: x[0], reverse=True)
+    top_scores = [{"score": sc, "pct": round(pv * 100.0, 1)} for pv, sc in flat_scores[:3]]
 
     # Empirical blend (80% Poisson + 20% empirical weighted form) for realism
     emp_over15 = (home_overall["over_15_rate"] + away_overall["over_15_rate"]) / 2.0
@@ -3323,12 +3463,13 @@ def calculate_match_model(
             market_refs["away_win"] = ma
             market_refs["double_chance_1x"] = round(mh + md, 1)
             market_refs["double_chance_x2"] = round(md + ma, 1)
-            p_home = w_model * p_home + w_market * p_home_m
-            p_draw = w_model * p_draw + w_market * p_draw_m
-            p_away = w_model * p_away + w_market * p_away_m
+            p_h_pool = log_odds_pool(p_home, p_home_m, w_model)
+            p_d_pool = log_odds_pool(p_draw, p_draw_m, w_model)
+            p_a_pool = log_odds_pool(p_away, p_away_m, w_model)
+            p_sum = max(1e-6, p_h_pool + p_d_pool + p_a_pool)
+            p_home, p_draw, p_away = p_h_pool / p_sum, p_d_pool / p_sum, p_a_pool / p_sum
         ou_line = mc.get("over_under_line")
         if ou_line in (2.5, 3.5) and mc.get("over_pct") is not None:
-            # Fit a total-goals Poisson lambda to DraftKings O/U line to infer fair market over_15/over_25/under_35
             target_over = clamp(float(mc["over_pct"]) / 100.0, 0.08, 0.92)
             lo, hi = 0.6, 5.2
             for _ in range(18):
@@ -3344,25 +3485,25 @@ def calculate_match_model(
             market_refs["over_15"] = round(m_over15 * 100.0, 1)
             market_refs["over_25"] = round(m_over25 * 100.0, 1)
             market_refs["under_35"] = round(m_under35 * 100.0, 1)
-            p_over15 = w_model * p_over15 + w_market * m_over15
-            p_over25 = w_model * p_over25 + w_market * m_over25
-            p_under35 = w_model * p_under35 + w_market * m_under35
+            p_over15 = log_odds_pool(p_over15, m_over15, w_model)
+            p_over25 = log_odds_pool(p_over25, m_over25, w_model)
+            p_under35 = log_odds_pool(p_under35, m_under35, w_model)
 
-    # Gentle overdispersion damping addressing measured -4.1% over_15 & -5.7% btts_yes bias
-    o15_raw = (0.80 * p_over15 + 0.20 * emp_over15) * (0.97 if (lam_home + lam_away) < 2.95 else 1.0)
-    btts_raw = (0.80 * p_btts_yes + 0.20 * emp_btts) * (0.94 if (lam_home + lam_away) < 2.95 else 1.0)
+    # Temperature Scaling post-calibration (optimizes Log-Loss & softens overconfident tails)
+    o15_raw = apply_temperature_scaling((0.80 * p_over15 + 0.20 * emp_over15) * (0.97 if (lam_home + lam_away) < 2.95 else 1.0), logit_temp)
+    btts_raw = apply_temperature_scaling((0.80 * p_btts_yes + 0.20 * emp_btts) * (0.94 if (lam_home + lam_away) < 2.95 else 1.0), logit_temp)
 
     raw_probs: Dict[str, Tuple[float, float]] = {
-        "double_chance_1x": (p_home + p_draw, p_home + p_draw),
-        "double_chance_x2": (p_draw + p_away, p_draw + p_away),
+        "double_chance_1x": (apply_temperature_scaling(p_home + p_draw, logit_temp), p_home + p_draw),
+        "double_chance_x2": (apply_temperature_scaling(p_draw + p_away, logit_temp), p_draw + p_away),
         "over_15": (o15_raw, emp_over15),
-        "over_25": (p_over25, p_over25),
-        "under_35": (p_under35, p_under35),
+        "over_25": (apply_temperature_scaling(p_over25, logit_temp), p_over25),
+        "under_35": (apply_temperature_scaling(p_under35, logit_temp), p_under35),
         "btts_yes": (btts_raw, emp_btts),
         "btts_no": (1.0 - btts_raw, 1.0 - emp_btts),
-        "home_win": (p_home, p_home),
-        "draw": (p_draw, p_draw),
-        "away_win": (p_away, p_away),
+        "home_win": (apply_temperature_scaling(p_home, logit_temp), p_home),
+        "draw": (apply_temperature_scaling(p_draw, logit_temp), p_draw),
+        "away_win": (apply_temperature_scaling(p_away, logit_temp), p_away),
     }
 
     sample_ok = home_overall["sample_size"] >= 4 and away_overall["sample_size"] >= 4
@@ -3430,7 +3571,10 @@ def calculate_match_model(
             "xg_home": round(lam_home, 2),
             "xg_away": round(lam_away, 2),
             "xg_total": xg_total,
-            "model_engine": "dixon_coles_v5",
+            "model_engine": "ml_ensemble_v6",
+            "mle_active": mle_active,
+            "dc_rho": round(dc_rho, 2),
+            "top_scores": top_scores,
             "ensemble_model_weight": round(w_model, 2),
             "elo": {
                 "home": int(round(h_elo_val)),
@@ -5178,6 +5322,17 @@ def run_heavy_mode(
             fx_lg_id = str((fx.get("league") or {}).get("id") or "")
             fx_offsets = get_calibration_offsets(learning_state, league_id=fx_lg_id)
             fx_elo = (get_elo_rating(elo_state, fx_lg_id, fx["home"]["id"]), get_elo_rating(elo_state, fx_lg_id, fx["away"]["id"]))
+            espn_pool = []
+            if isinstance(provider, EspnSoccerProvider):
+                seen_e = set()
+                for (c_lg, _), s_list in provider._schedule_cache.items():
+                    if c_lg == fx_lg_id:
+                        for sm in s_list:
+                            sid = sm.get("id")
+                            if sid and sid not in seen_e:
+                                seen_e.add(sid)
+                                espn_pool.append(sm)
+            espn_mle = fit_league_dc_mle(espn_pool, parse_iso(fx.get("kickoff")) or utc_now()) if espn_pool else None
             model_match = calculate_match_model(
                 fx, home_recent, away_recent, h2h_raw,
                 calibration_offsets=fx_offsets,
@@ -5189,6 +5344,8 @@ def run_heavy_mode(
                 away_sos=a_sos,
                 elo_ratings=fx_elo,
                 ensemble_model_weight=ens_model_w,
+                league_mle=espn_mle,
+                logit_temp=float(learning_state.get("logit_temp", DEFAULT_LOGIT_TEMP)),
             )
             if isinstance(provider, EspnSoccerProvider):
                 fx_ref = dict(fx)
@@ -5237,6 +5394,8 @@ def run_heavy_mode(
                 meta_info = alg_client.fetch_game_meta(fx["s365_id"], h_id, a_id)
                 fx_offsets = get_calibration_offsets(learning_state, league_id=fx_slug)
                 fx_elo = (get_elo_rating(elo_state, fx_slug, h_id), get_elo_rating(elo_state, fx_slug, a_id))
+                past_lg = alg_client.fetch_past_results(comp_id)
+                lg_mle = fit_league_dc_mle(past_lg, parse_iso(fx.get("kickoff")) or utc_now())
                 model_m = calculate_match_model(
                     fx, h_rec, a_rec, h2h_raw,
                     calibration_offsets=fx_offsets,
@@ -5247,6 +5406,8 @@ def run_heavy_mode(
                     away_sos=a_sos,
                     elo_ratings=fx_elo,
                     ensemble_model_weight=ens_model_w,
+                    league_mle=lg_mle,
+                    logit_temp=float(learning_state.get("logit_temp", DEFAULT_LOGIT_TEMP)),
                 )
                 fx_ref = dict(fx)
                 fx_ref["_model_ref"] = model_m

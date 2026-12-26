@@ -2420,6 +2420,29 @@ button, .match-card, .coupon-pick-row { touch-action: manipulation; }
   .st-team-cell strong { max-width: 76px; }
 }
 
+.top-scores-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ts-label { font-size: 0.7rem; font-weight: 700; color: var(--ink-3); }
+.ts-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  color: var(--ink-2);
+  background: var(--tint);
+  border: 1px solid var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+.ts-chip strong { color: var(--emerald); font-weight: 800; }
+
 .brier-chip { font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.02em; }
 
 .toast {

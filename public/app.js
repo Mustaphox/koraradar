@@ -1119,6 +1119,11 @@
       const bCls = ls.brier_score <= 0.21 ? "pos" : ls.brier_score <= 0.25 ? "" : "neg";
       hiParts.push(`<div class="learn-hi-box"><div><small>جودة المعايرة (Brier Score)</small><strong>${esc(ls.calibration_grade || "—")}</strong></div><span class="lm-offset brier-chip ${bCls}">${bVal}</span></div>`);
     }
+    if (ls.log_loss != null || ls.logit_temp != null) {
+      const llTxt = ls.log_loss != null ? Number(ls.log_loss).toFixed(3) : "—";
+      const tTxt = ls.logit_temp != null ? `T=${Number(ls.logit_temp).toFixed(2)}` : "";
+      hiParts.push(`<div class="learn-hi-box"><div><small>Log-Loss / مقياس الحرارة</small><strong>${esc(tTxt || "معاير")}</strong></div><span class="lm-offset brier-chip">${llTxt}</span></div>`);
+    }
     if (ls.ensemble) {
       const mw = Math.round(Number(ls.ensemble.model_weight || 0.75) * 100);
       const kw = Math.round(Number(ls.ensemble.market_weight || 0.25) * 100);
@@ -1409,12 +1414,13 @@
 
     $("matchModalBody").innerHTML = `
       <div class="modal-hero">
-        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "dixon_coles_v4" ? " · Dixon-Coles v4" : s.model_engine === "dixon_coles_v3" ? " · Dixon-Coles v3" : s.model_engine === "dixon_coles_v2" ? " · Dixon-Coles" : ""}${inj?.venue ? ` · ${esc(inj.venue)}` : ""}</div>
+        <div class="modal-league">${esc(m.league?.name_ar || "")} · ${esc(st.text)} · ${esc(TZ_TAG)}${s.model_engine === "ml_ensemble_v6" ? ` · ML v6${s.mle_active ? "+MLE" : ""}` : s.model_engine === "dixon_coles_v5" ? " · Dixon-Coles v5" : s.model_engine === "dixon_coles_v4" ? " · Dixon-Coles v4" : ""}${inj?.venue ? ` · ${esc(inj.venue)}` : ""}</div>
         <div class="modal-teams">
           <div class="mc-team">${crest(m.home)}<span class="mc-team-name">${esc(m.home.name_ar)}</span>${hRankBadge}${m.home.name !== m.home.name_ar ? `<span class="mc-team-en">${esc(m.home.name)}</span>` : ""}</div>
           <div class="mc-center">${hasScore ? `<span class="mc-score">${m.score.home} - ${m.score.away}</span>` : `<span class="mc-vs">VS</span>`}<small class="track-desc">xG ${Number(s.xg_home || 0).toFixed(2)} - ${Number(s.xg_away || 0).toFixed(2)}</small>${elo ? `<small class="track-desc">Elo ${elo.home} - ${elo.away}</small>` : ""}${sot ? `<small class="track-desc">تسديدات/مرمى ${sot.home} - ${sot.away}</small>` : ""}</div>
           <div class="mc-team">${crest(m.away)}<span class="mc-team-name">${esc(m.away.name_ar)}</span>${aRankBadge}${m.away.name !== m.away.name_ar ? `<span class="mc-team-en">${esc(m.away.name)}</span>` : ""}</div>
         </div>
+        ${Array.isArray(s.top_scores) && s.top_scores.length ? `<div class="top-scores-strip"><span class="ts-label">أكثر النتائج ترجيحاً:</span>${s.top_scores.map((x) => `<span class="ts-chip"><strong>${esc(x.score)}</strong> ${Number(x.pct).toFixed(1)}%</span>`).join("")}</div>` : ""}
         ${m.ai_summary_ar ? `<div class="modal-ai">${esc(m.ai_summary_ar)}</div>` : ""}
       </div>
 
