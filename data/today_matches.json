@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-27",
-    "last_updated": "2026-12-27T19:46:22Z",
+    "last_updated": "2026-12-27T22:00:56Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,212 +9,212 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (19 مباراة) وإحصاءات الركنيات (16 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (19 مباراة) وإحصاءات الركنيات (12 مباراة).",
     "quota": {
       "date": "2026-12-27",
       "daily_budget": 95,
-      "requests_used_today": 297,
-      "requests_used_last_run": 26,
+      "requests_used_today": 318,
+      "requests_used_last_run": 21,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 862,
+      "total_graded": 924,
       "min_samples": 20,
       "max_adjustment": 4,
       "active_markets": 13,
       "active_league_markets": 0,
-      "brier_score": 0.2243,
-      "log_loss": 0.6588,
+      "brier_score": 0.2171,
+      "log_loss": 0.5486,
       "logit_temp": 1.06,
       "calibration_grade": "جيد",
       "ensemble": {
-        "model_weight": 0.71,
-        "market_weight": 0.29,
-        "pair_count": 126,
-        "model_brier_sum": 27.306,
-        "market_brier_sum": 27.664,
+        "model_weight": 0.72,
+        "market_weight": 0.28,
+        "pair_count": 142,
+        "model_brier_sum": 30.7757,
+        "market_brier_sum": 31.5177,
         "model_brier": 0.2167,
-        "market_brier": 0.2196
+        "market_brier": 0.222
       },
       "strongest_market": {
-        "market_key": "corners_over_85",
-        "label_ar": "+8.5 ركنية",
-        "count": 34,
-        "hits": 22,
-        "avg_predicted": 60.4,
-        "actual_rate": 64.7,
-        "bias": 4.3,
-        "brier_score": 0.2649,
+        "market_key": "corners_over_75",
+        "label_ar": "+7.5 ركنية",
+        "count": 38,
+        "hits": 28,
+        "avg_predicted": 69.8,
+        "actual_rate": 73.7,
+        "bias": 3.9,
+        "brier_score": 0.2273,
         "calibration_adjustment": 2,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "corners_over_95",
         "label_ar": "+9.5 ركنية",
-        "count": 34,
-        "hits": 14,
-        "avg_predicted": 50.0,
-        "actual_rate": 41.2,
-        "bias": -8.8,
-        "brier_score": 0.2573,
+        "count": 38,
+        "hits": 16,
+        "avg_predicted": 49.4,
+        "actual_rate": 42.1,
+        "bias": -7.3,
+        "brier_score": 0.2494,
         "calibration_adjustment": -4,
         "calibration_active": true
       },
       "markets": [
         {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف",
+          "count": 81,
+          "hits": 55,
+          "avg_predicted": 64.9,
+          "actual_rate": 67.9,
+          "bias": 3.0,
+          "brier_score": 0.1673,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "1X فرصة مزدوجة",
+          "count": 81,
+          "hits": 55,
+          "avg_predicted": 65.2,
+          "actual_rate": 67.9,
+          "bias": 2.7,
+          "brier_score": 0.2053,
+          "calibration_adjustment": 1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "count": 81,
+          "hits": 26,
+          "avg_predicted": 34.8,
+          "actual_rate": 32.1,
+          "bias": -2.7,
+          "brier_score": 0.2053,
+          "calibration_adjustment": -1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "count": 81,
+          "hits": 23,
+          "avg_predicted": 26.0,
+          "actual_rate": 28.4,
+          "bias": 2.4,
+          "brier_score": 0.211,
+          "calibration_adjustment": 1,
+          "calibration_active": true
+        },
+        {
           "market_key": "btts_yes",
           "label_ar": "كلاهما يسجل (نعم)",
-          "count": 76,
-          "hits": 37,
-          "avg_predicted": 52.4,
-          "actual_rate": 48.7,
-          "bias": -3.7,
-          "brier_score": 0.228,
-          "calibration_adjustment": -2,
+          "count": 81,
+          "hits": 41,
+          "avg_predicted": 52.3,
+          "actual_rate": 50.6,
+          "bias": -1.7,
+          "brier_score": 0.2122,
+          "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلاهما يسجل (لا)",
-          "count": 76,
-          "hits": 39,
-          "avg_predicted": 47.6,
-          "actual_rate": 51.3,
-          "bias": 3.7,
-          "brier_score": 0.228,
-          "calibration_adjustment": 2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "under_35",
-          "label_ar": "أقل من 3.5 هدف",
-          "count": 76,
-          "hits": 51,
-          "avg_predicted": 64.7,
-          "actual_rate": 67.1,
-          "bias": 2.4,
-          "brier_score": 0.1748,
+          "count": 81,
+          "hits": 40,
+          "avg_predicted": 47.7,
+          "actual_rate": 49.4,
+          "bias": 1.7,
+          "brier_score": 0.2122,
           "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف",
-          "count": 76,
-          "hits": 55,
-          "avg_predicted": 74.5,
-          "actual_rate": 72.4,
-          "bias": -2.1,
-          "brier_score": 0.1584,
+          "count": 81,
+          "hits": 59,
+          "avg_predicted": 74.2,
+          "actual_rate": 72.8,
+          "bias": -1.4,
+          "brier_score": 0.1433,
           "calibration_adjustment": -1,
-          "calibration_active": true
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "X2 فرصة مزدوجة",
-          "count": 76,
-          "hits": 46,
-          "avg_predicted": 59.5,
-          "actual_rate": 60.5,
-          "bias": 1.0,
-          "brier_score": 0.2383,
-          "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز المضيف (1)",
-          "count": 76,
-          "hits": 30,
-          "avg_predicted": 40.5,
+          "count": 81,
+          "hits": 32,
+          "avg_predicted": 39.9,
           "actual_rate": 39.5,
-          "bias": -1.0,
-          "brier_score": 0.2383,
-          "calibration_adjustment": 0,
-          "calibration_active": true
-        },
-        {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "count": 76,
-          "hits": 20,
-          "avg_predicted": 25.6,
-          "actual_rate": 26.3,
-          "bias": 0.7,
-          "brier_score": 0.1743,
+          "bias": -0.4,
+          "brier_score": 0.2308,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 76,
-          "hits": 41,
-          "avg_predicted": 53.7,
-          "actual_rate": 53.9,
-          "bias": 0.2,
-          "brier_score": 0.2253,
+          "count": 81,
+          "hits": 43,
+          "avg_predicted": 53.4,
+          "actual_rate": 53.1,
+          "bias": -0.3,
+          "brier_score": 0.2125,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
-          "market_key": "double_chance_1x",
-          "label_ar": "1X فرصة مزدوجة",
-          "count": 76,
-          "hits": 50,
-          "avg_predicted": 65.6,
-          "actual_rate": 65.8,
-          "bias": 0.2,
-          "brier_score": 0.2115,
-          "calibration_adjustment": 0,
-          "calibration_active": true
-        },
-        {
-          "market_key": "away_win",
-          "label_ar": "فوز الضيف (2)",
-          "count": 76,
-          "hits": 26,
-          "avg_predicted": 34.4,
-          "actual_rate": 34.2,
-          "bias": -0.2,
-          "brier_score": 0.2115,
+          "market_key": "double_chance_x2",
+          "label_ar": "X2 فرصة مزدوجة",
+          "count": 81,
+          "hits": 49,
+          "avg_predicted": 60.2,
+          "actual_rate": 60.5,
+          "bias": 0.3,
+          "brier_score": 0.2308,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "+9.5 ركنية",
-          "count": 34,
-          "hits": 14,
-          "avg_predicted": 50.0,
-          "actual_rate": 41.2,
-          "bias": -8.8,
-          "brier_score": 0.2573,
+          "count": 38,
+          "hits": 16,
+          "avg_predicted": 49.4,
+          "actual_rate": 42.1,
+          "bias": -7.3,
+          "brier_score": 0.2494,
           "calibration_adjustment": -4,
-          "calibration_active": true
-        },
-        {
-          "market_key": "corners_over_85",
-          "label_ar": "+8.5 ركنية",
-          "count": 34,
-          "hits": 22,
-          "avg_predicted": 60.4,
-          "actual_rate": 64.7,
-          "bias": 4.3,
-          "brier_score": 0.2649,
-          "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_75",
           "label_ar": "+7.5 ركنية",
-          "count": 34,
+          "count": 38,
+          "hits": 28,
+          "avg_predicted": 69.8,
+          "actual_rate": 73.7,
+          "bias": 3.9,
+          "brier_score": 0.2273,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "+8.5 ركنية",
+          "count": 38,
           "hits": 24,
-          "avg_predicted": 70.7,
-          "actual_rate": 70.6,
-          "bias": -0.1,
-          "brier_score": 0.228,
-          "calibration_adjustment": 0,
+          "avg_predicted": 59.8,
+          "actual_rate": 63.2,
+          "bias": 3.4,
+          "brier_score": 0.2555,
+          "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
@@ -231,18 +231,58 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي في أسواق الأهداف المرتفعة والتعامل بحذر مع الفروق الضيقة في الاحتمالات.",
-      "last_updated": "2026-12-27T19:46:22Z"
+      "last_updated": "2026-12-27T22:00:56Z"
     }
   },
   "track_record": {
-    "high_80_total": 79,
-    "high_80_hits": 66,
-    "hit_rate_80": 83.5,
-    "medium_65_total": 132,
-    "medium_65_hits": 103,
-    "hit_rate_65": 78.0,
-    "last_evaluated": "2026-12-27T19:46:22Z",
+    "high_80_total": 82,
+    "high_80_hits": 69,
+    "hit_rate_80": 84.1,
+    "medium_65_total": 137,
+    "medium_65_hits": 108,
+    "hit_rate_65": 78.8,
+    "last_evaluated": "2026-12-27T22:00:56Z",
     "recent_results": [
+      {
+        "match_id": "espn-401878735",
+        "match_label": "كريستال بالاس 1-1 أرسنال",
+        "pick_ar": "X2 فرصة مزدوجة",
+        "probability": 80,
+        "hit": true,
+        "date": "2026-12-27"
+      },
+      {
+        "match_id": "espn-401878900",
+        "match_label": "ميخيلين 2-1 Zulte-Waregem",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 79,
+        "hit": true,
+        "date": "2026-12-27"
+      },
+      {
+        "match_id": "s365-4922886",
+        "match_label": "الوداد الرياضي 2-2 حسنية أكادير",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 83,
+        "hit": true,
+        "date": "2026-12-27"
+      },
+      {
+        "match_id": "s365-4922884",
+        "match_label": "الوداد الرياضي تمارة 1-1 اتحاد طنجة",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 79,
+        "hit": true,
+        "date": "2026-12-27"
+      },
+      {
+        "match_id": "s365-4804928",
+        "match_label": "بيراميدز 1-0 الزمالك",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 88,
+        "hit": true,
+        "date": "2026-12-27"
+      },
       {
         "match_id": "espn-401878904",
         "match_label": "جينت 3-0 Antwerp",
@@ -362,49 +402,14 @@
         "probability": 72,
         "hit": true,
         "date": "2026-12-26"
-      },
-      {
-        "match_id": "s365-4922882",
-        "match_label": "النادي المكناسي 0-0 المغرب الفاسي",
-        "pick_ar": "أقل من 3.5 هدف",
-        "probability": 92,
-        "hit": true,
-        "date": "2026-12-26"
-      },
-      {
-        "match_id": "espn-401878732",
-        "match_label": "نيوكاسل 1-2 مانشستر سيتي",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 76,
-        "hit": true,
-        "date": "2026-12-26"
-      },
-      {
-        "match_id": "espn-401878898",
-        "match_label": "ستاندار لييج 0-3 يونيون سانت جيلواز",
-        "pick_ar": "X2 فرصة مزدوجة",
-        "probability": 81,
-        "hit": true,
-        "date": "2026-12-26"
-      },
-      {
-        "match_id": "espn-401878899",
-        "match_label": "RAAL La Louvière 0-1 Waasland-Beveren",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 74,
-        "hit": false,
-        "date": "2026-12-26"
-      },
-      {
-        "match_id": "espn-401878902",
-        "match_label": "لوفين 0-0 فيسترلو",
-        "pick_ar": "1X فرصة مزدوجة",
-        "probability": 74,
-        "hit": true,
-        "date": "2026-12-26"
       }
     ],
     "evaluated_ids": [
+      "espn-401878735:double_chance_x2",
+      "espn-401878900:over_15",
+      "s365-4922886:over_15",
+      "s365-4922884:under_35",
+      "s365-4804928:under_35",
       "espn-401878904:double_chance_1x",
       "espn-401879195:over_15",
       "s365-4922883:double_chance_x2",
@@ -492,9 +497,9 @@
       "mock-1004:over_15",
       "mock-1008:over_15"
     ],
-    "coupons_total": 13,
-    "coupons_hits": 9,
-    "coupons_hit_rate": 69.2,
+    "coupons_total": 15,
+    "coupons_hits": 10,
+    "coupons_hit_rate": 66.7,
     "coupons_by_type": {
       "safe": {
         "total": 5,
@@ -502,17 +507,87 @@
         "hit_rate": 100.0
       },
       "goals": {
-        "total": 4,
-        "hits": 2,
-        "hit_rate": 50.0
+        "total": 5,
+        "hits": 3,
+        "hit_rate": 60.0
       },
       "balanced": {
-        "total": 4,
+        "total": 5,
         "hits": 2,
-        "hit_rate": 50.0
+        "hit_rate": 40.0
       }
     },
     "recent_coupons": [
+      {
+        "key": "2026-12-27:balanced",
+        "date": "2026-12-27",
+        "id": "balanced",
+        "title_ar": "الكوبون المتوازن",
+        "badge_ar": "متوازن",
+        "match_count": 3,
+        "hits_count": 2,
+        "won": false,
+        "average_probability": 75.7,
+        "combined_probability": 43.2,
+        "picks": [
+          {
+            "match_label": "جينت × Antwerp",
+            "score": "3-0",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 74,
+            "hit": true
+          },
+          {
+            "match_label": "Santa Clara × Estrela",
+            "score": "4-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 73,
+            "hit": false
+          },
+          {
+            "match_label": "كريستال بالاس × أرسنال",
+            "score": "1-1",
+            "market_short_ar": "X2 فرصة مزدوجة",
+            "probability": 80,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "key": "2026-12-27:goals",
+        "date": "2026-12-27",
+        "id": "goals",
+        "title_ar": "كوبون الأهداف",
+        "badge_ar": "أهداف",
+        "match_count": 3,
+        "hits_count": 3,
+        "won": true,
+        "average_probability": 77.7,
+        "combined_probability": 46.8,
+        "picks": [
+          {
+            "match_label": "مانشستر يونايتد × نوتنغهام فورست",
+            "score": "2-0",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 76,
+            "hit": true
+          },
+          {
+            "match_label": "ميخيلين × Zulte-Waregem",
+            "score": "2-1",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 79,
+            "hit": true
+          },
+          {
+            "match_label": "كريستال بالاس × أرسنال",
+            "score": "1-1",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 78,
+            "hit": true
+          }
+        ]
+      },
       {
         "key": "2026-12-27:safe",
         "date": "2026-12-27",
@@ -984,6 +1059,8 @@
       }
     ],
     "evaluated_coupon_ids": [
+      "2026-12-27:balanced",
+      "2026-12-27:goals",
       "2026-12-27:safe",
       "2026-12-26:balanced",
       "2026-12-26:goals",
@@ -1089,7 +1166,7 @@
       "combined_probability": 46.8,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "won",
       "picks": [
         {
           "match_id": "espn-401879195",
@@ -1126,12 +1203,12 @@
           "probability": 79,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
-            "home": 1,
-            "away": 0
+            "home": 2,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401878735",
@@ -1147,12 +1224,12 @@
           "probability": 78,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
-            "home": 0,
-            "away": 0
+            "home": 1,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         }
       ]
     },
@@ -1167,7 +1244,7 @@
       "combined_probability": 43.2,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "lost",
       "picks": [
         {
           "match_id": "espn-401878904",
@@ -1225,12 +1302,12 @@
           "probability": 80,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
-            "home": 0,
-            "away": 0
+            "home": 1,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         }
       ]
     }
@@ -10449,9 +10526,9 @@
       "id": "s365-4804928",
       "s365_id": "4804928",
       "kickoff": "2026-12-27T18:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 83,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "egy.1",
         "name": "Egyptian Premier League",
@@ -10958,7 +11035,8 @@
           "probability": 80,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0)."
+          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -10968,7 +11046,8 @@
           "probability": 70,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0)."
+          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0).",
+          "hit": false
         },
         {
           "market_key": "corners_over_95",
@@ -10978,7 +11057,8 @@
           "probability": 57,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0)."
+          "reason_ar": "المتوسط المتوقع 10.3 ركنية (بيراميدز 6.5 • الزمالك 6.0).",
+          "hit": false
         },
         {
           "market_key": "ht_over_05",
@@ -10992,28 +11072,28 @@
         }
       ],
       "actual_stats": {
-        "is_final": false,
+        "is_final": true,
         "corners_home": 3,
         "corners_away": 5,
         "corners_total": 8,
-        "yellow_home": 2,
-        "yellow_away": 2,
-        "yellow_total": 4,
+        "yellow_home": 3,
+        "yellow_away": 3,
+        "yellow_total": 6,
         "red_home": 0,
         "red_away": 0,
         "shots_on_target_home": 2,
-        "shots_on_target_away": 2,
-        "possession_home": 45.0,
-        "possession_away": 55.0
+        "shots_on_target_away": 3,
+        "possession_home": 43.0,
+        "possession_away": 57.0
       }
     },
     {
       "id": "s365-4922884",
       "s365_id": "4922884",
       "kickoff": "2026-12-27T18:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 86,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "mar.1",
         "name": "Botola Pro",
@@ -11442,16 +11522,16 @@
         }
       ],
       "actual_stats": {
-        "is_final": false,
+        "is_final": true,
         "corners_home": 3,
-        "corners_away": 3,
-        "corners_total": 6,
+        "corners_away": 4,
+        "corners_total": 7,
         "yellow_home": 2,
-        "yellow_away": 2,
-        "yellow_total": 4,
+        "yellow_away": 3,
+        "yellow_total": 5,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 8,
+        "shots_on_target_home": 9,
         "shots_on_target_away": 2,
         "possession_home": 48.0,
         "possession_away": 52.0
@@ -11461,9 +11541,9 @@
       "id": "s365-4922886",
       "s365_id": "4922886",
       "kickoff": "2026-12-27T18:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 78,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "mar.1",
         "name": "Botola Pro",
@@ -11926,7 +12006,8 @@
           "probability": 13,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0)."
+          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -11936,7 +12017,8 @@
           "probability": 10,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0)."
+          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0).",
+          "hit": false
         },
         {
           "market_key": "corners_over_95",
@@ -11946,31 +12028,32 @@
           "probability": 10,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0)."
+          "reason_ar": "المتوسط المتوقع 5.0 ركنية (الوداد الرياضي 3.0 • حسنية أكادير 1.0).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
+        "is_final": true,
         "corners_home": 6,
-        "corners_away": 1,
-        "corners_total": 7,
-        "yellow_home": 1,
+        "corners_away": 2,
+        "corners_total": 8,
+        "yellow_home": 4,
         "yellow_away": 4,
-        "yellow_total": 5,
-        "red_home": 0,
+        "yellow_total": 8,
+        "red_home": 1,
         "red_away": 0,
         "shots_on_target_home": 7,
-        "shots_on_target_away": 2,
-        "possession_home": 56.0,
-        "possession_away": 44.0
+        "shots_on_target_away": 3,
+        "possession_home": 53.0,
+        "possession_away": 47.0
       }
     },
     {
       "id": "espn-401878900",
       "kickoff": "2026-12-27T18:15:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 74,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -11992,8 +12075,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4691.png"
       },
       "score": {
-        "home": 1,
-        "away": 0
+        "home": 2,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.67,
@@ -12820,7 +12903,8 @@
           "probability": 83,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "ht_over_05",
@@ -12840,7 +12924,8 @@
           "probability": 74,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_95",
@@ -12850,31 +12935,32 @@
           "probability": 62,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 10.7 ركنية (ميخيلين 5.5 • Zulte-Waregem 3.2 في آخر المباريات).",
+          "hit": true
         }
       ],
       "actual_stats": {
-        "is_final": false,
+        "is_final": true,
         "corners_home": 5,
-        "corners_away": 4,
-        "corners_total": 9,
+        "corners_away": 5,
+        "corners_total": 10,
         "yellow_home": 0,
-        "yellow_away": 1,
-        "yellow_total": 1,
+        "yellow_away": 3,
+        "yellow_total": 3,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 3,
-        "shots_on_target_away": 1,
-        "possession_home": 45.0,
-        "possession_away": 55.0
+        "shots_on_target_home": 6,
+        "shots_on_target_away": 4,
+        "possession_home": 42.3,
+        "possession_away": 57.7
       }
     },
     {
       "id": "espn-401878735",
       "kickoff": "2026-12-27T19:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 45,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -12896,8 +12982,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
       },
       "score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.37,
@@ -13723,7 +13809,8 @@
           "probability": 75,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -13733,7 +13820,8 @@
           "probability": 63,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_95",
@@ -13743,32 +13831,33 @@
           "probability": 50,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.7 ركنية (كريستال بالاس 2.2 • أرسنال 5.0 في آخر المباريات).",
+          "hit": true
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 0,
-        "corners_away": 4,
-        "corners_total": 4,
-        "yellow_home": 1,
-        "yellow_away": 0,
-        "yellow_total": 1,
+        "is_final": true,
+        "corners_home": 1,
+        "corners_away": 9,
+        "corners_total": 10,
+        "yellow_home": 2,
+        "yellow_away": 3,
+        "yellow_total": 5,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 0,
-        "shots_on_target_away": 4,
-        "possession_home": 31.4,
-        "possession_away": 68.6
+        "shots_on_target_home": 1,
+        "shots_on_target_away": 7,
+        "possession_home": 33.5,
+        "possession_away": 66.5
       }
     },
     {
       "id": "s365-4922887",
       "s365_id": "4922887",
       "kickoff": "2026-12-27T20:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 98,
       "league": {
         "id": "mar.1",
         "name": "Botola Pro",
@@ -13790,8 +13879,8 @@
         "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/9974"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.2,
@@ -14195,7 +14284,22 @@
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.41)."
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": false,
+        "corners_home": 0,
+        "corners_away": 5,
+        "corners_total": 5,
+        "yellow_home": 3,
+        "yellow_away": 2,
+        "yellow_total": 5,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 2,
+        "shots_on_target_away": 1,
+        "possession_home": 37.0,
+        "possession_away": 63.0
+      }
     }
   ]
 }
