@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-27",
-    "last_updated": "2026-12-27T16:09:32Z",
+    "last_updated": "2026-12-27T16:48:24Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -13,7 +13,7 @@
     "quota": {
       "date": "2026-12-27",
       "daily_budget": 95,
-      "requests_used_today": 246,
+      "requests_used_today": 271,
       "requests_used_last_run": 25,
       "api_remaining": null
     },
@@ -24,7 +24,7 @@
       "active_markets": 13,
       "active_league_markets": 0,
       "brier_score": 0.2181,
-      "log_loss": 0.5887,
+      "log_loss": null,
       "logit_temp": 1.06,
       "calibration_grade": "جيد",
       "ensemble": {
@@ -231,7 +231,7 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي في أسواق الأهداف المرتفعة والتعامل بحذر مع الفروق الضيقة في الاحتمالات.",
-      "last_updated": "2026-12-27T16:09:32Z"
+      "last_updated": "2026-12-27T16:48:24Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 125,
     "medium_65_hits": 99,
     "hit_rate_65": 79.2,
-    "last_evaluated": "2026-12-27T16:09:32Z",
+    "last_evaluated": "2026-12-27T16:48:24Z",
     "recent_results": [
       {
         "match_id": "espn-401878736",
@@ -1029,7 +1029,7 @@
           "status": "live",
           "score": {
             "home": 0,
-            "away": 0
+            "away": 1
           },
           "hit": null
         }
@@ -1046,7 +1046,7 @@
       "combined_probability": 46.8,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "pending",
+      "status": "live",
       "picks": [
         {
           "match_id": "espn-401879195",
@@ -1062,10 +1062,10 @@
           "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "live",
           "score": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 0
           },
           "hit": null
         },
@@ -1163,7 +1163,7 @@
           "confidence_ar": "ثقة عالية",
           "status": "live",
           "score": {
-            "home": 0,
+            "home": 1,
             "away": 0
           },
           "hit": null
@@ -4949,7 +4949,7 @@
       "kickoff": "2026-12-27T15:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 47,
+      "minute": 86,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -4972,7 +4972,7 @@
       },
       "score": {
         "home": 0,
-        "away": 0
+        "away": 1
       },
       "stats": {
         "xg_home": 1.77,
@@ -5809,18 +5809,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 8,
+        "corners_home": 10,
         "corners_away": 0,
-        "corners_total": 8,
-        "yellow_home": 1,
-        "yellow_away": 0,
-        "yellow_total": 1,
+        "corners_total": 10,
+        "yellow_home": 3,
+        "yellow_away": 1,
+        "yellow_total": 4,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 4,
-        "shots_on_target_away": 1,
-        "possession_home": 63.9,
-        "possession_away": 36.1
+        "shots_on_target_home": 5,
+        "shots_on_target_away": 2,
+        "possession_home": 54.6,
+        "possession_away": 45.4
       }
     },
     {
@@ -5829,7 +5829,7 @@
       "kickoff": "2026-12-27T15:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 45,
+      "minute": 81,
       "league": {
         "id": "egy.1",
         "name": "Egyptian Premier League",
@@ -6372,8 +6372,8 @@
       "actual_stats": {
         "is_final": false,
         "corners_home": 1,
-        "corners_away": 1,
-        "corners_total": 2,
+        "corners_away": 7,
+        "corners_total": 8,
         "yellow_home": 1,
         "yellow_away": 1,
         "yellow_total": 2,
@@ -6381,8 +6381,8 @@
         "red_away": 0,
         "shots_on_target_home": 2,
         "shots_on_target_away": 0,
-        "possession_home": 41.0,
-        "possession_away": 59.0
+        "possession_home": 32.0,
+        "possession_away": 68.0
       }
     },
     {
@@ -6390,7 +6390,7 @@
       "kickoff": "2026-12-27T15:30:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 35,
+      "minute": 58,
       "league": {
         "id": "por.1",
         "name": "por.1",
@@ -6412,7 +6412,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png"
       },
       "score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "stats": {
@@ -7270,18 +7270,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 1,
+        "corners_home": 4,
         "corners_away": 0,
-        "corners_total": 1,
+        "corners_total": 4,
         "yellow_home": 2,
-        "yellow_away": 0,
-        "yellow_total": 2,
+        "yellow_away": 2,
+        "yellow_total": 4,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 1,
+        "shots_on_target_home": 3,
         "shots_on_target_away": 0,
-        "possession_home": 59.7,
-        "possession_away": 40.3
+        "possession_home": 59.0,
+        "possession_away": 41.0
       }
     },
     {
@@ -7289,7 +7289,7 @@
       "kickoff": "2026-12-27T16:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 9,
+      "minute": 45,
       "league": {
         "id": "afc.champions",
         "name": "afc.champions",
@@ -7312,7 +7312,7 @@
       },
       "score": {
         "home": 0,
-        "away": 0
+        "away": 1
       },
       "stats": {
         "xg_home": 2.12,
@@ -8034,18 +8034,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 0,
-        "corners_away": 0,
-        "corners_total": 0,
-        "yellow_home": 0,
-        "yellow_away": 0,
-        "yellow_total": 0,
+        "corners_home": 1,
+        "corners_away": 3,
+        "corners_total": 4,
+        "yellow_home": 2,
+        "yellow_away": 1,
+        "yellow_total": 3,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 0,
-        "shots_on_target_away": 0,
-        "possession_home": 70.4,
-        "possession_away": 29.6
+        "shots_on_target_home": 1,
+        "shots_on_target_away": 3,
+        "possession_home": 64.7,
+        "possession_away": 35.3
       }
     },
     {
@@ -8054,7 +8054,7 @@
       "kickoff": "2026-12-27T16:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 12,
+      "minute": 51,
       "league": {
         "id": "mar.1",
         "name": "Botola Pro",
@@ -8076,7 +8076,7 @@
         "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8204"
       },
       "score": {
-        "home": 0,
+        "home": 1,
         "away": 1
       },
       "stats": {
@@ -8543,25 +8543,25 @@
       "actual_stats": {
         "is_final": false,
         "corners_home": 0,
-        "corners_away": 0,
-        "corners_total": 0,
+        "corners_away": 5,
+        "corners_total": 5,
         "yellow_home": 0,
         "yellow_away": 0,
         "yellow_total": 0,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 0,
+        "shots_on_target_home": 2,
         "shots_on_target_away": 1,
-        "possession_home": 15.0,
-        "possession_away": 85.0
+        "possession_home": 35.0,
+        "possession_away": 65.0
       }
     },
     {
       "id": "espn-401879195",
       "kickoff": "2026-12-27T16:30:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "live",
+      "status_short": "LIVE",
+      "minute": 18,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -8583,8 +8583,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 0,
+        "away": 0
       },
       "stats": {
         "xg_home": 1.5,
@@ -9457,7 +9457,22 @@
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "المتوسط المتوقع 8.1 ركنية (مانشستر يونايتد 5.0 • نوتنغهام فورست 3.0 في آخر المباريات)."
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": false,
+        "corners_home": 4,
+        "corners_away": 0,
+        "corners_total": 4,
+        "yellow_home": 0,
+        "yellow_away": 0,
+        "yellow_total": 0,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 0,
+        "shots_on_target_away": 1,
+        "possession_home": 69.2,
+        "possession_away": 30.8
+      }
     },
     {
       "id": "espn-401878904",
@@ -10050,29 +10065,43 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 57.6,
-          "draw_pct": 23.1,
-          "away_pct": 19.3,
+          "home_pct": 58.1,
+          "draw_pct": 23.0,
+          "away_pct": 18.9,
           "over_under_line": 2.5,
-          "over_pct": 55.4,
-          "under_pct": 44.6,
+          "over_pct": 56.3,
+          "under_pct": 43.7,
           "opening_home_pct": 58.1,
-          "move_home_pct": -0.5,
+          "move_home_pct": 0.0,
           "opening_draw_pct": 23.0,
-          "move_draw_pct": 0.1,
+          "move_draw_pct": 0.0,
           "opening_away_pct": 18.9,
-          "move_away_pct": 0.4,
+          "move_away_pct": 0.0,
           "opening_over_pct": 55.4,
-          "move_over_pct": 0.0,
+          "move_over_pct": 0.9,
           "movement_signal_ar": null,
           "has_movement": false
         },
         "lineups": {
-          "confirmed": false,
-          "home_starters": 0,
-          "away_starters": 0,
-          "home_formation": null,
-          "away_formation": null
+          "confirmed": true,
+          "home_starters": 11,
+          "away_starters": 11,
+          "home_formation": "3-4-2-1",
+          "away_formation": "4-2-3-1",
+          "home_key_players": [
+            "Tiago Araújo",
+            "H. Goore",
+            "A. Omgba",
+            "S. van der Heyden",
+            "M. Samoise"
+          ],
+          "away_key_players": [
+            "T. Nozawa",
+            "S. Renders",
+            "Á. Cortés",
+            "Y. Tsunashima",
+            "A. Ibrahim"
+          ]
         },
         "injuries": {
           "available": false,
@@ -12414,20 +12443,20 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 32.0,
-          "draw_pct": 27.8,
+          "home_pct": 31.5,
+          "draw_pct": 28.2,
           "away_pct": 40.2,
           "over_under_line": 2.5,
-          "over_pct": 53.1,
-          "under_pct": 46.9,
+          "over_pct": 51.0,
+          "under_pct": 49.0,
           "opening_home_pct": 32.0,
-          "move_home_pct": 0.0,
+          "move_home_pct": -0.5,
           "opening_draw_pct": 27.8,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": 0.4,
           "opening_away_pct": 40.2,
           "move_away_pct": 0.0,
           "opening_over_pct": 53.1,
-          "move_over_pct": 0.0,
+          "move_over_pct": -2.1,
           "movement_signal_ar": null,
           "has_movement": false
         },
