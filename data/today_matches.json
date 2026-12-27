@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-27",
-    "last_updated": "2026-12-27T14:10:18Z",
+    "last_updated": "2026-12-27T14:36:32Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -13,50 +13,50 @@
     "quota": {
       "date": "2026-12-27",
       "daily_budget": 95,
-      "requests_used_today": 196,
-      "requests_used_last_run": 24,
+      "requests_used_today": 221,
+      "requests_used_last_run": 25,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 696,
+      "total_graded": 709,
       "min_samples": 20,
       "max_adjustment": 4,
       "active_markets": 13,
       "active_league_markets": 0,
-      "brier_score": 0.194,
-      "log_loss": null,
+      "brier_score": 0.1942,
+      "log_loss": 0.6096,
       "logit_temp": 1.06,
       "calibration_grade": "جيد جداً",
       "ensemble": {
         "model_weight": 0.7,
         "market_weight": 0.3,
-        "pair_count": 78,
-        "model_brier_sum": 17.0087,
-        "market_brier_sum": 17.1134,
-        "model_brier": 0.2181,
-        "market_brier": 0.2194
+        "pair_count": 86,
+        "model_brier_sum": 18.7765,
+        "market_brier_sum": 18.8591,
+        "model_brier": 0.2183,
+        "market_brier": 0.2193
       },
       "strongest_market": {
         "market_key": "corners_over_85",
         "label_ar": "+8.5 ركنية",
-        "count": 22,
-        "hits": 15,
+        "count": 23,
+        "hits": 16,
         "avg_predicted": 60.7,
-        "actual_rate": 68.2,
-        "bias": 7.5,
-        "brier_score": 0.183,
+        "actual_rate": 69.6,
+        "bias": 8.9,
+        "brier_score": 0.182,
         "calibration_adjustment": 4,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "btts_yes",
         "label_ar": "كلاهما يسجل (نعم)",
-        "count": 63,
-        "hits": 29,
+        "count": 64,
+        "hits": 30,
         "avg_predicted": 52.6,
-        "actual_rate": 46.0,
-        "bias": -6.6,
-        "brier_score": 0.1973,
+        "actual_rate": 46.9,
+        "bias": -5.7,
+        "brier_score": 0.1966,
         "calibration_adjustment": -3,
         "calibration_active": true
       },
@@ -64,156 +64,156 @@
         {
           "market_key": "btts_yes",
           "label_ar": "كلاهما يسجل (نعم)",
-          "count": 63,
-          "hits": 29,
+          "count": 64,
+          "hits": 30,
           "avg_predicted": 52.6,
-          "actual_rate": 46.0,
-          "bias": -6.6,
-          "brier_score": 0.1973,
+          "actual_rate": 46.9,
+          "bias": -5.7,
+          "brier_score": 0.1966,
           "calibration_adjustment": -3,
           "calibration_active": true
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلاهما يسجل (لا)",
-          "count": 63,
+          "count": 64,
           "hits": 34,
           "avg_predicted": 47.4,
-          "actual_rate": 54.0,
-          "bias": 6.6,
-          "brier_score": 0.1973,
+          "actual_rate": 53.1,
+          "bias": 5.7,
+          "brier_score": 0.1966,
+          "calibration_adjustment": 3,
+          "calibration_active": true
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز المضيف (1)",
+          "count": 64,
+          "hits": 23,
+          "avg_predicted": 41.2,
+          "actual_rate": 35.9,
+          "bias": -5.3,
+          "brier_score": 0.1242,
+          "calibration_adjustment": -3,
+          "calibration_active": true
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "X2 فرصة مزدوجة",
+          "count": 64,
+          "hits": 41,
+          "avg_predicted": 58.9,
+          "actual_rate": 64.1,
+          "bias": 5.2,
+          "brier_score": 0.1242,
           "calibration_adjustment": 3,
           "calibration_active": true
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف",
-          "count": 63,
-          "hits": 44,
-          "avg_predicted": 74.7,
-          "actual_rate": 69.8,
-          "bias": -4.9,
-          "brier_score": 0.2006,
-          "calibration_adjustment": -2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "double_chance_x2",
-          "label_ar": "X2 فرصة مزدوجة",
-          "count": 63,
-          "hits": 40,
-          "avg_predicted": 59.0,
-          "actual_rate": 63.5,
-          "bias": 4.5,
-          "brier_score": 0.0977,
-          "calibration_adjustment": 2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "home_win",
-          "label_ar": "فوز المضيف (1)",
-          "count": 63,
-          "hits": 23,
-          "avg_predicted": 41.0,
-          "actual_rate": 36.5,
+          "count": 64,
+          "hits": 45,
+          "avg_predicted": 74.8,
+          "actual_rate": 70.3,
           "bias": -4.5,
-          "brier_score": 0.0977,
+          "brier_score": 0.1685,
           "calibration_adjustment": -2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "count": 64,
+          "hits": 18,
+          "avg_predicted": 25.0,
+          "actual_rate": 28.1,
+          "bias": 3.1,
+          "brier_score": 0.2292,
+          "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "1X فرصة مزدوجة",
-          "count": 63,
-          "hits": 40,
-          "avg_predicted": 65.9,
-          "actual_rate": 63.5,
-          "bias": -2.4,
-          "brier_score": 0.27,
+          "count": 64,
+          "hits": 41,
+          "avg_predicted": 66.0,
+          "actual_rate": 64.1,
+          "bias": -1.9,
+          "brier_score": 0.2317,
           "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
-          "count": 63,
+          "count": 64,
           "hits": 23,
-          "avg_predicted": 34.1,
-          "actual_rate": 36.5,
-          "bias": 2.4,
-          "brier_score": 0.27,
-          "calibration_adjustment": 1,
-          "calibration_active": true
-        },
-        {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "count": 63,
-          "hits": 17,
-          "avg_predicted": 25.0,
-          "actual_rate": 27.0,
-          "bias": 2.0,
-          "brier_score": 0.1459,
+          "avg_predicted": 34.0,
+          "actual_rate": 35.9,
+          "bias": 1.9,
+          "brier_score": 0.2317,
           "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 63,
-          "hits": 33,
-          "avg_predicted": 53.6,
-          "actual_rate": 52.4,
-          "bias": -1.2,
-          "brier_score": 0.1765,
-          "calibration_adjustment": -1,
+          "count": 64,
+          "hits": 34,
+          "avg_predicted": 53.8,
+          "actual_rate": 53.1,
+          "bias": -0.7,
+          "brier_score": 0.1716,
+          "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف",
-          "count": 63,
+          "count": 64,
           "hits": 41,
-          "avg_predicted": 64.8,
-          "actual_rate": 65.1,
-          "bias": 0.3,
-          "brier_score": 0.1007,
+          "avg_predicted": 64.7,
+          "actual_rate": 64.1,
+          "bias": -0.6,
+          "brier_score": 0.1478,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "+8.5 ركنية",
-          "count": 22,
-          "hits": 15,
+          "count": 23,
+          "hits": 16,
           "avg_predicted": 60.7,
-          "actual_rate": 68.2,
-          "bias": 7.5,
-          "brier_score": 0.183,
+          "actual_rate": 69.6,
+          "bias": 8.9,
+          "brier_score": 0.182,
           "calibration_adjustment": 4,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "+9.5 ركنية",
-          "count": 22,
+          "count": 23,
           "hits": 12,
-          "avg_predicted": 50.0,
-          "actual_rate": 54.5,
-          "bias": 4.5,
-          "brier_score": 0.2559,
-          "calibration_adjustment": 2,
+          "avg_predicted": 49.9,
+          "actual_rate": 52.2,
+          "bias": 2.3,
+          "brier_score": 0.2544,
+          "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_75",
           "label_ar": "+7.5 ركنية",
-          "count": 22,
-          "hits": 15,
-          "avg_predicted": 71.0,
-          "actual_rate": 68.2,
-          "bias": -2.8,
-          "brier_score": 0.1767,
+          "count": 23,
+          "hits": 16,
+          "avg_predicted": 71.1,
+          "actual_rate": 69.6,
+          "bias": -1.5,
+          "brier_score": 0.1722,
           "calibration_adjustment": -1,
           "calibration_active": true
         },
@@ -231,18 +231,26 @@
         }
       ],
       "reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي في أسواق الأهداف المرتفعة والتعامل بحذر مع الفروق الضيقة في الاحتمالات.",
-      "last_updated": "2026-12-27T14:10:18Z"
+      "last_updated": "2026-12-27T14:36:32Z"
     }
   },
   "track_record": {
-    "high_80_total": 72,
-    "high_80_hits": 60,
-    "hit_rate_80": 83.3,
-    "medium_65_total": 119,
-    "medium_65_hits": 93,
-    "hit_rate_65": 78.2,
-    "last_evaluated": "2026-12-27T14:10:18Z",
+    "high_80_total": 73,
+    "high_80_hits": 61,
+    "hit_rate_80": 83.6,
+    "medium_65_total": 120,
+    "medium_65_hits": 94,
+    "hit_rate_65": 78.3,
+    "last_evaluated": "2026-12-27T14:36:32Z",
     "recent_results": [
+      {
+        "match_id": "espn-401878901",
+        "match_label": "أندرلخت 2-2 سينت ترويدن",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 80,
+        "hit": true,
+        "date": "2026-12-27"
+      },
       {
         "match_id": "espn-401878903",
         "match_label": "كورتريك 0-1 Cercle Brugge KSV",
@@ -394,17 +402,10 @@
         "probability": 84,
         "hit": false,
         "date": "2026-12-26"
-      },
-      {
-        "match_id": "espn-401879196",
-        "match_label": "إيبسويتش تاون 0-0 برينتفورد",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 88,
-        "hit": false,
-        "date": "2026-12-26"
       }
     ],
     "evaluated_ids": [
+      "espn-401878901:over_15",
       "espn-401878903:double_chance_x2",
       "espn-401878737:under_35",
       "s365-4922882:under_35",
@@ -978,12 +979,12 @@
           "probability": 80,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 2,
-            "away": 1
+            "away": 2
           },
-          "hit": null
+          "hit": true
         },
         {
           "match_id": "espn-401878736",
@@ -1190,9 +1191,9 @@
     {
       "id": "espn-401878901",
       "kickoff": "2026-12-27T12:30:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 79,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "bel.1",
         "name": "bel.1",
@@ -1215,7 +1216,7 @@
       },
       "score": {
         "home": 2,
-        "away": 1
+        "away": 2
       },
       "stats": {
         "xg_home": 1.98,
@@ -2041,7 +2042,8 @@
           "probability": 73,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -2051,7 +2053,8 @@
           "probability": 60,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_95",
@@ -2061,23 +2064,24 @@
           "probability": 47,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.5 ركنية (أندرلخت 5.5 • سينت ترويدن 5.2 في آخر المباريات).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 4,
-        "corners_away": 3,
-        "corners_total": 7,
+        "is_final": true,
+        "corners_home": 5,
+        "corners_away": 4,
+        "corners_total": 9,
         "yellow_home": 1,
         "yellow_away": 1,
         "yellow_total": 2,
         "red_home": 0,
         "red_away": 0,
         "shots_on_target_home": 7,
-        "shots_on_target_away": 3,
-        "possession_home": 51.9,
-        "possession_away": 48.1
+        "shots_on_target_away": 7,
+        "possession_home": 53.4,
+        "possession_away": 46.6
       }
     },
     {
@@ -2086,7 +2090,7 @@
       "kickoff": "2026-12-27T13:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 48,
+      "minute": 74,
       "league": {
         "id": "tun.1",
         "name": "Tunisian Ligue 1",
@@ -2574,9 +2578,9 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 3,
-        "corners_away": 1,
-        "corners_total": 4,
+        "corners_home": 5,
+        "corners_away": 2,
+        "corners_total": 7,
         "yellow_home": 2,
         "yellow_away": 1,
         "yellow_total": 3,
@@ -2584,8 +2588,8 @@
         "red_away": 0,
         "shots_on_target_home": 4,
         "shots_on_target_away": 1,
-        "possession_home": 61.0,
-        "possession_away": 39.0
+        "possession_home": 63.0,
+        "possession_away": 37.0
       }
     },
     {
@@ -2594,7 +2598,7 @@
       "kickoff": "2026-12-27T13:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 46,
+      "minute": 73,
       "league": {
         "id": "tun.1",
         "name": "Tunisian Ligue 1",
@@ -2616,7 +2620,7 @@
         "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8237"
       },
       "score": {
-        "home": 0,
+        "home": 2,
         "away": 0
       },
       "stats": {
@@ -3083,17 +3087,17 @@
       "actual_stats": {
         "is_final": false,
         "corners_home": 1,
-        "corners_away": 2,
-        "corners_total": 3,
+        "corners_away": 3,
+        "corners_total": 4,
         "yellow_home": 2,
-        "yellow_away": 1,
-        "yellow_total": 3,
+        "yellow_away": 2,
+        "yellow_total": 4,
         "red_home": 0,
         "red_away": 1,
-        "shots_on_target_home": 0,
+        "shots_on_target_home": 4,
         "shots_on_target_away": 2,
-        "possession_home": 62.0,
-        "possession_away": 38.0
+        "possession_home": 61.0,
+        "possession_away": 39.0
       }
     },
     {
@@ -3102,7 +3106,7 @@
       "kickoff": "2026-12-27T13:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 45,
+      "minute": 68,
       "league": {
         "id": "tun.1",
         "name": "Tunisian Ligue 1",
@@ -3124,7 +3128,7 @@
         "logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/14068"
       },
       "score": {
-        "home": 0,
+        "home": 1,
         "away": 1
       },
       "stats": {
@@ -3532,18 +3536,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 2,
-        "corners_away": 0,
-        "corners_total": 2,
-        "yellow_home": 0,
-        "yellow_away": 1,
-        "yellow_total": 1,
+        "corners_home": 3,
+        "corners_away": 1,
+        "corners_total": 4,
+        "yellow_home": 1,
+        "yellow_away": 3,
+        "yellow_total": 4,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 2,
+        "shots_on_target_home": 3,
         "shots_on_target_away": 3,
-        "possession_home": 78.0,
-        "possession_away": 22.0
+        "possession_home": 74.0,
+        "possession_away": 26.0
       }
     },
     {
@@ -3552,7 +3556,7 @@
       "kickoff": "2026-12-27T13:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 49,
+      "minute": 75,
       "league": {
         "id": "tun.1",
         "name": "Tunisian Ligue 1",
@@ -4040,18 +4044,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 0,
-        "corners_away": 2,
-        "corners_total": 2,
+        "corners_home": 1,
+        "corners_away": 3,
+        "corners_total": 4,
         "yellow_home": 1,
-        "yellow_away": 1,
-        "yellow_total": 2,
+        "yellow_away": 3,
+        "yellow_total": 4,
         "red_home": 0,
         "red_away": 0,
         "shots_on_target_home": 2,
         "shots_on_target_away": 1,
-        "possession_home": 49.0,
-        "possession_away": 51.0
+        "possession_home": 52.0,
+        "possession_away": 48.0
       }
     },
     {
@@ -4059,7 +4063,7 @@
       "kickoff": "2026-12-27T14:00:00Z",
       "status": "live",
       "status_short": "LIVE",
-      "minute": 10,
+      "minute": 36,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -4909,18 +4913,18 @@
       ],
       "actual_stats": {
         "is_final": false,
-        "corners_home": 0,
+        "corners_home": 2,
         "corners_away": 0,
-        "corners_total": 0,
+        "corners_total": 2,
         "yellow_home": 0,
         "yellow_away": 0,
         "yellow_total": 0,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 1,
-        "shots_on_target_away": 1,
-        "possession_home": 13.5,
-        "possession_away": 86.5
+        "shots_on_target_home": 2,
+        "shots_on_target_away": 2,
+        "possession_home": 25.4,
+        "possession_away": 74.6
       }
     },
     {
@@ -5486,18 +5490,18 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 70.0,
-          "draw_pct": 17.3,
-          "away_pct": 12.7,
+          "home_pct": 70.9,
+          "draw_pct": 16.4,
+          "away_pct": 12.6,
           "over_under_line": 3.5,
           "over_pct": 48.0,
           "under_pct": 52.0,
           "opening_home_pct": 68.6,
-          "move_home_pct": 1.4,
+          "move_home_pct": 2.3,
           "opening_draw_pct": 17.9,
-          "move_draw_pct": -0.6,
+          "move_draw_pct": -1.5,
           "opening_away_pct": 13.4,
-          "move_away_pct": -0.7,
+          "move_away_pct": -0.8,
           "opening_over_pct": 46.5,
           "move_over_pct": 1.5,
           "movement_signal_ar": null,
@@ -6917,29 +6921,43 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 48.5,
-          "draw_pct": 27.8,
-          "away_pct": 23.7,
+          "home_pct": 47.2,
+          "draw_pct": 28.6,
+          "away_pct": 24.2,
           "over_under_line": 2.5,
-          "over_pct": 45.5,
-          "under_pct": 54.5,
+          "over_pct": 45.2,
+          "under_pct": 54.8,
           "opening_home_pct": 49.7,
-          "move_home_pct": -1.2,
+          "move_home_pct": -2.5,
           "opening_draw_pct": 27.1,
-          "move_draw_pct": 0.7,
+          "move_draw_pct": 1.5,
           "opening_away_pct": 23.2,
-          "move_away_pct": 0.5,
+          "move_away_pct": 1.0,
           "opening_over_pct": 45.5,
-          "move_over_pct": 0.0,
-          "movement_signal_ar": null,
-          "has_movement": false
+          "move_over_pct": -0.3,
+          "movement_signal_ar": "تراجع ثقة السوق في المستضيف (-2.5%)",
+          "has_movement": true
         },
         "lineups": {
-          "confirmed": false,
-          "home_starters": 0,
-          "away_starters": 0,
-          "home_formation": null,
-          "away_formation": null
+          "confirmed": true,
+          "home_starters": 11,
+          "away_starters": 11,
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-2-3-1",
+          "home_key_players": [
+            "L. França",
+            "E. Moreira",
+            "P. Pacheco",
+            "G. Romão",
+            "E. Antunes"
+          ],
+          "away_key_players": [
+            "L. Linck",
+            "B. Schappo",
+            "S. Lekovic",
+            "R. Soares",
+            "L. Patrick"
+          ]
         },
         "injuries": {
           "available": false,
@@ -7666,18 +7684,18 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 33.3,
-          "draw_pct": 21.6,
-          "away_pct": 45.2,
+          "home_pct": 33.2,
+          "draw_pct": 20.6,
+          "away_pct": 46.2,
           "over_under_line": 3.5,
           "over_pct": 50.0,
           "under_pct": 50.0,
           "opening_home_pct": 33.3,
-          "move_home_pct": 0.0,
+          "move_home_pct": -0.1,
           "opening_draw_pct": 21.6,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": -1.0,
           "opening_away_pct": 45.2,
-          "move_away_pct": 0.0,
+          "move_away_pct": 1.0,
           "opening_over_pct": 50.0,
           "move_over_pct": 0.0,
           "movement_signal_ar": null,
@@ -9048,20 +9066,20 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 45.6,
-          "draw_pct": 25.9,
-          "away_pct": 28.6,
+          "home_pct": 46.4,
+          "draw_pct": 26.1,
+          "away_pct": 27.6,
           "over_under_line": 2.5,
-          "over_pct": 59.7,
-          "under_pct": 40.3,
+          "over_pct": 57.8,
+          "under_pct": 42.2,
           "opening_home_pct": 45.6,
-          "move_home_pct": 0.0,
+          "move_home_pct": 0.8,
           "opening_draw_pct": 25.9,
-          "move_draw_pct": 0.0,
+          "move_draw_pct": 0.2,
           "opening_away_pct": 28.6,
-          "move_away_pct": 0.0,
+          "move_away_pct": -1.0,
           "opening_over_pct": 59.7,
-          "move_over_pct": 0.0,
+          "move_over_pct": -1.9,
           "movement_signal_ar": null,
           "has_movement": false
         },
