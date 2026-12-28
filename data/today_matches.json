@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-28",
-    "last_updated": "2026-12-28T16:53:45Z",
+    "last_updated": "2026-12-28T17:47:57Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -13,18 +13,18 @@
     "quota": {
       "date": "2026-12-28",
       "daily_budget": 95,
-      "requests_used_today": 93,
+      "requests_used_today": 114,
       "requests_used_last_run": 21,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 934,
+      "total_graded": 960,
       "min_samples": 20,
       "max_adjustment": 4,
       "active_markets": 13,
       "active_league_markets": 0,
-      "brier_score": 0.2165,
-      "log_loss": null,
+      "brier_score": 0.2161,
+      "log_loss": 0.653,
       "logit_temp": 1.06,
       "calibration_grade": "جيد",
       "ensemble": {
@@ -37,183 +37,183 @@
         "market_brier": 0.222
       },
       "strongest_market": {
-        "market_key": "corners_over_75",
-        "label_ar": "+7.5 ركنية",
-        "count": 38,
-        "hits": 28,
-        "avg_predicted": 69.8,
-        "actual_rate": 73.7,
-        "bias": 3.9,
-        "brier_score": 0.2273,
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف",
+        "count": 84,
+        "hits": 58,
+        "avg_predicted": 65.3,
+        "actual_rate": 69.0,
+        "bias": 3.7,
+        "brier_score": 0.1578,
         "calibration_adjustment": 2,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "corners_over_95",
         "label_ar": "+9.5 ركنية",
-        "count": 38,
+        "count": 40,
         "hits": 16,
-        "avg_predicted": 49.4,
-        "actual_rate": 42.1,
-        "bias": -7.3,
-        "brier_score": 0.2494,
+        "avg_predicted": 48.4,
+        "actual_rate": 40.0,
+        "bias": -8.4,
+        "brier_score": 0.2412,
         "calibration_adjustment": -4,
         "calibration_active": true
       },
       "markets": [
         {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "count": 82,
-          "hits": 24,
-          "avg_predicted": 26.0,
-          "actual_rate": 29.3,
-          "bias": 3.3,
-          "brier_score": 0.2207,
-          "calibration_adjustment": 2,
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف",
+          "count": 84,
+          "hits": 59,
+          "avg_predicted": 73.9,
+          "actual_rate": 70.2,
+          "bias": -3.7,
+          "brier_score": 0.1805,
+          "calibration_adjustment": -2,
           "calibration_active": true
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف",
-          "count": 82,
-          "hits": 56,
-          "avg_predicted": 65.1,
-          "actual_rate": 68.3,
-          "bias": 3.2,
-          "brier_score": 0.1625,
+          "count": 84,
+          "hits": 58,
+          "avg_predicted": 65.3,
+          "actual_rate": 69.0,
+          "bias": 3.7,
+          "brier_score": 0.1578,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلاهما يسجل (نعم)",
+          "count": 84,
+          "hits": 41,
+          "avg_predicted": 52.2,
+          "actual_rate": 48.8,
+          "bias": -3.4,
+          "brier_score": 0.2192,
+          "calibration_adjustment": -2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلاهما يسجل (لا)",
+          "count": 84,
+          "hits": 43,
+          "avg_predicted": 47.8,
+          "actual_rate": 51.2,
+          "bias": 3.4,
+          "brier_score": 0.2192,
           "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "1X فرصة مزدوجة",
-          "count": 82,
-          "hits": 56,
+          "count": 84,
+          "hits": 57,
           "avg_predicted": 65.1,
-          "actual_rate": 68.3,
-          "bias": 3.2,
-          "brier_score": 0.2024,
-          "calibration_adjustment": 2,
+          "actual_rate": 67.9,
+          "bias": 2.8,
+          "brier_score": 0.1975,
+          "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
-          "count": 82,
-          "hits": 26,
-          "avg_predicted": 34.8,
-          "actual_rate": 31.7,
-          "bias": -3.1,
-          "brier_score": 0.2024,
-          "calibration_adjustment": -2,
-          "calibration_active": true
-        },
-        {
-          "market_key": "btts_yes",
-          "label_ar": "كلاهما يسجل (نعم)",
-          "count": 82,
-          "hits": 41,
-          "avg_predicted": 52.2,
-          "actual_rate": 50.0,
-          "bias": -2.2,
-          "brier_score": 0.2122,
+          "count": 84,
+          "hits": 27,
+          "avg_predicted": 34.9,
+          "actual_rate": 32.1,
+          "bias": -2.8,
+          "brier_score": 0.1975,
           "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
-          "market_key": "btts_no",
-          "label_ar": "كلاهما يسجل (لا)",
-          "count": 82,
-          "hits": 41,
-          "avg_predicted": 47.8,
-          "actual_rate": 50.0,
-          "bias": 2.2,
-          "brier_score": 0.2122,
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "count": 84,
+          "hits": 24,
+          "avg_predicted": 26.2,
+          "actual_rate": 28.6,
+          "bias": 2.4,
+          "brier_score": 0.2132,
           "calibration_adjustment": 1,
-          "calibration_active": true
-        },
-        {
-          "market_key": "over_15",
-          "label_ar": "أكثر من 1.5 هدف",
-          "count": 82,
-          "hits": 59,
-          "avg_predicted": 74.1,
-          "actual_rate": 72.0,
-          "bias": -2.1,
-          "brier_score": 0.1549,
-          "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 82,
+          "count": 84,
           "hits": 43,
-          "avg_predicted": 53.3,
-          "actual_rate": 52.4,
-          "bias": -0.9,
-          "brier_score": 0.2106,
-          "calibration_adjustment": 0,
+          "avg_predicted": 53.0,
+          "actual_rate": 51.2,
+          "bias": -1.8,
+          "brier_score": 0.2133,
+          "calibration_adjustment": -1,
           "calibration_active": true
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز المضيف (1)",
-          "count": 82,
-          "hits": 32,
-          "avg_predicted": 39.8,
-          "actual_rate": 39.0,
-          "bias": -0.8,
-          "brier_score": 0.2249,
+          "count": 84,
+          "hits": 33,
+          "avg_predicted": 39.6,
+          "actual_rate": 39.3,
+          "bias": -0.3,
+          "brier_score": 0.2251,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "X2 فرصة مزدوجة",
-          "count": 82,
-          "hits": 50,
-          "avg_predicted": 60.3,
-          "actual_rate": 61.0,
-          "bias": 0.7,
-          "brier_score": 0.2249,
+          "count": 84,
+          "hits": 51,
+          "avg_predicted": 60.5,
+          "actual_rate": 60.7,
+          "bias": 0.2,
+          "brier_score": 0.2251,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "+9.5 ركنية",
-          "count": 38,
+          "count": 40,
           "hits": 16,
-          "avg_predicted": 49.4,
-          "actual_rate": 42.1,
-          "bias": -7.3,
-          "brier_score": 0.2494,
+          "avg_predicted": 48.4,
+          "actual_rate": 40.0,
+          "bias": -8.4,
+          "brier_score": 0.2412,
           "calibration_adjustment": -4,
-          "calibration_active": true
-        },
-        {
-          "market_key": "corners_over_75",
-          "label_ar": "+7.5 ركنية",
-          "count": 38,
-          "hits": 28,
-          "avg_predicted": 69.8,
-          "actual_rate": 73.7,
-          "bias": 3.9,
-          "brier_score": 0.2273,
-          "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "+8.5 ركنية",
-          "count": 38,
-          "hits": 24,
-          "avg_predicted": 59.8,
-          "actual_rate": 63.2,
+          "count": 40,
+          "hits": 25,
+          "avg_predicted": 58.9,
+          "actual_rate": 62.5,
+          "bias": 3.6,
+          "brier_score": 0.252,
+          "calibration_adjustment": 2,
+          "calibration_active": true
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "+7.5 ركنية",
+          "count": 40,
+          "hits": 29,
+          "avg_predicted": 69.1,
+          "actual_rate": 72.5,
           "bias": 3.4,
-          "brier_score": 0.2555,
+          "brier_score": 0.2251,
           "calibration_adjustment": 2,
           "calibration_active": true
         },
@@ -231,18 +231,34 @@
         }
       ],
       "reflection_ar": "تعلم النظام أهمية تطبيق معاملات التصحيح (Offsets) للأسواق ذات الانحياز التاريخي، وسيستمر في مراقبة دقة توقعات الأهداف في الدوريات ذات الكثافة التهديفية المتغيرة.",
-      "last_updated": "2026-12-28T16:53:45Z"
+      "last_updated": "2026-12-28T17:47:57Z"
     }
   },
   "track_record": {
-    "high_80_total": 82,
-    "high_80_hits": 69,
-    "hit_rate_80": 84.1,
-    "medium_65_total": 138,
-    "medium_65_hits": 109,
-    "hit_rate_65": 79.0,
-    "last_evaluated": "2026-12-28T16:53:45Z",
+    "high_80_total": 84,
+    "high_80_hits": 70,
+    "hit_rate_80": 83.3,
+    "medium_65_total": 140,
+    "medium_65_hits": 110,
+    "hit_rate_65": 78.6,
+    "last_evaluated": "2026-12-28T17:47:57Z",
     "recent_results": [
+      {
+        "match_id": "s365-4804933",
+        "match_label": "الجونة 0-1 غزل المحلة",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 87,
+        "hit": false,
+        "date": "2026-12-28"
+      },
+      {
+        "match_id": "s365-4804930",
+        "match_label": "المقاولون العرب 1-0 ابو قير للاسمدة",
+        "pick_ar": "أقل من 3.5 هدف",
+        "probability": 94,
+        "hit": true,
+        "date": "2026-12-28"
+      },
       {
         "match_id": "s365-4922887",
         "match_label": "الدفاع الحسني الجديدي 0-0 نهضة بركان",
@@ -386,25 +402,11 @@
         "probability": 85,
         "hit": true,
         "date": "2026-12-27"
-      },
-      {
-        "match_id": "espn-401878901",
-        "match_label": "أندرلخت 2-2 سينت ترويدن",
-        "pick_ar": "أكثر من 1.5 هدف",
-        "probability": 80,
-        "hit": true,
-        "date": "2026-12-27"
-      },
-      {
-        "match_id": "espn-401878903",
-        "match_label": "كورتريك 0-1 Cercle Brugge KSV",
-        "pick_ar": "X2 فرصة مزدوجة",
-        "probability": 72,
-        "hit": true,
-        "date": "2026-12-26"
       }
     ],
     "evaluated_ids": [
+      "s365-4804933:over_15",
+      "s365-4804930:under_35",
       "s365-4922887:under_35",
       "espn-401878735:double_chance_x2",
       "espn-401878900:over_15",
@@ -1089,7 +1091,7 @@
       "combined_probability": 67.8,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
-      "status": "live",
+      "status": "pending",
       "picks": [
         {
           "match_id": "espn-401885352",
@@ -1147,12 +1149,12 @@
           "probability": 94,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 1,
             "away": 0
           },
-          "hit": null
+          "hit": true
         }
       ]
     },
@@ -1167,7 +1169,7 @@
       "combined_probability": 47.0,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "pending",
       "picks": [
         {
           "match_id": "s365-4804933",
@@ -1183,12 +1185,12 @@
           "probability": 87,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 0,
             "away": 1
           },
-          "hit": null
+          "hit": false
         },
         {
           "match_id": "espn-401885354",
@@ -1318,9 +1320,9 @@
       "id": "s365-4804930",
       "s365_id": "4804930",
       "kickoff": "2026-12-28T15:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 91,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "egy.1",
         "name": "Egyptian Premier League",
@@ -1779,7 +1781,8 @@
           "probability": 62,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0)."
+          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0).",
+          "hit": true
         },
         {
           "market_key": "corners_over_85",
@@ -1789,7 +1792,8 @@
           "probability": 49,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0)."
+          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0).",
+          "hit": true
         },
         {
           "market_key": "ht_over_05",
@@ -1809,32 +1813,33 @@
           "probability": 35,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0)."
+          "reason_ar": "المتوسط المتوقع 8.6 ركنية (المقاولون العرب 3.0 • ابو قير للاسمدة 1.0).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 3,
+        "is_final": true,
+        "corners_home": 4,
         "corners_away": 5,
-        "corners_total": 8,
+        "corners_total": 9,
         "yellow_home": 3,
         "yellow_away": 2,
         "yellow_total": 5,
         "red_home": 0,
         "red_away": 1,
-        "shots_on_target_home": 5,
+        "shots_on_target_home": 6,
         "shots_on_target_away": 0,
-        "possession_home": 57.0,
-        "possession_away": 43.0
+        "possession_home": 58.0,
+        "possession_away": 42.0
       }
     },
     {
       "id": "s365-4804933",
       "s365_id": "4804933",
       "kickoff": "2026-12-28T15:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 91,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "egy.1",
         "name": "Egyptian Premier League",
@@ -2303,7 +2308,8 @@
           "probability": 47,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0)."
+          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0).",
+          "hit": false
         },
         {
           "market_key": "corners_over_85",
@@ -2313,7 +2319,8 @@
           "probability": 33,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0)."
+          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0).",
+          "hit": false
         },
         {
           "market_key": "corners_over_95",
@@ -2323,23 +2330,24 @@
           "probability": 22,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0)."
+          "reason_ar": "المتوسط المتوقع 7.4 ركنية (الجونة 3.0 • غزل المحلة 6.0).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 3,
+        "is_final": true,
+        "corners_home": 4,
         "corners_away": 2,
-        "corners_total": 5,
+        "corners_total": 6,
         "yellow_home": 2,
         "yellow_away": 1,
         "yellow_total": 3,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 1,
+        "shots_on_target_home": 3,
         "shots_on_target_away": 2,
-        "possession_home": 49.0,
-        "possession_away": 51.0
+        "possession_home": 50.0,
+        "possession_away": 50.0
       }
     },
     {
@@ -2955,29 +2963,43 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 18.0,
-          "draw_pct": 23.7,
-          "away_pct": 58.3,
+          "home_pct": 18.1,
+          "draw_pct": 24.3,
+          "away_pct": 57.6,
           "over_under_line": 2.5,
           "over_pct": 52.5,
           "under_pct": 47.5,
           "opening_home_pct": 19.3,
-          "move_home_pct": -1.3,
+          "move_home_pct": -1.2,
           "opening_draw_pct": 24.6,
-          "move_draw_pct": -0.9,
+          "move_draw_pct": -0.3,
           "opening_away_pct": 56.1,
-          "move_away_pct": 2.2,
+          "move_away_pct": 1.5,
           "opening_over_pct": 52.0,
           "move_over_pct": 0.5,
           "movement_signal_ar": null,
           "has_movement": false
         },
         "lineups": {
-          "confirmed": false,
-          "home_starters": 0,
-          "away_starters": 0,
-          "home_formation": null,
-          "away_formation": null
+          "confirmed": true,
+          "home_starters": 11,
+          "away_starters": 11,
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-2-3-1",
+          "home_key_players": [
+            "G. Tabuaço",
+            "R. Fernandes",
+            "R. Correia",
+            "P. Henrique",
+            "I. Julião"
+          ],
+          "away_key_players": [
+            "Bernardo",
+            "A. Bajrami",
+            "S. Barcia",
+            "D. Travassos",
+            "V. Gómez"
+          ]
         },
         "injuries": {
           "available": false,
@@ -4853,29 +4875,43 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 44.1,
-          "draw_pct": 29.6,
-          "away_pct": 26.3,
+          "home_pct": 43.8,
+          "draw_pct": 30.4,
+          "away_pct": 25.8,
           "over_under_line": 2.5,
-          "over_pct": 43.3,
-          "under_pct": 56.7,
+          "over_pct": 45.5,
+          "under_pct": 54.5,
           "opening_home_pct": 45.0,
-          "move_home_pct": -0.9,
+          "move_home_pct": -1.2,
           "opening_draw_pct": 29.1,
-          "move_draw_pct": 0.5,
+          "move_draw_pct": 1.3,
           "opening_away_pct": 25.9,
-          "move_away_pct": 0.4,
+          "move_away_pct": -0.1,
           "opening_over_pct": 44.6,
-          "move_over_pct": -1.3,
+          "move_over_pct": 0.9,
           "movement_signal_ar": null,
           "has_movement": false
         },
         "lineups": {
-          "confirmed": false,
-          "home_starters": 0,
-          "away_starters": 0,
-          "home_formation": null,
-          "away_formation": null
+          "confirmed": true,
+          "home_starters": 11,
+          "away_starters": 11,
+          "home_formation": "4-3-3",
+          "away_formation": "4-2-3-1",
+          "home_key_players": [
+            "Lucão",
+            "D. Moreira",
+            "Buatu",
+            "J. Silva",
+            "R. Esgaio"
+          ],
+          "away_key_players": [
+            "I. De Arruabarrena",
+            "O. Lebedenko",
+            "J. Sánchez",
+            "J. Fontán",
+            "L. Shahar"
+          ]
         },
         "injuries": {
           "available": false,
