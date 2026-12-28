@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "last_updated": "2026-12-27T23:51:54Z",
+  "last_updated": "2026-12-28T06:29:34Z",
   "min_samples_for_calibration": 20,
   "max_adjustment": 4,
   "total_graded": 934,
   "brier_score": 0.2165,
-  "log_loss": 0.5801,
+  "log_loss": null,
   "logit_temp": 1.06,
-  "logloss_sum": 5.8011,
-  "logloss_count": 10,
+  "logloss_sum": 0.0,
+  "logloss_count": 0,
   "ensemble": {
     "model_weight": 0.72,
     "market_weight": 0.28,
@@ -1864,5 +1864,5 @@
     "s365-4922887:draw",
     "s365-4922887:home_win"
   ],
-  "last_reflection_ar": "تعلّم النظام ضرورة مراعاة الانحياز التاريخي في أسواق الأهداف المرتفعة والتعامل بحذر مع الفروق الضيقة في الاحتمالات."
+  "last_reflection_ar": "تعلم النظام أهمية تطبيق معاملات التصحيح (Offsets) للأسواق ذات الانحياز التاريخي، وسيستمر في مراقبة دقة توقعات الأهداف في الدوريات ذات الكثافة التهديفية المتغيرة."
 }
