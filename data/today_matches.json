@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-29",
-    "last_updated": "2026-12-29T09:34:11Z",
+    "last_updated": "2026-12-29T09:48:19Z",
     "timezone": "UTC",
-    "mode": "light",
+    "mode": "heavy",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (25 مباراة).",
+    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
     "quota": {
       "date": "2026-12-29",
       "daily_budget": 95,
-      "requests_used_today": 219,
-      "requests_used_last_run": 19,
+      "requests_used_today": 319,
+      "requests_used_last_run": 100,
       "api_remaining": null
     },
     "learning_summary": {
@@ -230,8 +230,8 @@
           "calibration_active": false
         }
       ],
-      "reflection_ar": "تعلم النظام أهمية دمج الانحياز التاريخي (Bias) في تعديل الاحتمالات الأساسية لتعزيز دقة التوقعات في أسواق الأهداف والنتائج المزدوجة.",
-      "last_updated": "2026-12-29T09:34:11Z"
+      "reflection_ar": "تعلم النظام أهمية تعديل احتمالات أسواق الأهداف بناءً على الانحياز التاريخي المكتشف، وسيستمر في مراقبة دقة توقعات الأهداف في الدوريات ذات الكثافة التهديفية المتغيرة.",
+      "last_updated": "2026-12-29T09:48:19Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 145,
     "medium_65_hits": 115,
     "hit_rate_65": 79.3,
-    "last_evaluated": "2026-12-29T09:34:11Z",
+    "last_evaluated": "2026-12-29T09:48:19Z",
     "recent_results": [
       {
         "match_id": "espn-401885352",
@@ -1197,15 +1197,36 @@
       "id": "safe",
       "title_ar": "الكوبون الآمن",
       "badge_ar": "آمن",
-      "summary_ar": "اختيارات ذات ثقة عالية تعتمد على أفضلية أصحاب الأرض والنتائج الدفاعية.",
+      "summary_ar": "اختيارات مختارة بعناية للمباريات ذات التفاوت الكبير في المستويات.",
       "ai_validated": true,
       "match_count": 3,
-      "average_probability": 84.7,
-      "combined_probability": 60.4,
+      "average_probability": 86.7,
+      "combined_probability": 65.1,
       "confidence": "high",
       "confidence_ar": "ثقة عالية",
       "status": "pending",
       "picks": [
+        {
+          "match_id": "s365-4925257",
+          "kickoff": "2026-12-29T13:00:00Z",
+          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
+          "home_name_ar": "شبيبة تاغيت",
+          "away_name_ar": "اتحاد البليدة",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/97026",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8214",
+          "market_key": "double_chance_x2",
+          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "market_short_ar": "X2 فرصة مزدوجة",
+          "probability": 85,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
         {
           "match_id": "s365-4925260",
           "kickoff": "2026-12-29T13:00:00Z",
@@ -1217,7 +1238,7 @@
           "market_key": "double_chance_1x",
           "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "market_short_ar": "1X فرصة مزدوجة",
-          "probability": 89,
+          "probability": 88,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -1247,7 +1268,22 @@
             "away": null
           },
           "hit": null
-        },
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title_ar": "كوبون الأهداف",
+      "badge_ar": "أهداف",
+      "summary_ar": "تركيز على أسواق الأهداف في مباريات ذات طابع هجومي.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 81.3,
+      "combined_probability": 52.9,
+      "confidence": "medium",
+      "confidence_ar": "ثقة متوسطة",
+      "status": "pending",
+      "picks": [
         {
           "match_id": "espn-401885350",
           "kickoff": "2026-12-29T20:45:00Z",
@@ -1256,187 +1292,10 @@
           "away_name_ar": "سبورتينغ لشبونة",
           "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
           "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "market_key": "double_chance_1x",
-          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "market_short_ar": "1X فرصة مزدوجة",
-          "probability": 78,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        }
-      ]
-    },
-    {
-      "id": "goals",
-      "title_ar": "كوبون الأهداف",
-      "badge_ar": "أهداف",
-      "summary_ar": "كوبون يركز على أسواق الأهداف المنخفضة بناءً على الإحصائيات الدفاعية.",
-      "ai_validated": true,
-      "match_count": 4,
-      "average_probability": 87.8,
-      "combined_probability": 59.0,
-      "confidence": "high",
-      "confidence_ar": "ثقة عالية",
-      "status": "pending",
-      "picks": [
-        {
-          "match_id": "s365-4925258",
-          "kickoff": "2026-12-29T13:00:00Z",
-          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
-          "home_name_ar": "رائد شباب الأربعاء",
-          "away_name_ar": "إتحاد سيدي امحمد بن علي",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/13520",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/97027",
-          "market_key": "under_35",
-          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
-          "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 85,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "s365-4925261",
-          "kickoff": "2026-12-29T13:00:00Z",
-          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
-          "home_name_ar": "رائد القبة",
-          "away_name_ar": "غالي شباب معسكر",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/23524",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/11114",
-          "market_key": "under_35",
-          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
-          "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 82,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "s365-4925266",
-          "kickoff": "2026-12-29T13:00:00Z",
-          "league_ar": "الدوري الجزائري القسم الثاني — شرق",
-          "home_name_ar": "مولودية باتنة",
-          "away_name_ar": "اتحاد الشاوية",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v4/Competitors/11090",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/11082",
-          "market_key": "under_35",
-          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
-          "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 92,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "s365-4804925",
-          "kickoff": "2026-12-29T15:00:00Z",
-          "league_ar": "الدوري المصري",
-          "home_name_ar": "طلائع الجيش",
-          "away_name_ar": "سيراميكا كليوباترا",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v3/Competitors/8306",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v3/Competitors/50882",
-          "market_key": "under_35",
-          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
-          "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 92,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        }
-      ]
-    },
-    {
-      "id": "balanced",
-      "title_ar": "الكوبون المتوازن",
-      "badge_ar": "متوازن",
-      "summary_ar": "مزيج متوازن بين أسواق النتائج المزدوجة والأهداف في بطولات متنوعة.",
-      "ai_validated": true,
-      "match_count": 4,
-      "average_probability": 86.0,
-      "combined_probability": 54.0,
-      "confidence": "medium",
-      "confidence_ar": "ثقة متوسطة",
-      "status": "pending",
-      "picks": [
-        {
-          "match_id": "s365-4925257",
-          "kickoff": "2026-12-29T13:00:00Z",
-          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
-          "home_name_ar": "شبيبة تاغيت",
-          "away_name_ar": "اتحاد البليدة",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/97026",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8214",
-          "market_key": "double_chance_x2",
-          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "market_short_ar": "X2 فرصة مزدوجة",
-          "probability": 86,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "s365-4908464",
-          "kickoff": "2026-12-29T16:45:00Z",
-          "league_ar": "الدوري الجزائري",
-          "home_name_ar": "شباب عين تموشنت",
-          "away_name_ar": "اتحاد العاصمة",
-          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v3/Competitors/26907",
-          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v5/Competitors/8220",
-          "market_key": "under_35",
-          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
-          "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 89,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
-          "score": {
-            "home": null,
-            "away": null
-          },
-          "hit": null
-        },
-        {
-          "match_id": "espn-401879192",
-          "kickoff": "2026-12-29T20:15:00Z",
-          "league_ar": "الدوري الإنجليزي الممتاز",
-          "home_name_ar": "إيفرتون",
-          "away_name_ar": "مانشستر سيتي",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-          "market_key": "double_chance_x2",
-          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
-          "market_short_ar": "X2 فرصة مزدوجة",
-          "probability": 75,
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
           "status": "upcoming",
@@ -1466,6 +1325,105 @@
             "away": null
           },
           "hit": null
+        },
+        {
+          "match_id": "espn-401879186",
+          "kickoff": "2026-12-29T19:30:00Z",
+          "league_ar": "الدوري الإنجليزي الممتاز",
+          "home_name_ar": "توتنهام",
+          "away_name_ar": "برايتون",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 74,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title_ar": "الكوبون المتوازن",
+      "badge_ar": "متوازن",
+      "summary_ar": "توليفة متنوعة تجمع بين نتائج الفرق القوية وتوقعات الأهداف.",
+      "ai_validated": true,
+      "match_count": 3,
+      "average_probability": 83.0,
+      "combined_probability": 56.8,
+      "confidence": "medium",
+      "confidence_ar": "ثقة متوسطة",
+      "status": "pending",
+      "picks": [
+        {
+          "match_id": "s365-4925257",
+          "kickoff": "2026-12-29T13:00:00Z",
+          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
+          "home_name_ar": "شبيبة تاغيت",
+          "away_name_ar": "اتحاد البليدة",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/97026",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8214",
+          "market_key": "double_chance_x2",
+          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "market_short_ar": "X2 فرصة مزدوجة",
+          "probability": 85,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
+        {
+          "match_id": "s365-4925260",
+          "kickoff": "2026-12-29T13:00:00Z",
+          "league_ar": "الدوري الجزائري القسم الثاني — غرب",
+          "home_name_ar": "جمعية وهران",
+          "away_name_ar": "وداد تلمسان",
+          "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/11117",
+          "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v1/Competitors/8224",
+          "market_key": "double_chance_1x",
+          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "market_short_ar": "1X فرصة مزدوجة",
+          "probability": 88,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
+        {
+          "match_id": "espn-401885350",
+          "kickoff": "2026-12-29T20:45:00Z",
+          "league_ar": "الدوري البرتغالي",
+          "home_name_ar": "بنفيكا",
+          "away_name_ar": "سبورتينغ لشبونة",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
         }
       ]
     }
@@ -1474,6 +1432,7 @@
     {
       "id": "s365-4925257",
       "s365_id": "4925257",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -1519,24 +1478,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.71,
-        "xg_away": 1.87,
-        "xg_total": 2.58,
+        "xg_home": 0.73,
+        "xg_away": 1.92,
+        "xg_total": 2.64,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "0-1",
-            "pct": 13.9
+            "pct": 14.0
           },
           {
             "score": "0-2",
-            "pct": 13.1
+            "pct": 12.9
           },
           {
             "score": "1-1",
-            "pct": 10.3
+            "pct": 9.6
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -1828,7 +1787,9 @@
             "wins": 10,
             "draws": 3,
             "losses": 1
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -1876,6 +1837,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 1.6,
@@ -1923,22 +1887,22 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 86,
-          "base_probability": 86,
+          "probability": 85,
+          "base_probability": 85,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الفوارق الفنية والترتيبية تدعم بقوة عدم خسارة الضيف."
+          "reason_ar": "الفارق الكبير في الترتيب والأداء يرجح كفة الضيوف."
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 75,
-          "base_probability": 73,
+          "probability": 73,
+          "base_probability": 71,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -1965,8 +1929,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 62,
-          "base_probability": 64,
+          "probability": 63,
+          "base_probability": 65,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -1993,8 +1957,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 47,
-          "base_probability": 48,
+          "probability": 48,
+          "base_probability": 49,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2021,8 +1985,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 38,
-          "base_probability": 36,
+          "probability": 37,
+          "base_probability": 35,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2035,8 +1999,8 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 25,
-          "base_probability": 24,
+          "probability": 23,
+          "base_probability": 22,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2049,8 +2013,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 14,
-          "base_probability": 14,
+          "probability": 15,
+          "base_probability": 15,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2064,16 +2028,16 @@
         "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
         "short_ar": "X2 فرصة مزدوجة",
         "category": "double_chance",
-        "probability": 86,
-        "base_probability": 86,
+        "probability": 85,
+        "base_probability": 85,
         "calibration_offset": 0,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الفوارق الفنية والترتيبية تدعم بقوة عدم خسارة الضيف."
+        "reason_ar": "الفارق الكبير في الترتيب والأداء يرجح كفة الضيوف."
       },
-      "ai_summary_ar": "مواجهة غير متكافئة حيث يمتلك اتحاد البليدة أفضلية واضحة خارج أرضه.",
+      "ai_summary_ar": "مواجهة غير متكافئة تضع شبيبة تاغيت المتعثر أمام اتحاد البليدة المتصدر.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -2081,10 +2045,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 69,
+          "probability": 70,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.58)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.64)."
         },
         {
           "market_key": "corners_over_75",
@@ -2121,6 +2085,7 @@
     {
       "id": "s365-4925258",
       "s365_id": "4925258",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -2166,23 +2131,23 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.1,
-        "xg_away": 1.06,
-        "xg_total": 2.17,
+        "xg_home": 1.13,
+        "xg_away": 1.09,
+        "xg_total": 2.22,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.8
-          },
-          {
-            "score": "0-0",
-            "pct": 12.4
+            "pct": 12.9
           },
           {
             "score": "1-0",
+            "pct": 12.6
+          },
+          {
+            "score": "0-1",
             "pct": 12.2
           }
         ],
@@ -2497,7 +2462,9 @@
             "wins": 6,
             "draws": 3,
             "losses": 5
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -2545,6 +2512,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 2.8,
@@ -2592,22 +2562,22 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 85,
-          "base_probability": 81,
+          "probability": 82,
+          "base_probability": 80,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "ضعف القدرة الهجومية للفريقين يرجح بقاء النتيجة تحت سقف الأهداف المرتفع."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.1 للمضيف و1.5 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 68,
-          "base_probability": 66,
+          "probability": 66,
+          "base_probability": 64,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2620,8 +2590,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 64,
-          "base_probability": 64,
+          "probability": 63,
+          "base_probability": 63,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2634,8 +2604,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 63,
-          "base_probability": 61,
+          "probability": 62,
+          "base_probability": 60,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2658,26 +2628,12 @@
           "reason_ar": "المتوسط التهديفي المتوقع (2.2 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
-          "market_key": "btts_yes",
-          "label_ar": "كلا الفريقين يسجل: نعم",
-          "short_ar": "كلاهما يسجل (نعم)",
-          "category": "btts",
-          "probability": 37,
-          "base_probability": 39,
-          "calibration_offset": -2,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
-        },
-        {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 36,
-          "base_probability": 37,
+          "probability": 38,
+          "base_probability": 39,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2686,12 +2642,26 @@
           "reason_ar": "القوة الهجومية لـرائد شباب الأربعاء (0.7) وإتحاد سيدي امحمد بن علي (0.5) ترفع احتمالية تجاوز هدفين."
         },
         {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 38,
+          "base_probability": 40,
+          "calibration_offset": -2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
+        },
+        {
           "market_key": "home_win",
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 36,
-          "base_probability": 36,
+          "probability": 37,
+          "base_probability": 37,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -2700,32 +2670,32 @@
           "reason_ar": "رائد شباب الأربعاء يتفوق هجومياً على ملعبه (0.7) مقابل استقبال إتحاد سيدي امحمد بن علي (1.5) خارج أرضه."
         },
         {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 33,
-          "base_probability": 32,
-          "calibration_offset": 1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.2 هدف متوقع) يبقي التعادل خياراً وارداً."
-        },
-        {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 32,
-          "base_probability": 34,
+          "probability": 34,
+          "base_probability": 36,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "إتحاد سيدي امحمد بن علي يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـرائد شباب الأربعاء."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 31,
+          "base_probability": 30,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.2 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -2733,27 +2703,27 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 85,
-        "base_probability": 81,
+        "probability": 82,
+        "base_probability": 80,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "ضعف القدرة الهجومية للفريقين يرجح بقاء النتيجة تحت سقف الأهداف المرتفع."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.1 للمضيف و1.5 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مباراة متكافئة دفاعياً مع ميل طفيف نحو انخفاض عدد الأهداف.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.2 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 82%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "ht_over_05",
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 63,
+          "probability": 64,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.17)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.22)."
         },
         {
           "market_key": "corners_over_75",
@@ -2790,6 +2760,7 @@
     {
       "id": "s365-4925259",
       "s365_id": "4925259",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -2835,24 +2806,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.53,
-        "xg_away": 0.91,
-        "xg_total": 2.45,
+        "xg_home": 1.56,
+        "xg_away": 0.94,
+        "xg_total": 2.5,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "1-0",
-            "pct": 12.9
+            "pct": 13.1
           },
           {
             "score": "1-1",
-            "pct": 12.4
+            "pct": 11.7
           },
           {
             "score": "2-0",
-            "pct": 10.0
+            "pct": 9.8
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -3144,7 +3115,9 @@
             "wins": 4,
             "draws": 3,
             "losses": 7
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -3192,6 +3165,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 4.1,
@@ -3239,8 +3215,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 79,
-          "base_probability": 77,
+          "probability": 78,
+          "base_probability": 76,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3253,8 +3229,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 77,
-          "base_probability": 75,
+          "probability": 76,
+          "base_probability": 74,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3295,8 +3271,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 51,
-          "base_probability": 51,
+          "probability": 52,
+          "base_probability": 52,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3309,14 +3285,28 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 49,
-          "base_probability": 49,
+          "probability": 48,
+          "base_probability": 48,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "ثبات أداء نصر أتلتيك حسين داي خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام شبيبة تيارت."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 45,
+          "base_probability": 46,
+          "calibration_offset": -1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "القوة الهجومية لـشبيبة تيارت (2.0) ونصر أتلتيك حسين داي (0.5) ترفع احتمالية تجاوز هدفين."
         },
         {
           "market_key": "btts_yes",
@@ -3333,26 +3323,12 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 43,
-          "base_probability": 44,
-          "calibration_offset": -1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "القوة الهجومية لـشبيبة تيارت (2.0) ونصر أتلتيك حسين داي (0.5) ترفع احتمالية تجاوز هدفين."
-        },
-        {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 29,
-          "base_probability": 28,
+          "probability": 27,
+          "base_probability": 26,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3365,8 +3341,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 21,
-          "base_probability": 23,
+          "probability": 22,
+          "base_probability": 24,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3380,8 +3356,8 @@
         "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
         "short_ar": "1X فرصة مزدوجة",
         "category": "double_chance",
-        "probability": 79,
-        "base_probability": 77,
+        "probability": 78,
+        "base_probability": 76,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
@@ -3389,7 +3365,7 @@
         "confidence_ar": "ثقة متوسطة",
         "reason_ar": "أفضلية الأرض لـشبيبة تيارت (2.0 هدف/مباراة) تقلل فرص خسارته أمام نصر أتلتيك حسين داي."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.5 هدفاً؛ وأعلى احتمال تاريخي هو 1X فرصة مزدوجة بنسبة 79%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.5 هدفاً؛ وأعلى احتمال تاريخي هو 1X فرصة مزدوجة بنسبة 78%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -3410,7 +3386,7 @@
           "probability": 68,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.45)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.50)."
         },
         {
           "market_key": "corners_over_85",
@@ -3437,6 +3413,7 @@
     {
       "id": "s365-4925260",
       "s365_id": "4925260",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -3482,24 +3459,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.81,
-        "xg_away": 0.72,
-        "xg_total": 2.53,
+        "xg_home": 1.83,
+        "xg_away": 0.75,
+        "xg_total": 2.58,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "1-0",
-            "pct": 14.1
+            "pct": 14.2
           },
           {
             "score": "2-0",
-            "pct": 12.9
+            "pct": 12.5
           },
           {
             "score": "1-1",
-            "pct": 10.7
+            "pct": 10.1
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -3791,7 +3768,9 @@
             "wins": 3,
             "draws": 4,
             "losses": 7
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -3839,6 +3818,9 @@
           "referee": null,
           "venue": "ملعب أحمد زبانة"
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 3.9,
@@ -3886,22 +3868,22 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 89,
-          "base_probability": 85,
+          "probability": 88,
+          "base_probability": 84,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الأداء القوي لأصحاب الأرض في الفترة الأخيرة يعزز فرصهم في تجنب الخسارة."
+          "reason_ar": "أفضلية واضحة لأصحاب الأرض بناءً على سجل النتائج الأخير."
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 76,
-          "base_probability": 74,
+          "probability": 75,
+          "base_probability": 73,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3921,7 +3903,7 @@
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.5 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.6 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "home_win",
@@ -3942,8 +3924,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 58,
-          "base_probability": 56,
+          "probability": 57,
+          "base_probability": 55,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3956,8 +3938,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 45,
-          "base_probability": 46,
+          "probability": 47,
+          "base_probability": 48,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3970,8 +3952,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 42,
-          "base_probability": 44,
+          "probability": 43,
+          "base_probability": 45,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -3998,22 +3980,22 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 26,
-          "base_probability": 25,
+          "probability": 24,
+          "base_probability": 23,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.5 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.6 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 13,
-          "base_probability": 15,
+          "probability": 14,
+          "base_probability": 16,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4027,16 +4009,16 @@
         "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
         "short_ar": "1X فرصة مزدوجة",
         "category": "double_chance",
-        "probability": 89,
-        "base_probability": 85,
+        "probability": 88,
+        "base_probability": 84,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الأداء القوي لأصحاب الأرض في الفترة الأخيرة يعزز فرصهم في تجنب الخسارة."
+        "reason_ar": "أفضلية واضحة لأصحاب الأرض بناءً على سجل النتائج الأخير."
       },
-      "ai_summary_ar": "جمعية وهران في وضع أفضل لتحقيق نتيجة إيجابية على أرضها.",
+      "ai_summary_ar": "جمعية وهران تسعى لاستغلال عاملي الأرض والجمهور أمام وداد تلمسان المتراجع.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -4047,7 +4029,7 @@
           "probability": 69,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.53)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.58)."
         },
         {
           "market_key": "corners_over_75",
@@ -4084,6 +4066,7 @@
     {
       "id": "s365-4925261",
       "s365_id": "4925261",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -4129,24 +4112,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.27,
-        "xg_away": 1.06,
-        "xg_total": 2.34,
+        "xg_home": 1.3,
+        "xg_away": 1.09,
+        "xg_total": 2.39,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.4
+            "pct": 12.6
           },
           {
             "score": "1-0",
-            "pct": 11.8
+            "pct": 12.2
           },
           {
-            "score": "0-0",
-            "pct": 10.6
+            "score": "0-1",
+            "pct": 10.4
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -4438,7 +4421,9 @@
             "wins": 9,
             "draws": 3,
             "losses": 2
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -4486,6 +4471,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 5.0,
@@ -4533,22 +4521,22 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 82,
-          "base_probability": 78,
+          "probability": 79,
+          "base_probability": 77,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "الالتزام الدفاعي للفريقين يقلل من احتمالية تسجيل عدد كبير من الأهداف."
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.5 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 71,
-          "base_probability": 69,
+          "probability": 70,
+          "base_probability": 68,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4568,15 +4556,15 @@
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.3 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.4 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 60,
-          "base_probability": 58,
+          "probability": 59,
+          "base_probability": 57,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4589,8 +4577,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 59,
-          "base_probability": 59,
+          "probability": 58,
+          "base_probability": 58,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4603,8 +4591,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 41,
-          "base_probability": 42,
+          "probability": 42,
+          "base_probability": 43,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4617,8 +4605,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 41,
-          "base_probability": 41,
+          "probability": 42,
+          "base_probability": 42,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4631,8 +4619,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 40,
-          "base_probability": 42,
+          "probability": 41,
+          "base_probability": 43,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -4641,32 +4629,32 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 31,
-          "base_probability": 30,
-          "calibration_offset": 1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.3 هدف متوقع) يبقي التعادل خياراً وارداً."
-        },
-        {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 29,
-          "base_probability": 31,
+          "probability": 30,
+          "base_probability": 32,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "غالي شباب معسكر يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـرائد القبة."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 29,
+          "base_probability": 28,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.4 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -4674,17 +4662,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 82,
-        "base_probability": 78,
+        "probability": 79,
+        "base_probability": 77,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
-        "confidence": "high",
-        "confidence_ar": "ثقة عالية",
-        "reason_ar": "الالتزام الدفاعي للفريقين يقلل من احتمالية تسجيل عدد كبير من الأهداف."
+        "confidence": "medium",
+        "confidence_ar": "ثقة متوسطة",
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.5 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "قمة متوازنة بين فريقين يمتلكان دفاعات صلبة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 79%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -4711,10 +4699,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 66,
+          "probability": 67,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.34)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.39)."
         },
         {
           "market_key": "corners_over_95",
@@ -4731,6 +4719,7 @@
     {
       "id": "s365-4925263",
       "s365_id": "4925263",
+      "group_num": 2,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -4776,24 +4765,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.98,
-        "xg_away": 1.13,
-        "xg_total": 2.11,
+        "xg_home": 1.0,
+        "xg_away": 1.17,
+        "xg_total": 2.17,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": 0.02,
         "top_scores": [
           {
-            "score": "1-1",
-            "pct": 13.8
-          },
-          {
             "score": "0-1",
-            "pct": 13.2
+            "pct": 13.7
           },
           {
-            "score": "0-0",
-            "pct": 13.1
+            "score": "1-1",
+            "pct": 12.9
+          },
+          {
+            "score": "1-0",
+            "pct": 11.7
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -5085,7 +5074,9 @@
             "wins": 7,
             "draws": 5,
             "losses": 2
-          }
+          },
+          "group_avg_gf": 1.17,
+          "group_avg_ppg": 1.36
         },
         "season_baseline": {
           "available": true,
@@ -5133,6 +5124,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g2",
+        "group_avg_gf": 1.17,
+        "group_avg_ppg": 1.36,
         "corners": {
           "available": true,
           "expected_home": 2.9,
@@ -5180,8 +5174,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 84,
-          "base_probability": 82,
+          "probability": 83,
+          "base_probability": 81,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5208,8 +5202,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 63,
-          "base_probability": 61,
+          "probability": 62,
+          "base_probability": 60,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5229,7 +5223,7 @@
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.1 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.2 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "btts_no",
@@ -5264,8 +5258,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 37,
-          "base_probability": 39,
+          "probability": 38,
+          "base_probability": 40,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5278,28 +5272,14 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 35,
-          "base_probability": 36,
+          "probability": 36,
+          "base_probability": 37,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "القوة الهجومية لـمولودية البيض (2.0) وترجي مستغانم (0.5) ترفع احتمالية تجاوز هدفين."
-        },
-        {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 33,
-          "base_probability": 32,
-          "calibration_offset": 1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.1 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "home_win",
@@ -5314,6 +5294,20 @@
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "مولودية البيض يتفوق هجومياً على ملعبه (2.0) مقابل استقبال ترجي مستغانم (0.5) خارج أرضه."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 31,
+          "base_probability": 30,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.2 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -5321,8 +5315,8 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 84,
-        "base_probability": 82,
+        "probability": 83,
+        "base_probability": 81,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
@@ -5330,7 +5324,7 @@
         "confidence_ar": "ثقة عالية",
         "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.0 للمضيف و0.5 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.1 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 84%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.2 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 83%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -5348,10 +5342,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 62,
+          "probability": 63,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.11)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.17)."
         },
         {
           "market_key": "corners_over_85",
@@ -5378,6 +5372,7 @@
     {
       "id": "s365-4925266",
       "s365_id": "4925266",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -5423,24 +5418,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.01,
-        "xg_away": 0.79,
-        "xg_total": 1.8,
+        "xg_home": 0.99,
+        "xg_away": 0.77,
+        "xg_total": 1.76,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 17.4
-          },
-          {
-            "score": "1-0",
-            "pct": 16.1
+            "pct": 19.9
           },
           {
             "score": "1-1",
-            "pct": 13.5
+            "pct": 15.3
+          },
+          {
+            "score": "1-0",
+            "pct": 14.7
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -5732,7 +5727,9 @@
             "wins": 5,
             "draws": 5,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -5754,16 +5751,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.48,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.014,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.015,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.0,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.96,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.962,
             "label_ar": "جدول أسهل نسبياً"
           }
         },
@@ -5780,6 +5777,9 @@
           "referee": null,
           "venue": "Stade du 1er novembre 1954 (Batna)"
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 2.9,
@@ -5827,22 +5827,22 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 92,
+          "probability": 90,
           "base_probability": 88,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "سجل الفريقين الدفاعي يشير إلى مباراة منخفضة الأهداف."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.0 للمضيف و0.5 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 74,
-          "base_probability": 72,
+          "probability": 76,
+          "base_probability": 74,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5869,8 +5869,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 61,
-          "base_probability": 61,
+          "probability": 62,
+          "base_probability": 62,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5883,8 +5883,8 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 50,
-          "base_probability": 51,
+          "probability": 51,
+          "base_probability": 52,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5893,32 +5893,32 @@
           "reason_ar": "المتوسط التهديفي المتوقع (1.8 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 39,
-          "base_probability": 39,
-          "calibration_offset": 0,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "مولودية باتنة يتفوق هجومياً على ملعبه (0.5) مقابل استقبال اتحاد الشاوية (0.5) خارج أرضه."
-        },
-        {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 36,
-          "base_probability": 35,
+          "probability": 40,
+          "base_probability": 39,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.8 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 38,
+          "base_probability": 38,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "مولودية باتنة يتفوق هجومياً على ملعبه (0.5) مقابل استقبال اتحاد الشاوية (0.5) خارج أرضه."
         },
         {
           "market_key": "btts_yes",
@@ -5939,8 +5939,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 27,
-          "base_probability": 28,
+          "probability": 26,
+          "base_probability": 27,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5953,8 +5953,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 26,
-          "base_probability": 28,
+          "probability": 24,
+          "base_probability": 26,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -5968,17 +5968,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 92,
+        "probability": 90,
         "base_probability": 88,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "سجل الفريقين الدفاعي يشير إلى مباراة منخفضة الأهداف."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.0 للمضيف و0.5 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مولودية باتنة تتصدر الترتيب وتطمح لتأكيد قوتها الدفاعية.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 1.8 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 90%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -6015,16 +6015,17 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 56,
+          "probability": 55,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.80)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.76)."
         }
       ]
     },
     {
       "id": "s365-4925267",
       "s365_id": "4925267",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -6070,24 +6071,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.27,
-        "xg_away": 1.09,
-        "xg_total": 2.36,
+        "xg_home": 1.25,
+        "xg_away": 1.05,
+        "xg_total": 2.3,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.4
-          },
-          {
-            "score": "1-0",
-            "pct": 11.6
+            "pct": 15.3
           },
           {
             "score": "0-0",
-            "pct": 10.4
+            "pct": 12.7
+          },
+          {
+            "score": "1-0",
+            "pct": 10.2
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -6379,7 +6380,9 @@
             "wins": 6,
             "draws": 4,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -6401,16 +6404,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.53,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.018,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.02,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.1,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.971,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.972,
             "label_ar": "جدول أسهل نسبياً"
           }
         },
@@ -6427,6 +6430,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 5.6,
@@ -6474,13 +6480,13 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 79,
-          "base_probability": 77,
+          "probability": 80,
+          "base_probability": 78,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
           "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.0 للمضيف و0.5 للضيف) يحد من غزارة الأهداف."
         },
         {
@@ -6488,8 +6494,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 70,
-          "base_probability": 68,
+          "probability": 72,
+          "base_probability": 70,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -6509,15 +6515,15 @@
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.4 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.3 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 60,
-          "base_probability": 60,
+          "probability": 61,
+          "base_probability": 61,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -6558,8 +6564,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 41,
-          "base_probability": 42,
+          "probability": 40,
+          "base_probability": 41,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -6572,8 +6578,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 40,
-          "base_probability": 40,
+          "probability": 39,
+          "base_probability": 39,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -6586,22 +6592,22 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 31,
-          "base_probability": 30,
+          "probability": 35,
+          "base_probability": 34,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.4 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.3 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 30,
-          "base_probability": 32,
+          "probability": 28,
+          "base_probability": 30,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -6615,16 +6621,16 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 79,
-        "base_probability": 77,
+        "probability": 80,
+        "base_probability": 78,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
-        "confidence": "medium",
-        "confidence_ar": "ثقة متوسطة",
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
         "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.0 للمضيف و0.5 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 79%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.3 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 80%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -6632,10 +6638,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 66,
+          "probability": 65,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.36)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.30)."
         },
         {
           "market_key": "corners_over_75",
@@ -6672,6 +6678,7 @@
     {
       "id": "s365-4925268",
       "s365_id": "4925268",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -6717,24 +6724,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.98,
-        "xg_away": 0.84,
-        "xg_total": 1.82,
+        "xg_home": 0.96,
+        "xg_away": 0.81,
+        "xg_total": 1.78,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 17.1
-          },
-          {
-            "score": "1-0",
-            "pct": 15.3
+            "pct": 19.6
           },
           {
             "score": "1-1",
-            "pct": 13.7
+            "pct": 15.4
+          },
+          {
+            "score": "1-0",
+            "pct": 13.9
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -7026,7 +7033,9 @@
             "wins": 6,
             "draws": 5,
             "losses": 3
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -7048,16 +7057,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.56,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.022,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.023,
             "label_ar": "جدول صعب"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.39,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.003,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.004,
             "label_ar": "جدول متوازن"
           }
         },
@@ -7074,6 +7083,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": false
         },
@@ -7108,8 +7120,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 89,
-          "base_probability": 87,
+          "probability": 90,
+          "base_probability": 88,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7122,8 +7134,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 72,
-          "base_probability": 70,
+          "probability": 74,
+          "base_probability": 72,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7132,32 +7144,32 @@
           "reason_ar": "أفضلية الأرض لـنجم بني ولبان (0.9 هدف/مباراة) تقلل فرص خسارته أمام اتحاد عنابة."
         },
         {
-          "market_key": "btts_no",
-          "label_ar": "كلا الفريقين يسجل: لا",
-          "short_ar": "كلاهما يسجل (لا)",
-          "category": "btts",
-          "probability": 65,
-          "base_probability": 63,
-          "calibration_offset": 2,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
-        },
-        {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 62,
-          "base_probability": 62,
+          "probability": 64,
+          "base_probability": 64,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "ثبات أداء اتحاد عنابة خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام نجم بني ولبان."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 64,
+          "base_probability": 62,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
         },
         {
           "market_key": "over_15",
@@ -7174,26 +7186,12 @@
           "reason_ar": "المتوسط التهديفي المتوقع (1.8 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 38,
-          "base_probability": 38,
-          "calibration_offset": 0,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "نجم بني ولبان يتفوق هجومياً على ملعبه (0.9) مقابل استقبال اتحاد عنابة (1.0) خارج أرضه."
-        },
-        {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 36,
-          "base_probability": 35,
+          "probability": 40,
+          "base_probability": 39,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7206,8 +7204,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 35,
-          "base_probability": 37,
+          "probability": 36,
+          "base_probability": 38,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7216,12 +7214,26 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 36,
+          "base_probability": 36,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "نجم بني ولبان يتفوق هجومياً على ملعبه (0.9) مقابل استقبال اتحاد عنابة (1.0) خارج أرضه."
+        },
+        {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 28,
-          "base_probability": 29,
+          "probability": 27,
+          "base_probability": 28,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7234,8 +7246,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 28,
-          "base_probability": 30,
+          "probability": 26,
+          "base_probability": 28,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7249,8 +7261,8 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 89,
-        "base_probability": 87,
+        "probability": 90,
+        "base_probability": 88,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
@@ -7258,7 +7270,7 @@
         "confidence_ar": "ثقة عالية",
         "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.4 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 1.8 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 89%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 1.8 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 90%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -7266,16 +7278,17 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 57,
+          "probability": 56,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.82)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.78)."
         }
       ]
     },
     {
       "id": "s365-4925269",
       "s365_id": "4925269",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -7321,24 +7334,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.85,
-        "xg_away": 0.95,
-        "xg_total": 1.8,
+        "xg_home": 0.84,
+        "xg_away": 0.92,
+        "xg_total": 1.76,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 17.4
-          },
-          {
-            "score": "0-1",
-            "pct": 15.1
+            "pct": 20.0
           },
           {
             "score": "1-1",
-            "pct": 13.7
+            "pct": 15.5
+          },
+          {
+            "score": "0-1",
+            "pct": 13.5
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -7630,7 +7643,9 @@
             "wins": 7,
             "draws": 3,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -7652,16 +7667,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.48,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.014,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.015,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.07,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.968,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.969,
             "label_ar": "جدول أسهل نسبياً"
           }
         },
@@ -7678,6 +7693,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 7.0,
@@ -7739,8 +7757,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 69,
-          "base_probability": 69,
+          "probability": 70,
+          "base_probability": 70,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7753,8 +7771,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 66,
-          "base_probability": 64,
+          "probability": 68,
+          "base_probability": 66,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7781,8 +7799,8 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 50,
-          "base_probability": 51,
+          "probability": 51,
+          "base_probability": 52,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7795,8 +7813,8 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 36,
-          "base_probability": 35,
+          "probability": 40,
+          "base_probability": 39,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7823,8 +7841,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 34,
-          "base_probability": 36,
+          "probability": 32,
+          "base_probability": 34,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7837,8 +7855,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 31,
-          "base_probability": 31,
+          "probability": 30,
+          "base_probability": 30,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7851,8 +7869,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 27,
-          "base_probability": 28,
+          "probability": 26,
+          "base_probability": 27,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -7913,16 +7931,17 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 56,
+          "probability": 55,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.80)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.76)."
         }
       ]
     },
     {
       "id": "s365-4925270",
       "s365_id": "4925270",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -7968,24 +7987,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.98,
-        "xg_away": 1.43,
-        "xg_total": 2.41,
+        "xg_home": 0.97,
+        "xg_away": 1.39,
+        "xg_total": 2.36,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 12.9
-          },
-          {
-            "score": "0-1",
-            "pct": 12.4
+            "pct": 14.8
           },
           {
             "score": "0-0",
-            "pct": 9.9
+            "pct": 12.1
+          },
+          {
+            "score": "0-1",
+            "pct": 11.0
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -8277,7 +8296,9 @@
             "wins": 7,
             "draws": 3,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -8299,16 +8320,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.53,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.018,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.02,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.37,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.001,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.002,
             "label_ar": "جدول متوازن"
           }
         },
@@ -8325,6 +8346,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 4.6,
@@ -8372,8 +8396,8 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 78,
-          "base_probability": 76,
+          "probability": 79,
+          "base_probability": 77,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -8386,8 +8410,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 73,
-          "base_probability": 73,
+          "probability": 75,
+          "base_probability": 75,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -8400,14 +8424,28 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 63,
-          "base_probability": 64,
+          "probability": 64,
+          "base_probability": 65,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
           "reason_ar": "المتوسط التهديفي المتوقع (2.4 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 57,
+          "base_probability": 55,
+          "calibration_offset": 2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أفضلية الأرض لـشباب بني ثور (1.1 هدف/مباراة) تقلل فرص خسارته أمام شبيبة سكيكدة."
         },
         {
           "market_key": "btts_no",
@@ -8424,34 +8462,6 @@
           "reason_ar": "تفوق أحد الدفاعين أو تحفظ أحد الطرفين هجومياً يقلص احتمالية تسجيل الفريقين معاً."
         },
         {
-          "market_key": "double_chance_1x",
-          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "short_ar": "1X فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 55,
-          "base_probability": 53,
-          "calibration_offset": 2,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "أفضلية الأرض لـشباب بني ثور (1.1 هدف/مباراة) تقلل فرص خسارته أمام شبيبة سكيكدة."
-        },
-        {
-          "market_key": "away_win",
-          "label_ar": "فوز الضيف (2)",
-          "short_ar": "فوز الضيف (2)",
-          "category": "result",
-          "probability": 45,
-          "base_probability": 47,
-          "calibration_offset": -2,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "شبيبة سكيكدة يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـشباب بني ثور."
-        },
-        {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
@@ -8466,12 +8476,26 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 43,
+          "base_probability": 45,
+          "calibration_offset": -2,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "شبيبة سكيكدة يظهر فعالية أفضل في المباريات الأخيرة مقارنة بتراجع نسبي لـشباب بني ثور."
+        },
+        {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 42,
-          "base_probability": 43,
+          "probability": 41,
+          "base_probability": 42,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -8484,8 +8508,8 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 30,
-          "base_probability": 29,
+          "probability": 34,
+          "base_probability": 33,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -8498,8 +8522,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 27,
-          "base_probability": 27,
+          "probability": 25,
+          "base_probability": 25,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -8513,8 +8537,8 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 78,
-        "base_probability": 76,
+        "probability": 79,
+        "base_probability": 77,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
@@ -8522,7 +8546,7 @@
         "confidence_ar": "ثقة متوسطة",
         "reason_ar": "التوازن الدفاعي المتوقع (استقبال 2.6 للمضيف و0.6 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 78%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 79%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -8540,10 +8564,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 67,
+          "probability": 66,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.41)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.36)."
         },
         {
           "market_key": "corners_over_85",
@@ -8570,6 +8594,7 @@
     {
       "id": "s365-4925271",
       "s365_id": "4925271",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -8615,24 +8640,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.04,
-        "xg_away": 0.61,
-        "xg_total": 1.65,
+        "xg_home": 1.02,
+        "xg_away": 0.58,
+        "xg_total": 1.61,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 20.1
+            "pct": 22.5
           },
           {
             "score": "1-0",
-            "pct": 19.5
+            "pct": 18.3
           },
           {
             "score": "1-1",
-            "pct": 12.5
+            "pct": 13.9
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -8924,7 +8949,9 @@
             "wins": 2,
             "draws": 7,
             "losses": 5
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -8946,16 +8973,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.51,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.017,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.018,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.53,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.018,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.02,
             "label_ar": "جدول متوازن"
           }
         },
@@ -8972,6 +8999,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 4.4,
@@ -9020,21 +9050,21 @@
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
           "probability": 94,
-          "base_probability": 90,
+          "base_probability": 91,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "ضعف الفعالية الهجومية للطرفين يجعل خيار الأهداف القليلة هو الأكثر أماناً."
+          "reason_ar": "سجل الفريقين التهديفي يميل نحو الحذر الدفاعي."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 80,
-          "base_probability": 78,
+          "probability": 82,
+          "base_probability": 80,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9047,8 +9077,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 73,
-          "base_probability": 71,
+          "probability": 72,
+          "base_probability": 70,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9061,8 +9091,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 55,
-          "base_probability": 55,
+          "probability": 56,
+          "base_probability": 56,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9089,8 +9119,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 45,
-          "base_probability": 45,
+          "probability": 44,
+          "base_probability": 44,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9103,8 +9133,8 @@
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 37,
-          "base_probability": 36,
+          "probability": 40,
+          "base_probability": 39,
           "calibration_offset": 1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9117,8 +9147,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 27,
-          "base_probability": 29,
+          "probability": 28,
+          "base_probability": 30,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9131,8 +9161,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 23,
-          "base_probability": 24,
+          "probability": 22,
+          "base_probability": 23,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9145,8 +9175,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 20,
-          "base_probability": 22,
+          "probability": 18,
+          "base_probability": 20,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9161,15 +9191,15 @@
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
         "probability": 94,
-        "base_probability": 90,
+        "base_probability": 91,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "ضعف الفعالية الهجومية للطرفين يجعل خيار الأهداف القليلة هو الأكثر أماناً."
+        "reason_ar": "سجل الفريقين التهديفي يميل نحو الحذر الدفاعي."
       },
-      "ai_summary_ar": "مولودية قسنطينة تسعى لاستغلال عاملي الأرض والجمهور.",
+      "ai_summary_ar": "مولودية قسنطينة تطمح لتجاوز عقبة شبيبة جيجل في مباراة دفاعية متوقعة.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -9197,10 +9227,10 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 53,
+          "probability": 52,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.65)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.61)."
         },
         {
           "market_key": "corners_over_95",
@@ -9217,6 +9247,7 @@
     {
       "id": "s365-4925272",
       "s365_id": "4925272",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -9262,24 +9293,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.91,
-        "xg_away": 1.0,
-        "xg_total": 1.92,
+        "xg_home": 0.9,
+        "xg_away": 0.97,
+        "xg_total": 1.87,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "0-0",
+            "pct": 18.2
+          },
+          {
+            "score": "1-1",
             "pct": 15.6
           },
           {
             "score": "0-1",
-            "pct": 14.2
-          },
-          {
-            "score": "1-1",
-            "pct": 13.8
+            "pct": 12.6
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -9571,7 +9602,9 @@
             "wins": 4,
             "draws": 7,
             "losses": 3
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -9593,16 +9626,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.58,
-            "league_avg_ppg": 1.36,
-            "multiplier": 1.025,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.026,
             "label_ar": "جدول صعب"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.2,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.982,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.984,
             "label_ar": "جدول متوازن"
           }
         },
@@ -9619,6 +9652,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": false
         },
@@ -9667,8 +9703,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 68,
-          "base_probability": 68,
+          "probability": 70,
+          "base_probability": 70,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9681,8 +9717,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 65,
-          "base_probability": 63,
+          "probability": 68,
+          "base_probability": 66,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9719,6 +9755,20 @@
           "reason_ar": "المتوسط التهديفي المتوقع (1.9 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 39,
+          "base_probability": 38,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.9 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
           "market_key": "btts_yes",
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
@@ -9733,26 +9783,12 @@
           "reason_ar": "معدل تسجيل الفريقين واستقبال الأهداف يشير إلى احتمالية هز الشباك من الطرفين (0% بالمواجهات المباشرة)."
         },
         {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 35,
-          "base_probability": 34,
-          "calibration_offset": 1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.9 هدف متوقع) يبقي التعادل خياراً وارداً."
-        },
-        {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 35,
-          "base_probability": 37,
+          "probability": 32,
+          "base_probability": 34,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9765,8 +9801,8 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 32,
-          "base_probability": 32,
+          "probability": 30,
+          "base_probability": 30,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9779,8 +9815,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 30,
-          "base_probability": 31,
+          "probability": 29,
+          "base_probability": 30,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -9811,16 +9847,17 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 59,
+          "probability": 58,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.92)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.87)."
         }
       ]
     },
     {
       "id": "s365-4925273",
       "s365_id": "4925273",
+      "group_num": 1,
       "kickoff": "2026-12-29T13:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -9866,24 +9903,24 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.13,
-        "xg_away": 1.26,
-        "xg_total": 2.39,
+        "xg_home": 1.11,
+        "xg_away": 1.23,
+        "xg_total": 2.34,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.04,
+        "dc_rho": -0.18,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.4
-          },
-          {
-            "score": "0-1",
-            "pct": 11.1
+            "pct": 15.3
           },
           {
             "score": "0-0",
-            "pct": 10.0
+            "pct": 12.3
+          },
+          {
+            "score": "0-1",
+            "pct": 9.5
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -10175,7 +10212,9 @@
             "wins": 6,
             "draws": 4,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.0,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -10197,16 +10236,16 @@
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 1.34,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.998,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.999,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 5,
             "avg_opp_ppg": 0.96,
-            "league_avg_ppg": 1.36,
-            "multiplier": 0.956,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.957,
             "label_ar": "جدول أسهل نسبياً"
           }
         },
@@ -10223,6 +10262,9 @@
           "referee": null,
           "venue": null
         },
+        "calc_league_key": "alg.2.g1",
+        "group_avg_gf": 1.0,
+        "group_avg_ppg": 1.35,
         "corners": {
           "available": true,
           "expected_home": 7.2,
@@ -10270,13 +10312,13 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 79,
-          "base_probability": 77,
+          "probability": 80,
+          "base_probability": 78,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
           "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.1 للضيف) يحد من غزارة الأهداف."
         },
         {
@@ -10284,8 +10326,8 @@
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 67,
-          "base_probability": 67,
+          "probability": 68,
+          "base_probability": 68,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
@@ -10298,8 +10340,8 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 63,
-          "base_probability": 61,
+          "probability": 65,
+          "base_probability": 63,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -10319,7 +10361,7 @@
           "value_edge": null,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.4 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (2.3 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "btts_no",
@@ -10354,8 +10396,8 @@
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 42,
-          "base_probability": 43,
+          "probability": 41,
+          "base_probability": 42,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -10364,12 +10406,26 @@
           "reason_ar": "القوة الهجومية لـمولودية بجاية (1.0) ونادي التلاغمة (2.1) ترفع احتمالية تجاوز هدفين."
         },
         {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 35,
+          "base_probability": 34,
+          "calibration_offset": 1,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.3 هدف متوقع) يبقي التعادل خياراً وارداً."
+        },
+        {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 37,
-          "base_probability": 39,
+          "probability": 35,
+          "base_probability": 37,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -10382,28 +10438,14 @@
           "label_ar": "فوز صاحب الأرض (1)",
           "short_ar": "فوز المضيف (1)",
           "category": "result",
-          "probability": 33,
-          "base_probability": 33,
+          "probability": 32,
+          "base_probability": 32,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
           "reason_ar": "مولودية بجاية يتفوق هجومياً على ملعبه (1.0) مقابل استقبال نادي التلاغمة (1.1) خارج أرضه."
-        },
-        {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 31,
-          "base_probability": 30,
-          "calibration_offset": 1,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.4 هدف متوقع) يبقي التعادل خياراً وارداً."
         }
       ],
       "top_pick": {
@@ -10411,16 +10453,16 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 79,
-        "base_probability": 77,
+        "probability": 80,
+        "base_probability": 78,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
-        "confidence": "medium",
-        "confidence_ar": "ثقة متوسطة",
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
         "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.1 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 79%.",
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.3 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 80%.",
       "ai_validated": false,
       "special_markets": [
         {
@@ -10458,16 +10500,17 @@
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 67,
+          "probability": 66,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.39)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.34)."
         }
       ]
     },
     {
       "id": "s365-4804925",
       "s365_id": "4804925",
+      "group_num": null,
       "kickoff": "2026-12-29T15:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -10512,8 +10555,8 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.88,
-        "xg_away": 0.9,
+        "xg_home": 0.87,
+        "xg_away": 0.89,
         "xg_total": 1.77,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
@@ -10521,7 +10564,7 @@
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 19.7
+            "pct": 19.8
           },
           {
             "score": "1-1",
@@ -10821,7 +10864,9 @@
             "wins": 6,
             "draws": 3,
             "losses": 3
-          }
+          },
+          "group_avg_gf": 1.11,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -10922,14 +10967,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 92,
+          "probability": 90,
           "base_probability": 88,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "طبيعة اللعب الحذر للفريقين تفرض سيناريو قليل الأهداف."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
@@ -11063,17 +11108,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 92,
+        "probability": 90,
         "base_probability": 88,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "طبيعة اللعب الحذر للفريقين تفرض سيناريو قليل الأهداف."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مباراة تكتيكية مغلقة في الدوري المصري مع فرص محدودة للتسجيل.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 1.8 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 90%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "ht_over_05",
@@ -11120,6 +11165,7 @@
     {
       "id": "s365-4804927",
       "s365_id": "4804927",
+      "group_num": null,
       "kickoff": "2026-12-29T15:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -11181,7 +11227,7 @@
           },
           {
             "score": "2-0",
-            "pct": 11.6
+            "pct": 11.7
           }
         ],
         "ensemble_model_weight": 0.55,
@@ -11473,7 +11519,9 @@
             "wins": 1,
             "draws": 3,
             "losses": 8
-          }
+          },
+          "group_avg_gf": 1.11,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -11581,7 +11629,7 @@
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الفارق في المستوى والترتيب يصب في مصلحة أصحاب الأرض."
+          "reason_ar": "ضعف أداء الضيوف خارج ملعبهم يعزز فرص أصحاب الأرض."
         },
         {
           "market_key": "under_35",
@@ -11722,9 +11770,9 @@
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الفارق في المستوى والترتيب يصب في مصلحة أصحاب الأرض."
+        "reason_ar": "ضعف أداء الضيوف خارج ملعبهم يعزز فرص أصحاب الأرض."
       },
-      "ai_summary_ar": "وادي دجلة يمتلك أفضلية واضحة أمام ضيف يعاني دفاعياً.",
+      "ai_summary_ar": "وادي دجلة يواجه بترول أسيوط في مباراة تبدو في متناول أصحاب الأرض.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -11772,6 +11820,7 @@
     {
       "id": "s365-4908464",
       "s365_id": "4908464",
+      "group_num": null,
       "kickoff": "2026-12-29T16:45:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -11816,20 +11865,20 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 0.84,
-        "xg_away": 1.14,
-        "xg_total": 1.98,
+        "xg_home": 0.83,
+        "xg_away": 1.13,
+        "xg_total": 1.95,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
         "dc_rho": -0.06,
         "top_scores": [
           {
             "score": "0-0",
-            "pct": 15.0
+            "pct": 15.3
           },
           {
             "score": "0-1",
-            "pct": 15.0
+            "pct": 15.2
           },
           {
             "score": "1-1",
@@ -12147,7 +12196,9 @@
             "wins": 7,
             "draws": 3,
             "losses": 2
-          }
+          },
+          "group_avg_gf": 0.95,
+          "group_avg_ppg": 1.33
         },
         "season_baseline": {
           "available": true,
@@ -12242,14 +12293,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 89,
+          "probability": 87,
           "base_probability": 85,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "التحفظ الدفاعي المتوقع من الطرفين يرجح نتيجة منخفضة الأهداف."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و0.7 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_x2",
@@ -12270,8 +12321,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 64,
-          "base_probability": 62,
+          "probability": 65,
+          "base_probability": 63,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -12305,7 +12356,7 @@
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط التهديفي المتوقع (2.0 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
+          "reason_ar": "المتوسط التهديفي المتوقع (1.9 هدف) مدعوم بإحصاءات الفريقين وفق متوسطات الفريقين الحالية."
         },
         {
           "market_key": "away_win",
@@ -12326,8 +12377,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 36,
-          "base_probability": 38,
+          "probability": 35,
+          "base_probability": 37,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -12347,15 +12398,15 @@
           "value_edge": null,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (2.0 هدف متوقع) يبقي التعادل خياراً وارداً."
+          "reason_ar": "تقارب مستوى الفريقين هجومياً ودفاعياً (1.9 هدف متوقع) يبقي التعادل خياراً وارداً."
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف (+2.5)",
           "short_ar": "أكثر من 2.5 هدف",
           "category": "goals",
-          "probability": 32,
-          "base_probability": 33,
+          "probability": 31,
+          "base_probability": 32,
           "calibration_offset": -1,
           "market_implied_pct": null,
           "value_edge": null,
@@ -12383,27 +12434,27 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 89,
+        "probability": 87,
         "base_probability": 85,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "التحفظ الدفاعي المتوقع من الطرفين يرجح نتيجة منخفضة الأهداف."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.5 للمضيف و0.7 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "اتحاد العاصمة يمتلك الأفضلية الفنية رغم اللعب خارج الديار.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 1.9 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 87%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "ht_over_05",
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 60,
+          "probability": 59,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.98)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.95)."
         },
         {
           "market_key": "corners_over_75",
@@ -12440,6 +12491,7 @@
     {
       "id": "s365-4804929",
       "s365_id": "4804929",
+      "group_num": null,
       "kickoff": "2026-12-29T18:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -12497,7 +12549,7 @@
           },
           {
             "score": "0-0",
-            "pct": 13.3
+            "pct": 13.4
           },
           {
             "score": "1-0",
@@ -12793,7 +12845,9 @@
             "wins": 4,
             "draws": 4,
             "losses": 4
-          }
+          },
+          "group_avg_gf": 1.11,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -12894,14 +12948,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 84,
+          "probability": 82,
           "base_probability": 80,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "إحصائيات الفريقين تشير إلى انضباط دفاعي يحد من غزارة الأهداف."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.1 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
@@ -13035,17 +13089,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 84,
+        "probability": 82,
         "base_probability": 80,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "إحصائيات الفريقين تشير إلى انضباط دفاعي يحد من غزارة الأهداف."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 1.1 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "زد يسعى للعودة لسكة الانتصارات أمام سموحة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.2 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 82%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "ht_over_05",
@@ -13092,6 +13146,7 @@
     {
       "id": "s365-4804931",
       "s365_id": "4804931",
+      "group_num": null,
       "kickoff": "2026-12-29T18:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -13149,7 +13204,7 @@
           },
           {
             "score": "0-0",
-            "pct": 14.6
+            "pct": 14.7
           },
           {
             "score": "1-0",
@@ -13445,7 +13500,9 @@
             "wins": 4,
             "draws": 5,
             "losses": 3
-          }
+          },
+          "group_avg_gf": 1.11,
+          "group_avg_ppg": 1.35
         },
         "season_baseline": {
           "available": true,
@@ -13546,14 +13603,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 86,
+          "probability": 84,
           "base_probability": 82,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "التقارب في المستوى الفني يقلل من فرص تسجيل أهداف كثيرة."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.4 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
@@ -13687,17 +13744,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 86,
+        "probability": 84,
         "base_probability": 82,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "التقارب في المستوى الفني يقلل من فرص تسجيل أهداف كثيرة."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.4 للمضيف و1.0 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مواجهة متكافئة في الدوري المصري مع ميل للنتائج الضيقة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.1 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 84%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "ht_over_05",
@@ -14435,14 +14492,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 76,
+          "probability": 74,
           "base_probability": 72,
           "calibration_offset": 2,
           "market_implied_pct": 76.6,
           "value_edge": -2.6,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "رغم التوقعات الهجومية، يظل سقف الأهداف تحت 3.5 منطقياً."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 2.0 للمضيف و1.9 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "over_15",
@@ -14576,17 +14633,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 76,
+        "probability": 74,
         "base_probability": 72,
         "calibration_offset": 2,
         "market_implied_pct": 76.6,
         "value_edge": -2.6,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "رغم التوقعات الهجومية، يظل سقف الأهداف تحت 3.5 منطقياً."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 2.0 للمضيف و1.9 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مباراة مفتوحة نسبياً في الدوري البرتغالي مع فرص متبادلة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.8 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 74%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -14633,6 +14690,7 @@
     {
       "id": "s365-4908465",
       "s365_id": "4908465",
+      "group_num": null,
       "kickoff": "2026-12-29T19:00:00Z",
       "status": "upcoming",
       "status_short": "NS",
@@ -14677,20 +14735,20 @@
         "corners_over_95": -2
       },
       "stats": {
-        "xg_home": 1.19,
-        "xg_away": 0.81,
-        "xg_total": 2.0,
+        "xg_home": 1.17,
+        "xg_away": 0.8,
+        "xg_total": 1.97,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
         "dc_rho": -0.06,
         "top_scores": [
           {
             "score": "1-0",
-            "pct": 15.3
+            "pct": 15.5
           },
           {
             "score": "0-0",
-            "pct": 14.7
+            "pct": 15.1
           },
           {
             "score": "1-1",
@@ -15030,7 +15088,9 @@
             "wins": 3,
             "draws": 4,
             "losses": 5
-          }
+          },
+          "group_avg_gf": 0.95,
+          "group_avg_ppg": 1.33
         },
         "season_baseline": {
           "available": true,
@@ -15125,22 +15185,22 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 88,
-          "base_probability": 84,
+          "probability": 87,
+          "base_probability": 85,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الصلابة الدفاعية لأصحاب الأرض تفرض نسقاً هادئاً للمباراة."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.7 للمضيف و2.1 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 76,
-          "base_probability": 74,
+          "probability": 77,
+          "base_probability": 75,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -15153,8 +15213,8 @@
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 64,
-          "base_probability": 62,
+          "probability": 65,
+          "base_probability": 63,
           "calibration_offset": 2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -15209,8 +15269,8 @@
           "label_ar": "كلا الفريقين يسجل: نعم",
           "short_ar": "كلاهما يسجل (نعم)",
           "category": "btts",
-          "probability": 36,
-          "base_probability": 38,
+          "probability": 35,
+          "base_probability": 37,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -15251,8 +15311,8 @@
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 24,
-          "base_probability": 26,
+          "probability": 23,
+          "base_probability": 25,
           "calibration_offset": -2,
           "market_implied_pct": null,
           "value_edge": null,
@@ -15266,17 +15326,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 88,
-        "base_probability": 84,
+        "probability": 87,
+        "base_probability": 85,
         "calibration_offset": 2,
         "market_implied_pct": null,
         "value_edge": null,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الصلابة الدفاعية لأصحاب الأرض تفرض نسقاً هادئاً للمباراة."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.7 للمضيف و2.1 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مولودية الجزائر تطمح لاستغلال عاملي الأرض أمام شبيبة الساورة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.0 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 87%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -15296,7 +15356,7 @@
           "probability": 60,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (2.00)."
+          "reason_ar": "حساب توزيع بواسون للشوط الأول بناءً على إجمالي الأهداف المتوقعة (1.97)."
         },
         {
           "market_key": "corners_over_85",
@@ -16927,14 +16987,14 @@
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 76,
+          "probability": 74,
           "base_probability": 72,
           "calibration_offset": 2,
           "market_implied_pct": 68.6,
           "value_edge": 5.4,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "التحليل الإحصائي يرجح عدم تجاوز سقف الأهداف المرتفع."
+          "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.7 للمضيف و0.6 للضيف) يحد من غزارة الأهداف."
         },
         {
           "market_key": "over_15",
@@ -17068,17 +17128,17 @@
         "label_ar": "أقل من 3.5 هدف (-3.5)",
         "short_ar": "أقل من 3.5 هدف",
         "category": "goals",
-        "probability": 76,
+        "probability": 74,
         "base_probability": 72,
         "calibration_offset": 2,
         "market_implied_pct": 68.6,
         "value_edge": 5.4,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "التحليل الإحصائي يرجح عدم تجاوز سقف الأهداف المرتفع."
+        "reason_ar": "التوازن الدفاعي المتوقع (استقبال 0.7 للمضيف و0.6 للضيف) يحد من غزارة الأهداف."
       },
-      "ai_summary_ar": "مواجهة قوية في الدوري الإنجليزي بين توتنهام وبرايتون.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 2.4 هدفاً؛ وأعلى احتمال تاريخي هو أقل من 3.5 هدف بنسبة 74%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -17815,7 +17875,7 @@
           "value_edge": -6.0,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الفوارق الفنية الهائلة تجعل عدم خسارة السيتي خياراً منطقياً."
+          "reason_ar": "ثبات أداء مانشستر سيتي خارج ملعبه يمنحه أفضلية الخروج بنتيجة إيجابية أمام إيفرتون."
         },
         {
           "market_key": "under_35",
@@ -17944,8 +18004,8 @@
         "confidence_ar": "ثقة متوسطة",
         "reason_ar": "المتوسط التهديفي المتوقع (3.0 هدف) مدعوم بإحصاءات الفريقين بمعدل 2.8 هدف في آخر 5 مواجهات مباشرة."
       },
-      "ai_summary_ar": "مانشستر سيتي يواجه إيفرتون في مباراة مرتقبة.",
-      "ai_validated": true,
+      "ai_summary_ar": "توقعات الأهداف الإجمالية تبلغ 3.0 هدفاً؛ وأعلى احتمال تاريخي هو أكثر من 1.5 هدف بنسبة 79%.",
+      "ai_validated": false,
       "special_markets": [
         {
           "market_key": "corners_over_75",
@@ -18679,32 +18739,32 @@
       },
       "probabilities": [
         {
-          "market_key": "double_chance_1x",
-          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "short_ar": "1X فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 78,
-          "base_probability": 74,
-          "calibration_offset": 2,
-          "market_implied_pct": 78.9,
-          "value_edge": -2.9,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "قوة بنفيكا على أرضه تمنحه أفضلية واضحة في هذه القمة."
-        },
-        {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 77,
+          "probability": 76,
           "base_probability": 78,
           "calibration_offset": -1,
           "market_implied_pct": 80.7,
           "value_edge": -3.7,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط التهديفي المتوقع (3.4 هدف) مدعوم بإحصاءات الفريقين بمعدل 2.4 هدف في آخر 5 مواجهات مباشرة."
+          "reason_ar": "القوة الهجومية للفريقين تجعل تسجيل الأهداف أمراً متوقعاً."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 76,
+          "base_probability": 74,
+          "calibration_offset": 2,
+          "market_implied_pct": 78.9,
+          "value_edge": -2.9,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "أفضلية الأرض لـبنفيكا (3.2 هدف/مباراة) تقلل فرص خسارته أمام سبورتينغ لشبونة."
         },
         {
           "market_key": "under_35",
@@ -18820,20 +18880,20 @@
         }
       ],
       "top_pick": {
-        "market_key": "double_chance_1x",
-        "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-        "short_ar": "1X فرصة مزدوجة",
-        "category": "double_chance",
-        "probability": 78,
-        "base_probability": 74,
-        "calibration_offset": 2,
-        "market_implied_pct": 78.9,
-        "value_edge": -2.9,
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 76,
+        "base_probability": 78,
+        "calibration_offset": -1,
+        "market_implied_pct": 80.7,
+        "value_edge": -3.7,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "قوة بنفيكا على أرضه تمنحه أفضلية واضحة في هذه القمة."
+        "reason_ar": "القوة الهجومية للفريقين تجعل تسجيل الأهداف أمراً متوقعاً."
       },
-      "ai_summary_ar": "قمة الدوري البرتغالي بين بنفيكا وسبورتينغ لشبونة.",
+      "ai_summary_ar": "قمة برتغالية مرتقبة بين بنفيكا وسبورتينغ لشبونة في مواجهة هجومية.",
       "ai_validated": true,
       "special_markets": [
         {

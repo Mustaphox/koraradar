@@ -2868,7 +2868,7 @@ ELO_K_LEAGUE = 24.0
 
 
 def elo_team_key(league_id: str, team_id: int) -> str:
-    prefix = "s365" if league_id in ARAB_365_BY_SLUG else "club"
+    prefix = "s365" if (league_id in ARAB_365_BY_SLUG or league_id.startswith("alg.2.")) else "club"
     return f"{prefix}:{team_id}"
 
 
@@ -2908,7 +2908,7 @@ def update_elo_ratings(elo_state: Dict[str, Any], matches: List[Dict[str, Any]],
         if sc.get("home") is None or sc.get("away") is None:
             continue
         hg, ag = int(sc["home"]), int(sc["away"])
-        lg_id = str((m.get("league") or {}).get("id") or "")
+        lg_id = str((m.get("stats") or {}).get("calc_league_key") or (m.get("league") or {}).get("id") or "")
         hk = elo_team_key(lg_id, int((m.get("home") or {}).get("id") or 0))
         ak = elo_team_key(lg_id, int((m.get("away") or {}).get("id") or 0))
         rh = float(ratings.get(hk, ELO_DEFAULT))
@@ -3127,7 +3127,7 @@ def update_learning_state(
             continue
         hg, ag = int(score["home"]), int(score["away"])
         mid = str(m.get("id") or "")
-        lg_id = str((m.get("league") or {}).get("id") or "other")
+        lg_id = str((m.get("stats") or {}).get("calc_league_key") or (m.get("league") or {}).get("id") or "other")
         act = m.get("actual_stats") or {}
 
         for p in m.get("probabilities") or []:
@@ -3401,8 +3401,11 @@ def calculate_match_model(
     lam_home = ((h_att + a_def) / 2.0) * home_mult * h_comp * h_sot_mult * h_fatigue * h_rot
     lam_away = ((a_att + h_def) / 2.0) * away_mult * a_comp * a_sot_mult * a_fatigue * a_rot
 
-    # Empirical Bayes regression (15%) toward slightly tighter league scoring prior (cures -2.9% o15 / +4.0% u35 bias)
-    prior_team_g = 1.24 * LEAGUE_GOAL_FACTOR.get(lg_slug, 1.0)
+    # Empirical Bayes regression (15%) toward the group/league scoring prior to tame noisy streaks
+    if standings and standings.get("group_avg_gf"):
+        prior_team_g = float(standings["group_avg_gf"])
+    else:
+        prior_team_g = 1.24 * LEAGUE_GOAL_FACTOR.get(lg_slug, 1.0)
     lam_home = 0.85 * lam_home + 0.15 * prior_team_g
     lam_away = 0.85 * lam_away + 0.15 * (prior_team_g * 0.90)
 
@@ -5393,6 +5396,7 @@ def run_heavy_mode(
         m.pop("espn_event_id", None)
         m.pop("espn_slug", None)
         m.pop("s365_id", None)
+        m.pop("group_num", None)
         m.pop("season", None)
         m.pop("_cal_offsets", None)
 
@@ -5406,18 +5410,29 @@ def run_heavy_mode(
                     continue
                 fx_slug = str((fx.get("league") or {}).get("id") or "alg.1")
                 comp_id = ARAB_365_BY_SLUG.get(fx_slug, {}).get("comp_id", 560)
-                alg_tbl = alg_client.fetch_standings(comp_id)
+                full_tbl = alg_client.fetch_standings(comp_id)
                 h_id, a_id = fx["home"]["id"], fx["away"]["id"]
+                grp_num = fx.get("group_num")
+                if not grp_num and fx_slug == "alg.2" and full_tbl.get("by_id"):
+                    grp_num = (full_tbl["by_id"].get(h_id) or full_tbl["by_id"].get(a_id) or {}).get("group_num")
+                # Treat each group (East / West) as a 100% independent league in ALL calculations!
+                calc_tbl = alg_client.build_group_table(full_tbl, grp_num) if fx_slug == "alg.2" else full_tbl
+                calc_lg_key = f"alg.2.g{grp_num}" if (fx_slug == "alg.2" and grp_num) else fx_slug
                 h_rec = alg_client.get_team_recent(h_id, comp_id=comp_id, limit=15)
                 a_rec = alg_client.get_team_recent(a_id, comp_id=comp_id, limit=15)
                 h2h_raw = alg_client.get_h2h(h_id, a_id, comp_id=comp_id, limit=5)
-                st_snap = alg_client.lookup_standings(h_id, a_id, alg_tbl)
-                h_sos = compute_team_sos(h_rec, h_id, alg_tbl, limit=6)
-                a_sos = compute_team_sos(a_rec, a_id, alg_tbl, limit=6)
+                st_snap = alg_client.lookup_standings(h_id, a_id, calc_tbl)
+                h_sos = compute_team_sos(h_rec, h_id, calc_tbl, limit=6)
+                a_sos = compute_team_sos(a_rec, a_id, calc_tbl, limit=6)
                 meta_info = alg_client.fetch_game_meta(fx["s365_id"], h_id, a_id)
-                fx_offsets = get_calibration_offsets(learning_state, league_id=fx_slug)
-                fx_elo = (get_elo_rating(elo_state, fx_slug, h_id), get_elo_rating(elo_state, fx_slug, a_id))
-                past_lg = alg_client.fetch_past_results(comp_id)
+                fx_offsets = get_calibration_offsets(learning_state, league_id=calc_lg_key)
+                fx_elo = (get_elo_rating(elo_state, calc_lg_key, h_id), get_elo_rating(elo_state, calc_lg_key, a_id))
+                past_all = alg_client.fetch_past_results(comp_id)
+                if fx_slug == "alg.2" and grp_num and calc_tbl.get("by_id"):
+                    grp_tids = set(calc_tbl["by_id"].keys())
+                    past_lg = [pm for pm in past_all if pm["home"]["id"] in grp_tids and pm["away"]["id"] in grp_tids]
+                else:
+                    past_lg = past_all
                 lg_mle = fit_league_dc_mle(past_lg, parse_iso(fx.get("kickoff")) or utc_now())
                 model_m = calculate_match_model(
                     fx, h_rec, a_rec, h2h_raw,
@@ -5432,6 +5447,10 @@ def run_heavy_mode(
                     league_mle=lg_mle,
                     logit_temp=float(learning_state.get("logit_temp", DEFAULT_LOGIT_TEMP)),
                 )
+                if fx_slug == "alg.2" and grp_num:
+                    model_m["stats"]["calc_league_key"] = calc_lg_key
+                    model_m["stats"]["group_avg_gf"] = calc_tbl.get("avg_gf")
+                    model_m["stats"]["group_avg_ppg"] = calc_tbl.get("avg_ppg")
                 fx_ref = dict(fx)
                 fx_ref["_model_ref"] = model_m
                 alg_items.append((fx_ref, h_rec, a_rec))
@@ -5588,6 +5607,7 @@ class Scores365AlgeriaClient:
             "id": f"s365-{gid}",
             "s365_id": str(gid),
             "fixture_id_num": int(gid),
+            "group_num": int(grp_num) if grp_num in (1, 2) else None,
             "kickoff": normalize_utc_iso(gm.get("startTime")),
             "status": st,
             "status_short": st_short,
@@ -5714,8 +5734,36 @@ class Scores365AlgeriaClient:
             h = tbl["by_id"].get(int(home_id))
             a = tbl["by_id"].get(int(away_id))
             if h and a:
-                return {"available": True, "home": h, "away": a}
+                out: Dict[str, Any] = {"available": True, "home": h, "away": a}
+                if tbl.get("avg_gf"):
+                    out["group_avg_gf"] = tbl["avg_gf"]
+                if tbl.get("avg_ppg"):
+                    out["group_avg_ppg"] = tbl["avg_ppg"]
+                return out
         return {"available": False}
+
+    @staticmethod
+    def build_group_table(tbl: Dict[str, Any], group_num: Optional[int]) -> Dict[str, Any]:
+        """Treat a group (e.g., Algerian Ligue 2 East/West) as a completely independent league table."""
+        if not group_num or not tbl.get("groups"):
+            return tbl
+        grp = next((g for g in tbl["groups"] if int(g.get("num") or 0) == int(group_num)), None)
+        if not grp or not grp.get("teams"):
+            return tbl
+        teams = grp["teams"]
+        by_id = {int(t["id"]): t for t in teams if t.get("id")}
+        by_name = {str(t["name"]).strip().lower(): t for t in teams if t.get("name")}
+        ppgs = [float(t["ppg"]) for t in teams if int(t.get("gp") or 0) >= 3]
+        gfs = [float(t["gf_pg"]) for t in teams if int(t.get("gp") or 0) >= 3]
+        return {
+            "available": True,
+            "by_id": by_id,
+            "by_name": by_name,
+            "avg_ppg": round(sum(ppgs) / len(ppgs), 2) if ppgs else tbl.get("avg_ppg", 1.35),
+            "avg_gf": round(sum(gfs) / len(gfs), 2) if gfs else tbl.get("avg_gf", 1.1),
+            "group_num": int(group_num),
+            "group_name_ar": grp.get("name_ar", ""),
+        }
 
     def fetch_past_results(self, comp_id: int = 560) -> List[Dict[str, Any]]:
         if comp_id in self._past_cache and len(self._past_cache[comp_id]) >= 15:
