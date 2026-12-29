@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "last_updated": "2026-12-28T22:49:54Z",
+  "last_updated": "2026-12-29T01:53:19Z",
   "min_samples_for_calibration": 20,
   "max_adjustment": 4,
   "total_graded": 1025,
   "brier_score": 0.2205,
-  "log_loss": 0.5776,
+  "log_loss": null,
   "logit_temp": 1.06,
-  "logloss_sum": 28.8825,
-  "logloss_count": 50,
+  "logloss_sum": 0.0,
+  "logloss_count": 0,
   "ensemble": {
     "model_weight": 0.7,
     "market_weight": 0.3,
@@ -1955,5 +1955,5 @@
     "espn-401885352:corners_over_85",
     "espn-401885352:corners_over_95"
   ],
-  "last_reflection_ar": "تعلم النظام أهمية تطبيق معاملات التصحيح (Offsets) للأسواق ذات الانحياز التاريخي، وسيستمر في مراقبة دقة توقعات الأهداف في الدوريات ذات الكثافة التهديفية المتغيرة."
+  "last_reflection_ar": "تعلّم النظام أهمية مراعاة الانحياز التاريخي للأسواق وتطبيق تعديلات طفيفة لتفادي الفجوات بين التوقعات والنتائج الفعلية."
 }
