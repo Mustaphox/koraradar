@@ -84,6 +84,7 @@
     couponDraft: readJson(STORE.couponDraft, []),
     standingsData: null,
     standingsLeague: "eng.1",
+    standingsGroup: "1",
     standingsSearch: "",
     scheduledRefresh: readJson(STORE.scheduledRefresh, null),
     pollMinutes: Number(readJson(STORE.pollMinutes, 5)),
@@ -527,8 +528,13 @@
   };
   function leagueMeta(lg) {
     const id = String(lg?.id || "");
-    if (LEAGUE_DISPLAY_ORDER[id]) return LEAGUE_DISPLAY_ORDER[id];
     const name = String(lg?.name_ar || "");
+    if (id === "alg.2") {
+      if (name.includes("شرق") || lg?.group_name_ar === "شرق") return { rank: 43, tier: "arab", label: "الدرجة 2 — شرق" };
+      if (name.includes("غرب") || lg?.group_name_ar === "غرب") return { rank: 43.2, tier: "arab", label: "الدرجة 2 — غرب" };
+      return LEAGUE_DISPLAY_ORDER[id];
+    }
+    if (LEAGUE_DISPLAY_ORDER[id]) return LEAGUE_DISPLAY_ORDER[id];
     if (/السعود|الجزائر|المغرب|تونس|مصر|أفريقيا|الكونفيدرالية/.test(name)) {
       return { rank: 55, tier: "arab", label: "الدوريات العربية" };
     }
@@ -1633,12 +1639,43 @@
     ).join("");
 
     const activeLg = leagues.find((l) => l.id === state.standingsLeague) || leagues[0];
-    $("standingsTableTitle").textContent = `${activeLg.name_ar} · متوسط الأهداف ${Number(activeLg.avg_gf || 0).toFixed(2)}/فريق`;
+    const lgGroups = Array.isArray(activeLg.groups) && activeLg.groups.length >= 2 ? activeLg.groups : null;
+    const grpWrapId = "standingsGroupTabs";
+    let grpWrap = document.getElementById(grpWrapId);
+    if (lgGroups) {
+      if (!grpWrap) {
+        grpWrap = document.createElement("div");
+        grpWrap.id = grpWrapId;
+        grpWrap.className = "st-group-tabs";
+        $("standingsTableTitle").parentElement.insertAdjacentElement("afterend", grpWrap);
+        grpWrap.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-st-group]");
+          if (!b) return;
+          state.standingsGroup = b.dataset.stGroup;
+          renderStandings();
+        });
+      }
+      grpWrap.hidden = false;
+      if (!lgGroups.some((g) => String(g.num) === String(state.standingsGroup))) {
+        state.standingsGroup = String(lgGroups[0].num);
+      }
+      grpWrap.innerHTML = lgGroups.map((g) =>
+        `<button class="pill ${String(g.num) === String(state.standingsGroup) ? "active" : ""}" data-st-group="${g.num}" type="button">${esc(g.name_ar)} <span class="pill-n">${(g.teams || []).length}</span></button>`
+      ).join("");
+    } else if (grpWrap) {
+      grpWrap.hidden = true;
+    }
+
+    const activeGroup = lgGroups ? (lgGroups.find((g) => String(g.num) === String(state.standingsGroup)) || lgGroups[0]) : null;
+    const displayTeams = activeGroup ? (activeGroup.teams || []) : (activeLg.teams || []);
+    $("standingsTableTitle").textContent = activeGroup
+      ? `${activeLg.name_ar} — ${activeGroup.name_ar}`
+      : `${activeLg.name_ar} · متوسط الأهداف ${Number(activeLg.avg_gf || 0).toFixed(2)}/فريق`;
     const q = (state.standingsSearch || "").trim().toLowerCase();
-    const rows = (activeLg.teams || []).filter((t) =>
+    const rows = displayTeams.filter((t) =>
       !q || (t.name_ar || "").toLowerCase().includes(q) || (t.name || "").toLowerCase().includes(q)
     );
-    const totalTeams = (activeLg.teams || []).length;
+    const totalTeams = displayTeams.length;
     $("standingsTableBody").innerHTML = rows.map((t) => {
       const rank = Number(t.rank || 0);
       const zoneCls = rank >= 1 && rank <= 4 ? "zone-top" : (totalTeams >= 12 && rank > totalTeams - 3 ? "zone-rel" : "");

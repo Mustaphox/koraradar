@@ -2038,6 +2038,12 @@ a { color: inherit; text-decoration: none; }
 
 /* Standalone League Standings Table */
 .standings-panel { padding: 14px 16px; }
+.st-group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 11px;
+}
 .st-search-input {
   flex: 1 1 220px;
   max-width: 340px;

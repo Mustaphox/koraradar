@@ -5572,6 +5572,18 @@ class Scores365AlgeriaClient:
         as_ = ac.get("score")
         h_score = int(round(float(hs))) if hs is not None and float(hs) >= 0 and st != "upcoming" else None
         a_score = int(round(float(as_))) if as_ is not None and float(as_) >= 0 and st != "upcoming" else None
+        # Detect group (East / West) for multi-group leagues like Algerian Ligue 2 (alg.2)
+        grp_num = gm.get("groupNum")
+        grp_by = str(gm.get("competitionGroupByName") or "")
+        lg_display_ar = lg_info["name_ar"]
+        group_name_ar = ""
+        if lg_info["slug"] == "alg.2":
+            if grp_num == 1 or "شرق" in grp_by:
+                group_name_ar = "شرق"
+                lg_display_ar = "الدوري الجزائري القسم الثاني — شرق"
+            elif grp_num == 2 or "غرب" in grp_by:
+                group_name_ar = "غرب"
+                lg_display_ar = "الدوري الجزائري القسم الثاني — غرب"
         return {
             "id": f"s365-{gid}",
             "s365_id": str(gid),
@@ -5583,10 +5595,11 @@ class Scores365AlgeriaClient:
             "league": {
                 "id": lg_info["slug"],
                 "name": lg_info["name_en"],
-                "name_ar": lg_info["name_ar"],
+                "name_ar": lg_display_ar,
                 "country": lg_info["country"],
                 "logo": "",
                 "priority": lg_info["priority"],
+                **({"group_name_ar": group_name_ar} if group_name_ar else {}),
             },
             "home": {"id": int(hc["id"]), "name": hc.get("name") or "Home", "name_ar": hc.get("name") or "Home", "logo": self._logo_url(hc)},
             "away": {"id": int(ac["id"]), "name": ac.get("name") or "Away", "name_ar": ac.get("name") or "Away", "logo": self._logo_url(ac)},
@@ -5609,17 +5622,24 @@ class Scores365AlgeriaClient:
         if comp_id in self._table_cache:
             return self._table_cache[comp_id]
         url = f"{self.BASE_URL}/standings/?appTypeId=5&langId=27&competitions={comp_id}"
-        table: Dict[str, Any] = {"available": False, "by_id": {}, "by_name": {}, "avg_ppg": 1.35, "avg_gf": 1.1}
+        table: Dict[str, Any] = {"available": False, "by_id": {}, "by_name": {}, "groups": [], "avg_ppg": 1.35, "avg_gf": 1.1}
         try:
             body, _ = http_get_json(url, self.HEADERS, timeout=15)
             tbls = body.get("standings") or []
-            rows = (tbls[0].get("rows") or []) if tbls else []
+            st_obj = tbls[0] if tbls else {}
+            rows = st_obj.get("rows") or []
+            raw_groups = st_obj.get("groups") or []
+            group_labels = {int(g.get("num")): str(g.get("name") or "").strip() for g in raw_groups if g.get("num") is not None}
+            grouped_teams: Dict[int, List[Dict[str, Any]]] = {}
+            embedded_games: List[Dict[str, Any]] = []
+            seen_emb: set[str] = set()
             ppgs: List[float] = []
             gfs: List[float] = []
             for r in rows:
                 c = r.get("competitor") or {}
                 tid = int(c.get("id") or 0)
                 nm = str(c.get("name") or "").strip()
+                gnum = int(r.get("groupNum") or 0)
                 gp = int(r.get("gamePlayed") or 0)
                 pts = int(round(float(r.get("points") or 0)))
                 gf = int(round(float(r.get("for") or 0)))
@@ -5635,6 +5655,8 @@ class Scores365AlgeriaClient:
                     "logo": self._logo_url(c),
                     "rank": int(r.get("position") or 0),
                     "rank_change": int(r.get("positionChange") or 0),
+                    "group_num": gnum if gnum else None,
+                    "group_name_ar": group_labels.get(gnum, ""),
                     "points": pts,
                     "gp": gp,
                     "gf": gf,
@@ -5651,9 +5673,31 @@ class Scores365AlgeriaClient:
                     table["by_id"][tid] = rec
                 if nm:
                     table["by_name"][nm.lower()] = rec
+                if gnum:
+                    grouped_teams.setdefault(gnum, []).append(rec)
                 if gp >= 3:
                     ppgs.append(ppg)
                     gfs.append(gf_pg)
+                # Harvest embedded detailedRecentForm matches (unlocks real MLE & form pills for Ligue 2!)
+                for eg in (r.get("detailedRecentForm") or []):
+                    egid = str(eg.get("id") or "")
+                    if egid and egid not in seen_emb:
+                        seen_emb.add(egid)
+                        norm_eg = self._normalize_game(eg)
+                        if norm_eg and norm_eg["status"] == "finished" and norm_eg["score"]["home"] is not None:
+                            embedded_games.append(norm_eg)
+            if len(grouped_teams) >= 2:
+                for gn in sorted(grouped_teams):
+                    glbl = group_labels.get(gn) or f"المجموعة {gn}"
+                    gt = sorted(grouped_teams[gn], key=lambda x: (x.get("rank") or 999, -(x.get("points") or 0), -(x.get("gd") or 0)))
+                    table["groups"].append({"num": gn, "name_ar": f"مجموعة {glbl}" if not glbl.startswith("مجموع") else glbl, "teams": gt})
+            if embedded_games:
+                existing_past = self._past_cache.get(comp_id) or []
+                by_pid = {m["id"]: m for m in existing_past}
+                for em in embedded_games:
+                    by_pid.setdefault(em["id"], em)
+                merged_past = sorted(by_pid.values(), key=lambda m: m.get("kickoff") or "", reverse=True)
+                self._past_cache[comp_id] = merged_past
             if table["by_id"]:
                 table["available"] = True
                 if ppgs:
@@ -5674,10 +5718,10 @@ class Scores365AlgeriaClient:
         return {"available": False}
 
     def fetch_past_results(self, comp_id: int = 560) -> List[Dict[str, Any]]:
-        if comp_id in self._past_cache:
+        if comp_id in self._past_cache and len(self._past_cache[comp_id]) >= 15:
             return self._past_cache[comp_id]
         url = f"{self.BASE_URL}/games/results/?appTypeId=5&langId=27&competitions={comp_id}&onlyMajorGames=false"
-        out: List[Dict[str, Any]] = []
+        by_pid: Dict[str, Dict[str, Any]] = {m["id"]: m for m in (self._past_cache.get(comp_id) or [])}
         try:
             body, _ = http_get_json(url, self.HEADERS, timeout=15)
             for gm in (body.get("games") or []):
@@ -5685,10 +5729,10 @@ class Scores365AlgeriaClient:
                     continue
                 norm = self._normalize_game(gm)
                 if norm and norm["status"] == "finished" and norm["score"]["home"] is not None:
-                    out.append(norm)
-            out.sort(key=lambda m: m.get("kickoff") or "", reverse=True)
+                    by_pid.setdefault(norm["id"], norm)
         except Exception as exc:
             print(f"[warn] 365Scores past results skipped for comp {comp_id}: {exc}", file=sys.stderr)
+        out = sorted(by_pid.values(), key=lambda m: m.get("kickoff") or "", reverse=True)
         self._past_cache[comp_id] = out
         return out
 
@@ -5909,15 +5953,16 @@ def export_all_league_standings(provider: "EspnSoccerProvider", now_iso: str) ->
         if not teams:
             teams = list((tbl.get("by_name") or {}).values())
         teams.sort(key=lambda r: (r.get("rank") or 999, -(r.get("points") or 0), -(r.get("gd") or 0)))
-        leagues_out.append(
-            {
-                "id": slug,
-                "name_ar": name_ar,
-                "avg_ppg": tbl.get("avg_ppg", 1.35),
-                "avg_gf": tbl.get("avg_gf", 1.35),
-                "teams": teams,
-            }
-        )
+        lg_entry: Dict[str, Any] = {
+            "id": slug,
+            "name_ar": name_ar,
+            "avg_ppg": tbl.get("avg_ppg", 1.35),
+            "avg_gf": tbl.get("avg_gf", 1.35),
+            "teams": teams,
+        }
+        if tbl.get("groups"):
+            lg_entry["groups"] = tbl["groups"]
+        leagues_out.append(lg_entry)
     payload = {
         "meta": {
             "last_updated": now_iso,
