@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-29",
-    "last_updated": "2026-12-29T09:32:44Z",
+    "last_updated": "2026-12-29T09:34:11Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (25 مباراة).",
     "quota": {
       "date": "2026-12-29",
       "daily_budget": 95,
-      "requests_used_today": 200,
-      "requests_used_last_run": 100,
+      "requests_used_today": 219,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -231,7 +231,7 @@
         }
       ],
       "reflection_ar": "تعلم النظام أهمية دمج الانحياز التاريخي (Bias) في تعديل الاحتمالات الأساسية لتعزيز دقة التوقعات في أسواق الأهداف والنتائج المزدوجة.",
-      "last_updated": "2026-12-29T09:32:44Z"
+      "last_updated": "2026-12-29T09:34:11Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 145,
     "medium_65_hits": 115,
     "hit_rate_65": 79.3,
-    "last_evaluated": "2026-12-29T09:32:44Z",
+    "last_evaluated": "2026-12-29T09:34:11Z",
     "recent_results": [
       {
         "match_id": "espn-401885352",
