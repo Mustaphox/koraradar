@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_updated": "2026-12-29T01:53:19Z",
+  "last_updated": "2026-12-29T09:32:44Z",
   "min_samples_for_calibration": 20,
   "max_adjustment": 4,
   "total_graded": 1025,
@@ -10,8 +10,8 @@
   "logloss_sum": 0.0,
   "logloss_count": 0,
   "ensemble": {
-    "model_weight": 0.7,
-    "market_weight": 0.3,
+    "model_weight": 0.55,
+    "market_weight": 0.45,
     "pair_count": 166,
     "model_brier_sum": 34.3112,
     "market_brier_sum": 34.2205,
@@ -1955,5 +1955,5 @@
     "espn-401885352:corners_over_85",
     "espn-401885352:corners_over_95"
   ],
-  "last_reflection_ar": "تعلّم النظام أهمية مراعاة الانحياز التاريخي للأسواق وتطبيق تعديلات طفيفة لتفادي الفجوات بين التوقعات والنتائج الفعلية."
+  "last_reflection_ar": "تعلم النظام أهمية دمج الانحياز التاريخي (Bias) في تعديل الاحتمالات الأساسية لتعزيز دقة التوقعات في أسواق الأهداف والنتائج المزدوجة."
 }

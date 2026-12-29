@@ -517,12 +517,13 @@
     "ita.coppa_italia": { rank: 27, tier: "euro", label: "دوريات أوروبية" },
     "ksa.1": { rank: 41, tier: "arab", label: "الدوريات العربية" },
     "alg.1": { rank: 42, tier: "arab", label: "الدوريات العربية" },
-    "mar.1": { rank: 43, tier: "arab", label: "الدوريات العربية" },
-    "tun.1": { rank: 44, tier: "arab", label: "الدوريات العربية" },
-    "egy.1": { rank: 45, tier: "arab", label: "الدوريات العربية" },
-    "caf.champions": { rank: 46, tier: "arab", label: "بطولات أفريقيا" },
-    "caf.confed": { rank: 47, tier: "arab", label: "بطولات أفريقيا" },
-    "afc.champions": { rank: 48, tier: "arab", label: "بطولات آسيا" },
+    "alg.2": { rank: 43, tier: "arab", label: "الدوريات العربية" },
+    "mar.1": { rank: 44, tier: "arab", label: "الدوريات العربية" },
+    "tun.1": { rank: 45, tier: "arab", label: "الدوريات العربية" },
+    "egy.1": { rank: 46, tier: "arab", label: "الدوريات العربية" },
+    "caf.champions": { rank: 47, tier: "arab", label: "بطولات أفريقيا" },
+    "caf.confed": { rank: 48, tier: "arab", label: "بطولات أفريقيا" },
+    "afc.champions": { rank: 49, tier: "arab", label: "بطولات آسيا" },
   };
   function leagueMeta(lg) {
     const id = String(lg?.id || "");
