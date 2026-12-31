@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2026-12-31",
-    "last_updated": "2026-12-31T02:41:43Z",
+    "last_updated": "2026-12-31T10:53:06Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (3 مباراة).",
     "quota": {
       "date": "2026-12-31",
       "daily_budget": 95,
-      "requests_used_today": 71,
-      "requests_used_last_run": 71,
+      "requests_used_today": 90,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -231,7 +231,7 @@
         }
       ],
       "reflection_ar": "يواصل النظام مراقبة الانحيازات التاريخية للأسواق وتعديل نسب الثقة وفقاً لنتائج الأداء الفعلية السابقة.",
-      "last_updated": "2026-12-31T02:41:43Z"
+      "last_updated": "2026-12-31T10:53:06Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 177,
     "medium_65_hits": 139,
     "hit_rate_65": 78.5,
-    "last_evaluated": "2026-12-31T02:41:43Z",
+    "last_evaluated": "2026-12-31T10:53:06Z",
     "recent_results": [
       {
         "match_id": "espn-401879188",
