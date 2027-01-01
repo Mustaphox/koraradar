@@ -1,20 +1,20 @@
 {
   "meta": {
     "date": "2027-01-01",
-    "last_updated": "2027-01-01T00:34:20Z",
+    "last_updated": "2027-01-01T08:17:51Z",
     "timezone": "UTC",
-    "mode": "heavy",
+    "mode": "light",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (4 مباراة).",
     "quota": {
       "date": "2027-01-01",
       "daily_budget": 95,
-      "requests_used_today": 88,
-      "requests_used_last_run": 88,
+      "requests_used_today": 107,
+      "requests_used_last_run": 19,
       "api_remaining": null
     },
     "learning_summary": {
@@ -231,7 +231,7 @@
         }
       ],
       "reflection_ar": "يراقب النظام بدقة الانحيازات التاريخية لأسواق الفوز خارج الأرض والزوايا لتعديل الاحتمالات المستقبلية بدقة أكبر.",
-      "last_updated": "2027-01-01T00:34:20Z"
+      "last_updated": "2027-01-01T08:17:51Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 179,
     "medium_65_hits": 141,
     "hit_rate_65": 78.8,
-    "last_evaluated": "2027-01-01T00:34:20Z",
+    "last_evaluated": "2027-01-01T08:17:51Z",
     "recent_results": [
       {
         "match_id": "espn-401900842",
