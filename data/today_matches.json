@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2027-01-01",
-    "last_updated": "2027-01-01T17:23:35Z",
+    "last_updated": "2027-01-01T23:36:54Z",
     "timezone": "UTC",
     "mode": "light",
     "is_sample_data": false,
@@ -9,211 +9,211 @@
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (4 مباراة) وإحصاءات الركنيات (3 مباراة).",
+    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (4 مباراة) وإحصاءات الركنيات (2 مباراة).",
     "quota": {
       "date": "2027-01-01",
       "daily_budget": 95,
-      "requests_used_today": 129,
-      "requests_used_last_run": 22,
+      "requests_used_today": 150,
+      "requests_used_last_run": 21,
       "api_remaining": null
     },
     "learning_summary": {
-      "total_graded": 1475,
+      "total_graded": 1501,
       "min_samples": 20,
       "max_adjustment": 4,
       "active_markets": 13,
       "active_league_markets": 10,
-      "brier_score": 0.2185,
-      "log_loss": 0.6145,
+      "brier_score": 0.2208,
+      "log_loss": 0.62,
       "logit_temp": 1.06,
       "calibration_grade": "جيد",
       "ensemble": {
         "model_weight": 0.54,
         "market_weight": 0.46,
-        "pair_count": 254,
-        "model_brier_sum": 51.6813,
-        "market_brier_sum": 51.1062,
-        "model_brier": 0.2035,
-        "market_brier": 0.2012
+        "pair_count": 270,
+        "model_brier_sum": 55.2141,
+        "market_brier_sum": 54.764,
+        "model_brier": 0.2045,
+        "market_brier": 0.2028
       },
       "strongest_market": {
         "market_key": "double_chance_1x",
         "label_ar": "1X فرصة مزدوجة",
-        "count": 125,
-        "hits": 88,
-        "avg_predicted": 66.3,
-        "actual_rate": 70.4,
-        "bias": 4.1,
-        "brier_score": 0.1722,
+        "count": 127,
+        "hits": 89,
+        "avg_predicted": 66.4,
+        "actual_rate": 70.1,
+        "bias": 3.7,
+        "brier_score": 0.1725,
         "calibration_adjustment": 2,
         "calibration_active": true
       },
       "weakest_market": {
         "market_key": "corners_over_95",
         "label_ar": "+9.5 ركنية",
-        "count": 75,
-        "hits": 29,
-        "avg_predicted": 45.0,
-        "actual_rate": 38.7,
-        "bias": -6.3,
-        "brier_score": 0.2558,
+        "count": 77,
+        "hits": 30,
+        "avg_predicted": 45.2,
+        "actual_rate": 39.0,
+        "bias": -6.2,
+        "brier_score": 0.2597,
         "calibration_adjustment": -3,
         "calibration_active": true
       },
       "markets": [
         {
-          "market_key": "double_chance_1x",
-          "label_ar": "1X فرصة مزدوجة",
-          "count": 125,
-          "hits": 88,
-          "avg_predicted": 66.3,
-          "actual_rate": 70.4,
-          "bias": 4.1,
-          "brier_score": 0.1722,
-          "calibration_adjustment": 2,
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "count": 127,
+          "hits": 38,
+          "avg_predicted": 33.7,
+          "actual_rate": 29.9,
+          "bias": -3.8,
+          "brier_score": 0.1726,
+          "calibration_adjustment": -2,
           "calibration_active": true
         },
         {
-          "market_key": "away_win",
-          "label_ar": "فوز الضيف (2)",
-          "count": 125,
-          "hits": 37,
-          "avg_predicted": 33.7,
-          "actual_rate": 29.6,
-          "bias": -4.1,
-          "brier_score": 0.1724,
-          "calibration_adjustment": -2,
+          "market_key": "double_chance_1x",
+          "label_ar": "1X فرصة مزدوجة",
+          "count": 127,
+          "hits": 89,
+          "avg_predicted": 66.4,
+          "actual_rate": 70.1,
+          "bias": 3.7,
+          "brier_score": 0.1725,
+          "calibration_adjustment": 2,
           "calibration_active": true
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
-          "count": 125,
+          "count": 127,
           "hits": 39,
           "avg_predicted": 28.1,
-          "actual_rate": 31.2,
-          "bias": 3.1,
-          "brier_score": 0.2262,
-          "calibration_adjustment": 2,
+          "actual_rate": 30.7,
+          "bias": 2.6,
+          "brier_score": 0.2221,
+          "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "over_15",
           "label_ar": "أكثر من 1.5 هدف",
-          "count": 125,
-          "hits": 91,
-          "avg_predicted": 71.2,
-          "actual_rate": 72.8,
-          "bias": 1.6,
-          "brier_score": 0.1789,
-          "calibration_adjustment": 1,
-          "calibration_active": true
-        },
-        {
-          "market_key": "under_35",
-          "label_ar": "أقل من 3.5 هدف",
-          "count": 125,
-          "hits": 88,
-          "avg_predicted": 69.1,
-          "actual_rate": 70.4,
-          "bias": 1.3,
-          "brier_score": 0.1822,
+          "count": 127,
+          "hits": 92,
+          "avg_predicted": 71.3,
+          "actual_rate": 72.4,
+          "bias": 1.1,
+          "brier_score": 0.1845,
           "calibration_adjustment": 1,
           "calibration_active": true
         },
         {
           "market_key": "over_25",
           "label_ar": "أكثر من 2.5 هدف",
-          "count": 125,
-          "hits": 61,
-          "avg_predicted": 49.8,
+          "count": 127,
+          "hits": 62,
+          "avg_predicted": 49.9,
           "actual_rate": 48.8,
-          "bias": -1.0,
-          "brier_score": 0.2231,
+          "bias": -1.1,
+          "brier_score": 0.2274,
+          "calibration_adjustment": -1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف",
+          "count": 127,
+          "hits": 89,
+          "avg_predicted": 69.1,
+          "actual_rate": 70.1,
+          "bias": 1.0,
+          "brier_score": 0.1883,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "btts_yes",
           "label_ar": "كلاهما يسجل (نعم)",
-          "count": 125,
-          "hits": 63,
+          "count": 127,
+          "hits": 64,
           "avg_predicted": 49.9,
           "actual_rate": 50.4,
           "bias": 0.5,
-          "brier_score": 0.2424,
+          "brier_score": 0.2456,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلاهما يسجل (لا)",
-          "count": 125,
-          "hits": 62,
+          "count": 127,
+          "hits": 63,
           "avg_predicted": 50.1,
           "actual_rate": 49.6,
           "bias": -0.5,
-          "brier_score": 0.2424,
+          "brier_score": 0.2456,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "X2 فرصة مزدوجة",
-          "count": 125,
-          "hits": 76,
+          "count": 127,
+          "hits": 77,
           "avg_predicted": 60.9,
-          "actual_rate": 60.8,
-          "bias": -0.1,
-          "brier_score": 0.2213,
+          "actual_rate": 60.6,
+          "bias": -0.3,
+          "brier_score": 0.2197,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "home_win",
           "label_ar": "فوز المضيف (1)",
-          "count": 125,
-          "hits": 49,
+          "count": 127,
+          "hits": 50,
           "avg_predicted": 39.1,
-          "actual_rate": 39.2,
-          "bias": 0.1,
-          "brier_score": 0.2213,
+          "actual_rate": 39.4,
+          "bias": 0.3,
+          "brier_score": 0.2197,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "+9.5 ركنية",
-          "count": 75,
-          "hits": 29,
-          "avg_predicted": 45.0,
-          "actual_rate": 38.7,
-          "bias": -6.3,
-          "brier_score": 0.2558,
+          "count": 77,
+          "hits": 30,
+          "avg_predicted": 45.2,
+          "actual_rate": 39.0,
+          "bias": -6.2,
+          "brier_score": 0.2597,
           "calibration_adjustment": -3,
-          "calibration_active": true
-        },
-        {
-          "market_key": "corners_over_75",
-          "label_ar": "+7.5 ركنية",
-          "count": 75,
-          "hits": 52,
-          "avg_predicted": 68.7,
-          "actual_rate": 69.3,
-          "bias": 0.6,
-          "brier_score": 0.2316,
-          "calibration_adjustment": 0,
           "calibration_active": true
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "+8.5 ركنية",
-          "count": 75,
-          "hits": 43,
-          "avg_predicted": 57.9,
-          "actual_rate": 57.3,
-          "bias": -0.6,
-          "brier_score": 0.2581,
+          "count": 77,
+          "hits": 44,
+          "avg_predicted": 58.2,
+          "actual_rate": 57.1,
+          "bias": -1.1,
+          "brier_score": 0.2624,
+          "calibration_adjustment": -1,
+          "calibration_active": true
+        },
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "+7.5 ركنية",
+          "count": 77,
+          "hits": 53,
+          "avg_predicted": 69.0,
+          "actual_rate": 68.8,
+          "bias": -0.2,
+          "brier_score": 0.2371,
           "calibration_adjustment": 0,
           "calibration_active": true
         },
@@ -231,18 +231,34 @@
         }
       ],
       "reflection_ar": "يراقب النظام بدقة الانحيازات التاريخية لأسواق الفوز خارج الأرض والزوايا لتعديل الاحتمالات المستقبلية بدقة أكبر.",
-      "last_updated": "2027-01-01T17:23:35Z"
+      "last_updated": "2027-01-01T23:36:54Z"
     }
   },
   "track_record": {
-    "high_80_total": 106,
-    "high_80_hits": 87,
-    "hit_rate_80": 82.1,
-    "medium_65_total": 181,
-    "medium_65_hits": 143,
-    "hit_rate_65": 79.0,
-    "last_evaluated": "2027-01-01T17:23:35Z",
+    "high_80_total": 108,
+    "high_80_hits": 88,
+    "hit_rate_80": 81.5,
+    "medium_65_total": 183,
+    "medium_65_hits": 144,
+    "hit_rate_65": 78.7,
+    "last_evaluated": "2027-01-01T23:36:54Z",
     "recent_results": [
+      {
+        "match_id": "espn-401879182",
+        "match_label": "ليدز يونايتد 3-1 إيفرتون",
+        "pick_ar": "1X فرصة مزدوجة",
+        "probability": 84,
+        "hit": true,
+        "date": "2027-01-01"
+      },
+      {
+        "match_id": "espn-401900840",
+        "match_label": "النصر 0-1 الهلال",
+        "pick_ar": "أكثر من 1.5 هدف",
+        "probability": 82,
+        "hit": false,
+        "date": "2027-01-01"
+      },
       {
         "match_id": "espn-401900838",
         "match_label": "Neom SC 2-2 الأهلي",
@@ -386,25 +402,11 @@
         "probability": 84,
         "hit": true,
         "date": "2026-12-29"
-      },
-      {
-        "match_id": "s365-4804929",
-        "match_label": "زد 1-0 سموحة",
-        "pick_ar": "أقل من 3.5 هدف",
-        "probability": 82,
-        "hit": true,
-        "date": "2026-12-29"
-      },
-      {
-        "match_id": "s365-4908464",
-        "match_label": "شباب عين تموشنت 2-0 اتحاد العاصمة",
-        "pick_ar": "أقل من 3.5 هدف",
-        "probability": 87,
-        "hit": true,
-        "date": "2026-12-29"
       }
     ],
     "evaluated_ids": [
+      "espn-401879182:double_chance_1x",
+      "espn-401900840:over_15",
       "espn-401900838:over_15",
       "espn-401900845:under_35",
       "espn-401900842:over_15",
@@ -541,27 +543,139 @@
       "mock-1004:over_15",
       "mock-1008:over_15"
     ],
-    "coupons_total": 21,
+    "coupons_total": 24,
     "coupons_hits": 14,
-    "coupons_hit_rate": 66.7,
+    "coupons_hit_rate": 58.3,
     "coupons_by_type": {
       "safe": {
-        "total": 7,
+        "total": 8,
         "hits": 7,
-        "hit_rate": 100.0
+        "hit_rate": 87.5
       },
       "goals": {
-        "total": 7,
+        "total": 8,
         "hits": 3,
-        "hit_rate": 42.9
+        "hit_rate": 37.5
       },
       "balanced": {
-        "total": 7,
+        "total": 8,
         "hits": 4,
-        "hit_rate": 57.1
+        "hit_rate": 50.0
       }
     },
     "recent_coupons": [
+      {
+        "key": "2027-01-01:balanced",
+        "date": "2027-01-01",
+        "id": "balanced",
+        "title_ar": "الكوبون المتوازن",
+        "badge_ar": "متوازن",
+        "match_count": 4,
+        "hits_count": 2,
+        "won": false,
+        "average_probability": 70.0,
+        "combined_probability": 23.7,
+        "picks": [
+          {
+            "match_label": "Abha × الفتح",
+            "score": "2-0",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 72,
+            "hit": true
+          },
+          {
+            "match_label": "Neom SC × الأهلي",
+            "score": "2-2",
+            "market_short_ar": "X2 فرصة مزدوجة",
+            "probability": 66,
+            "hit": true
+          },
+          {
+            "match_label": "النصر × الهلال",
+            "score": "0-1",
+            "market_short_ar": "أكثر من 2.5 هدف",
+            "probability": 64,
+            "hit": false
+          },
+          {
+            "match_label": "ليدز يونايتد × إيفرتون",
+            "score": "3-1",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 78,
+            "hit": false
+          }
+        ]
+      },
+      {
+        "key": "2027-01-01:goals",
+        "date": "2027-01-01",
+        "id": "goals",
+        "title_ar": "كوبون الأهداف",
+        "badge_ar": "أهداف",
+        "match_count": 3,
+        "hits_count": 2,
+        "won": false,
+        "average_probability": 78.0,
+        "combined_probability": 47.4,
+        "picks": [
+          {
+            "match_label": "النصر × الهلال",
+            "score": "0-1",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 82,
+            "hit": false
+          },
+          {
+            "match_label": "Neom SC × الأهلي",
+            "score": "2-2",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 76,
+            "hit": true
+          },
+          {
+            "match_label": "Abha × الفتح",
+            "score": "2-0",
+            "market_short_ar": "أقل من 3.5 هدف",
+            "probability": 76,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "key": "2027-01-01:safe",
+        "date": "2027-01-01",
+        "id": "safe",
+        "title_ar": "الكوبون الآمن",
+        "badge_ar": "آمن",
+        "match_count": 3,
+        "hits_count": 2,
+        "won": false,
+        "average_probability": 80.7,
+        "combined_probability": 52.3,
+        "picks": [
+          {
+            "match_label": "النصر × الهلال",
+            "score": "0-1",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 82,
+            "hit": false
+          },
+          {
+            "match_label": "Neom SC × الأهلي",
+            "score": "2-2",
+            "market_short_ar": "أكثر من 1.5 هدف",
+            "probability": 76,
+            "hit": true
+          },
+          {
+            "match_label": "ليدز يونايتد × إيفرتون",
+            "score": "3-1",
+            "market_short_ar": "1X فرصة مزدوجة",
+            "probability": 84,
+            "hit": true
+          }
+        ]
+      },
       {
         "key": "2026-12-29:balanced",
         "date": "2026-12-29",
@@ -1313,6 +1427,9 @@
       }
     ],
     "evaluated_coupon_ids": [
+      "2027-01-01:balanced",
+      "2027-01-01:goals",
+      "2027-01-01:safe",
       "2026-12-29:balanced",
       "2026-12-29:goals",
       "2026-12-29:safe",
@@ -1348,7 +1465,7 @@
       "combined_probability": 52.3,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "lost",
       "picks": [
         {
           "match_id": "espn-401900840",
@@ -1364,12 +1481,12 @@
           "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 0,
             "away": 1
           },
-          "hit": null
+          "hit": false
         },
         {
           "match_id": "espn-401900838",
@@ -1406,12 +1523,12 @@
           "probability": 84,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 3,
+            "away": 1
           },
-          "hit": null
+          "hit": true
         }
       ]
     },
@@ -1426,7 +1543,7 @@
       "combined_probability": 47.4,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "lost",
       "picks": [
         {
           "match_id": "espn-401900840",
@@ -1442,12 +1559,12 @@
           "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 0,
             "away": 1
           },
-          "hit": null
+          "hit": false
         },
         {
           "match_id": "espn-401900838",
@@ -1504,7 +1621,7 @@
       "combined_probability": 23.7,
       "confidence": "low",
       "confidence_ar": "ثقة منخفضة",
-      "status": "live",
+      "status": "lost",
       "picks": [
         {
           "match_id": "espn-401900845",
@@ -1562,12 +1679,12 @@
           "probability": 64,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "live",
+          "status": "finished",
           "score": {
             "home": 0,
             "away": 1
           },
-          "hit": null
+          "hit": false
         },
         {
           "match_id": "espn-401879182",
@@ -1583,12 +1700,12 @@
           "probability": 78,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "upcoming",
+          "status": "finished",
           "score": {
-            "home": null,
-            "away": null
+            "home": 3,
+            "away": 1
           },
-          "hit": null
+          "hit": false
         }
       ]
     }
@@ -3357,9 +3474,9 @@
     {
       "id": "espn-401900840",
       "kickoff": "2027-01-01T16:30:00Z",
-      "status": "live",
-      "status_short": "HT",
-      "minute": 45,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "ksa.1",
         "name": "ksa.1",
@@ -4209,7 +4326,8 @@
           "probability": 90,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات).",
+          "hit": false
         },
         {
           "market_key": "corners_over_85",
@@ -4219,7 +4337,8 @@
           "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات).",
+          "hit": false
         },
         {
           "market_key": "ht_over_05",
@@ -4239,31 +4358,32 @@
           "probability": 69,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات).",
+          "hit": false
         }
       ],
       "actual_stats": {
-        "is_final": false,
-        "corners_home": 1,
-        "corners_away": 1,
-        "corners_total": 2,
-        "yellow_home": 0,
-        "yellow_away": 1,
-        "yellow_total": 1,
+        "is_final": true,
+        "corners_home": 2,
+        "corners_away": 4,
+        "corners_total": 6,
+        "yellow_home": 2,
+        "yellow_away": 5,
+        "yellow_total": 7,
         "red_home": 0,
         "red_away": 0,
-        "shots_on_target_home": 1,
-        "shots_on_target_away": 1,
-        "possession_home": 45.5,
-        "possession_away": 54.5
+        "shots_on_target_home": 2,
+        "shots_on_target_away": 4,
+        "possession_home": 49.6,
+        "possession_away": 50.4
       }
     },
     {
       "id": "espn-401879182",
       "kickoff": "2027-01-01T20:00:00Z",
-      "status": "upcoming",
-      "status_short": "NS",
-      "minute": null,
+      "status": "finished",
+      "status_short": "FT",
+      "minute": 90,
       "league": {
         "id": "eng.1",
         "name": "eng.1",
@@ -4285,8 +4405,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
       },
       "score": {
-        "home": null,
-        "away": null
+        "home": 3,
+        "away": 1
       },
       "stats": {
         "xg_home": 1.75,
@@ -5113,7 +5233,8 @@
           "probability": 72,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "ht_over_05",
@@ -5133,7 +5254,8 @@
           "probability": 58,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات).",
+          "hit": true
         },
         {
           "market_key": "corners_over_95",
@@ -5143,9 +5265,25 @@
           "probability": 42,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات).",
+          "hit": true
         }
-      ]
+      ],
+      "actual_stats": {
+        "is_final": true,
+        "corners_home": 9,
+        "corners_away": 1,
+        "corners_total": 10,
+        "yellow_home": 1,
+        "yellow_away": 3,
+        "yellow_total": 4,
+        "red_home": 0,
+        "red_away": 0,
+        "shots_on_target_home": 6,
+        "shots_on_target_away": 2,
+        "possession_home": 54.9,
+        "possession_away": 45.1
+      }
     }
   ]
 }
