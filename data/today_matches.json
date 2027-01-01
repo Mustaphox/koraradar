@@ -1,20 +1,20 @@
 {
   "meta": {
-    "date": "2026-12-31",
-    "last_updated": "2026-12-31T18:44:58Z",
+    "date": "2027-01-01",
+    "last_updated": "2027-01-01T00:34:20Z",
     "timezone": "UTC",
-    "mode": "light",
+    "mode": "heavy",
     "is_sample_data": false,
     "provider": "espn",
     "gemini_used": true,
     "gemini_model": "gemini-3.5-flash-lite",
     "gemini_status": "ok",
-    "note_ar": "تحديث ساعي شامل: النتائج والأهداف (3 مباراة) وإحصاءات الركنيات (3 مباراة).",
+    "note_ar": "تم تحديث الإحصاءات والاحتمالات والتحليل الذكي عبر دفعة واحدة.",
     "quota": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "daily_budget": 95,
-      "requests_used_today": 112,
-      "requests_used_last_run": 22,
+      "requests_used_today": 88,
+      "requests_used_last_run": 88,
       "api_remaining": null
     },
     "learning_summary": {
@@ -230,8 +230,8 @@
           "calibration_active": false
         }
       ],
-      "reflection_ar": "يواصل النظام مراقبة الانحيازات التاريخية للأسواق وتعديل نسب الثقة وفقاً لنتائج الأداء الفعلية السابقة.",
-      "last_updated": "2026-12-31T18:44:58Z"
+      "reflection_ar": "يراقب النظام بدقة الانحيازات التاريخية لأسواق الفوز خارج الأرض والزوايا لتعديل الاحتمالات المستقبلية بدقة أكبر.",
+      "last_updated": "2027-01-01T00:34:20Z"
     }
   },
   "track_record": {
@@ -241,7 +241,7 @@
     "medium_65_total": 179,
     "medium_65_hits": 141,
     "hit_rate_65": 78.8,
-    "last_evaluated": "2026-12-31T18:44:58Z",
+    "last_evaluated": "2027-01-01T00:34:20Z",
     "recent_results": [
       {
         "match_id": "espn-401900842",
@@ -1339,77 +1339,77 @@
       "id": "safe",
       "title_ar": "الكوبون الآمن",
       "badge_ar": "آمن",
-      "summary_ar": "كوبون يركز على أعلى الاحتمالات والخيارات الأكثر استقراراً في الجولة.",
-      "ai_validated": true,
+      "summary_ar": "ثلاث مباريات مختارة بأعلى احتمالية تاريخية ومستوى ثقة مرتفع لتقليل المخاطر.",
+      "ai_validated": false,
       "match_count": 3,
-      "average_probability": 80.0,
-      "combined_probability": 50.9,
+      "average_probability": 80.7,
+      "combined_probability": 52.3,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "pending",
       "picks": [
         {
-          "match_id": "espn-401900843",
-          "kickoff": "2026-12-31T17:00:00Z",
+          "match_id": "espn-401900840",
+          "kickoff": "2027-01-01T16:30:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتحاد",
-          "away_name_ar": "التعاون",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-          "market_key": "double_chance_1x",
-          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "market_short_ar": "1X فرصة مزدوجة",
-          "probability": 85,
+          "home_name_ar": "النصر",
+          "away_name_ar": "الهلال",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "market_key": "over_15",
+          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "market_short_ar": "أكثر من 1.5 هدف",
+          "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "status": "upcoming",
           "score": {
-            "home": 1,
-            "away": 1
+            "home": null,
+            "away": null
           },
           "hit": null
         },
         {
-          "match_id": "espn-401900842",
-          "kickoff": "2026-12-31T15:10:00Z",
+          "match_id": "espn-401900838",
+          "kickoff": "2027-01-01T14:00:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الخلود",
-          "away_name_ar": "Al Hazem",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+          "home_name_ar": "Neom SC",
+          "away_name_ar": "الأهلي",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
           "market_key": "over_15",
           "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
           "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 81,
+          "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "finished",
+          "status": "upcoming",
           "score": {
-            "home": 1,
-            "away": 3
+            "home": null,
+            "away": null
           },
-          "hit": true
+          "hit": null
         },
         {
-          "match_id": "espn-401900844",
-          "kickoff": "2026-12-31T13:10:00Z",
-          "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتفاق",
-          "away_name_ar": "الفيحاء",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+          "match_id": "espn-401879182",
+          "kickoff": "2027-01-01T20:00:00Z",
+          "league_ar": "الدوري الإنجليزي الممتاز",
+          "home_name_ar": "ليدز يونايتد",
+          "away_name_ar": "إيفرتون",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
           "market_key": "double_chance_1x",
           "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "market_short_ar": "1X فرصة مزدوجة",
-          "probability": 74,
+          "probability": 84,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "finished",
+          "status": "upcoming",
           "score": {
-            "home": 2,
-            "away": 1
+            "home": null,
+            "away": null
           },
-          "hit": true
+          "hit": null
         }
       ]
     },
@@ -1417,75 +1417,75 @@
       "id": "goals",
       "title_ar": "كوبون الأهداف",
       "badge_ar": "أهداف",
-      "summary_ar": "تجميعة مركّزة على أسواق الأهداف الأكثر اتساقاً مع معدلات التسجيل المتوقعة (xG) والمواجهات المباشرة.",
-      "ai_validated": false,
+      "summary_ar": "كوبون مخصص لأسواق الأهداف مع توقعات بتسجيل مبكر.",
+      "ai_validated": true,
       "match_count": 3,
-      "average_probability": 77.7,
-      "combined_probability": 46.8,
+      "average_probability": 78.0,
+      "combined_probability": 47.4,
       "confidence": "medium",
       "confidence_ar": "ثقة متوسطة",
-      "status": "live",
+      "status": "pending",
       "picks": [
         {
-          "match_id": "espn-401900842",
-          "kickoff": "2026-12-31T15:10:00Z",
+          "match_id": "espn-401900840",
+          "kickoff": "2027-01-01T16:30:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الخلود",
-          "away_name_ar": "Al Hazem",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+          "home_name_ar": "النصر",
+          "away_name_ar": "الهلال",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
           "market_key": "over_15",
           "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
           "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 81,
+          "probability": 82,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "finished",
+          "status": "upcoming",
           "score": {
-            "home": 1,
-            "away": 3
+            "home": null,
+            "away": null
           },
-          "hit": true
+          "hit": null
         },
         {
-          "match_id": "espn-401900844",
-          "kickoff": "2026-12-31T13:10:00Z",
+          "match_id": "espn-401900838",
+          "kickoff": "2027-01-01T14:00:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتفاق",
-          "away_name_ar": "الفيحاء",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+          "home_name_ar": "Neom SC",
+          "away_name_ar": "الأهلي",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
           "market_key": "over_15",
           "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
           "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 77,
+          "probability": 76,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "status": "finished",
+          "status": "upcoming",
           "score": {
-            "home": 2,
-            "away": 1
+            "home": null,
+            "away": null
           },
-          "hit": true
+          "hit": null
         },
         {
-          "match_id": "espn-401900843",
-          "kickoff": "2026-12-31T17:00:00Z",
+          "match_id": "espn-401900845",
+          "kickoff": "2027-01-01T12:50:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتحاد",
-          "away_name_ar": "التعاون",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-          "market_key": "over_15",
-          "market_label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "market_short_ar": "أكثر من 1.5 هدف",
-          "probability": 75,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "live",
+          "home_name_ar": "Abha",
+          "away_name_ar": "الفتح",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+          "market_key": "under_35",
+          "market_label_ar": "أقل من 3.5 هدف (-3.5)",
+          "market_short_ar": "أقل من 3.5 هدف",
+          "probability": 76,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "upcoming",
           "score": {
-            "home": 1,
-            "away": 1
+            "home": null,
+            "away": null
           },
           "hit": null
         }
@@ -1495,88 +1495,109 @@
       "id": "balanced",
       "title_ar": "الكوبون المتوازن",
       "badge_ar": "متوازن",
-      "summary_ar": "كوبون منوع يجمع بين نتائج الفرق وأسواق الأهداف بحذر.",
+      "summary_ar": "كوبون متوازن يجمع بين أسواق الأهداف والنتائج المزدوجة.",
       "ai_validated": true,
-      "match_count": 3,
-      "average_probability": 66.0,
-      "combined_probability": 28.3,
+      "match_count": 4,
+      "average_probability": 70.0,
+      "combined_probability": 23.7,
       "confidence": "low",
       "confidence_ar": "ثقة منخفضة",
-      "status": "live",
+      "status": "pending",
       "picks": [
         {
-          "match_id": "espn-401900843",
-          "kickoff": "2026-12-31T17:00:00Z",
+          "match_id": "espn-401900845",
+          "kickoff": "2027-01-01T12:50:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتحاد",
-          "away_name_ar": "التعاون",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-          "market_key": "home_win",
-          "market_label_ar": "فوز صاحب الأرض (1)",
-          "market_short_ar": "فوز المضيف (1)",
-          "probability": 57,
+          "home_name_ar": "Abha",
+          "away_name_ar": "الفتح",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+          "market_key": "double_chance_1x",
+          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "market_short_ar": "1X فرصة مزدوجة",
+          "probability": 72,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "live",
+          "status": "upcoming",
           "score": {
-            "home": 1,
-            "away": 1
+            "home": null,
+            "away": null
           },
           "hit": null
         },
         {
-          "match_id": "espn-401900844",
-          "kickoff": "2026-12-31T13:10:00Z",
+          "match_id": "espn-401900838",
+          "kickoff": "2027-01-01T14:00:00Z",
           "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الاتفاق",
-          "away_name_ar": "الفيحاء",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+          "home_name_ar": "Neom SC",
+          "away_name_ar": "الأهلي",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "market_key": "double_chance_x2",
+          "market_label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "market_short_ar": "X2 فرصة مزدوجة",
+          "probability": 66,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
+        {
+          "match_id": "espn-401900840",
+          "kickoff": "2027-01-01T16:30:00Z",
+          "league_ar": "دوري روشن السعودي",
+          "home_name_ar": "النصر",
+          "away_name_ar": "الهلال",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "market_key": "over_25",
+          "market_label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "market_short_ar": "أكثر من 2.5 هدف",
+          "probability": 64,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "status": "upcoming",
+          "score": {
+            "home": null,
+            "away": null
+          },
+          "hit": null
+        },
+        {
+          "match_id": "espn-401879182",
+          "kickoff": "2027-01-01T20:00:00Z",
+          "league_ar": "الدوري الإنجليزي الممتاز",
+          "home_name_ar": "ليدز يونايتد",
+          "away_name_ar": "إيفرتون",
+          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
           "market_key": "under_35",
           "market_label_ar": "أقل من 3.5 هدف (-3.5)",
           "market_short_ar": "أقل من 3.5 هدف",
-          "probability": 67,
+          "probability": 78,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "status": "finished",
+          "status": "upcoming",
           "score": {
-            "home": 2,
-            "away": 1
+            "home": null,
+            "away": null
           },
-          "hit": true
-        },
-        {
-          "match_id": "espn-401900842",
-          "kickoff": "2026-12-31T15:10:00Z",
-          "league_ar": "دوري روشن السعودي",
-          "home_name_ar": "الخلود",
-          "away_name_ar": "Al Hazem",
-          "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-          "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-          "market_key": "double_chance_1x",
-          "market_label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "market_short_ar": "1X فرصة مزدوجة",
-          "probability": 74,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "status": "finished",
-          "score": {
-            "home": 1,
-            "away": 3
-          },
-          "hit": false
+          "hit": null
         }
       ]
     }
   ],
   "matches": [
     {
-      "id": "espn-401900844",
-      "kickoff": "2026-12-31T13:10:00Z",
-      "status": "finished",
-      "status_short": "FT",
-      "minute": 90,
+      "id": "espn-401900845",
+      "kickoff": "2027-01-01T12:50:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
       "league": {
         "id": "ksa.1",
         "name": "ksa.1",
@@ -1586,40 +1607,40 @@
         "priority": 9
       },
       "home": {
-        "id": 8363,
-        "name": "Al Ettifaq",
-        "name_ar": "الاتفاق",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png"
+        "id": 21833,
+        "name": "Abha",
+        "name_ar": "Abha",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png"
       },
       "away": {
-        "id": 21827,
-        "name": "Al Fayha",
-        "name_ar": "الفيحاء",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png"
+        "id": 13033,
+        "name": "Al Fateh",
+        "name_ar": "الفتح",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png"
       },
       "score": {
-        "home": 2,
-        "away": 1
+        "home": null,
+        "away": null
       },
       "stats": {
-        "xg_home": 1.58,
-        "xg_away": 1.36,
-        "xg_total": 2.94,
+        "xg_home": 1.35,
+        "xg_away": 1.08,
+        "xg_total": 2.43,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.18,
+        "dc_rho": -0.12,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.3
-          },
-          {
-            "score": "2-1",
-            "pct": 8.8
+            "pct": 14.2
           },
           {
             "score": "0-0",
-            "pct": 7.6
+            "pct": 10.7
+          },
+          {
+            "score": "1-0",
+            "pct": 10.4
           }
         ],
         "ensemble_model_weight": 0.54,
@@ -1631,198 +1652,198 @@
         "no_bet": {
           "flagged": false,
           "reasons_ar": [],
-          "max_market_gap": 4.4
+          "max_market_gap": 3.6
         },
         "home_form": {
           "sample_size": 8,
           "pills": [
             "L",
-            "W",
+            "D",
+            "D",
             "L",
             "L",
             "D",
-            "W",
             "L",
-            "W"
+            "L"
           ],
-          "weighted_gf": 1.22,
-          "weighted_ga": 1.69,
-          "avg_gf": 1.25,
-          "avg_ga": 1.62,
-          "over_15_rate": 0.75,
-          "btts_rate": 0.625,
-          "points": 10,
+          "weighted_gf": 0.38,
+          "weighted_ga": 1.09,
+          "avg_gf": 0.38,
+          "avg_ga": 1.12,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.375,
+          "points": 3,
           "recent_matches": [
             {
-              "date": "2026-12-15",
-              "opponent": "الأهلي",
-              "venue": "A",
-              "gf": 1,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.8740284423591248
-            },
-            {
-              "date": "2026-12-12",
-              "opponent": "Al Hazem",
-              "venue": "H",
-              "gf": 2,
-              "ga": 1,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.8512433005626635
-            },
-            {
-              "date": "2026-12-03",
-              "opponent": "الشباب",
+              "date": "2026-12-17",
+              "opponent": "الهلال",
               "venue": "A",
               "gf": 0,
               "ga": 1,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.7886215350189809
+              "time_weight": 0.8812812431870392
             },
             {
-              "date": "2026-11-28",
-              "opponent": "الهلال",
+              "date": "2026-12-10",
+              "opponent": "الرياض",
               "venue": "H",
-              "gf": 1,
-              "ga": 3,
-              "result": "L",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.7557181380755786
+              "time_weight": 0.8293458217241014
             },
             {
-              "date": "2026-10-31",
-              "opponent": "التعاون",
-              "venue": "A",
+              "date": "2026-12-07",
+              "opponent": "الخلود",
+              "venue": "H",
               "gf": 1,
               "ga": 1,
               "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.5954832939239015
+              "time_weight": 0.808798989133893
             },
             {
-              "date": "2026-10-24",
-              "opponent": "الخلود",
+              "date": "2026-12-03",
+              "opponent": "التعاون",
               "venue": "A",
-              "gf": 3,
-              "ga": 0,
-              "result": "W",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.561400243927679
+              "time_weight": 0.7820620603256089
             },
             {
-              "date": "2026-10-20",
+              "date": "2026-11-26",
+              "opponent": "الشباب",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7369736614119436
+            },
+            {
+              "date": "2026-10-30",
               "opponent": "الاتحاد",
               "venue": "H",
               "gf": 1,
-              "ga": 4,
-              "result": "L",
+              "ga": 1,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.5431943009347662
+              "time_weight": 0.5853074258239476
             },
             {
-              "date": "2026-10-17",
+              "date": "2026-10-27",
+              "opponent": "Al Faisaly",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.570604457787095
+            },
+            {
+              "date": "2026-10-24",
               "opponent": "Neom SC",
               "venue": "A",
-              "gf": 1,
-              "ga": 0,
-              "result": "W",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5290805536777253
+              "time_weight": 0.5565007249591336
             }
           ]
         },
         "home_split": {
           "sample_size": 7,
           "pills": [
-            "W",
-            "L",
-            "L",
             "D",
             "D",
             "L",
-            "L"
+            "D",
+            "L",
+            "L",
+            "D"
           ],
-          "weighted_gf": 1.12,
-          "weighted_ga": 2.11,
-          "avg_gf": 1.0,
-          "avg_ga": 2.14,
-          "over_15_rate": 0.857,
-          "btts_rate": 0.714,
-          "points": 5,
+          "weighted_gf": 0.41,
+          "weighted_ga": 0.8,
+          "avg_gf": 0.43,
+          "avg_ga": 0.86,
+          "over_15_rate": 0.429,
+          "btts_rate": 0.429,
+          "points": 4,
           "recent_matches": [
             {
-              "date": "2026-12-12",
-              "opponent": "Al Hazem",
+              "date": "2026-12-10",
+              "opponent": "الرياض",
               "venue": "H",
-              "gf": 2,
-              "ga": 1,
-              "result": "W",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.8512433005626635
+              "time_weight": 0.8293458217241014
             },
             {
-              "date": "2026-11-28",
-              "opponent": "الهلال",
+              "date": "2026-12-07",
+              "opponent": "الخلود",
               "venue": "H",
               "gf": 1,
-              "ga": 3,
-              "result": "L",
+              "ga": 1,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.7557181380755786
+              "time_weight": 0.808798989133893
             },
             {
-              "date": "2026-10-20",
+              "date": "2026-11-26",
+              "opponent": "الشباب",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7369736614119436
+            },
+            {
+              "date": "2026-10-30",
               "opponent": "الاتحاد",
               "venue": "H",
               "gf": 1,
-              "ga": 4,
-              "result": "L",
+              "ga": 1,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.5431943009347662
+              "time_weight": 0.5853074258239476
             },
             {
-              "date": "2026-10-10",
+              "date": "2026-10-27",
+              "opponent": "Al Faisaly",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.570604457787095
+            },
+            {
+              "date": "2026-09-04",
+              "opponent": "الاتفاق",
+              "venue": "H",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.36408115888724485
+            },
+            {
+              "date": "2026-08-25",
               "opponent": "الخليج",
               "venue": "H",
               "gf": 1,
               "ga": 1,
               "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.49838609641663306
-            },
-            {
-              "date": "2026-09-08",
-              "opponent": "Al Faisaly",
-              "venue": "H",
-              "gf": 0,
-              "ga": 0,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.3797760237902039
-            },
-            {
-              "date": "2026-08-29",
-              "opponent": "Al Diriyah",
-              "venue": "H",
-              "gf": 0,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.34913793890734296
-            },
-            {
-              "date": "2026-08-25",
-              "opponent": "النصر",
-              "venue": "H",
-              "gf": 2,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.3374667829357084
+              "time_weight": 0.33442288693132854
             }
           ]
         },
@@ -1830,246 +1851,238 @@
           "sample_size": 8,
           "pills": [
             "L",
-            "D",
-            "W",
+            "L",
             "L",
             "W",
-            "D",
             "L",
-            "L"
+            "L",
+            "L",
+            "W"
           ],
-          "weighted_gf": 1.75,
-          "weighted_ga": 2.01,
-          "avg_gf": 1.75,
-          "avg_ga": 2.0,
-          "over_15_rate": 1.0,
+          "weighted_gf": 1.18,
+          "weighted_ga": 2.07,
+          "avg_gf": 1.25,
+          "avg_ga": 2.12,
+          "over_15_rate": 0.875,
           "btts_rate": 0.75,
-          "points": 8,
+          "points": 6,
           "recent_matches": [
             {
               "date": "2026-12-16",
-              "opponent": "النصر",
+              "opponent": "الخلود",
               "venue": "H",
-              "gf": 2,
-              "ga": 4,
+              "gf": 1,
+              "ga": 2,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.881177209181291
+              "time_weight": 0.8733580041894414
             },
             {
-              "date": "2026-12-10",
-              "opponent": "Al Diriyah",
+              "date": "2026-12-11",
+              "opponent": "Al Qadsiah",
               "venue": "A",
               "gf": 1,
-              "ga": 1,
-              "result": "D",
+              "ga": 2,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8378088746038785
+              "time_weight": 0.8361784811843416
             },
             {
               "date": "2026-12-05",
-              "opponent": "الفتح",
-              "venue": "H",
-              "gf": 3,
-              "ga": 1,
-              "result": "W",
+              "opponent": "الفيحاء",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8014564429886155
+              "time_weight": 0.7947667550714792
             },
             {
-              "date": "2026-11-27",
-              "opponent": "Al Qadsiah",
+              "date": "2026-11-26",
+              "opponent": "الرياض",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7367996742828435
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "الهلال",
               "venue": "A",
               "gf": 0,
               "ga": 2,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.7493217570328656
-            },
-            {
-              "date": "2026-10-31",
-              "opponent": "Al Faisaly",
-              "venue": "H",
-              "gf": 4,
-              "ga": 1,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.5957821443617854
+              "time_weight": 0.5914547263558678
             },
             {
               "date": "2026-10-22",
-              "opponent": "Al Hazem",
-              "venue": "A",
-              "gf": 2,
-              "ga": 2,
-              "result": "D",
+              "opponent": "الشباب",
+              "venue": "H",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5516602470541353
+              "time_weight": 0.5472655213375274
             },
             {
-              "date": "2026-10-19",
-              "opponent": "الأهلي",
+              "date": "2026-10-18",
+              "opponent": "الخليج",
               "venue": "H",
               "gf": 2,
               "ga": 3,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5380406411214214
+              "time_weight": 0.5295804769050072
             },
             {
               "date": "2026-10-15",
-              "opponent": "الخليج",
+              "opponent": "Al Hazem",
               "venue": "A",
-              "gf": 0,
+              "gf": 3,
               "ga": 2,
-              "result": "L",
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5200087075688143
+              "time_weight": 0.5157443421547954
             }
           ]
         },
         "away_split": {
           "sample_size": 7,
           "pills": [
-            "D",
+            "L",
+            "L",
+            "L",
+            "W",
             "L",
             "D",
-            "L",
-            "D",
-            "L",
             "D"
           ],
-          "weighted_gf": 0.62,
-          "weighted_ga": 1.39,
-          "avg_gf": 0.57,
-          "avg_ga": 1.29,
-          "over_15_rate": 0.714,
-          "btts_rate": 0.429,
-          "points": 4,
+          "weighted_gf": 1.12,
+          "weighted_ga": 2.13,
+          "avg_gf": 1.14,
+          "avg_ga": 2.0,
+          "over_15_rate": 0.857,
+          "btts_rate": 0.714,
+          "points": 5,
           "recent_matches": [
             {
-              "date": "2026-12-10",
-              "opponent": "Al Diriyah",
+              "date": "2026-12-11",
+              "opponent": "Al Qadsiah",
               "venue": "A",
               "gf": 1,
-              "ga": 1,
-              "result": "D",
+              "ga": 2,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8378088746038785
+              "time_weight": 0.8361784811843416
             },
             {
-              "date": "2026-11-27",
-              "opponent": "Al Qadsiah",
+              "date": "2026-12-05",
+              "opponent": "الفيحاء",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7947667550714792
+            },
+            {
+              "date": "2026-10-31",
+              "opponent": "الهلال",
               "venue": "A",
               "gf": 0,
               "ga": 2,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.7493217570328656
-            },
-            {
-              "date": "2026-10-22",
-              "opponent": "Al Hazem",
-              "venue": "A",
-              "gf": 2,
-              "ga": 2,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.5516602470541353
+              "time_weight": 0.5914547263558678
             },
             {
               "date": "2026-10-15",
-              "opponent": "الخليج",
+              "opponent": "Al Hazem",
               "venue": "A",
-              "gf": 0,
+              "gf": 3,
               "ga": 2,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.5157443421547954
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "Neom SC",
+              "venue": "A",
+              "gf": 2,
+              "ga": 4,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5200087075688143
+              "time_weight": 0.3930728101692101
             },
             {
-              "date": "2026-09-12",
-              "opponent": "الشباب",
-              "venue": "A",
-              "gf": 0,
-              "ga": 0,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.39325847171842787
-            },
-            {
-              "date": "2026-09-08",
-              "opponent": "الاتحاد",
-              "venue": "A",
-              "gf": 1,
-              "ga": 2,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.3801124327203272
-            },
-            {
-              "date": "2026-08-25",
+              "date": "2026-09-05",
               "opponent": "التعاون",
               "venue": "A",
               "gf": 0,
               "ga": 0,
               "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.3372477350009491
+              "time_weight": 0.36717820149763636
+            },
+            {
+              "date": "2026-08-26",
+              "opponent": "Al Faisaly",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.3372676425728509
             }
           ]
         },
         "h2h": {
-          "count": 5,
+          "count": 4,
           "home_wins": 1,
           "draws": 1,
-          "away_wins": 3,
-          "avg_goals": 2.6,
-          "btts_rate": 60,
-          "over_15_rate": 80,
-          "age_warning": false,
-          "stale_count": 2,
-          "oldest_year": 2024,
-          "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
+          "away_wins": 2,
+          "avg_goals": 3.75,
+          "btts_rate": 75,
+          "over_15_rate": 100,
+          "age_warning": true,
+          "stale_count": 4,
+          "oldest_year": 2022,
+          "age_note_ar": "تنبيه: 4 من أصل 4 مواجهات مباشرة أقدم من سنتين (بعضها يعود إلى 2022).",
           "matches": [
             {
-              "date": "2026-03-13",
-              "home_name": "الفيحاء",
-              "away_name": "الاتفاق",
-              "home_goals": 1,
-              "away_goals": 0,
-              "is_old": false
-            },
-            {
-              "date": "2025-11-22",
-              "home_name": "الاتفاق",
-              "away_name": "الفيحاء",
-              "home_goals": 3,
-              "away_goals": 2,
-              "is_old": false
-            },
-            {
-              "date": "2025-03-15",
-              "home_name": "الاتفاق",
-              "away_name": "الفيحاء",
-              "home_goals": 0,
-              "away_goals": 2,
-              "is_old": false
-            },
-            {
-              "date": "2024-10-26",
-              "home_name": "الفيحاء",
-              "away_name": "الاتفاق",
-              "home_goals": 1,
+              "date": "2024-04-07",
+              "home_name": "Abha",
+              "away_name": "الفتح",
+              "home_goals": 2,
               "away_goals": 1,
               "is_old": true
             },
             {
-              "date": "2024-05-03",
-              "home_name": "الاتفاق",
-              "away_name": "الفيحاء",
-              "home_goals": 1,
+              "date": "2023-10-20",
+              "home_name": "الفتح",
+              "away_name": "Abha",
+              "home_goals": 4,
+              "away_goals": 1,
+              "is_old": true
+            },
+            {
+              "date": "2023-03-10",
+              "home_name": "Abha",
+              "away_name": "الفتح",
+              "home_goals": 2,
               "away_goals": 2,
+              "is_old": true
+            },
+            {
+              "date": "2022-10-02",
+              "home_name": "الفتح",
+              "away_name": "Abha",
+              "home_goals": 3,
+              "away_goals": 0,
               "is_old": true
             }
           ]
@@ -2077,104 +2090,104 @@
         "congestion": {
           "home": {
             "alert": false,
-            "days_rest": 15
+            "days_rest": 14
           },
           "away": {
             "alert": false,
-            "days_rest": 14
+            "days_rest": 15
           },
           "any": false
         },
         "standings": {
           "available": true,
           "home": {
-            "id": 8363,
-            "name": "Al Ettifaq",
-            "name_ar": "الاتفاق",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-            "rank": 9,
+            "id": 21833,
+            "name": "Abha",
+            "name_ar": "Abha",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+            "rank": 18,
             "rank_change": 0,
-            "points": 22,
+            "points": 5,
             "gp": 16,
-            "gf": 22,
-            "ga": 25,
-            "gd": -3,
-            "ppg": 1.38,
-            "gf_pg": 1.38,
-            "ga_pg": 1.56,
-            "wins": 6,
-            "draws": 4,
-            "losses": 6
+            "gf": 9,
+            "ga": 24,
+            "gd": -15,
+            "ppg": 0.31,
+            "gf_pg": 0.56,
+            "ga_pg": 1.5,
+            "wins": 0,
+            "draws": 5,
+            "losses": 11
           },
           "away": {
-            "id": 21827,
-            "name": "Al Fayha",
-            "name_ar": "الفيحاء",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-            "rank": 12,
+            "id": 13033,
+            "name": "Al Fateh",
+            "name_ar": "الفتح",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+            "rank": 17,
             "rank_change": 0,
-            "points": 15,
+            "points": 9,
             "gp": 16,
-            "gf": 22,
-            "ga": 28,
-            "gd": -6,
-            "ppg": 0.94,
-            "gf_pg": 1.38,
-            "ga_pg": 1.75,
-            "wins": 3,
-            "draws": 6,
-            "losses": 7
+            "gf": 14,
+            "ga": 32,
+            "gd": -18,
+            "ppg": 0.56,
+            "gf_pg": 0.88,
+            "ga_pg": 2.0,
+            "wins": 2,
+            "draws": 3,
+            "losses": 11
           }
         },
         "season_baseline": {
           "available": true,
           "home": {
             "gp": 16,
-            "gf_pg": 1.38,
-            "ga_pg": 1.56,
-            "ppg": 1.38
+            "gf_pg": 0.56,
+            "ga_pg": 1.5,
+            "ppg": 0.31
           },
           "away": {
             "gp": 16,
-            "gf_pg": 1.38,
-            "ga_pg": 1.75,
-            "ppg": 0.94
+            "gf_pg": 0.88,
+            "ga_pg": 2.0,
+            "ppg": 0.56
           }
         },
         "sos": {
           "home": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.55,
-            "league_avg_ppg": 1.37,
-            "multiplier": 1.02,
-            "label_ar": "جدول صعب"
+            "avg_opp_ppg": 1.52,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.015,
+            "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.39,
-            "league_avg_ppg": 1.37,
-            "multiplier": 1.002,
-            "label_ar": "جدول متوازن"
+            "avg_opp_ppg": 1.59,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.023,
+            "label_ar": "جدول صعب"
           }
         },
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 49.4,
-          "draw_pct": 24.8,
-          "away_pct": 25.8,
+          "home_pct": 39.2,
+          "draw_pct": 27.3,
+          "away_pct": 33.6,
           "over_under_line": 2.5,
-          "over_pct": 56.7,
-          "under_pct": 43.3,
-          "opening_home_pct": 49.4,
+          "over_pct": 50.0,
+          "under_pct": 50.0,
+          "opening_home_pct": 39.2,
           "move_home_pct": 0.0,
-          "opening_draw_pct": 24.8,
+          "opening_draw_pct": 27.3,
           "move_draw_pct": 0.0,
-          "opening_away_pct": 25.8,
+          "opening_away_pct": 33.6,
           "move_away_pct": 0.0,
-          "opening_over_pct": 56.7,
+          "opening_over_pct": 50.0,
           "move_over_pct": 0.0,
           "movement_signal_ar": null,
           "has_movement": false
@@ -2191,22 +2204,22 @@
           "home": [],
           "away": [],
           "referee": null,
-          "venue": "Prince Mohammed Bin Fahd Stadium"
+          "venue": "Prince Sultan bin Abdulaziz Sports City Stadium"
         },
         "corners": {
           "available": true,
-          "expected_home": 5.5,
-          "expected_away": 4.1,
-          "expected_total": 9.5,
+          "expected_home": 6.0,
+          "expected_away": 4.9,
+          "expected_total": 10.9,
           "home": {
             "sample": 6,
-            "avg_for": 4.3,
-            "avg_against": 5.0
+            "avg_for": 4.0,
+            "avg_against": 5.3
           },
           "away": {
             "sample": 6,
-            "avg_for": 3.5,
-            "avg_against": 6.2
+            "avg_for": 5.0,
+            "avg_against": 7.5
           }
         },
         "cards": {
@@ -2214,152 +2227,152 @@
         },
         "shots_on_target": {
           "available": true,
-          "home": 5.0,
-          "away": 4.3
+          "home": 2.5,
+          "away": 3.2
         },
         "advanced_metrics": {
           "available": true,
           "sample_size": 6,
           "home": {
-            "proxy_xg": 1.7,
-            "total_shots": 10.7,
-            "sot": 5.0,
-            "shot_accuracy_pct": 46.7,
-            "possession_pct": 53.5,
-            "pass_pct": 85.0,
-            "fouls": 10.5,
-            "blocked_shots": 2.5,
-            "first_half_goal_rate": 50.0,
+            "proxy_xg": 1.09,
+            "total_shots": 9.2,
+            "sot": 2.5,
+            "shot_accuracy_pct": 27.2,
+            "possession_pct": 45.7,
+            "pass_pct": 81.7,
+            "fouls": 11.5,
+            "blocked_shots": 2.8,
+            "first_half_goal_rate": 0.0,
             "early_goal_rate": 0.0,
-            "scored_first_rate": 33.0
+            "scored_first_rate": 17.0
           },
           "away": {
-            "proxy_xg": 1.51,
-            "total_shots": 10.0,
-            "sot": 4.3,
-            "shot_accuracy_pct": 43.0,
-            "possession_pct": 40.4,
-            "pass_pct": 68.3,
-            "fouls": 9.2,
+            "proxy_xg": 1.28,
+            "total_shots": 9.7,
+            "sot": 3.2,
+            "shot_accuracy_pct": 33.0,
+            "possession_pct": 37.3,
+            "pass_pct": 78.3,
+            "fouls": 14.3,
             "blocked_shots": 2.2,
             "first_half_goal_rate": 67.0,
             "early_goal_rate": 17.0,
-            "scored_first_rate": 17.0
+            "scored_first_rate": 50.0
           }
         }
       },
       "probabilities": [
         {
-          "market_key": "over_15",
-          "label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "short_ar": "أكثر من 1.5 هدف",
-          "category": "over_15",
-          "probability": 77,
-          "base_probability": 77,
-          "calibration_offset": 0,
-          "market_implied_pct": 79.4,
-          "value_edge": -2.4,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "معدلات الأهداف التهديفية التاريخية تدعم تجاوز هدفين."
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 76,
+          "base_probability": 74,
+          "calibration_offset": 1,
+          "market_implied_pct": 72.0,
+          "value_edge": 3.0,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الإحصائيات تدعم انخفاض عدد الأهداف الإجمالي."
         },
         {
           "market_key": "double_chance_1x",
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 74,
-          "base_probability": 70,
+          "probability": 72,
+          "base_probability": 68,
           "calibration_offset": 2,
-          "market_implied_pct": 74.2,
-          "value_edge": -2.2,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "أفضلية واضحة للاتفاق على ملعبه في المواجهات المباشرة."
+          "market_implied_pct": 66.5,
+          "value_edge": 3.5,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "أبها يمتلك فرصة جيدة لتجنب الخسارة على أرضه."
         },
         {
-          "market_key": "under_35",
-          "label_ar": "أقل من 3.5 هدف (-3.5)",
-          "short_ar": "أقل من 3.5 هدف",
-          "category": "goals",
-          "probability": 67,
-          "base_probability": 65,
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 70,
+          "base_probability": 68,
           "calibration_offset": 1,
-          "market_implied_pct": 65.7,
-          "value_edge": 0.3,
+          "market_implied_pct": 74.7,
+          "value_edge": -5.7,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "الاحتمالات الإحصائية تميل لعدم تجاوز 3 أهداف."
-        },
-        {
-          "market_key": "btts_yes",
-          "label_ar": "كلا الفريقين يسجل: نعم",
-          "short_ar": "كلاهما يسجل (نعم)",
-          "category": "btts",
-          "probability": 58,
-          "base_probability": 58,
-          "calibration_offset": 0,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تقارب مستويات الهجوم والدفاع يشير لاحتمالية تسجيل الطرفين."
+          "reason_ar": "احتمالية تسجيل هدفين على الأقل واردة."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 55,
-          "base_probability": 55,
+          "probability": 59,
+          "base_probability": 59,
           "calibration_offset": 0,
-          "market_implied_pct": 50.6,
-          "value_edge": 4.4,
+          "market_implied_pct": 60.9,
+          "value_edge": -1.9,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "فرصة قائمة للضيف في خطف تعادل أو فوز."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 54,
-          "base_probability": 56,
-          "calibration_offset": -1,
-          "market_implied_pct": 56.7,
-          "value_edge": -1.7,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "تاريخ المواجهات المباشرة لا يدعم كثيراً تجاوز 3 أهداف."
-        },
-        {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 45,
-          "base_probability": 45,
-          "calibration_offset": 0,
-          "market_implied_pct": 49.4,
-          "value_edge": -4.4,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "حظوظ الاتفاق تبدو جيدة لتحقيق الانتصار."
+          "reason_ar": "الفتح يعاني خارج ملعبه مما يقلل فرصه."
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 42,
-          "base_probability": 42,
+          "probability": 51,
+          "base_probability": 51,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "احتمالية واردة بنسبة أقل في ظل غياب بعض الفعالية الهجومية."
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ضعف الهجوم يجعل احتمالية خروج شهادة نظيفة مرتفعة."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 49,
+          "base_probability": 49,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدلات التهديف الضعيفة تجعل هذا السوق غير مرجح."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 47,
+          "base_probability": 47,
+          "calibration_offset": 0,
+          "market_implied_pct": 50.0,
+          "value_edge": -3.0,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "تجاوز ثلاثة أهداف أمر مستبعد بناء على الأداء."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 41,
+          "base_probability": 41,
+          "calibration_offset": 0,
+          "market_implied_pct": 39.2,
+          "value_edge": 1.8,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "الفوز المباشر لأبها يبقى خياراً محفوفاً بالمخاطر."
         },
         {
           "market_key": "draw",
@@ -2367,112 +2380,94 @@
           "short_ar": "التعادل (X)",
           "category": "result",
           "probability": 32,
-          "base_probability": 28,
-          "calibration_offset": 2,
-          "market_implied_pct": 24.8,
-          "value_edge": 5.2,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "التعادل يبقى سيناريو محتملاً نظراً لتقارب المستويات."
+          "base_probability": 30,
+          "calibration_offset": 1,
+          "market_implied_pct": 27.3,
+          "value_edge": 3.7,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "احتمال التعادل يبقى قائماً نظراً لتقارب المستويات."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 26,
-          "base_probability": 30,
+          "probability": 28,
+          "base_probability": 32,
           "calibration_offset": -2,
-          "market_implied_pct": 25.8,
-          "value_edge": 2.2,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "سجل الفيحاء خارج الأرض يقلل من حظوظ فوزه."
+          "market_implied_pct": 33.6,
+          "value_edge": -3.6,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "سجل الفتح السلبي خارج قواعده يضعف هذا الاحتمال."
         }
       ],
       "top_pick": {
-        "market_key": "over_15",
-        "label_ar": "أكثر من 1.5 هدف (+1.5)",
-        "short_ar": "أكثر من 1.5 هدف",
-        "category": "over_15",
-        "probability": 77,
-        "base_probability": 77,
-        "calibration_offset": 0,
-        "market_implied_pct": 79.4,
-        "value_edge": -2.4,
-        "confidence": "high",
-        "confidence_ar": "ثقة عالية",
-        "reason_ar": "معدلات الأهداف التهديفية التاريخية تدعم تجاوز هدفين."
+        "market_key": "under_35",
+        "label_ar": "أقل من 3.5 هدف (-3.5)",
+        "short_ar": "أقل من 3.5 هدف",
+        "category": "goals",
+        "probability": 76,
+        "base_probability": 74,
+        "calibration_offset": 1,
+        "market_implied_pct": 72.0,
+        "value_edge": 3.0,
+        "confidence": "medium",
+        "confidence_ar": "ثقة متوسطة",
+        "reason_ar": "الإحصائيات تدعم انخفاض عدد الأهداف الإجمالي."
       },
-      "ai_summary_ar": "مباراة متوازنة بين الاتفاق والفيحاء مع ترجيح طفيف لأصحاب الأرض.",
+      "ai_summary_ar": "مباراة تميل للحذر التكتيكي مع أفضلية طفيفة لأصحاب الأرض.",
       "ai_validated": true,
       "special_markets": [
-        {
-          "market_key": "ht_over_05",
-          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
-          "short_ar": "هدف شوط أول",
-          "category": "goals",
-          "probability": 77,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (84%)."
-        },
         {
           "market_key": "corners_over_75",
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 74,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (الاتفاق 4.3 • الفيحاء 3.5 في آخر المباريات).",
-          "hit": true
+          "probability": 86,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (Abha 4.0 • الفتح 5.0 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 61,
+          "probability": 76,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (Abha 4.0 • الفتح 5.0 في آخر المباريات)."
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 67,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (الاتفاق 4.3 • الفيحاء 3.5 في آخر المباريات).",
-          "hit": true
+          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (67%)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 46,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 9.5 ركنية (الاتفاق 4.3 • الفيحاء 3.5 في آخر المباريات).",
-          "hit": true
+          "probability": 62,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 10.9 ركنية (Abha 4.0 • الفتح 5.0 في آخر المباريات)."
         }
-      ],
-      "actual_stats": {
-        "is_final": true,
-        "corners_home": 2,
-        "corners_away": 8,
-        "corners_total": 10,
-        "yellow_home": 2,
-        "yellow_away": 1,
-        "yellow_total": 3,
-        "red_home": 0,
-        "red_away": 1,
-        "shots_on_target_home": 8,
-        "shots_on_target_away": 4,
-        "possession_home": 53.3,
-        "possession_away": 46.7
-      }
+      ]
     },
     {
-      "id": "espn-401900842",
-      "kickoff": "2026-12-31T15:10:00Z",
-      "status": "finished",
-      "status_short": "FT",
-      "minute": 90,
+      "id": "espn-401900838",
+      "kickoff": "2027-01-01T14:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
       "league": {
         "id": "ksa.1",
         "name": "ksa.1",
@@ -2482,40 +2477,40 @@
         "priority": 9
       },
       "home": {
-        "id": 22028,
-        "name": "Al Kholood",
-        "name_ar": "الخلود",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
+        "id": 130899,
+        "name": "Neom SC",
+        "name_ar": "Neom SC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png"
       },
       "away": {
-        "id": 21964,
-        "name": "Al Hazem",
-        "name_ar": "Al Hazem",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png"
+        "id": 8346,
+        "name": "Al Ahli",
+        "name_ar": "الأهلي",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png"
       },
       "score": {
-        "home": 1,
-        "away": 3
+        "home": null,
+        "away": null
       },
       "stats": {
-        "xg_home": 2.01,
-        "xg_away": 1.6,
-        "xg_total": 3.61,
+        "xg_home": 1.53,
+        "xg_away": 1.55,
+        "xg_total": 3.07,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.12,
+        "dc_rho": -0.02,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 9.8
-          },
-          {
-            "score": "2-1",
-            "pct": 8.6
+            "pct": 11.1
           },
           {
             "score": "1-2",
-            "pct": 6.8
+            "pct": 8.3
+          },
+          {
+            "score": "2-1",
+            "pct": 8.2
           }
         ],
         "ensemble_model_weight": 0.54,
@@ -2527,107 +2522,107 @@
         "no_bet": {
           "flagged": false,
           "reasons_ar": [],
-          "max_market_gap": 0.6
+          "max_market_gap": 4.8
         },
         "home_form": {
           "sample_size": 8,
           "pills": [
-            "W",
-            "D",
-            "D",
-            "W",
-            "W",
             "L",
+            "D",
+            "L",
+            "L",
+            "W",
+            "W",
             "L",
             "L"
           ],
-          "weighted_gf": 1.9,
-          "weighted_ga": 1.93,
-          "avg_gf": 1.88,
-          "avg_ga": 2.12,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.875,
-          "points": 11,
+          "weighted_gf": 0.88,
+          "weighted_ga": 1.51,
+          "avg_gf": 0.88,
+          "avg_ga": 1.38,
+          "over_15_rate": 0.5,
+          "btts_rate": 0.375,
+          "points": 7,
           "recent_matches": [
             {
               "date": "2026-12-16",
-              "opponent": "الفتح",
+              "opponent": "الشباب",
               "venue": "A",
               "gf": 2,
-              "ga": 1,
-              "result": "W",
+              "ga": 4,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8800855933132733
+              "time_weight": 0.8730745121081227
             },
             {
-              "date": "2026-12-11",
-              "opponent": "الهلال",
+              "date": "2026-12-12",
+              "opponent": "التعاون",
               "venue": "H",
-              "gf": 2,
-              "ga": 2,
+              "gf": 0,
+              "ga": 0,
               "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.8435652231566528
-            },
-            {
-              "date": "2026-12-07",
-              "opponent": "Abha",
-              "venue": "A",
-              "gf": 1,
-              "ga": 1,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.8150292718547956
+              "time_weight": 0.843266513373098
             },
             {
               "date": "2026-12-04",
-              "opponent": "Neom SC",
-              "venue": "A",
-              "gf": 3,
-              "ga": 1,
-              "result": "W",
+              "opponent": "الخلود",
+              "venue": "H",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.7942274350155187
+              "time_weight": 0.7878305721357562
             },
             {
               "date": "2026-11-27",
-              "opponent": "الخليج",
-              "venue": "H",
+              "opponent": "الاتحاد",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7435937585959335
+            },
+            {
+              "date": "2026-10-30",
+              "opponent": "Al Diriyah",
+              "venue": "A",
               "gf": 2,
               "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.7482388856804668
-            },
-            {
-              "date": "2026-10-29",
-              "opponent": "النصر",
-              "venue": "A",
-              "gf": 3,
-              "ga": 5,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.585964232605228
+              "time_weight": 0.5855493215721381
             },
             {
               "date": "2026-10-24",
+              "opponent": "Abha",
+              "venue": "H",
+              "gf": 2,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.5562708294502956
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "النصر",
+              "venue": "A",
+              "gf": 0,
+              "ga": 1,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.5384377794095895
+            },
+            {
+              "date": "2026-10-17",
               "opponent": "الاتفاق",
               "venue": "H",
               "gf": 0,
-              "ga": 3,
+              "ga": 1,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5610027262257037
-            },
-            {
-              "date": "2026-10-15",
-              "opponent": "Al Faisaly",
-              "venue": "A",
-              "gf": 2,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.5194258302762235
+              "time_weight": 0.524447620236064
             }
           ]
         },
@@ -2635,283 +2630,283 @@
           "sample_size": 7,
           "pills": [
             "D",
-            "W",
-            "L",
             "L",
             "W",
+            "L",
             "W",
-            "W"
+            "W",
+            "L"
           ],
-          "weighted_gf": 1.61,
-          "weighted_ga": 2.15,
-          "avg_gf": 1.71,
-          "avg_ga": 2.14,
-          "over_15_rate": 1.0,
-          "btts_rate": 0.714,
-          "points": 13,
+          "weighted_gf": 1.2,
+          "weighted_ga": 1.14,
+          "avg_gf": 1.43,
+          "avg_ga": 1.14,
+          "over_15_rate": 0.714,
+          "btts_rate": 0.286,
+          "points": 10,
           "recent_matches": [
             {
-              "date": "2026-12-11",
-              "opponent": "الهلال",
-              "venue": "H",
-              "gf": 2,
-              "ga": 2,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.8435652231566528
-            },
-            {
-              "date": "2026-11-27",
-              "opponent": "الخليج",
-              "venue": "H",
-              "gf": 2,
-              "ga": 1,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.7482388856804668
-            },
-            {
-              "date": "2026-10-24",
-              "opponent": "الاتفاق",
+              "date": "2026-12-12",
+              "opponent": "التعاون",
               "venue": "H",
               "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.843266513373098
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "الخلود",
+              "venue": "H",
+              "gf": 1,
               "ga": 3,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5610027262257037
+              "time_weight": 0.7878305721357562
             },
             {
-              "date": "2026-10-09",
-              "opponent": "Al Qadsiah",
-              "venue": "H",
-              "gf": 0,
-              "ga": 5,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.4936284243640772
-            },
-            {
-              "date": "2026-09-09",
-              "opponent": "الشباب",
+              "date": "2026-10-24",
+              "opponent": "Abha",
               "venue": "H",
               "gf": 2,
-              "ga": 1,
+              "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.3828031559706072
+              "time_weight": 0.5562708294502956
             },
             {
-              "date": "2026-08-29",
-              "opponent": "الأهلي",
+              "date": "2026-10-17",
+              "opponent": "الاتفاق",
               "venue": "H",
-              "gf": 3,
+              "gf": 0,
               "ga": 1,
-              "result": "W",
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.34865396699465623
+              "time_weight": 0.524447620236064
             },
             {
-              "date": "2026-08-22",
-              "opponent": "التعاون",
+              "date": "2026-09-13",
+              "opponent": "الفتح",
               "venue": "H",
-              "gf": 3,
+              "gf": 4,
               "ga": 2,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.32852385250330696
+              "time_weight": 0.39291042821775646
+            },
+            {
+              "date": "2026-09-03",
+              "opponent": "الخليج",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.36091435833123603
+            },
+            {
+              "date": "2026-08-24",
+              "opponent": "Al Qadsiah",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.3315238402821326
             }
           ]
         },
         "away_form": {
           "sample_size": 8,
           "pills": [
-            "L",
-            "L",
+            "W",
+            "D",
+            "W",
+            "W",
+            "W",
             "W",
             "L",
-            "L",
-            "D",
-            "L",
-            "L"
+            "W"
           ],
-          "weighted_gf": 1.8,
-          "weighted_ga": 2.71,
-          "avg_gf": 1.75,
-          "avg_ga": 2.62,
-          "over_15_rate": 0.75,
-          "btts_rate": 0.75,
-          "points": 4,
+          "weighted_gf": 2.62,
+          "weighted_ga": 1.36,
+          "avg_gf": 2.62,
+          "avg_ga": 1.5,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.875,
+          "points": 19,
           "recent_matches": [
             {
               "date": "2026-12-15",
-              "opponent": "Al Qadsiah",
+              "opponent": "الاتفاق",
               "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8663749469293245
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "الاتحاد",
+              "venue": "A",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.8375616411094308
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Shabab Al Ahli",
+              "venue": "H",
+              "gf": 4,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8166907361846181
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "Al Faisaly",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.788551712245059
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "التعاون",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7499412441404566
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "النصر",
+              "venue": "H",
+              "gf": 3,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7006404619057477
+            },
+            {
+              "date": "2026-10-30",
+              "opponent": "الشباب",
+              "venue": "A",
               "gf": 1,
               "ga": 6,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8727395946490427
+              "time_weight": 0.5862063997984076
             },
             {
-              "date": "2026-12-12",
-              "opponent": "الاتفاق",
-              "venue": "A",
-              "gf": 1,
-              "ga": 2,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.8506405500574373
-            },
-            {
-              "date": "2026-12-05",
-              "opponent": "الرياض",
-              "venue": "A",
-              "gf": 6,
-              "ga": 2,
+              "date": "2026-10-23",
+              "opponent": "الخليج",
+              "venue": "H",
+              "gf": 4,
+              "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.8015747221976376
-            },
-            {
-              "date": "2026-11-28",
-              "opponent": "النصر",
-              "venue": "H",
-              "gf": 0,
-              "ga": 1,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.7546260230868845
-            },
-            {
-              "date": "2026-10-29",
-              "opponent": "الخليج",
-              "venue": "A",
-              "gf": 2,
-              "ga": 4,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.5852556040231809
-            },
-            {
-              "date": "2026-10-22",
-              "opponent": "الفيحاء",
-              "venue": "H",
-              "gf": 2,
-              "ga": 2,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.5512696260737349
-            },
-            {
-              "date": "2026-10-19",
-              "opponent": "الهلال",
-              "venue": "A",
-              "gf": 0,
-              "ga": 1,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.5382153458677749
-            },
-            {
-              "date": "2026-10-15",
-              "opponent": "الفتح",
-              "venue": "H",
-              "gf": 2,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.5197171872083868
+              "time_weight": 0.5523444999086465
             }
           ]
         },
         "away_split": {
           "sample_size": 7,
           "pills": [
+            "D",
             "L",
+            "W",
             "W",
             "L",
             "L",
-            "L",
-            "D",
             "L"
           ],
-          "weighted_gf": 2.04,
-          "weighted_ga": 2.16,
+          "weighted_gf": 1.73,
+          "weighted_ga": 2.46,
           "avg_gf": 1.71,
-          "avg_ga": 2.14,
-          "over_15_rate": 0.714,
+          "avg_ga": 2.57,
+          "over_15_rate": 1.0,
           "btts_rate": 0.714,
-          "points": 4,
+          "points": 7,
           "recent_matches": [
             {
-              "date": "2026-12-12",
-              "opponent": "الاتفاق",
+              "date": "2026-12-11",
+              "opponent": "الاتحاد",
               "venue": "A",
               "gf": 1,
-              "ga": 2,
-              "result": "L",
+              "ga": 1,
+              "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.8506405500574373
+              "time_weight": 0.8375616411094308
             },
             {
-              "date": "2026-12-05",
-              "opponent": "الرياض",
+              "date": "2026-10-30",
+              "opponent": "الشباب",
               "venue": "A",
-              "gf": 6,
-              "ga": 2,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.8015747221976376
-            },
-            {
-              "date": "2026-10-29",
-              "opponent": "الخليج",
-              "venue": "A",
-              "gf": 2,
-              "ga": 4,
+              "gf": 1,
+              "ga": 6,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.5852556040231809
+              "time_weight": 0.5862063997984076
             },
             {
               "date": "2026-10-19",
-              "opponent": "الهلال",
+              "opponent": "الفيحاء",
               "venue": "A",
-              "gf": 0,
-              "ga": 1,
-              "result": "L",
+              "gf": 3,
+              "ga": 2,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5382153458677749
+              "time_weight": 0.533329248003876
             },
             {
-              "date": "2026-09-11",
-              "opponent": "الأهلي",
+              "date": "2026-10-09",
+              "opponent": "الفتح",
               "venue": "A",
-              "gf": 1,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.3896538384278536
-            },
-            {
-              "date": "2026-09-05",
-              "opponent": "Al Faisaly",
-              "venue": "A",
-              "gf": 0,
+              "gf": 4,
               "ga": 0,
-              "result": "D",
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.3699957022733021
+              "time_weight": 0.48984055086958106
             },
             {
-              "date": "2026-08-24",
-              "opponent": "الاتحاد",
+              "date": "2026-09-08",
+              "opponent": "Al Qadsiah",
               "venue": "A",
               "gf": 2,
               "ga": 3,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.33437353997283575
+              "time_weight": 0.37678394977212587
+            },
+            {
+              "date": "2026-09-01",
+              "opponent": "الهلال",
+              "venue": "A",
+              "gf": 0,
+              "ga": 3,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.3550192259621503
+            },
+            {
+              "date": "2026-08-29",
+              "opponent": "الخلود",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.3458458398499341
             }
           ]
         },
@@ -2920,28 +2915,28 @@
           "home_wins": 0,
           "draws": 0,
           "away_wins": 2,
-          "avg_goals": 3.0,
-          "btts_rate": 100,
-          "over_15_rate": 100,
+          "avg_goals": 2.0,
+          "btts_rate": 0,
+          "over_15_rate": 50,
           "age_warning": false,
           "stale_count": 0,
           "oldest_year": 2025,
           "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
           "matches": [
             {
-              "date": "2026-03-12",
-              "home_name": "Al Hazem",
-              "away_name": "الخلود",
-              "home_goals": 2,
-              "away_goals": 1,
+              "date": "2026-01-24",
+              "home_name": "Neom SC",
+              "away_name": "الأهلي",
+              "home_goals": 0,
+              "away_goals": 3,
               "is_old": false
             },
             {
-              "date": "2025-11-21",
-              "home_name": "الخلود",
-              "away_name": "Al Hazem",
+              "date": "2025-08-28",
+              "home_name": "الأهلي",
+              "away_name": "Neom SC",
               "home_goals": 1,
-              "away_goals": 2,
+              "away_goals": 0,
               "is_old": false
             }
           ]
@@ -2960,73 +2955,73 @@
         "standings": {
           "available": true,
           "home": {
-            "id": 22028,
-            "name": "Al Kholood",
-            "name_ar": "الخلود",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+            "id": 130899,
+            "name": "Neom SC",
+            "name_ar": "Neom SC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
             "rank": 8,
             "rank_change": 0,
             "points": 23,
             "gp": 16,
-            "gf": 27,
-            "ga": 32,
-            "gd": -5,
+            "gf": 21,
+            "ga": 18,
+            "gd": 3,
             "ppg": 1.44,
-            "gf_pg": 1.69,
-            "ga_pg": 2.0,
-            "wins": 6,
-            "draws": 5,
-            "losses": 5
+            "gf_pg": 1.31,
+            "ga_pg": 1.12,
+            "wins": 7,
+            "draws": 2,
+            "losses": 7
           },
           "away": {
-            "id": 21964,
-            "name": "Al Hazem",
-            "name_ar": "Al Hazem",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-            "rank": 14,
+            "id": 8346,
+            "name": "Al Ahli",
+            "name_ar": "الأهلي",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+            "rank": 4,
             "rank_change": 0,
-            "points": 13,
+            "points": 34,
             "gp": 16,
-            "gf": 22,
-            "ga": 31,
-            "gd": -9,
-            "ppg": 0.81,
-            "gf_pg": 1.38,
-            "ga_pg": 1.94,
-            "wins": 3,
-            "draws": 4,
-            "losses": 9
+            "gf": 40,
+            "ga": 24,
+            "gd": 16,
+            "ppg": 2.12,
+            "gf_pg": 2.5,
+            "ga_pg": 1.5,
+            "wins": 11,
+            "draws": 1,
+            "losses": 4
           }
         },
         "season_baseline": {
           "available": true,
           "home": {
             "gp": 16,
-            "gf_pg": 1.69,
-            "ga_pg": 2.0,
+            "gf_pg": 1.31,
+            "ga_pg": 1.12,
             "ppg": 1.44
           },
           "away": {
             "gp": 16,
-            "gf_pg": 1.38,
-            "ga_pg": 1.94,
-            "ppg": 0.81
+            "gf_pg": 2.5,
+            "ga_pg": 1.5,
+            "ppg": 2.12
           }
         },
         "sos": {
           "home": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.42,
-            "league_avg_ppg": 1.37,
-            "multiplier": 1.005,
-            "label_ar": "جدول متوازن"
+            "avg_opp_ppg": 1.19,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.98,
+            "label_ar": "جدول أسهل نسبياً"
           },
           "away": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.49,
-            "league_avg_ppg": 1.37,
+            "avg_opp_ppg": 1.5,
+            "league_avg_ppg": 1.38,
             "multiplier": 1.013,
             "label_ar": "جدول متوازن"
           }
@@ -3034,19 +3029,19 @@
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 46.0,
-          "draw_pct": 25.5,
-          "away_pct": 28.6,
+          "home_pct": 29.4,
+          "draw_pct": 25.8,
+          "away_pct": 44.8,
           "over_under_line": 2.5,
-          "over_pct": 56.7,
-          "under_pct": 43.3,
-          "opening_home_pct": 46.0,
+          "over_pct": 55.4,
+          "under_pct": 44.6,
+          "opening_home_pct": 29.4,
           "move_home_pct": 0.0,
-          "opening_draw_pct": 25.5,
+          "opening_draw_pct": 25.8,
           "move_draw_pct": 0.0,
-          "opening_away_pct": 28.6,
+          "opening_away_pct": 44.8,
           "move_away_pct": 0.0,
-          "opening_over_pct": 56.7,
+          "opening_over_pct": 55.4,
           "move_over_pct": 0.0,
           "movement_signal_ar": null,
           "has_movement": false
@@ -3063,22 +3058,22 @@
           "home": [],
           "away": [],
           "referee": null,
-          "venue": "Al-Hazm Club Stadium"
+          "venue": "King Khalid Sport City Stadium"
         },
         "corners": {
           "available": true,
-          "expected_home": 5.7,
-          "expected_away": 6.2,
-          "expected_total": 12.0,
+          "expected_home": 4.8,
+          "expected_away": 4.6,
+          "expected_total": 9.4,
           "home": {
             "sample": 6,
-            "avg_for": 4.5,
-            "avg_against": 8.2
+            "avg_for": 3.5,
+            "avg_against": 3.3
           },
           "away": {
             "sample": 6,
-            "avg_for": 4.8,
-            "avg_against": 6.5
+            "avg_for": 6.2,
+            "avg_against": 5.8
           }
         },
         "cards": {
@@ -3086,37 +3081,37 @@
         },
         "shots_on_target": {
           "available": true,
-          "home": 4.3,
-          "away": 3.5
+          "home": 3.3,
+          "away": 7.3
         },
         "advanced_metrics": {
           "available": true,
           "sample_size": 6,
           "home": {
-            "proxy_xg": 1.59,
-            "total_shots": 11.3,
-            "sot": 4.3,
-            "shot_accuracy_pct": 38.1,
-            "possession_pct": 46.9,
-            "pass_pct": 83.3,
-            "fouls": 11.7,
-            "blocked_shots": 2.8,
-            "first_half_goal_rate": 67.0,
+            "proxy_xg": 1.25,
+            "total_shots": 9.2,
+            "sot": 3.3,
+            "shot_accuracy_pct": 35.9,
+            "possession_pct": 47.7,
+            "pass_pct": 71.7,
+            "fouls": 9.8,
+            "blocked_shots": 2.0,
+            "first_half_goal_rate": 50.0,
             "early_goal_rate": 17.0,
-            "scored_first_rate": 50.0
+            "scored_first_rate": 33.0
           },
           "away": {
-            "proxy_xg": 1.29,
-            "total_shots": 8.8,
-            "sot": 3.5,
-            "shot_accuracy_pct": 39.8,
-            "possession_pct": 39.9,
+            "proxy_xg": 2.56,
+            "total_shots": 17.0,
+            "sot": 7.3,
+            "shot_accuracy_pct": 42.9,
+            "possession_pct": 45.7,
             "pass_pct": 80.0,
-            "fouls": 11.7,
-            "blocked_shots": 2.2,
-            "first_half_goal_rate": 67.0,
-            "early_goal_rate": 50.0,
-            "scored_first_rate": 33.0
+            "fouls": 14.3,
+            "blocked_shots": 3.2,
+            "first_half_goal_rate": 100.0,
+            "early_goal_rate": 67.0,
+            "scored_first_rate": 67.0
           }
         }
       },
@@ -3126,140 +3121,140 @@
           "label_ar": "أكثر من 1.5 هدف (+1.5)",
           "short_ar": "أكثر من 1.5 هدف",
           "category": "over_15",
-          "probability": 81,
-          "base_probability": 81,
-          "calibration_offset": 0,
-          "market_implied_pct": 79.4,
-          "value_edge": 1.6,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "الأرقام الهجومية للفريقين تعزز تسجيل هدفين على الأقل."
-        },
-        {
-          "market_key": "double_chance_1x",
-          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
-          "short_ar": "1X فرصة مزدوجة",
-          "category": "double_chance",
-          "probability": 74,
-          "base_probability": 70,
-          "calibration_offset": 2,
-          "market_implied_pct": 71.5,
-          "value_edge": 0.5,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "الخلود يمتلك أفضلية نسبية على ملعبه."
-        },
-        {
-          "market_key": "btts_yes",
-          "label_ar": "كلا الفريقين يسجل: نعم",
-          "short_ar": "كلاهما يسجل (نعم)",
-          "category": "btts",
-          "probability": 68,
-          "base_probability": 68,
-          "calibration_offset": 0,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "ضعف الخطوط الخلفية للفريقين يرفع احتمالية التسجيل المتبادل."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 61,
-          "base_probability": 63,
-          "calibration_offset": -1,
-          "market_implied_pct": 56.7,
-          "value_edge": 5.3,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "معدلات الأهداف المتوقعة تشير إلى مباراة غزيرة بالأهداف."
-        },
-        {
-          "market_key": "under_35",
-          "label_ar": "أقل من 3.5 هدف (-3.5)",
-          "short_ar": "أقل من 3.5 هدف",
-          "category": "goals",
-          "probability": 60,
-          "base_probability": 58,
+          "probability": 76,
+          "base_probability": 74,
           "calibration_offset": 1,
-          "market_implied_pct": 65.7,
-          "value_edge": -6.7,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "الاحتمال الإحصائي العام يبقي سقف الأهداف تحت 4."
+          "market_implied_pct": 78.5,
+          "value_edge": -3.5,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "مؤشرات الأهداف المتوقعة عالية جداً لتجاوز هدفين."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 54,
-          "base_probability": 54,
+          "probability": 66,
+          "base_probability": 66,
           "calibration_offset": 0,
-          "market_implied_pct": 54.1,
-          "value_edge": -0.1,
+          "market_implied_pct": 70.6,
+          "value_edge": -4.6,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "الحزم قادر على الاستفادة من هفوات الخصم الدفاعية."
+          "reason_ar": "الأهلي يتمتع بسجل أفضل في الفترة الأخيرة."
         },
         {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 46,
-          "base_probability": 46,
-          "calibration_offset": 0,
-          "market_implied_pct": 46.0,
-          "value_edge": 0.0,
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 66,
+          "base_probability": 64,
+          "calibration_offset": 1,
+          "market_implied_pct": 67.0,
+          "value_edge": -2.0,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "معطيات المباراة تميل قليلاً لصالح أصحاب الأرض."
+          "reason_ar": "المباراة قد تبقى ضمن نطاق أقل من أربعة أهداف."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 62,
+          "base_probability": 58,
+          "calibration_offset": 2,
+          "market_implied_pct": 55.2,
+          "value_edge": 4.8,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "نيوم يستغل عاملي الأرض والجمهور بقوة."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 57,
+          "base_probability": 57,
+          "calibration_offset": 0,
+          "market_implied_pct": 55.4,
+          "value_edge": 1.6,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "القدرات الهجومية للطرفين تدعم تجاوز الهدفين."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 55,
+          "base_probability": 55,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "احتمالية التسجيل المتبادل واردة بقوة."
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 32,
-          "base_probability": 32,
+          "probability": 45,
+          "base_probability": 45,
           "calibration_offset": 0,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "low",
-          "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "احتمالية مستبعدة نسبياً بالنظر لسجل الفريقين."
-        },
-        {
-          "market_key": "draw",
-          "label_ar": "التعادل (X)",
-          "short_ar": "التعادل (X)",
-          "category": "result",
-          "probability": 30,
-          "base_probability": 26,
-          "calibration_offset": 2,
-          "market_implied_pct": 25.5,
-          "value_edge": 2.5,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "التقارب التهديفي يجعل التعادل خياراً وارداً."
+          "reason_ar": "احتمالية غياب الأهداف من أحد الطرفين ضعيفة."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 26,
-          "base_probability": 30,
+          "probability": 38,
+          "base_probability": 42,
           "calibration_offset": -2,
-          "market_implied_pct": 28.6,
-          "value_edge": -0.6,
+          "market_implied_pct": 44.8,
+          "value_edge": -4.8,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "النتائج السلبية الأخيرة للحزم تقلل من فرص فوزه."
+          "reason_ar": "فوز الأهلي متاح ولكن بصعوبة نسبية."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 34,
+          "base_probability": 34,
+          "calibration_offset": 0,
+          "market_implied_pct": 29.4,
+          "value_edge": 4.6,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "حظوظ نيوم قائمة في تحقيق مفاجأة."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 28,
+          "base_probability": 26,
+          "calibration_offset": 1,
+          "market_implied_pct": 25.8,
+          "value_edge": 1.2,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "التعادل نتيجة محتملة لتكافؤ القوى."
         }
       ],
       "top_pick": {
@@ -3267,84 +3262,66 @@
         "label_ar": "أكثر من 1.5 هدف (+1.5)",
         "short_ar": "أكثر من 1.5 هدف",
         "category": "over_15",
-        "probability": 81,
-        "base_probability": 81,
-        "calibration_offset": 0,
-        "market_implied_pct": 79.4,
-        "value_edge": 1.6,
+        "probability": 76,
+        "base_probability": 74,
+        "calibration_offset": 1,
+        "market_implied_pct": 78.5,
+        "value_edge": -3.5,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الأرقام الهجومية للفريقين تعزز تسجيل هدفين على الأقل."
+        "reason_ar": "مؤشرات الأهداف المتوقعة عالية جداً لتجاوز هدفين."
       },
-      "ai_summary_ar": "مواجهة مفتوحة بين الخلود والحزم مع توقعات بتسجيل أهداف عديدة.",
+      "ai_summary_ar": "لقاء مفتوح هجومياً بين نيوم والأهلي مع توقعات بتسجيل أهداف.",
       "ai_validated": true,
       "special_markets": [
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 83,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (98%)."
+        },
         {
           "market_key": "corners_over_75",
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 91,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 12.0 ركنية (الخلود 4.5 • Al Hazem 4.8 في آخر المباريات).",
-          "hit": true
+          "probability": 73,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.4 ركنية (Neom SC 3.5 • الأهلي 6.2 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 84,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 12.0 ركنية (الخلود 4.5 • Al Hazem 4.8 في آخر المباريات).",
-          "hit": false
-        },
-        {
-          "market_key": "ht_over_05",
-          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
-          "short_ar": "هدف شوط أول",
-          "category": "goals",
-          "probability": 84,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (89%)."
+          "probability": 60,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.4 ركنية (Neom SC 3.5 • الأهلي 6.2 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 73,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 12.0 ركنية (الخلود 4.5 • Al Hazem 4.8 في آخر المباريات).",
-          "hit": false
+          "probability": 43,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "المتوسط المتوقع 9.4 ركنية (Neom SC 3.5 • الأهلي 6.2 في آخر المباريات)."
         }
-      ],
-      "actual_stats": {
-        "is_final": true,
-        "corners_home": 6,
-        "corners_away": 2,
-        "corners_total": 8,
-        "yellow_home": 3,
-        "yellow_away": 4,
-        "yellow_total": 7,
-        "red_home": 0,
-        "red_away": 0,
-        "shots_on_target_home": 6,
-        "shots_on_target_away": 7,
-        "possession_home": 64.9,
-        "possession_away": 35.1
-      }
+      ]
     },
     {
-      "id": "espn-401900843",
-      "kickoff": "2026-12-31T17:00:00Z",
-      "status": "live",
-      "status_short": "LIVE",
-      "minute": 82,
+      "id": "espn-401900840",
+      "kickoff": "2027-01-01T16:30:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
       "league": {
         "id": "ksa.1",
         "name": "ksa.1",
@@ -3354,243 +3331,254 @@
         "priority": 9
       },
       "home": {
-        "id": 2276,
-        "name": "Al Ittihad",
-        "name_ar": "الاتحاد",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png"
+        "id": 817,
+        "name": "Al Nassr",
+        "name_ar": "النصر",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
       },
       "away": {
-        "id": 18459,
-        "name": "Al Taawoun",
-        "name_ar": "التعاون",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png"
+        "id": 929,
+        "name": "Al Hilal",
+        "name_ar": "الهلال",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png"
       },
       "score": {
-        "home": 1,
-        "away": 1
+        "home": null,
+        "away": null
       },
       "stats": {
-        "xg_home": 1.75,
-        "xg_away": 1.01,
-        "xg_total": 2.76,
+        "xg_home": 1.53,
+        "xg_away": 1.71,
+        "xg_total": 3.24,
         "model_engine": "ml_ensemble_v6",
         "mle_active": true,
-        "dc_rho": -0.18,
+        "dc_rho": 0.02,
         "top_scores": [
           {
             "score": "1-1",
-            "pct": 13.0
+            "pct": 10.0
+          },
+          {
+            "score": "1-2",
+            "pct": 8.6
           },
           {
             "score": "2-1",
-            "pct": 9.6
-          },
-          {
-            "score": "2-0",
-            "pct": 9.6
+            "pct": 7.7
           }
         ],
         "ensemble_model_weight": 0.54,
         "elo": {
-          "home": 1500,
+          "home": 1482,
           "away": 1500,
-          "diff": 0
+          "diff": -18
         },
         "no_bet": {
           "flagged": false,
           "reasons_ar": [],
-          "max_market_gap": 6.0
+          "max_market_gap": 5.8
         },
         "home_form": {
           "sample_size": 8,
           "pills": [
-            "D",
-            "W",
-            "D",
             "L",
-            "D",
             "W",
-            "D",
+            "W",
+            "W",
+            "W",
+            "W",
+            "L",
             "W"
           ],
-          "weighted_gf": 1.94,
-          "weighted_ga": 1.62,
-          "avg_gf": 1.88,
+          "weighted_gf": 2.18,
+          "weighted_ga": 1.45,
+          "avg_gf": 2.25,
           "avg_ga": 1.5,
-          "over_15_rate": 0.875,
-          "btts_rate": 0.625,
-          "points": 13,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.75,
+          "points": 18,
           "recent_matches": [
             {
-              "date": "2026-12-21",
-              "opponent": "الشباب",
-              "venue": "H",
-              "gf": 4,
-              "ga": 4,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.9185122844014574
-            },
-            {
-              "date": "2026-12-17",
-              "opponent": "الرياض",
-              "venue": "A",
-              "gf": 2,
-              "ga": 0,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.8871006107291692
-            },
-            {
-              "date": "2026-12-11",
-              "opponent": "الأهلي",
+              "date": "2026-12-27",
+              "opponent": "Al Wasl",
               "venue": "H",
               "gf": 1,
-              "ga": 1,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.843814228803138
-            },
-            {
-              "date": "2026-12-07",
-              "opponent": "Al Wasl",
-              "venue": "A",
-              "gf": 2,
-              "ga": 4,
+              "ga": 2,
               "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.8151736127348248
+              "time_weight": 0.9582207655686377
+            },
+            {
+              "date": "2026-12-16",
+              "opponent": "الفيحاء",
+              "venue": "A",
+              "gf": 4,
+              "ga": 2,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8726880802905959
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "الشباب",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8435154308456985
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Al-Gharafa",
+              "venue": "A",
+              "gf": 3,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8153179791774814
             },
             {
               "date": "2026-12-04",
-              "opponent": "الخليج",
-              "venue": "A",
-              "gf": 2,
-              "ga": 2,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.7937821858019052
-            },
-            {
-              "date": "2026-11-27",
-              "opponent": "Neom SC",
+              "opponent": "Al Qadsiah",
               "venue": "H",
               "gf": 1,
               "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.7491448547253549
+              "time_weight": 0.7884818956530883
             },
             {
-              "date": "2026-10-30",
-              "opponent": "Abha",
+              "date": "2026-11-28",
+              "opponent": "Al Hazem",
               "venue": "A",
               "gf": 1,
-              "ga": 1,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.5894332776845312
-            },
-            {
-              "date": "2026-10-23",
-              "opponent": "Al Diriyah",
-              "venue": "H",
-              "gf": 2,
               "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5559753890554534
+              "time_weight": 0.7478856340643137
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "الأهلي",
+              "venue": "A",
+              "gf": 1,
+              "ga": 3,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7000203777203817
+            },
+            {
+              "date": "2026-10-29",
+              "opponent": "الخلود",
+              "venue": "H",
+              "gf": 5,
+              "ga": 3,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.5807303462029078
             }
           ]
         },
         "home_split": {
-          "sample_size": 7,
+          "sample_size": 8,
           "pills": [
-            "D",
-            "D",
+            "L",
+            "W",
+            "W",
             "W",
             "W",
             "W",
             "W",
             "W"
           ],
-          "weighted_gf": 2.14,
-          "weighted_ga": 1.43,
-          "avg_gf": 2.14,
-          "avg_ga": 1.29,
-          "over_15_rate": 0.857,
-          "btts_rate": 0.714,
-          "points": 17,
+          "weighted_gf": 1.99,
+          "weighted_ga": 1.06,
+          "avg_gf": 2.12,
+          "avg_ga": 1.0,
+          "over_15_rate": 0.75,
+          "btts_rate": 0.625,
+          "points": 21,
           "recent_matches": [
             {
-              "date": "2026-12-21",
-              "opponent": "الشباب",
-              "venue": "H",
-              "gf": 4,
-              "ga": 4,
-              "result": "D",
-              "comp_weight": 1.0,
-              "time_weight": 0.9185122844014574
-            },
-            {
-              "date": "2026-12-11",
-              "opponent": "الأهلي",
+              "date": "2026-12-27",
+              "opponent": "Al Wasl",
               "venue": "H",
               "gf": 1,
-              "ga": 1,
-              "result": "D",
+              "ga": 2,
+              "result": "L",
               "comp_weight": 1.0,
-              "time_weight": 0.843814228803138
+              "time_weight": 0.9582207655686377
             },
             {
-              "date": "2026-11-27",
+              "date": "2026-12-12",
+              "opponent": "الشباب",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8435154308456985
+            },
+            {
+              "date": "2026-12-04",
+              "opponent": "Al Qadsiah",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7884818956530883
+            },
+            {
+              "date": "2026-10-29",
+              "opponent": "الخلود",
+              "venue": "H",
+              "gf": 5,
+              "ga": 3,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.5807303462029078
+            },
+            {
+              "date": "2026-10-20",
               "opponent": "Neom SC",
               "venue": "H",
               "gf": 1,
               "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.7491448547253549
+              "time_weight": 0.5379612486210202
             },
             {
-              "date": "2026-10-23",
+              "date": "2026-10-09",
               "opponent": "Al Diriyah",
               "venue": "H",
-              "gf": 2,
+              "gf": 3,
               "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5559753890554534
+              "time_weight": 0.48994176102123055
             },
             {
-              "date": "2026-09-08",
-              "opponent": "الفيحاء",
+              "date": "2026-09-09",
+              "opponent": "Abha",
               "venue": "H",
               "gf": 2,
               "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.379596727449493
+              "time_weight": 0.3796639536554568
             },
             {
-              "date": "2026-09-05",
-              "opponent": "النصر",
+              "date": "2026-08-28",
+              "opponent": "التعاون",
               "venue": "H",
               "gf": 2,
               "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.37003938489992483
-            },
-            {
-              "date": "2026-08-24",
-              "opponent": "Al Hazem",
-              "venue": "H",
-              "gf": 3,
-              "ga": 2,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.334156499846006
+              "time_weight": 0.3428477698543204
             }
           ]
         },
@@ -3598,257 +3586,246 @@
           "sample_size": 8,
           "pills": [
             "W",
+            "W",
             "D",
             "W",
             "W",
-            "L",
-            "D",
-            "L",
-            "L"
+            "W",
+            "W",
+            "W"
           ],
-          "weighted_gf": 1.34,
-          "weighted_ga": 1.06,
-          "avg_gf": 1.25,
-          "avg_ga": 1.12,
+          "weighted_gf": 2.36,
+          "weighted_ga": 0.58,
+          "avg_gf": 2.38,
+          "avg_ga": 0.62,
           "over_15_rate": 0.75,
-          "btts_rate": 0.625,
-          "points": 11,
+          "btts_rate": 0.375,
+          "points": 22,
           "recent_matches": [
             {
-              "date": "2026-12-18",
-              "opponent": "Al Faisaly",
-              "venue": "H",
-              "gf": 2,
+              "date": "2026-12-21",
+              "opponent": "الرياض",
+              "venue": "A",
+              "gf": 4,
               "ga": 0,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.8946731034216487
+              "time_weight": 0.9101737244825779
             },
             {
-              "date": "2026-12-12",
-              "opponent": "Neom SC",
-              "venue": "A",
-              "gf": 0,
+              "date": "2026-12-17",
+              "opponent": "Abha",
+              "venue": "H",
+              "gf": 1,
               "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8801375443433627
+            },
+            {
+              "date": "2026-12-11",
+              "opponent": "الخلود",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
               "result": "D",
               "comp_weight": 1.0,
-              "time_weight": 0.8495616892326896
+              "time_weight": 0.8360304210215124
             },
             {
-              "date": "2026-12-09",
-              "opponent": "Al-Rayyan SC",
+              "date": "2026-12-07",
+              "opponent": "Al Ain",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8090616106004669
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "Al Diriyah",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7818082029153159
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "الاتفاق",
               "venue": "A",
               "gf": 3,
               "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.8291500270761943
-            },
-            {
-              "date": "2026-12-03",
-              "opponent": "Abha",
-              "venue": "H",
-              "gf": 2,
-              "ga": 1,
-              "result": "W",
-              "comp_weight": 1.0,
-              "time_weight": 0.7875748422660466
-            },
-            {
-              "date": "2026-11-28",
-              "opponent": "الأهلي",
-              "venue": "A",
-              "gf": 1,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.7555397256897131
+              "time_weight": 0.7484376630334241
             },
             {
               "date": "2026-10-31",
-              "opponent": "الاتفاق",
+              "opponent": "الفتح",
               "venue": "H",
-              "gf": 1,
-              "ga": 1,
-              "result": "D",
+              "gf": 2,
+              "ga": 0,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5946753911905641
+              "time_weight": 0.5906871551726053
             },
             {
-              "date": "2026-10-24",
-              "opponent": "الرياض",
-              "venue": "A",
-              "gf": 1,
-              "ga": 2,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.561218013361473
-            },
-            {
-              "date": "2026-10-20",
+              "date": "2026-10-23",
               "opponent": "Al Qadsiah",
-              "venue": "H",
-              "gf": 0,
-              "ga": 1,
-              "result": "L",
+              "venue": "A",
+              "gf": 3,
+              "ga": 2,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5419132717565782
+              "time_weight": 0.5518556613275353
             }
           ]
         },
         "away_split": {
-          "sample_size": 8,
+          "sample_size": 7,
           "pills": [
+            "W",
             "D",
             "W",
-            "L",
-            "L",
-            "D",
-            "L",
-            "L",
-            "L"
+            "W",
+            "W",
+            "W",
+            "W"
           ],
-          "weighted_gf": 0.98,
-          "weighted_ga": 1.54,
-          "avg_gf": 0.88,
-          "avg_ga": 1.62,
-          "over_15_rate": 0.75,
-          "btts_rate": 0.625,
-          "points": 5,
+          "weighted_gf": 3.38,
+          "weighted_ga": 0.93,
+          "avg_gf": 3.57,
+          "avg_ga": 0.86,
+          "over_15_rate": 1.0,
+          "btts_rate": 0.571,
+          "points": 19,
           "recent_matches": [
             {
-              "date": "2026-12-12",
-              "opponent": "Neom SC",
+              "date": "2026-12-21",
+              "opponent": "الرياض",
               "venue": "A",
-              "gf": 0,
+              "gf": 4,
               "ga": 0,
-              "result": "D",
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.8495616892326896
+              "time_weight": 0.9101737244825779
             },
             {
-              "date": "2026-12-09",
-              "opponent": "Al-Rayyan SC",
+              "date": "2026-12-11",
+              "opponent": "الخلود",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.8360304210215124
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "الاتفاق",
               "venue": "A",
               "gf": 3,
               "ga": 1,
               "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.8291500270761943
+              "time_weight": 0.7484376630334241
             },
             {
-              "date": "2026-11-28",
-              "opponent": "الأهلي",
+              "date": "2026-10-23",
+              "opponent": "Al Qadsiah",
               "venue": "A",
-              "gf": 1,
-              "ga": 3,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.7555397256897131
-            },
-            {
-              "date": "2026-10-24",
-              "opponent": "الرياض",
-              "venue": "A",
-              "gf": 1,
+              "gf": 3,
               "ga": 2,
-              "result": "L",
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.561218013361473
+              "time_weight": 0.5518556613275353
             },
             {
-              "date": "2026-10-17",
-              "opponent": "Al Diriyah",
+              "date": "2026-09-12",
+              "opponent": "التعاون",
               "venue": "A",
-              "gf": 1,
-              "ga": 1,
-              "result": "D",
+              "gf": 6,
+              "ga": 0,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5287995542806577
+              "time_weight": 0.38917112926489533
             },
             {
-              "date": "2026-10-11",
+              "date": "2026-09-04",
               "opponent": "الشباب",
               "venue": "A",
-              "gf": 0,
-              "ga": 3,
-              "result": "L",
+              "gf": 2,
+              "ga": 0,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.5025069374199633
-            },
-            {
-              "date": "2026-09-08",
-              "opponent": "Al Hazem",
-              "venue": "A",
-              "gf": 0,
-              "ga": 1,
-              "result": "L",
-              "comp_weight": 1.0,
-              "time_weight": 0.3793167463629155
+              "time_weight": 0.3638663132853765
             },
             {
               "date": "2026-08-28",
-              "opponent": "النصر",
+              "opponent": "الخليج",
               "venue": "A",
-              "gf": 1,
-              "ga": 2,
-              "result": "L",
+              "gf": 5,
+              "ga": 1,
+              "result": "W",
               "comp_weight": 1.0,
-              "time_weight": 0.3457131709788246
+              "time_weight": 0.3428477698543204
             }
           ]
         },
         "h2h": {
           "count": 5,
-          "home_wins": 4,
-          "draws": 1,
-          "away_wins": 0,
-          "avg_goals": 1.8,
-          "btts_rate": 40,
-          "over_15_rate": 60,
+          "home_wins": 1,
+          "draws": 3,
+          "away_wins": 1,
+          "avg_goals": 2.8,
+          "btts_rate": 100,
+          "over_15_rate": 100,
           "age_warning": false,
           "stale_count": 2,
           "oldest_year": 2024,
           "age_note_ar": "بيانات المواجهات المباشرة حديثة وموثوقة نسبياً.",
           "matches": [
             {
-              "date": "2026-04-29",
-              "home_name": "التعاون",
-              "away_name": "الاتحاد",
-              "home_goals": 0,
-              "away_goals": 2,
-              "is_old": false
-            },
-            {
-              "date": "2026-01-03",
-              "home_name": "الاتحاد",
-              "away_name": "التعاون",
+              "date": "2026-05-12",
+              "home_name": "النصر",
+              "away_name": "الهلال",
               "home_goals": 1,
-              "away_goals": 0,
+              "away_goals": 1,
               "is_old": false
             },
             {
-              "date": "2025-02-06",
-              "home_name": "التعاون",
-              "away_name": "الاتحاد",
+              "date": "2026-01-12",
+              "home_name": "الهلال",
+              "away_name": "النصر",
+              "home_goals": 3,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-04-04",
+              "home_name": "الهلال",
+              "away_name": "النصر",
               "home_goals": 1,
-              "away_goals": 2,
+              "away_goals": 3,
               "is_old": false
             },
             {
-              "date": "2024-08-29",
-              "home_name": "الاتحاد",
-              "away_name": "التعاون",
-              "home_goals": 2,
+              "date": "2024-11-01",
+              "home_name": "النصر",
+              "away_name": "الهلال",
+              "home_goals": 1,
               "away_goals": 1,
               "is_old": true
             },
             {
-              "date": "2024-04-05",
-              "home_name": "الاتحاد",
-              "away_name": "التعاون",
-              "home_goals": 0,
-              "away_goals": 0,
+              "date": "2024-05-31",
+              "home_name": "الهلال",
+              "away_name": "النصر",
+              "home_goals": 1,
+              "away_goals": 1,
               "is_old": true
             }
           ]
@@ -3856,104 +3833,104 @@
         "congestion": {
           "home": {
             "alert": false,
-            "days_rest": 10
+            "days_rest": 5
           },
           "away": {
             "alert": false,
-            "days_rest": 13
+            "days_rest": 11
           },
           "any": false
         },
         "standings": {
           "available": true,
           "home": {
-            "id": 2276,
-            "name": "Al Ittihad",
-            "name_ar": "الاتحاد",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-            "rank": 5,
+            "id": 817,
+            "name": "Al Nassr",
+            "name_ar": "النصر",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+            "rank": 2,
             "rank_change": 0,
-            "points": 33,
+            "points": 40,
             "gp": 16,
-            "gf": 31,
-            "ga": 18,
-            "gd": 13,
-            "ppg": 2.06,
-            "gf_pg": 1.94,
-            "ga_pg": 1.12,
-            "wins": 9,
-            "draws": 6,
-            "losses": 1
+            "gf": 37,
+            "ga": 17,
+            "gd": 20,
+            "ppg": 2.5,
+            "gf_pg": 2.31,
+            "ga_pg": 1.06,
+            "wins": 13,
+            "draws": 1,
+            "losses": 2
           },
           "away": {
-            "id": 18459,
-            "name": "Al Taawoun",
-            "name_ar": "التعاون",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-            "rank": 16,
+            "id": 929,
+            "name": "Al Hilal",
+            "name_ar": "الهلال",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+            "rank": 1,
             "rank_change": 0,
-            "points": 12,
+            "points": 43,
             "gp": 16,
-            "gf": 11,
-            "ga": 24,
-            "gd": -13,
-            "ppg": 0.75,
-            "gf_pg": 0.69,
-            "ga_pg": 1.5,
-            "wins": 2,
-            "draws": 6,
-            "losses": 8
+            "gf": 45,
+            "ga": 12,
+            "gd": 33,
+            "ppg": 2.69,
+            "gf_pg": 2.81,
+            "ga_pg": 0.75,
+            "wins": 14,
+            "draws": 1,
+            "losses": 1
           }
         },
         "season_baseline": {
           "available": true,
           "home": {
             "gp": 16,
-            "gf_pg": 1.94,
-            "ga_pg": 1.12,
-            "ppg": 2.06
+            "gf_pg": 2.31,
+            "ga_pg": 1.06,
+            "ppg": 2.5
           },
           "away": {
             "gp": 16,
-            "gf_pg": 0.69,
-            "ga_pg": 1.5,
-            "ppg": 0.75
+            "gf_pg": 2.81,
+            "ga_pg": 0.75,
+            "ppg": 2.69
           }
         },
         "sos": {
           "home": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.37,
-            "league_avg_ppg": 1.37,
-            "multiplier": 1.0,
+            "avg_opp_ppg": 1.4,
+            "league_avg_ppg": 1.38,
+            "multiplier": 1.002,
             "label_ar": "جدول متوازن"
           },
           "away": {
             "available": true,
             "sample": 6,
-            "avg_opp_ppg": 1.25,
-            "league_avg_ppg": 1.37,
-            "multiplier": 0.987,
-            "label_ar": "جدول متوازن"
+            "avg_opp_ppg": 1.09,
+            "league_avg_ppg": 1.38,
+            "multiplier": 0.969,
+            "label_ar": "جدول أسهل نسبياً"
           }
         },
         "market_consensus": {
           "available": true,
           "provider": "DraftKings",
-          "home_pct": 63.0,
-          "draw_pct": 20.5,
-          "away_pct": 16.4,
-          "over_under_line": 2.5,
-          "over_pct": 59.9,
-          "under_pct": 40.1,
-          "opening_home_pct": 63.0,
+          "home_pct": 26.2,
+          "draw_pct": 24.5,
+          "away_pct": 49.4,
+          "over_under_line": 3.5,
+          "over_pct": 45.5,
+          "under_pct": 54.5,
+          "opening_home_pct": 26.2,
           "move_home_pct": 0.0,
-          "opening_draw_pct": 20.5,
+          "opening_draw_pct": 24.5,
           "move_draw_pct": 0.0,
-          "opening_away_pct": 16.4,
+          "opening_away_pct": 49.4,
           "move_away_pct": 0.0,
-          "opening_over_pct": 59.9,
+          "opening_over_pct": 45.5,
           "move_over_pct": 0.0,
           "movement_signal_ar": null,
           "has_movement": false
@@ -3970,22 +3947,22 @@
           "home": [],
           "away": [],
           "referee": null,
-          "venue": "Prince Abdullah Al-Faisal Stadium"
+          "venue": "Al-Awwal Park"
         },
         "corners": {
           "available": true,
-          "expected_home": 7.2,
-          "expected_away": 3.0,
-          "expected_total": 10.2,
+          "expected_home": 5.7,
+          "expected_away": 5.9,
+          "expected_total": 11.6,
           "home": {
             "sample": 6,
-            "avg_for": 7.2,
-            "avg_against": 3.5
+            "avg_for": 9.5,
+            "avg_against": 4.3
           },
           "away": {
             "sample": 6,
-            "avg_for": 2.7,
-            "avg_against": 6.7
+            "avg_for": 8.0,
+            "avg_against": 1.5
           }
         },
         "cards": {
@@ -3993,37 +3970,926 @@
         },
         "shots_on_target": {
           "available": true,
-          "home": 5.8,
-          "away": 3.5
+          "home": 5.7,
+          "away": 6.2
         },
         "advanced_metrics": {
           "available": true,
           "sample_size": 6,
           "home": {
-            "proxy_xg": 2.23,
-            "total_shots": 16.5,
-            "sot": 5.8,
-            "shot_accuracy_pct": 35.2,
-            "possession_pct": 53.2,
-            "pass_pct": 85.0,
-            "fouls": 12.2,
-            "blocked_shots": 4.5,
-            "first_half_goal_rate": 50.0,
-            "early_goal_rate": 50.0,
-            "scored_first_rate": 33.0
+            "proxy_xg": 2.27,
+            "total_shots": 17.0,
+            "sot": 5.7,
+            "shot_accuracy_pct": 33.5,
+            "possession_pct": 55.8,
+            "pass_pct": 83.3,
+            "fouls": 11.5,
+            "blocked_shots": 4.3,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 67.0
           },
           "away": {
-            "proxy_xg": 1.28,
-            "total_shots": 9.2,
-            "sot": 3.5,
-            "shot_accuracy_pct": 38.0,
-            "possession_pct": 42.2,
-            "pass_pct": 80.0,
-            "fouls": 13.2,
-            "blocked_shots": 1.8,
-            "first_half_goal_rate": 83.0,
-            "early_goal_rate": 50.0,
+            "proxy_xg": 2.44,
+            "total_shots": 18.5,
+            "sot": 6.2,
+            "shot_accuracy_pct": 33.5,
+            "possession_pct": 55.1,
+            "pass_pct": 75.0,
+            "fouls": 7.2,
+            "blocked_shots": 5.5,
+            "first_half_goal_rate": 50.0,
+            "early_goal_rate": 33.0,
             "scored_first_rate": 83.0
+          }
+        }
+      },
+      "probabilities": [
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 82,
+          "base_probability": 80,
+          "calibration_offset": 1,
+          "market_implied_pct": 86.0,
+          "value_edge": -5.0,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "سجل الفريقين الهجومي يضمن تسجيل أهداف."
+        },
+        {
+          "market_key": "double_chance_x2",
+          "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
+          "short_ar": "X2 فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 68,
+          "base_probability": 68,
+          "calibration_offset": 0,
+          "market_implied_pct": 73.9,
+          "value_edge": -5.9,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "الهلال في صدارة ممتازة ويصعب هزيمته."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
+          "probability": 64,
+          "base_probability": 64,
+          "calibration_offset": 0,
+          "market_implied_pct": 67.2,
+          "value_edge": -3.2,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المواجهات المباشرة التاريخية تشهد دائماً أهدافاً غزيرة."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 60,
+          "base_probability": 60,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "قوة خط الهجوم لدى الطرفين ترجح التسجيل المتبادل."
+        },
+        {
+          "market_key": "under_35",
+          "label_ar": "أقل من 3.5 هدف (-3.5)",
+          "short_ar": "أقل من 3.5 هدف",
+          "category": "goals",
+          "probability": 59,
+          "base_probability": 57,
+          "calibration_offset": 1,
+          "market_implied_pct": 54.5,
+          "value_edge": 3.5,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المباراة غالباً لن تتجاوز ثلاثة أهداف."
+        },
+        {
+          "market_key": "double_chance_1x",
+          "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
+          "short_ar": "1X فرصة مزدوجة",
+          "category": "double_chance",
+          "probability": 58,
+          "base_probability": 54,
+          "calibration_offset": 2,
+          "market_implied_pct": 50.7,
+          "value_edge": 5.3,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "النصر قادر على الخروج بنتيجة إيجابية."
+        },
+        {
+          "market_key": "away_win",
+          "label_ar": "فوز الضيف (2)",
+          "short_ar": "فوز الضيف (2)",
+          "category": "result",
+          "probability": 42,
+          "base_probability": 46,
+          "calibration_offset": -2,
+          "market_implied_pct": 49.4,
+          "value_edge": -5.4,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "الهلال يمتلك أفضلية طفيفة في تحقيق الانتصار."
+        },
+        {
+          "market_key": "btts_no",
+          "label_ar": "كلا الفريقين يسجل: لا",
+          "short_ar": "كلاهما يسجل (لا)",
+          "category": "btts",
+          "probability": 40,
+          "base_probability": 40,
+          "calibration_offset": 0,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "استبعاد خروج أحد الفريقين بشباك نظيفة."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 32,
+          "base_probability": 32,
+          "calibration_offset": 0,
+          "market_implied_pct": 26.2,
+          "value_edge": 5.8,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "فوز النصر ممكن في ظل وجود النجوم."
+        },
+        {
+          "market_key": "draw",
+          "label_ar": "التعادل (X)",
+          "short_ar": "التعادل (X)",
+          "category": "result",
+          "probability": 27,
+          "base_probability": 25,
+          "calibration_offset": 1,
+          "market_implied_pct": 24.5,
+          "value_edge": 1.5,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "التعادل وارد بشدة نظراً لقوة الفريقين."
+        }
+      ],
+      "top_pick": {
+        "market_key": "over_15",
+        "label_ar": "أكثر من 1.5 هدف (+1.5)",
+        "short_ar": "أكثر من 1.5 هدف",
+        "category": "over_15",
+        "probability": 82,
+        "base_probability": 80,
+        "calibration_offset": 1,
+        "market_implied_pct": 86.0,
+        "value_edge": -5.0,
+        "confidence": "high",
+        "confidence_ar": "ثقة عالية",
+        "reason_ar": "سجل الفريقين الهجومي يضمن تسجيل أهداف."
+      },
+      "ai_summary_ar": "ديربي قوي بين النصر والهلال يتسم بالندية والنزعة الهجومية.",
+      "ai_validated": true,
+      "special_markets": [
+        {
+          "market_key": "corners_over_75",
+          "label_ar": "أكثر من 7.5 ركنية",
+          "short_ar": "+7.5 ركنية",
+          "category": "corners",
+          "probability": 90,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+        },
+        {
+          "market_key": "corners_over_85",
+          "label_ar": "أكثر من 8.5 ركنية",
+          "short_ar": "+8.5 ركنية",
+          "category": "corners",
+          "probability": 82,
+          "confidence": "high",
+          "confidence_ar": "ثقة عالية",
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+        },
+        {
+          "market_key": "ht_over_05",
+          "label_ar": "هدف في الشوط الأول (+0.5 HT)",
+          "short_ar": "هدف شوط أول",
+          "category": "goals",
+          "probability": 74,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (66%)."
+        },
+        {
+          "market_key": "corners_over_95",
+          "label_ar": "أكثر من 9.5 ركنية",
+          "short_ar": "+9.5 ركنية",
+          "category": "corners",
+          "probability": 69,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 11.6 ركنية (النصر 9.5 • الهلال 8.0 في آخر المباريات)."
+        }
+      ]
+    },
+    {
+      "id": "espn-401879182",
+      "kickoff": "2027-01-01T20:00:00Z",
+      "status": "upcoming",
+      "status_short": "NS",
+      "minute": null,
+      "league": {
+        "id": "eng.1",
+        "name": "eng.1",
+        "name_ar": "الدوري الإنجليزي الممتاز",
+        "country": "",
+        "logo": "",
+        "priority": 4
+      },
+      "home": {
+        "id": 357,
+        "name": "Leeds United",
+        "name_ar": "ليدز يونايتد",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+      },
+      "away": {
+        "id": 368,
+        "name": "Everton",
+        "name_ar": "إيفرتون",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xg_home": 1.75,
+        "xg_away": 0.84,
+        "xg_total": 2.59,
+        "model_engine": "ml_ensemble_v6",
+        "mle_active": true,
+        "dc_rho": -0.18,
+        "top_scores": [
+          {
+            "score": "1-1",
+            "pct": 12.8
+          },
+          {
+            "score": "2-0",
+            "pct": 11.4
+          },
+          {
+            "score": "1-0",
+            "pct": 11.3
+          }
+        ],
+        "ensemble_model_weight": 0.54,
+        "elo": {
+          "home": 1510,
+          "away": 1479,
+          "diff": 31
+        },
+        "no_bet": {
+          "flagged": false,
+          "reasons_ar": [],
+          "max_market_gap": 2.8
+        },
+        "home_form": {
+          "sample_size": 8,
+          "pills": [
+            "W",
+            "L",
+            "W",
+            "D",
+            "W",
+            "L",
+            "W",
+            "W"
+          ],
+          "weighted_gf": 2.13,
+          "weighted_ga": 0.74,
+          "avg_gf": 2.12,
+          "avg_ga": 0.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.25,
+          "points": 16,
+          "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "Hull City",
+              "venue": "A",
+              "gf": 5,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.9746497694530509
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "أستون فيلا",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.9477578422710361
+            },
+            {
+              "date": "2026-12-19",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8938021533003745
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "ليفربول",
+              "venue": "A",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.8421721488399688
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "إيبسويتش تاون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7935245240379009
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "مانشستر سيتي",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.774779285313962
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Coventry City",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7476870033245784
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "تشيلسي",
+              "venue": "A",
+              "gf": 4,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7044972625367619
+            }
+          ]
+        },
+        "home_split": {
+          "sample_size": 7,
+          "pills": [
+            "W",
+            "W",
+            "W",
+            "W",
+            "D",
+            "D",
+            "W"
+          ],
+          "weighted_gf": 2.1,
+          "weighted_ga": 0.39,
+          "avg_gf": 2.0,
+          "avg_ga": 0.43,
+          "over_15_rate": 0.714,
+          "btts_rate": 0.429,
+          "points": 17,
+          "recent_matches": [
+            {
+              "date": "2026-12-19",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8938021533003745
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "إيبسويتش تاون",
+              "venue": "H",
+              "gf": 2,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7935245240379009
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Coventry City",
+              "venue": "H",
+              "gf": 3,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.7476870033245784
+            },
+            {
+              "date": "2026-11-07",
+              "opponent": "توتنهام",
+              "venue": "H",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.6249046193073065
+            },
+            {
+              "date": "2026-10-18",
+              "opponent": "مانشستر يونايتد",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.5273034094163133
+            },
+            {
+              "date": "2026-09-20",
+              "opponent": "كريستال بالاس",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.41562196632485837
+            },
+            {
+              "date": "2026-09-14",
+              "opponent": "نيوكاسل",
+              "venue": "H",
+              "gf": 4,
+              "ga": 1,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.39579686493880073
+            }
+          ]
+        },
+        "away_form": {
+          "sample_size": 8,
+          "pills": [
+            "D",
+            "L",
+            "L",
+            "W",
+            "L",
+            "D",
+            "L",
+            "D"
+          ],
+          "weighted_gf": 1.22,
+          "weighted_ga": 1.35,
+          "avg_gf": 1.25,
+          "avg_ga": 1.38,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.625,
+          "points": 6,
+          "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "مانشستر سيتي",
+              "venue": "H",
+              "gf": 0,
+              "ga": 0,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.9749086951851132
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "سندرلاند",
+              "venue": "H",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.9485973744736023
+            },
+            {
+              "date": "2026-12-20",
+              "opponent": "نوتنغهام فورست",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.9011126512995564
+            },
+            {
+              "date": "2026-12-17",
+              "opponent": "Fleetwood Town",
+              "venue": "A",
+              "gf": 4,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8802934158342212
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "برايتون",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.8490603598230455
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "فولهام",
+              "venue": "H",
+              "gf": 2,
+              "ga": 2,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.8000148411890291
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "أستون فيلا",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7749851133969556
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "ليفربول",
+              "venue": "H",
+              "gf": 1,
+              "ga": 1,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.7532686564546568
+            }
+          ]
+        },
+        "away_split": {
+          "sample_size": 8,
+          "pills": [
+            "L",
+            "W",
+            "L",
+            "L",
+            "L",
+            "W",
+            "L",
+            "D"
+          ],
+          "weighted_gf": 1.32,
+          "weighted_ga": 1.74,
+          "avg_gf": 1.25,
+          "avg_ga": 1.75,
+          "over_15_rate": 0.875,
+          "btts_rate": 0.5,
+          "points": 7,
+          "recent_matches": [
+            {
+              "date": "2026-12-20",
+              "opponent": "نوتنغهام فورست",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.9011126512995564
+            },
+            {
+              "date": "2026-12-17",
+              "opponent": "Fleetwood Town",
+              "venue": "A",
+              "gf": 4,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.8802934158342212
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "برايتون",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.8490603598230455
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "أستون فيلا",
+              "venue": "A",
+              "gf": 1,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7749851133969556
+            },
+            {
+              "date": "2026-11-23",
+              "opponent": "برينتفورد",
+              "venue": "A",
+              "gf": 0,
+              "ga": 4,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.7178461562167354
+            },
+            {
+              "date": "2026-11-02",
+              "opponent": "نيوكاسل",
+              "venue": "A",
+              "gf": 1,
+              "ga": 0,
+              "result": "W",
+              "comp_weight": 1.0,
+              "time_weight": 0.6004955788122659
+            },
+            {
+              "date": "2026-10-24",
+              "opponent": "أرسنال",
+              "venue": "A",
+              "gf": 0,
+              "ga": 2,
+              "result": "L",
+              "comp_weight": 1.0,
+              "time_weight": 0.5550900090037832
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "Hull City",
+              "venue": "A",
+              "gf": 2,
+              "ga": 2,
+              "result": "D",
+              "comp_weight": 1.0,
+              "time_weight": 0.4968440093358548
+            }
+          ]
+        },
+        "h2h": {
+          "count": 5,
+          "home_wins": 1,
+          "draws": 2,
+          "away_wins": 2,
+          "avg_goals": 1.8,
+          "btts_rate": 40,
+          "over_15_rate": 60,
+          "age_warning": true,
+          "stale_count": 3,
+          "oldest_year": 2022,
+          "age_note_ar": "تنبيه: 3 من أصل 5 مواجهات مباشرة أقدم من سنتين (بعضها يعود إلى 2022).",
+          "matches": [
+            {
+              "date": "2026-01-26",
+              "home_name": "إيفرتون",
+              "away_name": "ليدز يونايتد",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": false
+            },
+            {
+              "date": "2025-08-18",
+              "home_name": "ليدز يونايتد",
+              "away_name": "إيفرتون",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": false
+            },
+            {
+              "date": "2023-02-18",
+              "home_name": "إيفرتون",
+              "away_name": "ليدز يونايتد",
+              "home_goals": 1,
+              "away_goals": 0,
+              "is_old": true
+            },
+            {
+              "date": "2022-08-30",
+              "home_name": "ليدز يونايتد",
+              "away_name": "إيفرتون",
+              "home_goals": 1,
+              "away_goals": 1,
+              "is_old": true
+            },
+            {
+              "date": "2022-02-12",
+              "home_name": "إيفرتون",
+              "away_name": "ليدز يونايتد",
+              "home_goals": 3,
+              "away_goals": 0,
+              "is_old": true
+            }
+          ]
+        },
+        "congestion": {
+          "home": {
+            "alert": false,
+            "days_rest": 3
+          },
+          "away": {
+            "alert": true,
+            "days_rest": 2
+          },
+          "any": true
+        },
+        "standings": {
+          "available": true,
+          "home": {
+            "id": 357,
+            "name": "Leeds United",
+            "name_ar": "ليدز يونايتد",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "rank": 5,
+            "rank_change": 0,
+            "points": 30,
+            "gp": 18,
+            "gf": 27,
+            "ga": 14,
+            "gd": 13,
+            "ppg": 1.67,
+            "gf_pg": 1.5,
+            "ga_pg": 0.78,
+            "wins": 8,
+            "draws": 6,
+            "losses": 4
+          },
+          "away": {
+            "id": 368,
+            "name": "Everton",
+            "name_ar": "إيفرتون",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+            "rank": 14,
+            "rank_change": 0,
+            "points": 19,
+            "gp": 18,
+            "gf": 18,
+            "ga": 25,
+            "gd": -7,
+            "ppg": 1.06,
+            "gf_pg": 1.0,
+            "ga_pg": 1.39,
+            "wins": 4,
+            "draws": 7,
+            "losses": 7
+          }
+        },
+        "season_baseline": {
+          "available": true,
+          "home": {
+            "gp": 18,
+            "gf_pg": 1.5,
+            "ga_pg": 0.78,
+            "ppg": 1.67
+          },
+          "away": {
+            "gp": 18,
+            "gf_pg": 1.0,
+            "ga_pg": 1.39,
+            "ppg": 1.06
+          }
+        },
+        "sos": {
+          "home": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.36,
+            "league_avg_ppg": 1.35,
+            "multiplier": 1.001,
+            "label_ar": "جدول متوازن"
+          },
+          "away": {
+            "available": true,
+            "sample": 6,
+            "avg_opp_ppg": 1.32,
+            "league_avg_ppg": 1.35,
+            "multiplier": 0.996,
+            "label_ar": "جدول متوازن"
+          }
+        },
+        "market_consensus": {
+          "available": true,
+          "provider": "DraftKings",
+          "home_pct": 52.2,
+          "draw_pct": 27.0,
+          "away_pct": 20.8,
+          "over_under_line": 2.5,
+          "over_pct": 46.3,
+          "under_pct": 53.7,
+          "opening_home_pct": 52.2,
+          "move_home_pct": 0.0,
+          "opening_draw_pct": 27.0,
+          "move_draw_pct": 0.0,
+          "opening_away_pct": 20.8,
+          "move_away_pct": 0.0,
+          "opening_over_pct": 46.3,
+          "move_over_pct": 0.0,
+          "movement_signal_ar": null,
+          "has_movement": false
+        },
+        "lineups": {
+          "confirmed": false,
+          "home_starters": 0,
+          "away_starters": 0,
+          "home_formation": null,
+          "away_formation": null
+        },
+        "injuries": {
+          "available": false,
+          "home": [],
+          "away": [],
+          "referee": null,
+          "venue": "Elland Road"
+        },
+        "corners": {
+          "available": true,
+          "expected_home": 4.2,
+          "expected_away": 5.1,
+          "expected_total": 9.3,
+          "home": {
+            "sample": 6,
+            "avg_for": 4.7,
+            "avg_against": 4.0
+          },
+          "away": {
+            "sample": 6,
+            "avg_for": 6.7,
+            "avg_against": 3.3
+          }
+        },
+        "cards": {
+          "available": false
+        },
+        "shots_on_target": {
+          "available": true,
+          "home": 3.7,
+          "away": 3.8
+        },
+        "advanced_metrics": {
+          "available": true,
+          "sample_size": 6,
+          "home": {
+            "proxy_xg": 1.49,
+            "total_shots": 11.7,
+            "sot": 3.7,
+            "shot_accuracy_pct": 31.6,
+            "possession_pct": 53.6,
+            "pass_pct": 83.3,
+            "fouls": 10.0,
+            "blocked_shots": 2.8,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 50.0
+          },
+          "away": {
+            "proxy_xg": 1.7,
+            "total_shots": 14.5,
+            "sot": 3.8,
+            "shot_accuracy_pct": 26.2,
+            "possession_pct": 55.2,
+            "pass_pct": 83.3,
+            "fouls": 8.8,
+            "blocked_shots": 5.0,
+            "first_half_goal_rate": 33.0,
+            "early_goal_rate": 33.0,
+            "scored_first_rate": 33.0
           }
         }
       },
@@ -4033,140 +4899,140 @@
           "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
           "short_ar": "1X فرصة مزدوجة",
           "category": "double_chance",
-          "probability": 85,
+          "probability": 84,
           "base_probability": 81,
-          "calibration_offset": 2,
-          "market_implied_pct": 83.5,
-          "value_edge": -0.5,
+          "calibration_offset": 1,
+          "market_implied_pct": 79.2,
+          "value_edge": 2.8,
           "confidence": "high",
           "confidence_ar": "ثقة عالية",
-          "reason_ar": "الاتحاد قلما يخسر على أرضه أمام الفرق المماثلة."
-        },
-        {
-          "market_key": "over_15",
-          "label_ar": "أكثر من 1.5 هدف (+1.5)",
-          "short_ar": "أكثر من 1.5 هدف",
-          "category": "over_15",
-          "probability": 75,
-          "base_probability": 75,
-          "calibration_offset": 0,
-          "market_implied_pct": 81.5,
-          "value_edge": -6.5,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المؤشرات الإحصائية تدعم تجاوز هدفين في اللقاء."
+          "reason_ar": "ليدز يقدم أداءً قوياً على ملعبه."
         },
         {
           "market_key": "under_35",
           "label_ar": "أقل من 3.5 هدف (-3.5)",
           "short_ar": "أقل من 3.5 هدف",
           "category": "goals",
-          "probability": 68,
-          "base_probability": 66,
+          "probability": 78,
+          "base_probability": 73,
+          "calibration_offset": 4,
+          "market_implied_pct": 75.2,
+          "value_edge": 1.8,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "دفاع ليدز القوي يقلل من عدد الأهداف."
+        },
+        {
+          "market_key": "over_15",
+          "label_ar": "أكثر من 1.5 هدف (+1.5)",
+          "short_ar": "أكثر من 1.5 هدف",
+          "category": "over_15",
+          "probability": 74,
+          "base_probability": 72,
           "calibration_offset": 1,
-          "market_implied_pct": 62.5,
-          "value_edge": 4.5,
+          "market_implied_pct": 71.8,
+          "value_edge": 1.2,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "طبيعة مباريات الفريقين تميل للهدوء النسبي في الأهداف."
-        },
-        {
-          "market_key": "home_win",
-          "label_ar": "فوز صاحب الأرض (1)",
-          "short_ar": "فوز المضيف (1)",
-          "category": "result",
-          "probability": 57,
-          "base_probability": 57,
-          "calibration_offset": 0,
-          "market_implied_pct": 63.0,
-          "value_edge": -6.0,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "فارق الإمكانيات يرجح كفة الاتحاد."
-        },
-        {
-          "market_key": "over_25",
-          "label_ar": "أكثر من 2.5 هدف (+2.5)",
-          "short_ar": "أكثر من 2.5 هدف",
-          "category": "goals",
-          "probability": 53,
-          "base_probability": 55,
-          "calibration_offset": -1,
-          "market_implied_pct": 59.9,
-          "value_edge": -5.9,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "احتمالية متوسطة لتسجيل ثلاثة أهداف أو أكثر."
-        },
-        {
-          "market_key": "btts_yes",
-          "label_ar": "كلا الفريقين يسجل: نعم",
-          "short_ar": "كلاهما يسجل (نعم)",
-          "category": "btts",
-          "probability": 51,
-          "base_probability": 51,
-          "calibration_offset": 0,
-          "market_implied_pct": null,
-          "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "فرصة قائمة لتسجيل كلا الفريقين."
+          "reason_ar": "تجاوز هدف وحيد أمر مرجح للغاية."
         },
         {
           "market_key": "btts_no",
           "label_ar": "كلا الفريقين يسجل: لا",
           "short_ar": "كلاهما يسجل (لا)",
           "category": "btts",
-          "probability": 49,
-          "base_probability": 49,
-          "calibration_offset": 0,
+          "probability": 59,
+          "base_probability": 55,
+          "calibration_offset": 4,
           "market_implied_pct": null,
           "value_edge": null,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "احتمالية نظافة شباك أحد الفريقين واردة."
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "إيفرتون يعاني هجومياً خارج ملعبه."
+        },
+        {
+          "market_key": "home_win",
+          "label_ar": "فوز صاحب الأرض (1)",
+          "short_ar": "فوز المضيف (1)",
+          "category": "result",
+          "probability": 52,
+          "base_probability": 55,
+          "calibration_offset": -3,
+          "market_implied_pct": 52.2,
+          "value_edge": -0.2,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "حظوظ ليدز بالفوز المباشر جيدة جداً."
         },
         {
           "market_key": "double_chance_x2",
           "label_ar": "فرصة مزدوجة: تعادل أو فوز الضيف (X2)",
           "short_ar": "X2 فرصة مزدوجة",
           "category": "double_chance",
+          "probability": 48,
+          "base_probability": 45,
+          "calibration_offset": 3,
+          "market_implied_pct": 47.8,
+          "value_edge": 0.2,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "فرصة إيفرتون في الخروج بنتيجة تبدو صعبة."
+        },
+        {
+          "market_key": "over_25",
+          "label_ar": "أكثر من 2.5 هدف (+2.5)",
+          "short_ar": "أكثر من 2.5 هدف",
+          "category": "goals",
           "probability": 43,
-          "base_probability": 43,
-          "calibration_offset": 0,
-          "market_implied_pct": 36.9,
-          "value_edge": 6.1,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "خيار صعب لكنه وارد في حال مفاجآت التعاون."
+          "base_probability": 47,
+          "calibration_offset": -4,
+          "market_implied_pct": 46.3,
+          "value_edge": -3.3,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "معدلات التهديف العامة لا ترجح تجاوز هدفين."
+        },
+        {
+          "market_key": "btts_yes",
+          "label_ar": "كلا الفريقين يسجل: نعم",
+          "short_ar": "كلاهما يسجل (نعم)",
+          "category": "btts",
+          "probability": 41,
+          "base_probability": 45,
+          "calibration_offset": -4,
+          "market_implied_pct": null,
+          "value_edge": null,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "صعوبة تسجيل الضيوف تقلل احتمالية هذا السوق."
         },
         {
           "market_key": "draw",
           "label_ar": "التعادل (X)",
           "short_ar": "التعادل (X)",
           "category": "result",
-          "probability": 29,
-          "base_probability": 25,
-          "calibration_offset": 2,
-          "market_implied_pct": 20.5,
-          "value_edge": 6.5,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "التعادل يبقى نتيجة محتملة بناء على نتائج الفريقين."
+          "probability": 32,
+          "base_probability": 28,
+          "calibration_offset": 3,
+          "market_implied_pct": 27.0,
+          "value_edge": 4.0,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "التعادل يبقى خياراً ثانوياً."
         },
         {
           "market_key": "away_win",
           "label_ar": "فوز الضيف (2)",
           "short_ar": "فوز الضيف (2)",
           "category": "result",
-          "probability": 15,
+          "probability": 16,
           "base_probability": 19,
-          "calibration_offset": -2,
-          "market_implied_pct": 16.4,
-          "value_edge": 0.6,
-          "confidence": "medium",
-          "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "صعوبة المهمة خارج الديار تقلل حظوظ التعاون."
+          "calibration_offset": -1,
+          "market_implied_pct": 20.8,
+          "value_edge": -2.8,
+          "confidence": "low",
+          "confidence_ar": "ثقة منخفضة",
+          "reason_ar": "ضعف إيفرتون يجعل فوزه مستبعداً."
         }
       ],
       "top_pick": {
@@ -4174,16 +5040,16 @@
         "label_ar": "فرصة مزدوجة: فوز المضيف أو تعادل (1X)",
         "short_ar": "1X فرصة مزدوجة",
         "category": "double_chance",
-        "probability": 85,
+        "probability": 84,
         "base_probability": 81,
-        "calibration_offset": 2,
-        "market_implied_pct": 83.5,
-        "value_edge": -0.5,
+        "calibration_offset": 1,
+        "market_implied_pct": 79.2,
+        "value_edge": 2.8,
         "confidence": "high",
         "confidence_ar": "ثقة عالية",
-        "reason_ar": "الاتحاد قلما يخسر على أرضه أمام الفرق المماثلة."
+        "reason_ar": "ليدز يقدم أداءً قوياً على ملعبه."
       },
-      "ai_summary_ar": "الاتحاد يستقبل التعاون في لقاء يرجحه التفوق التاريخي والإحصائي.",
+      "ai_summary_ar": "ليدز يونايتد يستقبل إيفرتون بأفضلية واضحة على أرضه.",
       "ai_validated": true,
       "special_markets": [
         {
@@ -4191,57 +5057,42 @@
           "label_ar": "أكثر من 7.5 ركنية",
           "short_ar": "+7.5 ركنية",
           "category": "corners",
-          "probability": 80,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (الاتحاد 7.2 • التعاون 2.7 في آخر المباريات)."
+          "probability": 72,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
         },
         {
           "market_key": "ht_over_05",
           "label_ar": "هدف في الشوط الأول (+0.5 HT)",
           "short_ar": "هدف شوط أول",
           "category": "goals",
-          "probability": 79,
-          "confidence": "high",
-          "confidence_ar": "ثقة عالية",
-          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (92%)."
+          "probability": 65,
+          "confidence": "medium",
+          "confidence_ar": "ثقة متوسطة",
+          "reason_ar": "دمج بواسون الشوط الأول مع معدل التسجيل الفعلي المبكر (55%)."
         },
         {
           "market_key": "corners_over_85",
           "label_ar": "أكثر من 8.5 ركنية",
           "short_ar": "+8.5 ركنية",
           "category": "corners",
-          "probability": 69,
+          "probability": 58,
           "confidence": "medium",
           "confidence_ar": "ثقة متوسطة",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (الاتحاد 7.2 • التعاون 2.7 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
         },
         {
           "market_key": "corners_over_95",
           "label_ar": "أكثر من 9.5 ركنية",
           "short_ar": "+9.5 ركنية",
           "category": "corners",
-          "probability": 55,
+          "probability": 42,
           "confidence": "low",
           "confidence_ar": "ثقة منخفضة",
-          "reason_ar": "المتوسط المتوقع 10.2 ركنية (الاتحاد 7.2 • التعاون 2.7 في آخر المباريات)."
+          "reason_ar": "المتوسط المتوقع 9.3 ركنية (ليدز يونايتد 4.7 • إيفرتون 6.7 في آخر المباريات)."
         }
-      ],
-      "actual_stats": {
-        "is_final": false,
-        "corners_home": 3,
-        "corners_away": 1,
-        "corners_total": 4,
-        "yellow_home": 1,
-        "yellow_away": 0,
-        "yellow_total": 1,
-        "red_home": 0,
-        "red_away": 0,
-        "shots_on_target_home": 3,
-        "shots_on_target_away": 3,
-        "possession_home": 50.9,
-        "possession_away": 49.1
-      }
+      ]
     }
   ]
 }
